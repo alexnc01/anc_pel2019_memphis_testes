@@ -3,6 +3,7 @@ killall -9 teste01_pooling_scenario
 echo GEN
 memphis-gen teste01_pooling_testcase.yaml
 
+
 echo COPY
 mkdir $MEMPHIS_HOME/teste01_pooling_testcase/applications/teste01_pooling
 for j in 0 1; do
@@ -17,6 +18,7 @@ for j in 0 1; do
 		done;
 	cat $MEMPHIS_HOME/pooling_proc.c >> $MEMPHIS_HOME/teste01_pooling_testcase/applications/teste01_pooling/pooling_proc$j.c;
 done
+
 
 echo APP
 memphis-app teste01_pooling_testcase.yaml -all teste01_pooling_scenario.yaml
