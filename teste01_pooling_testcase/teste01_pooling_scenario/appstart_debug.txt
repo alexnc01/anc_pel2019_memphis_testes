@@ -1,0 +1,25 @@
+teste01_pooling	******** application name *********
+0	[teste01_pooling] start time in ms
+0	[teste01_pooling] cluster ID statically mapped. -1 when in dynamic mapping
+20	[teste01_pooling] task number
+256	task [ativacao01] is market to be statically mapped at PE 1x0
+512	task [ativacao02] is market to be statically mapped at PE 2x0
+768	task [ativacao03] is market to be statically mapped at PE 3x0
+257	task [ativacao04] is market to be statically mapped at PE 1x1
+513	task [ativacao05] is market to be statically mapped at PE 2x1
+769	task [ativacao06] is market to be statically mapped at PE 3x1
+258	task [ativacao07] is market to be statically mapped at PE 1x2
+514	task [ativacao08] is market to be statically mapped at PE 2x2
+770	task [ativacao09] is market to be statically mapped at PE 3x2
+1536	task [ativacao11] is market to be statically mapped at PE 6x0
+1280	task [ativacao12] is market to be statically mapped at PE 5x0
+1024	task [ativacao13] is market to be statically mapped at PE 4x0
+1537	task [ativacao14] is market to be statically mapped at PE 6x1
+1281	task [ativacao15] is market to be statically mapped at PE 5x1
+1025	task [ativacao16] is market to be statically mapped at PE 4x1
+1538	task [ativacao17] is market to be statically mapped at PE 6x2
+1282	task [ativacao18] is market to be statically mapped at PE 5x2
+1026	task [ativacao19] is market to be statically mapped at PE 4x2
+1	task [pooling_proc0] is market to be statically mapped at PE 0x1
+1793	task [pooling_proc1] is market to be statically mapped at PE 7x1
+deadc0de	end of file indicator

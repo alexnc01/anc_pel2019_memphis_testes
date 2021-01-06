@@ -1,0 +1,19 @@
+apps:
+- name: mpeg
+  cluster: 0
+  start_time: 1
+- name: mpeg
+  cluster: 0
+  start_time: 2
+- name: mpeg
+  cluster: 0
+  start_time: 3
+- name: mpeg
+  cluster: 0
+  start_time_ms: 4
+- name: mpeg
+  cluster: 0
+  start_time_ms: 5
+  static_mapping:
+    start: [2,3]
+    print: [2,0]

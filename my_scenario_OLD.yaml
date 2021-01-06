@@ -1,0 +1,11 @@
+apps:
+- name: prod_cons
+- name: mpeg
+  cluster: 0
+  start_time_ms: 10
+- name: mpeg
+  cluster: 0
+  start_time_ms: 5
+  static_mapping:
+    start: [2,2]
+    print: [2,0]

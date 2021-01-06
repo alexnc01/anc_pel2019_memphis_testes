@@ -1,0 +1,25 @@
+apps:
+- name: teste01_pooling
+  cluster: 0
+  static_mapping:
+    pooling_proc0: [0,1]
+    ativacao01: [1,0]
+    ativacao02: [2,0]
+    ativacao03: [3,0]
+    ativacao04: [1,1]
+    ativacao05: [2,1]
+    ativacao06: [3,1]
+    ativacao07: [1,2]
+    ativacao08: [2,2]
+    ativacao09: [3,2]
+    pooling_proc1: [7,1]
+    ativacao11: [6,0]
+    ativacao12: [5,0]
+    ativacao13: [4,0]
+    ativacao14: [6,1]
+    ativacao15: [5,1]
+    ativacao16: [4,1]
+    ativacao17: [6,2]
+    ativacao18: [5,2]
+    ativacao19: [4,2]
+    
