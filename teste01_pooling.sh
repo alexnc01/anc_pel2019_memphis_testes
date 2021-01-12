@@ -1,3 +1,5 @@
+#!/bin/bash
+
 killall -9 teste01_pooling_scenario
 
 echo GEN
