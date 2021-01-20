@@ -3,8 +3,8 @@
 #include <api.h>
 #include <stdlib.h>
 
-const int IDENTIFICADOR = #num# ;
-const int NUM_ATIVACOES = 9 ;
+const int IDENTIFIER = #identificador# ;
+const int NUM_ACTIVATIONS = 9 ;
 
 void main() {
 
@@ -14,10 +14,10 @@ void main() {
 
 	int max = 0;
 
-    Receive(&msg, ativacao_#num#);
+    Receive(&msg, ativacao_#identificador#);
 	
-	for (int msg_number = 0; msg_number < NUM_ATIVACOES; msg_number++) {
-		if (max < msg.msg[msg_number + 1]) max = msg.msg[msg_number + 1];
+	for (int msg_index = 0; msg_index < NUM_ACTIVATIONS; msg_index++) {
+		if (max < msg.msg[msg_index + 1]) max = msg.msg[msg_index + 1];
     }
 
 	// echo the max value

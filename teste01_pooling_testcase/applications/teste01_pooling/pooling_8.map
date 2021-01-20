@@ -182,13 +182,13 @@ LOAD pooling_8.o
                 0x00000000000005c0                PROVIDE (_etext, .)
                 0x00000000000005c0                PROVIDE (etext, .)
 
-.rodata         0x00000000000005c0       0x20
+.rodata         0x00000000000005c0       0x24
  *(.rodata .rodata.* .gnu.linkonce.r.*)
  .rodata.str1.4
-                0x00000000000005c0       0x18 pooling_8.o
- .rodata        0x00000000000005d8        0x8 pooling_8.o
-                0x00000000000005dc                NUM_ATIVACOES
-                0x00000000000005d8                IDENTIFICADOR
+                0x00000000000005c0       0x1c pooling_8.o
+ .rodata        0x00000000000005dc        0x8 pooling_8.o
+                0x00000000000005e0                NUM_ACTIVATIONS
+                0x00000000000005dc                IDENTIFIER
 
 .rodata1
  *(.rodata1)
@@ -207,7 +207,7 @@ LOAD pooling_8.o
 
 .gcc_except_table
  *(.gcc_except_table .gcc_except_table.*)
-                0x00000000000005e0                . = .
+                0x00000000000005e4                . = .
 
 .eh_frame
  *(.eh_frame)
@@ -222,22 +222,22 @@ LOAD pooling_8.o
  *(.tbss .tbss.* .gnu.linkonce.tb.*)
  *(.tcommon)
 
-.preinit_array  0x00000000000005e0        0x0
-                0x00000000000005e0                PROVIDE (__preinit_array_start, .)
+.preinit_array  0x00000000000005e4        0x0
+                0x00000000000005e4                PROVIDE (__preinit_array_start, .)
  *(.preinit_array)
-                0x00000000000005e0                PROVIDE (__preinit_array_end, .)
+                0x00000000000005e4                PROVIDE (__preinit_array_end, .)
 
-.init_array     0x00000000000005e0        0x0
-                0x00000000000005e0                PROVIDE (__init_array_start, .)
+.init_array     0x00000000000005e4        0x0
+                0x00000000000005e4                PROVIDE (__init_array_start, .)
  *(SORT(.init_array.*))
  *(.init_array)
-                0x00000000000005e0                PROVIDE (__init_array_end, .)
+                0x00000000000005e4                PROVIDE (__init_array_end, .)
 
-.fini_array     0x00000000000005e0        0x0
-                0x00000000000005e0                PROVIDE (__fini_array_start, .)
+.fini_array     0x00000000000005e4        0x0
+                0x00000000000005e4                PROVIDE (__fini_array_start, .)
  *(.fini_array)
  *(SORT(.fini_array.*))
-                0x00000000000005e0                PROVIDE (__fini_array_end, .)
+                0x00000000000005e4                PROVIDE (__fini_array_end, .)
 
 .ctors
  *crtbegin*.o(.ctors)
@@ -258,17 +258,17 @@ LOAD pooling_8.o
  *(.data.rel.ro.local* .gnu.linkonce.d.rel.ro.local.*)
  *(.data.rel.ro* .gnu.linkonce.d.rel.ro.*)
 
-.data           0x00000000000005e0        0x0
-                0x00000000000005e0                _fdata = .
+.data           0x00000000000005e4        0x0
+                0x00000000000005e4                _fdata = .
  *(.data .data.* .gnu.linkonce.d.*)
- .data          0x00000000000005e0        0x0 boot_task.o
- .data          0x00000000000005e0        0x0 pooling_8.o
+ .data          0x00000000000005e4        0x0 boot_task.o
+ .data          0x00000000000005e4        0x0 pooling_8.o
  *(.gnu.linkonce.d.*personality*)
 
 .data1
  *(.data1)
-                0x00000000000005e0                . = .
-                0x00000000000085d0                _gp = (ALIGN (0x10) + 0x7ff0)
+                0x00000000000005e4                . = .
+                0x00000000000085e0                _gp = (ALIGN (0x10) + 0x7ff0)
 
 .got
  *(.got.plt)
@@ -282,27 +282,27 @@ LOAD pooling_8.o
 
 .lit4
  *(.lit4)
-                0x00000000000005e0                _edata = .
-                0x00000000000005e0                PROVIDE (edata, .)
-                0x00000000000005e0                __bss_start = .
-                0x00000000000005e0                _fbss = .
+                0x00000000000005e4                _edata = .
+                0x00000000000005e4                PROVIDE (edata, .)
+                0x00000000000005e4                __bss_start = .
+                0x00000000000005e4                _fbss = .
 
 .sbss
  *(.dynsbss)
  *(.sbss .sbss.* .gnu.linkonce.sb.*)
  *(.scommon)
 
-.bss            0x00000000000005e0       0x44
+.bss            0x00000000000005e4       0x44
  *(.dynbss)
  *(.bss .bss.* .gnu.linkonce.b.*)
- .bss           0x00000000000005e0        0x0 boot_task.o
- .bss           0x00000000000005e0       0x44 pooling_8.o
+ .bss           0x00000000000005e4        0x0 boot_task.o
+ .bss           0x00000000000005e4       0x44 pooling_8.o
  *(COMMON)
-                0x0000000000000624                . = ALIGN ((. != 0x0)?0x4:0x1)
-                0x0000000000000624                . = ALIGN (0x4)
-                0x0000000000000624                . = ALIGN (0x4)
-                0x0000000000000624                _end = .
-                0x0000000000000624                PROVIDE (end, .)
+                0x0000000000000628                . = ALIGN ((. != 0x0)?0x4:0x1)
+                0x0000000000000628                . = ALIGN (0x4)
+                0x0000000000000628                . = ALIGN (0x4)
+                0x0000000000000628                _end = .
+                0x0000000000000628                PROVIDE (end, .)
 
 .stab
  *(.stab)
