@@ -5,20 +5,20 @@
 DIM_SQUARE_IMAGE=100
 DIM_SQUARE_KERNEL=3
 NUM_TRIOS_TAREFAS=5
-SERIALIZED_KERNEL="{-1,  1, -1,  1, -1,  1, -1,  1, -1}"
+SERIALIZED_KERNEL="{-1, 1, -1, 1, -1, 1, -1, 1, -1}"  # TODO: checar a codificacao de negativos! (todos signed?)
 
 ########################################################
 
-echo KILL
+echo KILL +++
 killall -9 teste01_pooling_scenario
 sleep 2
 
-echo GEN
+echo GEN  +++
 memphis-gen teste01_pooling_testcase.yaml
 sync
 sleep 2
 
-echo COPY
+echo COPY +++
 rm -rf $MEMPHIS_HOME/teste01_pooling_testcase/applications/teste01_pooling
 mkdir $MEMPHIS_HOME/teste01_pooling_testcase/applications/teste01_pooling
 mkdir $MEMPHIS_HOME/teste01_pooling_testcase/applications/teste01_pooling/extra
@@ -42,18 +42,18 @@ for i in $(seq $NUM_TRIOS_TAREFAS); do
 
     sed -i "s/#identificador#/$i/" $MEMPHIS_HOME/teste01_pooling_testcase/applications/teste01_pooling/pooling_$i.c;
     sed -i "s/#dim_square_kernel#/$DIM_SQUARE_KERNEL/" $MEMPHIS_HOME/teste01_pooling_testcase/applications/teste01_pooling/pooling_$i.c;
-
+    sed -i "s/#dim_square_image#/$DIM_SQUARE_IMAGE/" $MEMPHIS_HOME/teste01_pooling_testcase/applications/teste01_pooling/pooling_$i.c;
 
 done
 
 sync
 sleep 2
 
-echo APP
+echo APP  +++
 memphis-app teste01_pooling_testcase.yaml -all teste01_pooling_scenario.yaml
 
 sync
 sleep 2
 
-echo RUN
-memphis-run teste01_pooling_testcase.yaml teste01_pooling_scenario.yaml 10
+echo RUN  +++
+memphis-run teste01_pooling_testcase.yaml teste01_pooling_scenario.yaml 30

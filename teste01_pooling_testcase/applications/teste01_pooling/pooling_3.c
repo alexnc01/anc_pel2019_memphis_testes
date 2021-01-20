@@ -1,0 +1,37 @@
+// Max Pooling
+
+#include <api.h>
+#include <stdlib.h>
+
+const int IDENTIFIER = 3 ;
+const int DIM_SQUARE_KERNEL = 3 ;
+const int DIM_SQUARE_IMAGE = 100; 
+
+Message msg;
+
+int numExpectedMessages = 0;
+
+void main() {
+
+	numExpectedMessages = (DIM_SQUARE_IMAGE - DIM_SQUARE_KERNEL + 1) * (DIM_SQUARE_IMAGE - DIM_SQUARE_KERNEL + 1);
+
+	int max = 0;
+
+	while (numExpectedMessages > 0) {
+
+		Receive(&msg, ativacao_3);
+		numExpectedMessages--;
+
+		for (int msg_index = 1; msg_index < DIM_SQUARE_KERNEL; msg_index++) {
+			if (max < msg.msg[msg_index + 1]) max = msg.msg[msg_index + 1];
+		}
+
+		// echo the max value
+		Echo("Max Pooling 3, valor:");
+		Echo(itoa(max));
+	}
+
+
+	exit();
+
+}

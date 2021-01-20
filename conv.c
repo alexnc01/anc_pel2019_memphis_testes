@@ -10,7 +10,7 @@ int j = 0, k = 0, index_image = 0, lin = 0, col = 0;
 
 Message msg;
 
-int main() {
+void main() {
 
     msg.length = DIM_SQUARE_KERNEL * DIM_SQUARE_KERNEL + 1;  // number of activations, plus an Identifier.
 	msg.msg[0] = IDENTIFIER;  // an Identifier
@@ -22,16 +22,23 @@ int main() {
             for (j = 0; j < DIM_SQUARE_KERNEL; j++) {
                 for (k = 0; k < DIM_SQUARE_KERNEL; k++) {
                     index_image = (DIM_SQUARE_IMAGE * (lin + j)) + (col + k);
-                    msg.msg[k+1] = serialized_encoded_apple[index_image] * kernel[DIM_SQUARE_KERNEL * j + k];
+                    Echo(itoa(serialized_encoded_apple[index_image]));
+                    msg.msg[DIM_SQUARE_KERNEL * j + k + 1] = serialized_encoded_apple[index_image] * kernel[DIM_SQUARE_KERNEL * j + k];
                 }
-                //index_image = (DIM_SQUARE_IMAGE * (lin + k / DIM_SQUARE_KERNEL)) + (col + k % DIM_SQUARE_KERNEL) ;  // TODO: checar
-                
             }
+
+            // TODO: debugando; remover
+            Echo("Conv #identificador#, enviando mensagem...");
+            for (int i = 0; i < (DIM_SQUARE_KERNEL * DIM_SQUARE_KERNEL); i++) {
+                Echo(itoa(msg.msg[i]));
+            }
+
+
             Send(&msg, ativacao_#identificador#);
         }
     }
 
-    return 0;
+    exit();
 
 }
 

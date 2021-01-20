@@ -16,7 +16,7 @@ current             0x4               kernel_slave.o
 instant_overhead    0x4               modules/task_scheduler.o
 tcbs                0x9c              modules/task_control.o
 sh_slot2            0x38              modules/packet.o
-message_request     0x6c              modules/communication.o
+message_request     0xb4              modules/communication.o
 last_idle_time      0x4               kernel_slave.o
 schedule_after_syscall
                     0x4               kernel_slave.o
@@ -457,7 +457,7 @@ LOAD ../include/kernel_pkg.o
                 0x0000000000004178                time_slice
                 0x000000000000417c                instant_overhead
 
-.bss            0x0000000000004180      0xf3c
+.bss            0x0000000000004180      0xf84
  *(.dynbss)
  *(.bss .bss.* .gnu.linkonce.b.*)
  .bss           0x0000000000004180        0x0 boot_slave.o
@@ -485,20 +485,20 @@ LOAD ../include/kernel_pkg.o
                 0x00000000000044b4                sh_slot1
  COMMON         0x00000000000044ec      0x410 modules/pending_service.o
                 0x00000000000044ec                pending_services_FIFO
- COMMON         0x00000000000048fc      0x6a8 modules/communication.o
+ COMMON         0x00000000000048fc      0x6f0 modules/communication.o
                 0x00000000000048fc                pipe
                 0x0000000000004f38                message_request
- COMMON         0x0000000000004fa4       0x9c modules/task_control.o
-                0x0000000000004fa4                tcbs
- COMMON         0x0000000000005040       0x50 modules/task_location.o
-                0x0000000000005040                task_location
- COMMON         0x0000000000005090       0x2c modules/task_scheduler.o
-                0x0000000000005090                scheduling
-                0x00000000000050bc                . = ALIGN ((. != 0x0)?0x4:0x1)
-                0x00000000000050bc                . = ALIGN (0x4)
-                0x00000000000050bc                . = ALIGN (0x4)
-                0x00000000000050bc                _end = .
-                0x00000000000050bc                PROVIDE (end, .)
+ COMMON         0x0000000000004fec       0x9c modules/task_control.o
+                0x0000000000004fec                tcbs
+ COMMON         0x0000000000005088       0x50 modules/task_location.o
+                0x0000000000005088                task_location
+ COMMON         0x00000000000050d8       0x2c modules/task_scheduler.o
+                0x00000000000050d8                scheduling
+                0x0000000000005104                . = ALIGN ((. != 0x0)?0x4:0x1)
+                0x0000000000005104                . = ALIGN (0x4)
+                0x0000000000005104                . = ALIGN (0x4)
+                0x0000000000005104                _end = .
+                0x0000000000005104                PROVIDE (end, .)
 
 .stab
  *(.stab)

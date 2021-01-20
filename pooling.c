@@ -5,26 +5,33 @@
 
 const int IDENTIFIER = #identificador# ;
 const int DIM_SQUARE_KERNEL = #dim_square_kernel# ;
+const int DIM_SQUARE_IMAGE = #dim_square_image#; 
 
 Message msg;
 
+int numExpectedMessages = 0;
 
-int main() {
-	
-	// TODO: melhorar isso! :-b
+void main() {
+
+	numExpectedMessages = (DIM_SQUARE_IMAGE - DIM_SQUARE_KERNEL + 1) * (DIM_SQUARE_IMAGE - DIM_SQUARE_KERNEL + 1);
 
 	int max = 0;
 
-    Receive(&msg, ativacao_#identificador#);
-	
-	for (int msg_index = 1; msg_index < DIM_SQUARE_KERNEL; msg_index++) {
-		if (max < msg.msg[msg_index + 1]) max = msg.msg[msg_index + 1];
-    }
+	while (numExpectedMessages > 0) {
 
-	// echo the max value
-	Echo("Max Pooling #num#, valor:");
-	Echo(itoa(max));
+		Receive(&msg, ativacao_#identificador#);
+		numExpectedMessages--;
 
-	return 0;
+		for (int msg_index = 1; msg_index < DIM_SQUARE_KERNEL; msg_index++) {
+			if (max < msg.msg[msg_index + 1]) max = msg.msg[msg_index + 1];
+		}
+
+		// echo the max value
+		Echo("Max Pooling #identificador#, valor:");
+		Echo(itoa(max));
+	}
+
+
+	exit();
 
 }

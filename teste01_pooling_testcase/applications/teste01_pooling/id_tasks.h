@@ -1,0 +1,15 @@
+#define	ativacao_1	0
+#define	ativacao_2	1
+#define	ativacao_3	2
+#define	ativacao_4	3
+#define	ativacao_5	4
+#define	conv_1	5
+#define	conv_2	6
+#define	conv_3	7
+#define	conv_4	8
+#define	conv_5	9
+#define	pooling_1	10
+#define	pooling_2	11
+#define	pooling_3	12
+#define	pooling_4	13
+#define	pooling_5	14

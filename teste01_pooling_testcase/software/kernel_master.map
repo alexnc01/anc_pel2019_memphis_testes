@@ -4,7 +4,7 @@ Common symbol       size              file
 
 is_global_master    0x1               kernel_master.o
 processors          0x12c             modules/processors.o
-applications        0x4740            modules/applications.o
+applications        0x7170            modules/applications.o
 pipe                0x63c             modules/communication.o
 terminated_task_master
                     0x40              kernel_master.o
@@ -14,7 +14,7 @@ starting_y_cluster_size
 sh_slot2            0x38              modules/packet.o
 global_master_address
                     0x4               kernel_master.o
-message_request     0x6c              modules/communication.o
+message_request     0xb4              modules/communication.o
 sh_slot1            0x38              modules/packet.o
 starting_x_cluster_size
                     0x4               modules/reclustering.o
@@ -439,7 +439,7 @@ LOAD ../include/kernel_pkg.o
                 0x0000000000004250                starting_x_cluster_size
                 0x0000000000004254                clusterID
 
-.bss            0x0000000000004258     0x503c
+.bss            0x0000000000004258     0x7ab4
  *(.dynbss)
  *(.bss .bss.* .gnu.linkonce.b.*)
  .bss           0x0000000000004258        0x0 boot_master.o
@@ -463,20 +463,20 @@ LOAD ../include/kernel_pkg.o
  COMMON         0x00000000000042f4       0x70 modules/packet.o
                 0x00000000000042f4                sh_slot2
                 0x000000000000432c                sh_slot1
- COMMON         0x0000000000004364     0x4740 modules/applications.o
+ COMMON         0x0000000000004364     0x7170 modules/applications.o
                 0x0000000000004364                applications
- COMMON         0x0000000000008aa4       0x1c modules/reclustering.o
-                0x0000000000008aa4                reclustering
- COMMON         0x0000000000008ac0      0x6a8 modules/communication.o
-                0x0000000000008ac0                pipe
-                0x00000000000090fc                message_request
- COMMON         0x0000000000009168      0x12c modules/processors.o
-                0x0000000000009168                processors
-                0x0000000000009294                . = ALIGN ((. != 0x0)?0x4:0x1)
-                0x0000000000009294                . = ALIGN (0x4)
-                0x0000000000009294                . = ALIGN (0x4)
-                0x0000000000009294                _end = .
-                0x0000000000009294                PROVIDE (end, .)
+ COMMON         0x000000000000b4d4       0x1c modules/reclustering.o
+                0x000000000000b4d4                reclustering
+ COMMON         0x000000000000b4f0      0x6f0 modules/communication.o
+                0x000000000000b4f0                pipe
+                0x000000000000bb2c                message_request
+ COMMON         0x000000000000bbe0      0x12c modules/processors.o
+                0x000000000000bbe0                processors
+                0x000000000000bd0c                . = ALIGN ((. != 0x0)?0x4:0x1)
+                0x000000000000bd0c                . = ALIGN (0x4)
+                0x000000000000bd0c                . = ALIGN (0x4)
+                0x000000000000bd0c                _end = .
+                0x000000000000bd0c                PROVIDE (end, .)
 
 .stab
  *(.stab)

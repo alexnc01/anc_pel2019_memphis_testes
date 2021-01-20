@@ -21,7 +21,7 @@ int aSimpleReLu(int value) {
 	}
 }
 
-int main() {
+void main() {
 
 	numExpectedMessages = (DIM_SQUARE_IMAGE - DIM_SQUARE_KERNEL + 1) * (DIM_SQUARE_IMAGE - DIM_SQUARE_KERNEL + 1);
 	
@@ -46,6 +46,6 @@ int main() {
 
 	}
 
-	return 0;
+	exit();
 
 }
