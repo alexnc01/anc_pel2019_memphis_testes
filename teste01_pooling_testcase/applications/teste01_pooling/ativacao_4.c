@@ -1,41 +1,51 @@
 #include <api.h>
-#include <math.h>
 #include <stdlib.h>
 
 const int IDENTIFIER = 4 ;
-const int NUM_ACTIVATIONS = 9 ;
+const int DIM_SQUARE_KERNEL = 3 ;
+const int DIM_SQUARE_IMAGE = 100;  
 
-int aMultiplier = -1, value = 0;
+int value = 0;
+int numExpectedMessages = 0;
 
-void main() {
+Message msgInConv;
+Message msgOutPooling;	
 
-	Message msg;	
+
+int aSimpleReLu(int value) {
+	// A simple ReLu
+	if (value >= 0) {
+		return value;
+	} else {
+		return 0;
+	}
+}
+
+int main() {
+
+	numExpectedMessages = (DIM_SQUARE_IMAGE - DIM_SQUARE_KERNEL + 1) * (DIM_SQUARE_IMAGE - DIM_SQUARE_KERNEL + 1);
 	
-	msg.length = NUM_ACTIVATIONS + 1;  // number of activations, plus an Identifier.
-	msg.msg[0] = IDENTIFIER;  // an Identifier
+	msgInConv.length = DIM_SQUARE_KERNEL * DIM_SQUARE_KERNEL + 1;  // number of activations, plus an Identifier.
+	msgInConv.msg[0] = IDENTIFIER;  // an Identifier
+
+	msgOutPooling.length = DIM_SQUARE_KERNEL * DIM_SQUARE_KERNEL + 1;  // number of activations, plus an Identifier.
+	msgOutPooling.msg[0] = IDENTIFIER;  // an Identifier
+
+	while (numExpectedMessages > 0) {
+
+		Receive(&msgInConv, conv_4);
+		numExpectedMessages--;
 	
-	for (int msg_index = 0; msg_index < NUM_ACTIVATIONS; msg_index++) {
+		for (int msg_index = 1; msg_index <= DIM_SQUARE_KERNEL * DIM_SQUARE_KERNEL; msg_index++) {
 
-		// populating the msg array  TODO: fake values, here!
-		for (int j = 0; j <= msg_index; j++) {
-			aMultiplier *= -1;
-		}
+			msgOutPooling.msg[msg_index] = aSimpleReLu(msgInConv.msg[msg_index]);
 
-		value = IDENTIFIER * 10 * aMultiplier + msg_index; 
-		// end of fake block :-b
+		}	
 
+		Send(&msgOutPooling, pooling_4);
 
-		// A simple ReLu
-		if (value >= 0) {
-			msg.msg[msg_index + 1] = value;
-		} else {
-			msg.msg[msg_index + 1] = 0;
-		}
+	}
 
-	}	
-
-	Send(&msg, pooling_4);
-
-	exit();
+	return 0;
 
 }

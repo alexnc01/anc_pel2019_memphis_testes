@@ -1,4 +1,10 @@
 
+Allocating common symbols
+Common symbol       size              file
+
+msgOutPooling       0x204             ativacao_4.o
+msgInConv           0x204             ativacao_4.o
+
 Discarded input sections
 
  .reginfo       0x0000000000000000        0x0 ativacao_4.o
@@ -146,31 +152,32 @@ LOAD ativacao_4.o
 .rela.plt
  *(.rela.plt)
 
-.init           0x0000000000000000       0x24
+.init           0x0000000000000000       0x20
  *(.init)
- .init          0x0000000000000000       0x24 boot_task.o
+ .init          0x0000000000000000       0x20 boot_task.o
                 0x0000000000000000                _start
 
 .plt
  *(.plt)
 
-.text           0x0000000000000024      0x5c8
-                0x0000000000000024                _ftext = .
+.text           0x0000000000000020      0x62c
+                0x0000000000000020                _ftext = .
  *(.text .stub .text.* .gnu.linkonce.t.*)
- .text          0x0000000000000024       0x10 boot_task.o
-                0x0000000000000024                SystemCall
- .text          0x0000000000000034      0x5b8 ativacao_4.o
-                0x00000000000004d0                strcpy
-                0x0000000000000150                itoh
-                0x0000000000000034                itoa
-                0x0000000000000220                add
-                0x000000000000025c                fixetoa
-                0x00000000000001f4                rand
-                0x0000000000000230                memset
-                0x0000000000000510                main
-                0x00000000000004f0                strlen
-                0x00000000000001dc                abs
-                0x0000000000000228                sub
+ .text          0x0000000000000020       0x10 boot_task.o
+                0x0000000000000020                SystemCall
+ .text          0x0000000000000030      0x61c ativacao_4.o
+                0x00000000000004cc                strcpy
+                0x000000000000014c                itoh
+                0x0000000000000030                itoa
+                0x000000000000021c                add
+                0x0000000000000258                fixetoa
+                0x00000000000001f0                rand
+                0x000000000000050c                aSimpleReLu
+                0x000000000000022c                memset
+                0x0000000000000524                main
+                0x00000000000004ec                strlen
+                0x00000000000001d8                abs
+                0x0000000000000224                sub
  *(.text.*personality*)
  *(.gnu.warning)
  *(.mips16.fn.*)
@@ -178,15 +185,16 @@ LOAD ativacao_4.o
 
 .fini
  *(.fini)
-                0x00000000000005ec                PROVIDE (__etext, .)
-                0x00000000000005ec                PROVIDE (_etext, .)
-                0x00000000000005ec                PROVIDE (etext, .)
+                0x000000000000064c                PROVIDE (__etext, .)
+                0x000000000000064c                PROVIDE (_etext, .)
+                0x000000000000064c                PROVIDE (etext, .)
 
-.rodata         0x00000000000005ec        0x8
+.rodata         0x000000000000064c        0xc
  *(.rodata .rodata.* .gnu.linkonce.r.*)
- .rodata        0x00000000000005ec        0x8 ativacao_4.o
-                0x00000000000005f0                NUM_ACTIVATIONS
-                0x00000000000005ec                IDENTIFIER
+ .rodata        0x000000000000064c        0xc ativacao_4.o
+                0x0000000000000654                DIM_SQUARE_IMAGE
+                0x000000000000064c                IDENTIFIER
+                0x0000000000000650                DIM_SQUARE_KERNEL
 
 .rodata1
  *(.rodata1)
@@ -205,7 +213,7 @@ LOAD ativacao_4.o
 
 .gcc_except_table
  *(.gcc_except_table .gcc_except_table.*)
-                0x00000000000005f4                . = .
+                0x0000000000000658                . = .
 
 .eh_frame
  *(.eh_frame)
@@ -220,22 +228,22 @@ LOAD ativacao_4.o
  *(.tbss .tbss.* .gnu.linkonce.tb.*)
  *(.tcommon)
 
-.preinit_array  0x00000000000005f4        0x0
-                0x00000000000005f4                PROVIDE (__preinit_array_start, .)
+.preinit_array  0x0000000000000658        0x0
+                0x0000000000000658                PROVIDE (__preinit_array_start, .)
  *(.preinit_array)
-                0x00000000000005f4                PROVIDE (__preinit_array_end, .)
+                0x0000000000000658                PROVIDE (__preinit_array_end, .)
 
-.init_array     0x00000000000005f4        0x0
-                0x00000000000005f4                PROVIDE (__init_array_start, .)
+.init_array     0x0000000000000658        0x0
+                0x0000000000000658                PROVIDE (__init_array_start, .)
  *(SORT(.init_array.*))
  *(.init_array)
-                0x00000000000005f4                PROVIDE (__init_array_end, .)
+                0x0000000000000658                PROVIDE (__init_array_end, .)
 
-.fini_array     0x00000000000005f4        0x0
-                0x00000000000005f4                PROVIDE (__fini_array_start, .)
+.fini_array     0x0000000000000658        0x0
+                0x0000000000000658                PROVIDE (__fini_array_start, .)
  *(.fini_array)
  *(SORT(.fini_array.*))
-                0x00000000000005f4                PROVIDE (__fini_array_end, .)
+                0x0000000000000658                PROVIDE (__fini_array_end, .)
 
 .ctors
  *crtbegin*.o(.ctors)
@@ -256,18 +264,17 @@ LOAD ativacao_4.o
  *(.data.rel.ro.local* .gnu.linkonce.d.rel.ro.local.*)
  *(.data.rel.ro* .gnu.linkonce.d.rel.ro.*)
 
-.data           0x00000000000005f4        0x4
-                0x00000000000005f4                _fdata = .
+.data           0x0000000000000658        0x0
+                0x0000000000000658                _fdata = .
  *(.data .data.* .gnu.linkonce.d.*)
- .data          0x00000000000005f4        0x0 boot_task.o
- .data          0x00000000000005f4        0x4 ativacao_4.o
-                0x00000000000005f4                aMultiplier
+ .data          0x0000000000000658        0x0 boot_task.o
+ .data          0x0000000000000658        0x0 ativacao_4.o
  *(.gnu.linkonce.d.*personality*)
 
 .data1
  *(.data1)
-                0x00000000000005f8                . = .
-                0x00000000000085f0                _gp = (ALIGN (0x10) + 0x7ff0)
+                0x0000000000000658                . = .
+                0x0000000000008650                _gp = (ALIGN (0x10) + 0x7ff0)
 
 .got
  *(.got.plt)
@@ -281,28 +288,32 @@ LOAD ativacao_4.o
 
 .lit4
  *(.lit4)
-                0x00000000000005f8                _edata = .
-                0x00000000000005f8                PROVIDE (edata, .)
-                0x00000000000005f8                __bss_start = .
-                0x00000000000005f8                _fbss = .
+                0x0000000000000658                _edata = .
+                0x0000000000000658                PROVIDE (edata, .)
+                0x0000000000000658                __bss_start = .
+                0x0000000000000658                _fbss = .
 
 .sbss
  *(.dynsbss)
  *(.sbss .sbss.* .gnu.linkonce.sb.*)
  *(.scommon)
 
-.bss            0x00000000000005f8       0x48
+.bss            0x0000000000000658      0x454
  *(.dynbss)
  *(.bss .bss.* .gnu.linkonce.b.*)
- .bss           0x00000000000005f8        0x0 boot_task.o
- .bss           0x00000000000005f8       0x48 ativacao_4.o
-                0x00000000000005f8                value
+ .bss           0x0000000000000658        0x0 boot_task.o
+ .bss           0x0000000000000658       0x4c ativacao_4.o
+                0x000000000000065c                numExpectedMessages
+                0x0000000000000658                value
  *(COMMON)
-                0x0000000000000640                . = ALIGN ((. != 0x0)?0x4:0x1)
-                0x0000000000000640                . = ALIGN (0x4)
-                0x0000000000000640                . = ALIGN (0x4)
-                0x0000000000000640                _end = .
-                0x0000000000000640                PROVIDE (end, .)
+ COMMON         0x00000000000006a4      0x408 ativacao_4.o
+                0x00000000000006a4                msgOutPooling
+                0x00000000000008a8                msgInConv
+                0x0000000000000aac                . = ALIGN ((. != 0x0)?0x4:0x1)
+                0x0000000000000aac                . = ALIGN (0x4)
+                0x0000000000000aac                . = ALIGN (0x4)
+                0x0000000000000aac                _end = .
+                0x0000000000000aac                PROVIDE (end, .)
 
 .stab
  *(.stab)
@@ -414,6 +425,6 @@ LOAD ativacao_4.o
  *(.note.GNU-stack)
 OUTPUT(ativacao_4.elf elf32-bigmips)
 
-.pdr            0x0000000000000000      0x1a0
+.pdr            0x0000000000000000      0x1c0
  .pdr           0x0000000000000000       0x40 boot_task.o
- .pdr           0x0000000000000040      0x160 ativacao_4.o
+ .pdr           0x0000000000000040      0x180 ativacao_4.o

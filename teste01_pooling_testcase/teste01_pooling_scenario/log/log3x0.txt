@@ -1,8 +1,6 @@
 Initializing PE: 0x00000300
 Slave initialized by cluster address: 0
-Task id: 11 allocated at 88678
-Code lenght: 377
+Task id: 14 allocated at 89315
+Code lenght: 375
 Master ID: 0
-$$$_3x0_0_11_Max Pooling #num#, valor:
-$$$_3x0_0_11_48
-Task id: 11 terminated at 110198
+ERROR - no FREE Task location

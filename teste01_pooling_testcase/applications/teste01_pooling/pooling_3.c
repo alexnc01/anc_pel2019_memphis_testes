@@ -4,11 +4,12 @@
 #include <stdlib.h>
 
 const int IDENTIFIER = 3 ;
-const int NUM_ACTIVATIONS = 9 ;
+const int DIM_SQUARE_KERNEL = 3 ;
 
-void main() {
+Message msg;
 
-	Message msg;
+
+int main() {
 	
 	// TODO: melhorar isso! :-b
 
@@ -16,7 +17,7 @@ void main() {
 
     Receive(&msg, ativacao_3);
 	
-	for (int msg_index = 0; msg_index < NUM_ACTIVATIONS; msg_index++) {
+	for (int msg_index = 1; msg_index < DIM_SQUARE_KERNEL; msg_index++) {
 		if (max < msg.msg[msg_index + 1]) max = msg.msg[msg_index + 1];
     }
 
@@ -24,6 +25,6 @@ void main() {
 	Echo("Max Pooling #num#, valor:");
 	Echo(itoa(max));
 
-	exit();
+	return 0;
 
 }

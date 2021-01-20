@@ -1,6 +1,6 @@
 Initializing PE: 0x00000101
 Slave initialized by cluster address: 0
-Task id: 3 allocated at 79478
-Code lenght: 382
+Task id: 6 allocated at 74543
+Code lenght: 1755
 Master ID: 0
-Task id: 3 terminated at 108275
+ERROR - no FREE Task location

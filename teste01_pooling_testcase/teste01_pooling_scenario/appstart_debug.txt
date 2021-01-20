@@ -1,21 +1,20 @@
 teste01_pooling	******** application name *********
 0	[teste01_pooling] start time in ms
 0	[teste01_pooling] cluster ID statically mapped. -1 when in dynamic mapping
-16	[teste01_pooling] task number
+15	[teste01_pooling] task number
 -1	task [ativacao_1] is market to be dynamically mapped (-1)
 -1	task [ativacao_2] is market to be dynamically mapped (-1)
 -1	task [ativacao_3] is market to be dynamically mapped (-1)
 -1	task [ativacao_4] is market to be dynamically mapped (-1)
 -1	task [ativacao_5] is market to be dynamically mapped (-1)
--1	task [ativacao_6] is market to be dynamically mapped (-1)
--1	task [ativacao_7] is market to be dynamically mapped (-1)
--1	task [ativacao_8] is market to be dynamically mapped (-1)
+-1	task [conv_1] is market to be dynamically mapped (-1)
+-1	task [conv_2] is market to be dynamically mapped (-1)
+-1	task [conv_3] is market to be dynamically mapped (-1)
+-1	task [conv_4] is market to be dynamically mapped (-1)
+-1	task [conv_5] is market to be dynamically mapped (-1)
 -1	task [pooling_1] is market to be dynamically mapped (-1)
 -1	task [pooling_2] is market to be dynamically mapped (-1)
 -1	task [pooling_3] is market to be dynamically mapped (-1)
 -1	task [pooling_4] is market to be dynamically mapped (-1)
 -1	task [pooling_5] is market to be dynamically mapped (-1)
--1	task [pooling_6] is market to be dynamically mapped (-1)
--1	task [pooling_7] is market to be dynamically mapped (-1)
--1	task [pooling_8] is market to be dynamically mapped (-1)
 deadc0de	end of file indicator
