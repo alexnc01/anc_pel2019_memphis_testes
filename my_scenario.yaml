@@ -10,10 +10,10 @@ apps:
   start_time: 3
 - name: mpeg
   cluster: 0
-  start_time_ms: 4
+  start_time: 4
 - name: mpeg
   cluster: 0
-  start_time_ms: 5
+  start_time: 5
   static_mapping:
     start: [2,3]
     print: [2,0]
