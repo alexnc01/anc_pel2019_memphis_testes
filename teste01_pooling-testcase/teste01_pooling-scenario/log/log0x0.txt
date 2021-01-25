@@ -1,0 +1,553 @@
+This kernel is global master
+Initializing cluster address 0x0
+Global manager initialized!
+
+Kernel Initialized
+
+-----> NEW_APP_REQ from app injector. Task number is 3. App mapped at cluster 0
+
+Handled new app with cluster mapping static
+Application ID: 0
+Selected cluster: 0
+Descriptor size: 19
+App ID 0
+Creating task: 0
+	code_size: 413
+	initial_address: 76
+	allocated proc: : 4294967295
+Creating task: 1
+	code_size: 1804
+	initial_address: 1728
+	allocated proc: : 4294967295
+Creating task: 2
+	code_size: 397
+	initial_address: 8944
+	allocated proc: : 4294967295
+Seleted initial PE at: 0x00000005
+Task id 0 dynamically mapped at processor 0x00000005
+Task id 1 dynamically mapped at processor 0x00000004
+Task id 2 dynamically mapped at processor 0x00000105
+App have all its task mapped
+Send new APP REQUEST to master - id: 0
+ app id: 0
+ manager ID: 0
+-> TASK ALLOCATED from task 0
+-> TASK ALLOCATED from task 1
+
+-----> NEW_APP_REQ from app injector. Task number is 3. App mapped at cluster 0
+-> TASK ALLOCATED from task 2
+-> send TASK_RELEASE to task 0
+-> send TASK_RELEASE to task 1
+-> send TASK_RELEASE to task 2
+
+Handled new app with cluster mapping static
+Application ID: 1
+Selected cluster: 0
+Descriptor size: 19
+App ID 1
+Creating task: 256
+	code_size: 413
+	initial_address: 76
+	allocated proc: : 4294967295
+Creating task: 257
+	code_size: 1804
+	initial_address: 1728
+	allocated proc: : 4294967295
+Creating task: 258
+	code_size: 397
+	initial_address: 8944
+	allocated proc: : 4294967295
+Seleted initial PE at: 0x00000800
+Task id 256 dynamically mapped at processor 0x00000800
+Task id 257 dynamically mapped at processor 0x00000801
+Task id 258 dynamically mapped at processor 0x00000700
+App have all its task mapped
+Send new APP REQUEST to master - id: 2
+ app id: 1
+ manager ID: 0
+-> TASK ALLOCATED from task 256
+-> TASK ALLOCATED from task 257
+
+-----> NEW_APP_REQ from app injector. Task number is 3. App mapped at cluster 0
+-> TASK ALLOCATED from task 258
+-> send TASK_RELEASE to task 256
+-> send TASK_RELEASE to task 257
+-> send TASK_RELEASE to task 258
+
+Handled new app with cluster mapping static
+Application ID: 2
+Selected cluster: 0
+Descriptor size: 19
+App ID 2
+Creating task: 512
+	code_size: 413
+	initial_address: 76
+	allocated proc: : 4294967295
+Creating task: 513
+	code_size: 1804
+	initial_address: 1728
+	allocated proc: : 4294967295
+Creating task: 514
+	code_size: 397
+	initial_address: 8944
+	allocated proc: : 4294967295
+Seleted initial PE at: 0x00000001
+Task id 512 dynamically mapped at processor 0x00000001
+Task id 513 dynamically mapped at processor 0x00000002
+Task id 514 dynamically mapped at processor 0x00000101
+App have all its task mapped
+Send new APP REQUEST to master - id: 258
+ app id: 2
+ manager ID: 0
+-> TASK ALLOCATED from task 512
+-> TASK ALLOCATED from task 513
+
+-----> NEW_APP_REQ from app injector. Task number is 3. App mapped at cluster 0
+-> TASK ALLOCATED from task 514
+-> send TASK_RELEASE to task 512
+-> send TASK_RELEASE to task 513
+-> send TASK_RELEASE to task 514
+
+Handled new app with cluster mapping static
+Application ID: 3
+Selected cluster: 0
+Descriptor size: 19
+App ID 3
+Creating task: 768
+	code_size: 413
+	initial_address: 76
+	allocated proc: : 4294967295
+Creating task: 769
+	code_size: 1804
+	initial_address: 1728
+	allocated proc: : 4294967295
+Creating task: 770
+	code_size: 397
+	initial_address: 8944
+	allocated proc: : 4294967295
+Seleted initial PE at: 0x00000705
+Task id 768 dynamically mapped at processor 0x00000705
+Task id 769 dynamically mapped at processor 0x00000605
+Task id 770 dynamically mapped at processor 0x00000704
+App have all its task mapped
+Send new APP REQUEST to master - id: 514
+ app id: 3
+ manager ID: 0
+-> TASK ALLOCATED from task 768
+-> TASK ALLOCATED from task 769
+
+-----> NEW_APP_REQ from app injector. Task number is 3. App mapped at cluster 0
+-> TASK ALLOCATED from task 770
+-> send TASK_RELEASE to task 768
+-> send TASK_RELEASE to task 769
+-> send TASK_RELEASE to task 770
+
+Handled new app with cluster mapping static
+Application ID: 4
+Selected cluster: 0
+Descriptor size: 19
+App ID 4
+Creating task: 1024
+	code_size: 413
+	initial_address: 76
+	allocated proc: : 4294967295
+Creating task: 1025
+	code_size: 1804
+	initial_address: 1728
+	allocated proc: : 4294967295
+Creating task: 1026
+	code_size: 397
+	initial_address: 8944
+	allocated proc: : 4294967295
+Seleted initial PE at: 0x00000003
+Task id 1024 dynamically mapped at processor 0x00000003
+Task id 1025 dynamically mapped at processor 0x00000103
+Task id 1026 dynamically mapped at processor 0x00000102
+App have all its task mapped
+Send new APP REQUEST to master - id: 770
+ app id: 4
+ manager ID: 0
+-> TASK ALLOCATED from task 1024
+-> TASK ALLOCATED from task 1025
+
+-----> NEW_APP_REQ from app injector. Task number is 3. App mapped at cluster 0
+-> TASK ALLOCATED from task 1026
+-> send TASK_RELEASE to task 1024
+-> send TASK_RELEASE to task 1025
+-> send TASK_RELEASE to task 1026
+
+Handled new app with cluster mapping static
+Application ID: 5
+Selected cluster: 0
+Descriptor size: 19
+App ID 5
+Creating task: 1280
+	code_size: 413
+	initial_address: 76
+	allocated proc: : 4294967295
+Creating task: 1281
+	code_size: 1804
+	initial_address: 1728
+	allocated proc: : 4294967295
+Creating task: 1282
+	code_size: 397
+	initial_address: 8944
+	allocated proc: : 4294967295
+Seleted initial PE at: 0x00000600
+Task id 1280 dynamically mapped at processor 0x00000600
+Task id 1281 dynamically mapped at processor 0x00000601
+Task id 1282 dynamically mapped at processor 0x00000500
+App have all its task mapped
+Send new APP REQUEST to master - id: 1026
+ app id: 5
+ manager ID: 0
+-> TASK ALLOCATED from task 1280
+-> TASK ALLOCATED from task 1281
+
+-----> NEW_APP_REQ from app injector. Task number is 3. App mapped at cluster 0
+-> TASK ALLOCATED from task 1282
+-> send TASK_RELEASE to task 1280
+-> send TASK_RELEASE to task 1281
+-> send TASK_RELEASE to task 1282
+
+Handled new app with cluster mapping static
+Application ID: 6
+Selected cluster: 0
+Descriptor size: 19
+App ID 6
+Creating task: 1536
+	code_size: 413
+	initial_address: 76
+	allocated proc: : 4294967295
+Creating task: 1537
+	code_size: 1804
+	initial_address: 1728
+	allocated proc: : 4294967295
+Creating task: 1538
+	code_size: 397
+	initial_address: 8944
+	allocated proc: : 4294967295
+Seleted initial PE at: 0x00000805
+Task id 1536 dynamically mapped at processor 0x00000805
+Task id 1537 dynamically mapped at processor 0x00000804
+Task id 1538 dynamically mapped at processor 0x00000803
+App have all its task mapped
+Send new APP REQUEST to master - id: 1282
+ app id: 6
+ manager ID: 0
+-> TASK ALLOCATED from task 1536
+-> TASK ALLOCATED from task 1537
+
+-----> NEW_APP_REQ from app injector. Task number is 3. App mapped at cluster 0
+-> TASK ALLOCATED from task 1538
+-> send TASK_RELEASE to task 1536
+-> send TASK_RELEASE to task 1537
+-> send TASK_RELEASE to task 1538
+
+Handled new app with cluster mapping static
+Application ID: 7
+Selected cluster: 0
+Descriptor size: 19
+App ID 7
+Creating task: 1792
+	code_size: 413
+	initial_address: 76
+	allocated proc: : 4294967295
+Creating task: 1793
+	code_size: 1804
+	initial_address: 1728
+	allocated proc: : 4294967295
+Creating task: 1794
+	code_size: 397
+	initial_address: 8944
+	allocated proc: : 4294967295
+Seleted initial PE at: 0x00000100
+Task id 1792 dynamically mapped at processor 0x00000100
+Task id 1793 dynamically mapped at processor 0x00000200
+Task id 1794 dynamically mapped at processor 0x00000300
+App have all its task mapped
+Send new APP REQUEST to master - id: 1538
+ app id: 7
+ manager ID: 0
+-> TASK ALLOCATED from task 1792
+-> TASK ALLOCATED from task 1793
+
+-----> NEW_APP_REQ from app injector. Task number is 3. App mapped at cluster 0
+-> TASK ALLOCATED from task 1794
+-> send TASK_RELEASE to task 1792
+-> send TASK_RELEASE to task 1793
+-> send TASK_RELEASE to task 1794
+
+Handled new app with cluster mapping static
+Application ID: 8
+Selected cluster: 0
+Descriptor size: 19
+App ID 8
+Creating task: 2048
+	code_size: 413
+	initial_address: 76
+	allocated proc: : 4294967295
+Creating task: 2049
+	code_size: 1804
+	initial_address: 1728
+	allocated proc: : 4294967295
+Creating task: 2050
+	code_size: 397
+	initial_address: 8944
+	allocated proc: : 4294967295
+Seleted initial PE at: 0x00000205
+Task id 2048 dynamically mapped at processor 0x00000205
+Task id 2049 dynamically mapped at processor 0x00000204
+Task id 2050 dynamically mapped at processor 0x00000305
+App have all its task mapped
+Send new APP REQUEST to master - id: 1794
+ app id: 8
+ manager ID: 0
+-> TASK ALLOCATED from task 2048
+-> TASK ALLOCATED from task 2049
+
+-----> NEW_APP_REQ from app injector. Task number is 3. App mapped at cluster 0
+-> TASK ALLOCATED from task 2050
+-> send TASK_RELEASE to task 2048
+-> send TASK_RELEASE to task 2049
+-> send TASK_RELEASE to task 2050
+
+Handled new app with cluster mapping static
+Application ID: 9
+Selected cluster: 0
+Descriptor size: 19
+App ID 9
+Creating task: 2304
+	code_size: 413
+	initial_address: 76
+	allocated proc: : 4294967295
+Creating task: 2305
+	code_size: 1804
+	initial_address: 1728
+	allocated proc: : 4294967295
+Creating task: 2306
+	code_size: 397
+	initial_address: 8944
+	allocated proc: : 4294967295
+Seleted initial PE at: 0x00000400
+Task id 2304 dynamically mapped at processor 0x00000400
+Task id 2305 dynamically mapped at processor 0x00000401
+Task id 2306 dynamically mapped at processor 0x00000402
+App have all its task mapped
+Send new APP REQUEST to master - id: 2050
+ app id: 9
+ manager ID: 0
+-> TASK ALLOCATED from task 2304
+-> TASK ALLOCATED from task 2305
+
+-----> NEW_APP_REQ from app injector. Task number is 3. App mapped at cluster 0
+-> TASK ALLOCATED from task 2306
+-> send TASK_RELEASE to task 2304
+-> send TASK_RELEASE to task 2305
+-> send TASK_RELEASE to task 2306
+
+Handled new app with cluster mapping static
+Application ID: 10
+Selected cluster: 0
+Descriptor size: 19
+App ID 10
+Creating task: 2560
+	code_size: 413
+	initial_address: 76
+	allocated proc: : 4294967295
+Creating task: 2561
+	code_size: 1804
+	initial_address: 1728
+	allocated proc: : 4294967295
+Creating task: 2562
+	code_size: 397
+	initial_address: 8944
+	allocated proc: : 4294967295
+Seleted initial PE at: 0x00000701
+Task id 2560 dynamically mapped at processor 0x00000701
+Task id 2561 dynamically mapped at processor 0x00000702
+Task id 2562 dynamically mapped at processor 0x00000703
+App have all its task mapped
+Send new APP REQUEST to master - id: 2306
+ app id: 10
+ manager ID: 0
+-> TASK ALLOCATED from task 2560
+-> TASK ALLOCATED from task 2561
+
+-----> NEW_APP_REQ from app injector. Task number is 3. App mapped at cluster 0
+-> TASK ALLOCATED from task 2562
+-> send TASK_RELEASE to task 2560
+-> send TASK_RELEASE to task 2561
+-> send TASK_RELEASE to task 2562
+
+Handled new app with cluster mapping static
+Application ID: 11
+Selected cluster: 0
+Descriptor size: 19
+App ID 11
+Creating task: 2816
+	code_size: 413
+	initial_address: 76
+	allocated proc: : 4294967295
+Creating task: 2817
+	code_size: 1804
+	initial_address: 1728
+	allocated proc: : 4294967295
+Creating task: 2818
+	code_size: 397
+	initial_address: 8944
+	allocated proc: : 4294967295
+Seleted initial PE at: 0x00000802
+Task id 2816 dynamically mapped at processor 0x00000802
+Task id 2817 dynamically mapped at processor 0x00000602
+Task id 2818 dynamically mapped at processor 0x00000603
+App have all its task mapped
+Send new APP REQUEST to master - id: 2562
+ app id: 11
+ manager ID: 0
+-> TASK ALLOCATED from task 2816
+-> TASK ALLOCATED from task 2817
+
+-----> NEW_APP_REQ from app injector. Task number is 3. App mapped at cluster 0
+-> TASK ALLOCATED from task 2818
+-> send TASK_RELEASE to task 2816
+-> send TASK_RELEASE to task 2817
+-> send TASK_RELEASE to task 2818
+
+Handled new app with cluster mapping static
+Application ID: 12
+Selected cluster: 0
+Descriptor size: 19
+App ID 12
+Creating task: 3072
+	code_size: 413
+	initial_address: 76
+	allocated proc: : 4294967295
+Creating task: 3073
+	code_size: 1804
+	initial_address: 1728
+	allocated proc: : 4294967295
+Creating task: 3074
+	code_size: 397
+	initial_address: 8944
+	allocated proc: : 4294967295
+Seleted initial PE at: 0x00000104
+Task id 3072 dynamically mapped at processor 0x00000104
+Task id 3073 dynamically mapped at processor 0x00000203
+Task id 3074 dynamically mapped at processor 0x00000304
+App have all its task mapped
+Send new APP REQUEST to master - id: 2818
+ app id: 12
+ manager ID: 0
+-> TASK ALLOCATED from task 3072
+-> TASK ALLOCATED from task 3073
+
+-----> NEW_APP_REQ from app injector. Task number is 3. App mapped at cluster 0
+-> TASK ALLOCATED from task 3074
+-> send TASK_RELEASE to task 3072
+-> send TASK_RELEASE to task 3073
+-> send TASK_RELEASE to task 3074
+
+Handled new app with cluster mapping static
+Application ID: 13
+Selected cluster: 0
+Descriptor size: 19
+App ID 13
+Creating task: 3328
+	code_size: 413
+	initial_address: 76
+	allocated proc: : 4294967295
+Creating task: 3329
+	code_size: 1804
+	initial_address: 1728
+	allocated proc: : 4294967295
+Creating task: 3330
+	code_size: 397
+	initial_address: 8944
+	allocated proc: : 4294967295
+Seleted initial PE at: 0x00000201
+Task id 3328 dynamically mapped at processor 0x00000201
+Task id 3329 dynamically mapped at processor 0x00000202
+Task id 3330 dynamically mapped at processor 0x00000301
+App have all its task mapped
+Send new APP REQUEST to master - id: 3074
+ app id: 13
+ manager ID: 0
+-> TASK ALLOCATED from task 3328
+-> TASK ALLOCATED from task 3329
+
+-----> NEW_APP_REQ from app injector. Task number is 3. App mapped at cluster 0
+-> TASK ALLOCATED from task 3330
+-> send TASK_RELEASE to task 3328
+-> send TASK_RELEASE to task 3329
+-> send TASK_RELEASE to task 3330
+
+Handled new app with cluster mapping static
+Application ID: 14
+Selected cluster: 0
+Descriptor size: 19
+App ID 14
+Creating task: 3584
+	code_size: 413
+	initial_address: 76
+	allocated proc: : 4294967295
+Creating task: 3585
+	code_size: 1804
+	initial_address: 1728
+	allocated proc: : 4294967295
+Creating task: 3586
+	code_size: 397
+	initial_address: 8944
+	allocated proc: : 4294967295
+Seleted initial PE at: 0x00000303
+Task id 3584 dynamically mapped at processor 0x00000303
+Task id 3585 dynamically mapped at processor 0x00000302
+Task id 3586 dynamically mapped at processor 0x00000403
+App have all its task mapped
+Send new APP REQUEST to master - id: 3330
+ app id: 14
+ manager ID: 0
+-> TASK ALLOCATED from task 3584
+-> TASK ALLOCATED from task 3585
+
+-----> NEW_APP_REQ from app injector. Task number is 3. App mapped at cluster 0
+-> TASK ALLOCATED from task 3586
+-> send TASK_RELEASE to task 3584
+-> send TASK_RELEASE to task 3585
+-> send TASK_RELEASE to task 3586
+
+Handled new app with cluster mapping static
+Application ID: 15
+Selected cluster: 0
+Descriptor size: 19
+App ID 15
+Creating task: 3840
+	code_size: 413
+	initial_address: 76
+	allocated proc: : 4294967295
+Creating task: 3841
+	code_size: 1804
+	initial_address: 1728
+	allocated proc: : 4294967295
+Creating task: 3842
+	code_size: 397
+	initial_address: 8944
+	allocated proc: : 4294967295
+Seleted initial PE at: 0x00000404
+Task id 3840 dynamically mapped at processor 0x00000404
+Task id 3841 dynamically mapped at processor 0x00000405
+Task id 3842 dynamically mapped at processor 0x00000504
+App have all its task mapped
+Send new APP REQUEST to master - id: 3586
+ app id: 15
+ manager ID: 0
+-> TASK ALLOCATED from task 3840
+-> TASK ALLOCATED from task 3841
+
+-----> NEW_APP_REQ from app injector. Task number is 3. App mapped at cluster 0
+-> TASK ALLOCATED from task 3842
+-> send TASK_RELEASE to task 3840
+-> send TASK_RELEASE to task 3841
+-> send TASK_RELEASE to task 3842
+
+Handled new app with cluster mapping 
