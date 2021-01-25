@@ -6,7 +6,7 @@ NOME_APP='teste01_pooling'
 DIM_SQUARE_IMAGE=100
 DIM_SQUARE_KERNEL=3
 NUM_TRIOS_TAREFAS_POR_APP=1
-NUM_APPS=18
+NUM_APPS=21
 
 SERIALIZED_KERNEL="{-1, 1, -1, 1, -1, 1, -1, 1, -1}"  # TODO: checar a codificacao de negativos! (todos signed?)
 
