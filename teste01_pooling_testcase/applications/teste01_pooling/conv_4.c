@@ -13,7 +13,7 @@ Message msg;
 void main() {
 
     msg.length = DIM_SQUARE_KERNEL * DIM_SQUARE_KERNEL + 1;  // number of activations, plus an Identifier.
-	msg.msg[0] = IDENTIFIER;  // an Identifier
+    msg.msg[0] = IDENTIFIER;  // an Identifier
 
     int kernel[] = {-1, 1, -1, 1, -1, 1, -1, 1, -1};  // a serialized kernel
 
@@ -41,6 +41,3 @@ void main() {
     exit();
 
 }
-
-
-

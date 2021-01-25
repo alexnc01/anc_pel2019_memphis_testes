@@ -62,7 +62,7 @@ def generate_sw_pkg( yaml_r ):
     
     file_lines.append("#define MAX_LOCAL_TASKS             "+str(max_local_tasks)+"  //max task allowed to execute into a single slave processor \n")
     file_lines.append("#define PAGE_SIZE                   "+str(page_size_KB*1024)+"//bytes\n")
-    file_lines.append("#define MAX_TASKS_APP               "+str(16)+" //max number of tasks for the APPs described into testcase file\n")
+    file_lines.append("#define MAX_TASKS_APP               "+str(10)+" //max number of tasks for the APPs described into testcase file\n")
     
     file_lines.append("\n//Only used by kernel master\n")
     file_lines.append("#define MAX_SLAVE_PROCESSORS        "+str(max_slave_processors)+"    //total of slave processors for the whole mpsoc\n")

@@ -3,15 +3,15 @@
 
 #define MAX_LOCAL_TASKS             1  //max task allowed to execute into a single slave processor 
 #define PAGE_SIZE                   32768//bytes
-#define MAX_TASKS_APP               16 //max number of tasks for the APPs described into testcase file
+#define MAX_TASKS_APP               15 //max number of tasks for the APPs described into testcase file
 
 //Only used by kernel master
-#define MAX_SLAVE_PROCESSORS        15    //total of slave processors for the whole mpsoc
-#define MAX_CLUSTER_SLAVES          15    //total of slave processors for each cluster
-#define MAX_CLUSTER_APP             15    //max of app running simultaneously into each cluster
-#define XDIMENSION                  4     //mpsoc  x dimension
+#define MAX_SLAVE_PROCESSORS        19    //total of slave processors for the whole mpsoc
+#define MAX_CLUSTER_SLAVES          19    //total of slave processors for each cluster
+#define MAX_CLUSTER_APP             19    //max of app running simultaneously into each cluster
+#define XDIMENSION                  5     //mpsoc  x dimension
 #define YDIMENSION                  4     //mpsoc  y dimension
-#define XCLUSTER                    4     //cluster x dimension
+#define XCLUSTER                    5     //cluster x dimension
 #define YCLUSTER                    4     //cluster y dimension
 #define CLUSTER_NUMBER              1     //total number of cluster
 //Peripherals

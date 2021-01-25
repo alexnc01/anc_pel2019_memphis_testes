@@ -3,18 +3,18 @@ Allocating common symbols
 Common symbol       size              file
 
 is_global_master    0x1               kernel_master.o
-processors          0x12c             modules/processors.o
-applications        0x7170            modules/applications.o
+processors          0x17c             modules/processors.o
+applications        0x5a40            modules/applications.o
 pipe                0x63c             modules/communication.o
 terminated_task_master
-                    0x40              kernel_master.o
+                    0x28              kernel_master.o
 reclustering        0x1c              modules/reclustering.o
 starting_y_cluster_size
                     0x4               modules/reclustering.o
 sh_slot2            0x38              modules/packet.o
 global_master_address
                     0x4               kernel_master.o
-message_request     0xb4              modules/communication.o
+message_request     0x6c              modules/communication.o
 sh_slot1            0x38              modules/packet.o
 starting_x_cluster_size
                     0x4               modules/reclustering.o
@@ -439,7 +439,7 @@ LOAD ../include/kernel_pkg.o
                 0x0000000000004250                starting_x_cluster_size
                 0x0000000000004254                clusterID
 
-.bss            0x0000000000004258     0x7ab4
+.bss            0x0000000000004258     0x6374
  *(.dynbss)
  *(.bss .bss.* .gnu.linkonce.b.*)
  .bss           0x0000000000004258        0x0 boot_master.o
@@ -458,25 +458,25 @@ LOAD ../include/kernel_pkg.o
  .bss           0x00000000000042b4        0x0 modules/resource_manager.o
  .bss           0x00000000000042b4        0x0 ../include/kernel_pkg.o
  *(COMMON)
- COMMON         0x00000000000042b4       0x40 kernel_master.o
+ COMMON         0x00000000000042b4       0x28 kernel_master.o
                 0x00000000000042b4                terminated_task_master
- COMMON         0x00000000000042f4       0x70 modules/packet.o
-                0x00000000000042f4                sh_slot2
-                0x000000000000432c                sh_slot1
- COMMON         0x0000000000004364     0x7170 modules/applications.o
-                0x0000000000004364                applications
- COMMON         0x000000000000b4d4       0x1c modules/reclustering.o
-                0x000000000000b4d4                reclustering
- COMMON         0x000000000000b4f0      0x6f0 modules/communication.o
-                0x000000000000b4f0                pipe
-                0x000000000000bb2c                message_request
- COMMON         0x000000000000bbe0      0x12c modules/processors.o
-                0x000000000000bbe0                processors
-                0x000000000000bd0c                . = ALIGN ((. != 0x0)?0x4:0x1)
-                0x000000000000bd0c                . = ALIGN (0x4)
-                0x000000000000bd0c                . = ALIGN (0x4)
-                0x000000000000bd0c                _end = .
-                0x000000000000bd0c                PROVIDE (end, .)
+ COMMON         0x00000000000042dc       0x70 modules/packet.o
+                0x00000000000042dc                sh_slot2
+                0x0000000000004314                sh_slot1
+ COMMON         0x000000000000434c     0x5a40 modules/applications.o
+                0x000000000000434c                applications
+ COMMON         0x0000000000009d8c       0x1c modules/reclustering.o
+                0x0000000000009d8c                reclustering
+ COMMON         0x0000000000009da8      0x6a8 modules/communication.o
+                0x0000000000009da8                pipe
+                0x000000000000a3e4                message_request
+ COMMON         0x000000000000a450      0x17c modules/processors.o
+                0x000000000000a450                processors
+                0x000000000000a5cc                . = ALIGN ((. != 0x0)?0x4:0x1)
+                0x000000000000a5cc                . = ALIGN (0x4)
+                0x000000000000a5cc                . = ALIGN (0x4)
+                0x000000000000a5cc                _end = .
+                0x000000000000a5cc                PROVIDE (end, .)
 
 .stab
  *(.stab)

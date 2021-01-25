@@ -10,16 +10,16 @@ SERIALIZED_KERNEL="{-1, 1, -1, 1, -1, 1, -1, 1, -1}"  # TODO: checar a codificac
 ########################################################
 
 echo KILL +++
-killall -9 teste01_pooling_scenario
+killall -9 teste01_pooling_scenario            # encerra todos os processos atinentes a um suposto teste anterior
+rm -rf $MEMPHIS_HOME/teste01_pooling_testcase  # remove a pasta do testcase
 sleep 2
 
 echo GEN  +++
-memphis-gen teste01_pooling_testcase.yaml
-sync
+memphis-gen teste01_pooling_testcase.yaml  # gera um novo testcase
+sed -i "s/#define MAX_TASKS_APP               10/#define MAX_TASKS_APP               $((DIM_SQUARE_KERNEL*NUM_TRIOS_TAREFAS))/" $MEMPHIS_HOME/teste01_pooling_testcase/include/kernel_pkg.h;  # corrige o limite de tarefas por cluster no arquivo de configuração do kernel.
 sleep 2
 
 echo COPY +++
-rm -rf $MEMPHIS_HOME/teste01_pooling_testcase/applications/teste01_pooling
 mkdir $MEMPHIS_HOME/teste01_pooling_testcase/applications/teste01_pooling
 mkdir $MEMPHIS_HOME/teste01_pooling_testcase/applications/teste01_pooling/extra
 cp $MEMPHIS_HOME/anencodedapple.c $MEMPHIS_HOME/teste01_pooling_testcase/applications/teste01_pooling/extra/anencodedapple.c;
@@ -46,13 +46,10 @@ for i in $(seq $NUM_TRIOS_TAREFAS); do
 
 done
 
-sync
 sleep 2
 
 echo APP  +++
 memphis-app teste01_pooling_testcase.yaml -all teste01_pooling_scenario.yaml
-
-sync
 sleep 2
 
 echo RUN  +++
