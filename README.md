@@ -9,7 +9,7 @@ A montagem de arquivos de cenário, *testcase* e código atinente às tarefas es
 Para a execução dos testes, uma vez configurada a MEMPHIS, deve-se executar o script Bash atinente ao experimento, que contém as instruções necessárias para a organização dos arquivos relacionados ao experimento e evocação da MEMPHIS. Por exemplo:
 
 ```bash
-$ bash ./teste_pooling.sh
+$ bash ./teste01_pooling.sh
 ```
 
 Os arquivos fonte em C têm campos marcados para a referência dos scripts de montagem, usando a sintaxe `#nome-do-campo#`. Por exemplo: 
@@ -27,6 +27,8 @@ O fluxo de trabalho, e consequente hierarquia de edição, é:
 1. Escrever o código básico das tarefas (em C), usando-se os campos marcados como denotado acima. Estes deverão estar no diretório denotado pela variável de ambiente `$MEMPHIS_HOME`, cuja configuração e uso são descritos no manual de utilização da MEMPHIS.
 2. Configuração dos scripts Python responsáveis por complementar a configuração do experimento, em especial os arquivos YAML que definem cenários e *testcases*.
 3. Configuração dos scripts Bash que eventualmente farão a substituição dos valores dos campos marcados no código em C e YAML, ou evocação dos scripts Python para realizar a tarefa, e posterior animação do experimento evocando as ferramentas da MEMPHIS para a construção do *testcase* do experimento, a geração das aplicações e subsequente execução das aplicações na plataforma.
+
+Divirtamo-nos! :nerd_face: 
 
 ---
 
