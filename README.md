@@ -20,6 +20,14 @@ const int DIM_SQUARE_KERNEL = #dim_square_kernel#;
 const int DIM_SQUARE_IMAGE = #dim_square_image#;
 ```
 
+...que, deṕois de editados pelos scripts de montagem, pode ficar eventualmente assim, no arquivo de destino (lembrando que os fontes em C pelos scripts de montagem mas os arquivos YAML, eventualmente sim)...
+
+```C
+const int IDENTIFIER = 1 ;
+const int DIM_SQUARE_KERNEL = 3 ;
+const int DIM_SQUARE_IMAGE = 100; 
+```
+
 Os arquivos YAML eventualmente recebem campos notados do mesmo modo, porém usando o símbolo % em lugar de #, dado que este último é marcador de comentários no léxico YAML.
 
 O fluxo de trabalho, e consequente hierarquia de edição, é:
