@@ -6,7 +6,7 @@ NOME_APP='teste01_pooling'
 DIM_SQUARE_IMAGE=100
 DIM_SQUARE_KERNEL=3
 NUM_TRIOS_TAREFAS_POR_APP=1
-NUM_APPS=1
+NUM_APPS=12
 
 SERIALIZED_KERNEL="{-1, 1, -1, 1, -1, 1, -1, 1, -1}"  # TODO: checar a codificacao de negativos! (todos signed?)
 
@@ -69,4 +69,4 @@ memphis-app $NOME_APP-testcase.yaml -all $NOME_APP-scenario.yaml
 sleep 2
 
 echo RUN  +++
-memphis-run $NOME_APP-testcase.yaml $NOME_APP-scenario.yaml 300
+memphis-run $NOME_APP-testcase.yaml $NOME_APP-scenario.yaml 500
