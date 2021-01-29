@@ -34,7 +34,7 @@ void main() {
             }
 
 
-            Send(&msg, ativacao_#identificador#);
+            Send(&msg, ativ_#identificador#);
         }
     }
 

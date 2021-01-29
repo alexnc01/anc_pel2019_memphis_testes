@@ -1,3 +1,3 @@
-#define	ativacao_1	0
+#define	ativ_1	0
 #define	conv_1	1
-#define	pooling_1	2
+#define	pool_1	2

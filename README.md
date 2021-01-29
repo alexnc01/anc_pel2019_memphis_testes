@@ -20,7 +20,7 @@ const int DIM_SQUARE_KERNEL = #dim_square_kernel#;
 const int DIM_SQUARE_IMAGE = #dim_square_image#;
 ```
 
-...que, deṕois de editados pelos scripts de montagem, pode ficar eventualmente assim, no arquivo de destino (lembrando que os fontes em C pelos scripts de montagem mas os arquivos YAML, eventualmente sim)...
+...que, depois de editados pelos scripts de montagem, pode ficar eventualmente assim, no arquivo de destino (lembrando que os fontes em C pelos scripts de montagem mas os arquivos YAML, eventualmente sim)...
 
 ```C
 const int IDENTIFIER = 1 ;

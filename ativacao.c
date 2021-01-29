@@ -42,7 +42,7 @@ void main() {
 
 		}	
 
-		Send(&msgOutPooling, pooling_#identificador#);
+		Send(&msgOutPooling, pool_#identificador#);
 
 	}
 

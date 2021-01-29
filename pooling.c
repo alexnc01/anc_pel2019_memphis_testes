@@ -19,7 +19,7 @@ void main() {
 
 	while (numExpectedMessages > 0) {
 
-		Receive(&msg, ativacao_#identificador#);
+		Receive(&msg, ativ_#identificador#);
 		numExpectedMessages--;
 
 		for (int msg_index = 1; msg_index < DIM_SQUARE_KERNEL; msg_index++) {
