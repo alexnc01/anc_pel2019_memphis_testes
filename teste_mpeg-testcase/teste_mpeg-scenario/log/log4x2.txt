@@ -1,2 +1,10 @@
 Initializing PE: 0x00000402
-Slave initialized by cluster address: 0
+Slave initialized by cluster address: 1024
+Task id: 513 allocated at 91770
+Code lenght: 521
+Master ID: 1024
+$$$_4x2_2_1_MPEG Task C start: iquant 
+$$$_4x2_2_1_100856
+$$$_4x2_2_1_960649
+$$$_4x2_2_1_End Task C- MPEG
+Task id: 513 terminated at 962619

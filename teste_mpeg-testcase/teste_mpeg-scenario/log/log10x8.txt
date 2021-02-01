@@ -1,0 +1,45 @@
+This kernel is local master
+Kernel Initialized
+Descriptor size: 31
+App ID 21
+Creating task: 5376
+	code_size: 1386
+	initial_address: 124
+	allocated proc: : 4294967295
+Creating task: 5377
+	code_size: 521
+	initial_address: 5668
+	allocated proc: : 4294967295
+Creating task: 5378
+	code_size: 1130
+	initial_address: 7752
+	allocated proc: : 4294967295
+Creating task: 5379
+	code_size: 388
+	initial_address: 12272
+	allocated proc: : 4294967295
+Creating task: 5380
+	code_size: 592
+	initial_address: 13824
+	allocated proc: : 4294967295
+Seleted initial PE at: 0x00000a0b
+Task id 5376 dynamically mapped at processor 0x00000a0b
+Task id 5377 dynamically mapped at processor 0x00000a0a
+Task id 5378 dynamically mapped at processor 0x00000b0b
+Task id 5379 dynamically mapped at processor 0x00000a09
+Task id 5380 dynamically mapped at processor 0x00000b0a
+App have all its task mapped
+Send new APP REQUEST to master - id: 0
+ app id: 21
+ manager ID: 2568
+Send TASK MAPPING REPORT to global manager
+-> TASK ALLOCATED from task 5376
+-> TASK ALLOCATED from task 5377
+-> TASK ALLOCATED from task 5378
+-> TASK ALLOCATED from task 5379
+-> TASK ALLOCATED from task 5380
+-> send TASK_RELEASE to task 5376
+-> send TASK_RELEASE to task 5377
+-> send TASK_RELEASE to task 5378
+-> send TASK_RELEASE to task 5379
+-> send TASK_RELEASE to task 5380

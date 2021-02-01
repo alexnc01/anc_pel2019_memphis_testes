@@ -1,2 +1,10 @@
 Initializing PE: 0x00000202
-Slave initialized by cluster address: 0
+Slave initialized by cluster address: 512
+Task id: 257 allocated at 65452
+Code lenght: 521
+Master ID: 512
+$$$_2x2_1_1_MPEG Task C start: iquant 
+$$$_2x2_1_1_74301
+$$$_2x2_1_1_936116
+$$$_2x2_1_1_End Task C- MPEG
+Task id: 257 terminated at 938086

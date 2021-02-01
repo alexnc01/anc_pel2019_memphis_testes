@@ -6,3 +6,220 @@
      # conv_1: [ , ]
      # ativacao_1: [ , ]
      # pooling_1: [ , ]
+ - name: teste_mpeg
+   cluster: 1
+   start_time: 0
+   # static_mapping:
+     # conv_1: [ , ]
+     # ativacao_1: [ , ]
+     # pooling_1: [ , ]
+ - name: teste_mpeg
+   cluster: 2
+   start_time: 0
+   # static_mapping:
+     # conv_1: [ , ]
+     # ativacao_1: [ , ]
+     # pooling_1: [ , ]
+ - name: teste_mpeg
+   cluster: 3
+   start_time: 0
+   # static_mapping:
+     # conv_1: [ , ]
+     # ativacao_1: [ , ]
+     # pooling_1: [ , ]
+ - name: teste_mpeg
+   cluster: 4
+   start_time: 0
+   # static_mapping:
+     # conv_1: [ , ]
+     # ativacao_1: [ , ]
+     # pooling_1: [ , ]
+ - name: teste_mpeg
+   cluster: 5
+   start_time: 0
+   # static_mapping:
+     # conv_1: [ , ]
+     # ativacao_1: [ , ]
+     # pooling_1: [ , ]
+ - name: teste_mpeg
+   cluster: 6
+   start_time: 0
+   # static_mapping:
+     # conv_1: [ , ]
+     # ativacao_1: [ , ]
+     # pooling_1: [ , ]
+ - name: teste_mpeg
+   cluster: 7
+   start_time: 0
+   # static_mapping:
+     # conv_1: [ , ]
+     # ativacao_1: [ , ]
+     # pooling_1: [ , ]
+ - name: teste_mpeg
+   cluster: 8
+   start_time: 0
+   # static_mapping:
+     # conv_1: [ , ]
+     # ativacao_1: [ , ]
+     # pooling_1: [ , ]
+ - name: teste_mpeg
+   cluster: 9
+   start_time: 0
+   # static_mapping:
+     # conv_1: [ , ]
+     # ativacao_1: [ , ]
+     # pooling_1: [ , ]
+ - name: teste_mpeg
+   cluster: 10
+   start_time: 0
+   # static_mapping:
+     # conv_1: [ , ]
+     # ativacao_1: [ , ]
+     # pooling_1: [ , ]
+ - name: teste_mpeg
+   cluster: 11
+   start_time: 0
+   # static_mapping:
+     # conv_1: [ , ]
+     # ativacao_1: [ , ]
+     # pooling_1: [ , ]
+ - name: teste_mpeg
+   cluster: 12
+   start_time: 0
+   # static_mapping:
+     # conv_1: [ , ]
+     # ativacao_1: [ , ]
+     # pooling_1: [ , ]
+ - name: teste_mpeg
+   cluster: 13
+   start_time: 0
+   # static_mapping:
+     # conv_1: [ , ]
+     # ativacao_1: [ , ]
+     # pooling_1: [ , ]
+ - name: teste_mpeg
+   cluster: 14
+   start_time: 0
+   # static_mapping:
+     # conv_1: [ , ]
+     # ativacao_1: [ , ]
+     # pooling_1: [ , ]
+ - name: teste_mpeg
+   cluster: 15
+   start_time: 0
+   # static_mapping:
+     # conv_1: [ , ]
+     # ativacao_1: [ , ]
+     # pooling_1: [ , ]
+ - name: teste_mpeg
+   cluster: 16
+   start_time: 0
+   # static_mapping:
+     # conv_1: [ , ]
+     # ativacao_1: [ , ]
+     # pooling_1: [ , ]
+ - name: teste_mpeg
+   cluster: 17
+   start_time: 0
+   # static_mapping:
+     # conv_1: [ , ]
+     # ativacao_1: [ , ]
+     # pooling_1: [ , ]
+ - name: teste_mpeg
+   cluster: 18
+   start_time: 0
+   # static_mapping:
+     # conv_1: [ , ]
+     # ativacao_1: [ , ]
+     # pooling_1: [ , ]
+ - name: teste_mpeg
+   cluster: 19
+   start_time: 0
+   # static_mapping:
+     # conv_1: [ , ]
+     # ativacao_1: [ , ]
+     # pooling_1: [ , ]
+ - name: teste_mpeg
+   cluster: 20
+   start_time: 0
+   # static_mapping:
+     # conv_1: [ , ]
+     # ativacao_1: [ , ]
+     # pooling_1: [ , ]
+ - name: teste_mpeg
+   cluster: 21
+   start_time: 0
+   # static_mapping:
+     # conv_1: [ , ]
+     # ativacao_1: [ , ]
+     # pooling_1: [ , ]
+ - name: teste_mpeg
+   cluster: 22
+   start_time: 0
+   # static_mapping:
+     # conv_1: [ , ]
+     # ativacao_1: [ , ]
+     # pooling_1: [ , ]
+ - name: teste_mpeg
+   cluster: 23
+   start_time: 0
+   # static_mapping:
+     # conv_1: [ , ]
+     # ativacao_1: [ , ]
+     # pooling_1: [ , ]
+ - name: teste_mpeg
+   cluster: 24
+   start_time: 0
+   # static_mapping:
+     # conv_1: [ , ]
+     # ativacao_1: [ , ]
+     # pooling_1: [ , ]
+ - name: teste_mpeg
+   cluster: 25
+   start_time: 0
+   # static_mapping:
+     # conv_1: [ , ]
+     # ativacao_1: [ , ]
+     # pooling_1: [ , ]
+ - name: teste_mpeg
+   cluster: 26
+   start_time: 0
+   # static_mapping:
+     # conv_1: [ , ]
+     # ativacao_1: [ , ]
+     # pooling_1: [ , ]
+ - name: teste_mpeg
+   cluster: 27
+   start_time: 0
+   # static_mapping:
+     # conv_1: [ , ]
+     # ativacao_1: [ , ]
+     # pooling_1: [ , ]
+ - name: teste_mpeg
+   cluster: 28
+   start_time: 0
+   # static_mapping:
+     # conv_1: [ , ]
+     # ativacao_1: [ , ]
+     # pooling_1: [ , ]
+ - name: teste_mpeg
+   cluster: 29
+   start_time: 0
+   # static_mapping:
+     # conv_1: [ , ]
+     # ativacao_1: [ , ]
+     # pooling_1: [ , ]
+ - name: teste_mpeg
+   cluster: 30
+   start_time: 0
+   # static_mapping:
+     # conv_1: [ , ]
+     # ativacao_1: [ , ]
+     # pooling_1: [ , ]
+ - name: teste_mpeg
+   cluster: 31
+   start_time: 0
+   # static_mapping:
+     # conv_1: [ , ]
+     # ativacao_1: [ , ]
+     # pooling_1: [ , ]

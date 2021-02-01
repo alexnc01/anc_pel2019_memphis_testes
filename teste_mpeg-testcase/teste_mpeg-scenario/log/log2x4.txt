@@ -1,2 +1,45 @@
-Initializing PE: 0x00000204
-Slave initialized by cluster address: 0
+This kernel is local master
+Kernel Initialized
+Descriptor size: 31
+App ID 9
+Creating task: 2304
+	code_size: 1386
+	initial_address: 124
+	allocated proc: : 4294967295
+Creating task: 2305
+	code_size: 521
+	initial_address: 5668
+	allocated proc: : 4294967295
+Creating task: 2306
+	code_size: 1130
+	initial_address: 7752
+	allocated proc: : 4294967295
+Creating task: 2307
+	code_size: 388
+	initial_address: 12272
+	allocated proc: : 4294967295
+Creating task: 2308
+	code_size: 592
+	initial_address: 13824
+	allocated proc: : 4294967295
+Seleted initial PE at: 0x00000207
+Task id 2304 dynamically mapped at processor 0x00000207
+Task id 2305 dynamically mapped at processor 0x00000206
+Task id 2306 dynamically mapped at processor 0x00000307
+Task id 2307 dynamically mapped at processor 0x00000205
+Task id 2308 dynamically mapped at processor 0x00000306
+App have all its task mapped
+Send new APP REQUEST to master - id: 0
+ app id: 9
+ manager ID: 516
+Send TASK MAPPING REPORT to global manager
+-> TASK ALLOCATED from task 2304
+-> TASK ALLOCATED from task 2305
+-> TASK ALLOCATED from task 2306
+-> TASK ALLOCATED from task 2307
+-> TASK ALLOCATED from task 2308
+-> send TASK_RELEASE to task 2304
+-> send TASK_RELEASE to task 2305
+-> send TASK_RELEASE to task 2306
+-> send TASK_RELEASE to task 2307
+-> send TASK_RELEASE to task 2308

@@ -1,0 +1,45 @@
+This kernel is local master
+Kernel Initialized
+Descriptor size: 31
+App ID 13
+Creating task: 3328
+	code_size: 1386
+	initial_address: 124
+	allocated proc: : 4294967295
+Creating task: 3329
+	code_size: 521
+	initial_address: 5668
+	allocated proc: : 4294967295
+Creating task: 3330
+	code_size: 1130
+	initial_address: 7752
+	allocated proc: : 4294967295
+Creating task: 3331
+	code_size: 388
+	initial_address: 12272
+	allocated proc: : 4294967295
+Creating task: 3332
+	code_size: 592
+	initial_address: 13824
+	allocated proc: : 4294967295
+Seleted initial PE at: 0x00000a07
+Task id 3328 dynamically mapped at processor 0x00000a07
+Task id 3329 dynamically mapped at processor 0x00000a06
+Task id 3330 dynamically mapped at processor 0x00000b07
+Task id 3331 dynamically mapped at processor 0x00000a05
+Task id 3332 dynamically mapped at processor 0x00000b06
+App have all its task mapped
+Send new APP REQUEST to master - id: 0
+ app id: 13
+ manager ID: 2564
+Send TASK MAPPING REPORT to global manager
+-> TASK ALLOCATED from task 3328
+-> TASK ALLOCATED from task 3329
+-> TASK ALLOCATED from task 3330
+-> TASK ALLOCATED from task 3331
+-> TASK ALLOCATED from task 3332
+-> send TASK_RELEASE to task 3328
+-> send TASK_RELEASE to task 3329
+-> send TASK_RELEASE to task 3330
+-> send TASK_RELEASE to task 3331
+-> send TASK_RELEASE to task 3332

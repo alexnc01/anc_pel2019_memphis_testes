@@ -1,0 +1,45 @@
+This kernel is local master
+Kernel Initialized
+Descriptor size: 31
+App ID 24
+Creating task: 6144
+	code_size: 1386
+	initial_address: 124
+	allocated proc: : 4294967295
+Creating task: 6145
+	code_size: 521
+	initial_address: 5668
+	allocated proc: : 4294967295
+Creating task: 6146
+	code_size: 1130
+	initial_address: 7752
+	allocated proc: : 4294967295
+Creating task: 6147
+	code_size: 388
+	initial_address: 12272
+	allocated proc: : 4294967295
+Creating task: 6148
+	code_size: 592
+	initial_address: 13824
+	allocated proc: : 4294967295
+Seleted initial PE at: 0x0000000f
+Task id 6144 dynamically mapped at processor 0x0000000f
+Task id 6145 dynamically mapped at processor 0x0000000e
+Task id 6146 dynamically mapped at processor 0x0000010f
+Task id 6147 dynamically mapped at processor 0x0000000d
+Task id 6148 dynamically mapped at processor 0x0000010e
+App have all its task mapped
+Send new APP REQUEST to master - id: 0
+ app id: 24
+ manager ID: 12
+Send TASK MAPPING REPORT to global manager
+-> TASK ALLOCATED from task 6144
+-> TASK ALLOCATED from task 6145
+-> TASK ALLOCATED from task 6146
+-> TASK ALLOCATED from task 6147
+-> TASK ALLOCATED from task 6148
+-> send TASK_RELEASE to task 6144
+-> send TASK_RELEASE to task 6145
+-> send TASK_RELEASE to task 6146
+-> send TASK_RELEASE to task 6147
+-> send TASK_RELEASE to task 6148

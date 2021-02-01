@@ -1,10 +1,10 @@
 Initializing PE: 0x00000107
-Slave initialized by cluster address: 0
-Task id: 2 allocated at 49682
+Slave initialized by cluster address: 4
+Task id: 2050 allocated at 255914
 Code lenght: 1130
-Master ID: 0
-$$$_1x7_0_2_MPEG Task B start: iVLC 
-$$$_1x7_0_2_57268
-$$$_1x7_0_2_909451
-$$$_1x7_0_2_End Task B - MPEG
-Task id: 2 terminated at 911283
+Master ID: 4
+$$$_1x7_8_2_MPEG Task B start: iVLC 
+$$$_1x7_8_2_264203
+$$$_1x7_8_2_1119357
+$$$_1x7_8_2_End Task B - MPEG
+Task id: 2050 terminated at 1121409

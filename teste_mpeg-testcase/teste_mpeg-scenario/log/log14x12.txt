@@ -1,0 +1,45 @@
+This kernel is local master
+Kernel Initialized
+Descriptor size: 31
+App ID 31
+Creating task: 7936
+	code_size: 1386
+	initial_address: 124
+	allocated proc: : 4294967295
+Creating task: 7937
+	code_size: 521
+	initial_address: 5668
+	allocated proc: : 4294967295
+Creating task: 7938
+	code_size: 1130
+	initial_address: 7752
+	allocated proc: : 4294967295
+Creating task: 7939
+	code_size: 388
+	initial_address: 12272
+	allocated proc: : 4294967295
+Creating task: 7940
+	code_size: 592
+	initial_address: 13824
+	allocated proc: : 4294967295
+Seleted initial PE at: 0x00000e0f
+Task id 7936 dynamically mapped at processor 0x00000e0f
+Task id 7937 dynamically mapped at processor 0x00000e0e
+Task id 7938 dynamically mapped at processor 0x00000f0f
+Task id 7939 dynamically mapped at processor 0x00000e0d
+Task id 7940 dynamically mapped at processor 0x00000f0e
+App have all its task mapped
+Send new APP REQUEST to master - id: 0
+ app id: 31
+ manager ID: 3596
+Send TASK MAPPING REPORT to global manager
+-> TASK ALLOCATED from task 7936
+-> TASK ALLOCATED from task 7937
+-> TASK ALLOCATED from task 7938
+-> TASK ALLOCATED from task 7939
+-> TASK ALLOCATED from task 7940
+-> send TASK_RELEASE to task 7936
+-> send TASK_RELEASE to task 7937
+-> send TASK_RELEASE to task 7938
+-> send TASK_RELEASE to task 7939
+-> send TASK_RELEASE to task 7940

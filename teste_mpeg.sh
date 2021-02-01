@@ -3,7 +3,7 @@
 ### PARAMETROS #########################################
 
 NOME_APP='teste_mpeg'
-NUM_APPS=1
+NUM_APPS=32
 
 ########################################################
 
@@ -16,9 +16,9 @@ sleep 2
 
 echo SCENARIO +++
 printf " apps:\n" > $MEMPHIS_HOME/$NOME_APP-scenario.yaml
-for i in $(seq $NUM_APPS); do
+for i in $( seq 0 $((NUM_APPS-1)) ); do
     printf " - name: %s\n" $NOME_APP      >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
-    printf "   cluster: 0\n"              >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
+    printf "   cluster: %d\n" $i          >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
     printf "   start_time: 0\n"           >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
     printf "   # static_mapping:\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
     printf "     # conv_1: [ , ]\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;

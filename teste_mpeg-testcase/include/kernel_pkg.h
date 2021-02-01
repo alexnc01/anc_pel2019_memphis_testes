@@ -6,14 +6,14 @@
 #define MAX_TASKS_APP               10 //max number of tasks for the APPs described into testcase file
 
 //Only used by kernel master
-#define MAX_SLAVE_PROCESSORS        63    //total of slave processors for the whole mpsoc
-#define MAX_CLUSTER_SLAVES          63    //total of slave processors for each cluster
-#define MAX_CLUSTER_APP             63    //max of app running simultaneously into each cluster
-#define XDIMENSION                  8     //mpsoc  x dimension
-#define YDIMENSION                  8     //mpsoc  y dimension
-#define XCLUSTER                    8     //cluster x dimension
-#define YCLUSTER                    8     //cluster y dimension
-#define CLUSTER_NUMBER              1     //total number of cluster
+#define MAX_SLAVE_PROCESSORS        224    //total of slave processors for the whole mpsoc
+#define MAX_CLUSTER_SLAVES          7    //total of slave processors for each cluster
+#define MAX_CLUSTER_APP             7    //max of app running simultaneously into each cluster
+#define XDIMENSION                  16     //mpsoc  x dimension
+#define YDIMENSION                  16     //mpsoc  y dimension
+#define XCLUSTER                    2     //cluster x dimension
+#define YCLUSTER                    4     //cluster y dimension
+#define CLUSTER_NUMBER              32     //total number of cluster
 //Peripherals
 #define PERIPHERALS_NUMBER          1      //max number of peripherals
 #define APP_INJECTOR            0xa0000001    //This number is hot encoded (1 k bit + 3 n bits + 12 zeros + 8 x bits + 8 y bits). k bit when on enable routing to external peripheral, n bits signals the port between peripheral and PE, x bits stores the X address of PE, y bits stores the Y address of PE

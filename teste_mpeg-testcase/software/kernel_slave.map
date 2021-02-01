@@ -401,7 +401,7 @@ LOAD ../include/kernel_pkg.o
  *(.data.rel.ro.local* .gnu.linkonce.d.rel.ro.local.*)
  *(.data.rel.ro* .gnu.linkonce.d.rel.ro.*)
 
-.data           0x0000000000004140       0x24
+.data           0x0000000000004140      0x388
                 0x0000000000004140                _fdata = .
  *(.data .data.* .gnu.linkonce.d.*)
  .data          0x0000000000004140        0x0 boot_slave.o
@@ -416,14 +416,14 @@ LOAD ../include/kernel_pkg.o
  .data          0x0000000000004144        0x0 modules/task_migration.o
  .data          0x0000000000004144        0x4 modules/task_scheduler.o
                 0x0000000000004144                schedule_overhead
- .data          0x0000000000004148       0x1c ../include/kernel_pkg.o
+ .data          0x0000000000004148      0x380 ../include/kernel_pkg.o
                 0x0000000000004148                cluster_info
  *(.gnu.linkonce.d.*personality*)
 
 .data1
  *(.data1)
-                0x0000000000004164                . = .
-                0x000000000000c160                _gp = (ALIGN (0x10) + 0x7ff0)
+                0x00000000000044c8                . = .
+                0x000000000000c4c0                _gp = (ALIGN (0x10) + 0x7ff0)
 
 .got
  *(.got.plt)
@@ -437,68 +437,68 @@ LOAD ../include/kernel_pkg.o
 
 .lit4
  *(.lit4)
-                0x0000000000004164                _edata = .
-                0x0000000000004164                PROVIDE (edata, .)
-                0x0000000000004164                __bss_start = .
-                0x0000000000004164                _fbss = .
+                0x00000000000044c8                _edata = .
+                0x00000000000044c8                PROVIDE (edata, .)
+                0x00000000000044c8                __bss_start = .
+                0x00000000000044c8                _fbss = .
 
-.sbss           0x0000000000004164       0x20
+.sbss           0x00000000000044c8       0x20
  *(.dynsbss)
  *(.sbss .sbss.* .gnu.linkonce.sb.*)
  *(.scommon)
- .scommon       0x0000000000004164       0x18 kernel_slave.o
-                0x0000000000004164                cluster_master_address
-                0x0000000000004168                total_slack_time
-                0x000000000000416c                net_address
-                0x0000000000004170                current
-                0x0000000000004174                last_idle_time
-                0x0000000000004178                schedule_after_syscall
- .scommon       0x000000000000417c        0x8 modules/task_scheduler.o
-                0x000000000000417c                time_slice
-                0x0000000000004180                instant_overhead
+ .scommon       0x00000000000044c8       0x18 kernel_slave.o
+                0x00000000000044c8                cluster_master_address
+                0x00000000000044cc                total_slack_time
+                0x00000000000044d0                net_address
+                0x00000000000044d4                current
+                0x00000000000044d8                last_idle_time
+                0x00000000000044dc                schedule_after_syscall
+ .scommon       0x00000000000044e0        0x8 modules/task_scheduler.o
+                0x00000000000044e0                time_slice
+                0x00000000000044e4                instant_overhead
 
-.bss            0x0000000000004184      0xf3c
+.bss            0x00000000000044e8      0xf3c
  *(.dynbss)
  *(.bss .bss.* .gnu.linkonce.b.*)
- .bss           0x0000000000004184        0x0 boot_slave.o
- .bss           0x0000000000004184        0x0 kernel_slave.o
- .bss           0x0000000000004184       0x44 modules/utils.o
- .bss           0x00000000000041c8        0x4 modules/packet.o
-                0x00000000000041c8                global_inst
- .bss           0x00000000000041cc        0xc modules/pending_service.o
-                0x00000000000041d0                pending_service_last
-                0x00000000000041d4                add_fifo
-                0x00000000000041cc                pending_service_first
- .bss           0x00000000000041d8        0x0 modules/communication.o
- .bss           0x00000000000041d8        0x0 modules/task_control.o
- .bss           0x00000000000041d8        0x0 modules/task_location.o
- .bss           0x00000000000041d8        0x0 modules/task_migration.o
- .bss           0x00000000000041d8        0x8 modules/task_scheduler.o
-                0x00000000000041d8                cpu_utilization
- .bss           0x00000000000041e0        0x0 ../include/kernel_pkg.o
+ .bss           0x00000000000044e8        0x0 boot_slave.o
+ .bss           0x00000000000044e8        0x0 kernel_slave.o
+ .bss           0x00000000000044e8       0x44 modules/utils.o
+ .bss           0x000000000000452c        0x4 modules/packet.o
+                0x000000000000452c                global_inst
+ .bss           0x0000000000004530        0xc modules/pending_service.o
+                0x0000000000004534                pending_service_last
+                0x0000000000004538                add_fifo
+                0x0000000000004530                pending_service_first
+ .bss           0x000000000000453c        0x0 modules/communication.o
+ .bss           0x000000000000453c        0x0 modules/task_control.o
+ .bss           0x000000000000453c        0x0 modules/task_location.o
+ .bss           0x000000000000453c        0x0 modules/task_migration.o
+ .bss           0x000000000000453c        0x8 modules/task_scheduler.o
+                0x000000000000453c                cpu_utilization
+ .bss           0x0000000000004544        0x0 ../include/kernel_pkg.o
  *(COMMON)
- COMMON         0x00000000000041e0      0x2a0 kernel_slave.o
-                0x00000000000041e0                idle_tcb
-                0x000000000000427c                msg_write_pipe
- COMMON         0x0000000000004480       0x70 modules/packet.o
-                0x0000000000004480                sh_slot2
-                0x00000000000044b8                sh_slot1
- COMMON         0x00000000000044f0      0x410 modules/pending_service.o
-                0x00000000000044f0                pending_services_FIFO
- COMMON         0x0000000000004900      0x6a8 modules/communication.o
-                0x0000000000004900                pipe
-                0x0000000000004f3c                message_request
- COMMON         0x0000000000004fa8       0x9c modules/task_control.o
-                0x0000000000004fa8                tcbs
- COMMON         0x0000000000005044       0x50 modules/task_location.o
-                0x0000000000005044                task_location
- COMMON         0x0000000000005094       0x2c modules/task_scheduler.o
-                0x0000000000005094                scheduling
-                0x00000000000050c0                . = ALIGN ((. != 0x0)?0x4:0x1)
-                0x00000000000050c0                . = ALIGN (0x4)
-                0x00000000000050c0                . = ALIGN (0x4)
-                0x00000000000050c0                _end = .
-                0x00000000000050c0                PROVIDE (end, .)
+ COMMON         0x0000000000004544      0x2a0 kernel_slave.o
+                0x0000000000004544                idle_tcb
+                0x00000000000045e0                msg_write_pipe
+ COMMON         0x00000000000047e4       0x70 modules/packet.o
+                0x00000000000047e4                sh_slot2
+                0x000000000000481c                sh_slot1
+ COMMON         0x0000000000004854      0x410 modules/pending_service.o
+                0x0000000000004854                pending_services_FIFO
+ COMMON         0x0000000000004c64      0x6a8 modules/communication.o
+                0x0000000000004c64                pipe
+                0x00000000000052a0                message_request
+ COMMON         0x000000000000530c       0x9c modules/task_control.o
+                0x000000000000530c                tcbs
+ COMMON         0x00000000000053a8       0x50 modules/task_location.o
+                0x00000000000053a8                task_location
+ COMMON         0x00000000000053f8       0x2c modules/task_scheduler.o
+                0x00000000000053f8                scheduling
+                0x0000000000005424                . = ALIGN ((. != 0x0)?0x4:0x1)
+                0x0000000000005424                . = ALIGN (0x4)
+                0x0000000000005424                . = ALIGN (0x4)
+                0x0000000000005424                _end = .
+                0x0000000000005424                PROVIDE (end, .)
 
 .stab
  *(.stab)
