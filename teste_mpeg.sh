@@ -3,7 +3,7 @@
 ### PARAMETROS #########################################
 
 NOME_APP='teste_mpeg'
-NUM_APPS=32
+NUM_APPS=1
 
 ########################################################
 
@@ -20,10 +20,10 @@ for i in $( seq 0 $((NUM_APPS-1)) ); do
     printf " - name: %s\n" $NOME_APP      >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
     printf "   cluster: %d\n" $i          >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
     printf "   start_time: 0\n"           >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
-    printf "   # static_mapping:\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
-    printf "     # conv_1: [ , ]\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
-    printf "     # ativacao_1: [ , ]\n"   >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
-    printf "     # pooling_1: [ , ]\n"    >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
+    printf "   static_mapping:\n"         >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
+    printf "     conv_1: [0,1]\n"         >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
+    printf "     ativacao_1: [0,1]\n"     >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
+    printf "     pooling_1: [0,1]\n"      >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
 done
 
 echo GEN  +++

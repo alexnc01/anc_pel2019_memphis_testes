@@ -5,18 +5,18 @@ Common symbol       size              file
 time_slice          0x4               modules/task_scheduler.o
 cluster_master_address
                     0x4               kernel_slave.o
-scheduling          0x2c              modules/task_scheduler.o
-task_location       0x50              modules/task_location.o
-pipe                0x63c             modules/communication.o
+scheduling          0xdc              modules/task_scheduler.o
+task_location       0x190             modules/task_location.o
+pipe                0x1f2c            modules/communication.o
 idle_tcb            0x9c              kernel_slave.o
 total_slack_time    0x4               kernel_slave.o
 msg_write_pipe      0x204             kernel_slave.o
 net_address         0x4               kernel_slave.o
 current             0x4               kernel_slave.o
 instant_overhead    0x4               modules/task_scheduler.o
-tcbs                0x9c              modules/task_control.o
+tcbs                0x30c             modules/task_control.o
 sh_slot2            0x38              modules/packet.o
-message_request     0x6c              modules/communication.o
+message_request     0x21c             modules/communication.o
 last_idle_time      0x4               kernel_slave.o
 schedule_after_syscall
                     0x4               kernel_slave.o
@@ -197,7 +197,7 @@ LOAD ../include/kernel_pkg.o
 .plt
  *(.plt)
 
-.text           0x000000000000004c     0x3c0c
+.text           0x000000000000004c     0x3ea0
                 0x000000000000004c                _ftext = .
  *(.text .stub .text.* .gnu.linkonce.t.*)
  .text          0x000000000000004c      0x248 boot_slave.o
@@ -245,52 +245,52 @@ LOAD ../include/kernel_pkg.o
  .text          0x0000000000001fa8      0x1a0 modules/pending_service.o
                 0x0000000000001fa8                get_next_pending_service
                 0x0000000000002038                add_pending_service
- .text          0x0000000000002148      0x598 modules/communication.o
-                0x0000000000002360                add_PIPE
-                0x0000000000002650                insert_message_request
-                0x00000000000025bc                remove_all_requested_msgs
-                0x0000000000002190                search_PIPE_producer
-                0x00000000000024ec                search_message_request
-                0x000000000000222c                remove_PIPE
-                0x00000000000021e4                PIPE_msg_number
-                0x00000000000022fc                get_PIPE_free_position
-                0x000000000000253c                remove_message_request
+ .text          0x0000000000002148      0x594 modules/communication.o
+                0x000000000000234c                add_PIPE
+                0x0000000000002648                insert_message_request
+                0x00000000000025b4                remove_all_requested_msgs
+                0x0000000000002198                search_PIPE_producer
+                0x00000000000024d8                search_message_request
+                0x000000000000223c                remove_PIPE
+                0x00000000000021f4                PIPE_msg_number
+                0x000000000000230c                get_PIPE_free_position
+                0x0000000000002528                remove_message_request
                 0x0000000000002148                init_communication
- .text          0x00000000000026e0      0x128 modules/task_control.o
-                0x000000000000272c                is_another_task_running
-                0x0000000000002768                search_free_TCB
-                0x00000000000027b0                init_TCBs
-                0x0000000000002708                get_tcb_index_ptr
-                0x00000000000026e0                searchTCB
- .text          0x0000000000002808      0x1e8 modules/task_location.o
-                0x0000000000002948                add_task_location
-                0x0000000000002808                init_task_location
-                0x00000000000028d0                remove_task_location
-                0x0000000000002878                clear_app_tasks_locations
-                0x0000000000002838                get_task_location
- .text          0x00000000000029f0      0x9a4 modules/task_migration.o
-                0x0000000000002cc0                migrate_CODE
-                0x0000000000002d78                handle_migration_DATA_BSS
-                0x00000000000029f0                handle_migration_stack
-                0x0000000000002c00                handle_migration_TCB
-                0x0000000000002e78                migrate_dynamic_memory
-                0x0000000000002a1c                handle_migration_code
-                0x00000000000031f4                handle_task_migration
-                0x0000000000002d1c                send_task_migrated
-                0x0000000000002a50                handle_migration_request_msg
-                0x0000000000002b3c                handle_migration_task_location
-                0x0000000000003278                handle_migration
- .text          0x0000000000003394      0x8c4 modules/task_scheduler.o
-                0x00000000000034e0                round_robin
-                0x0000000000003514                dynamic_slice_time
-                0x0000000000003394                get_time_slice
-                0x000000000000340c                real_time_task
-                0x00000000000037b8                clear_scheduling
-                0x00000000000033d4                update_slack_time
-                0x0000000000003860                LST
-                0x00000000000033a4                init_scheduling_ptr
-                0x00000000000035d4                update_real_time
- .text          0x0000000000003c58        0x0 ../include/kernel_pkg.o
+ .text          0x00000000000026dc      0x1e8 modules/task_control.o
+                0x0000000000002740                is_another_task_running
+                0x000000000000279c                search_free_TCB
+                0x000000000000281c                init_TCBs
+                0x000000000000271c                get_tcb_index_ptr
+                0x00000000000026dc                searchTCB
+ .text          0x00000000000028c4      0x1ec modules/task_location.o
+                0x0000000000002a08                add_task_location
+                0x00000000000028c4                init_task_location
+                0x0000000000002990                remove_task_location
+                0x0000000000002938                clear_app_tasks_locations
+                0x00000000000028f4                get_task_location
+ .text          0x0000000000002ab0      0x9a4 modules/task_migration.o
+                0x0000000000002d80                migrate_CODE
+                0x0000000000002e38                handle_migration_DATA_BSS
+                0x0000000000002ab0                handle_migration_stack
+                0x0000000000002cc0                handle_migration_TCB
+                0x0000000000002f38                migrate_dynamic_memory
+                0x0000000000002adc                handle_migration_code
+                0x00000000000032b4                handle_task_migration
+                0x0000000000002ddc                send_task_migrated
+                0x0000000000002b10                handle_migration_request_msg
+                0x0000000000002bfc                handle_migration_task_location
+                0x0000000000003338                handle_migration
+ .text          0x0000000000003454      0xa98 modules/task_scheduler.o
+                0x00000000000035a0                round_robin
+                0x00000000000035d4                dynamic_slice_time
+                0x0000000000003454                get_time_slice
+                0x00000000000034cc                real_time_task
+                0x0000000000003904                clear_scheduling
+                0x0000000000003494                update_slack_time
+                0x00000000000039ac                LST
+                0x0000000000003464                init_scheduling_ptr
+                0x0000000000003704                update_real_time
+ .text          0x0000000000003eec        0x0 ../include/kernel_pkg.o
  *(.text.*personality*)
  *(.gnu.warning)
  *(.mips16.fn.*)
@@ -298,39 +298,39 @@ LOAD ../include/kernel_pkg.o
 
 .fini
  *(.fini)
-                0x0000000000003c58                PROVIDE (__etext, .)
-                0x0000000000003c58                PROVIDE (_etext, .)
-                0x0000000000003c58                PROVIDE (etext, .)
+                0x0000000000003eec                PROVIDE (__etext, .)
+                0x0000000000003eec                PROVIDE (_etext, .)
+                0x0000000000003eec                PROVIDE (etext, .)
 
-.rodata         0x0000000000003c58      0x4e8
+.rodata         0x0000000000003eec      0x4e8
  *(.rodata .rodata.* .gnu.linkonce.r.*)
  .rodata.str1.4
-                0x0000000000003c58      0x2bf kernel_slave.o
+                0x0000000000003eec      0x2bf kernel_slave.o
                                         0x2c4 (size before relaxing)
- *fill*         0x0000000000003f17        0x1 00
- .rodata        0x0000000000003f18       0x20 kernel_slave.o
+ *fill*         0x00000000000041ab        0x1 00
+ .rodata        0x00000000000041ac       0x20 kernel_slave.o
  .rodata.str1.4
-                0x0000000000003f38       0x22 modules/pending_service.o
+                0x00000000000041cc       0x22 modules/pending_service.o
                                          0x24 (size before relaxing)
- *fill*         0x0000000000003f5a        0x2 00
+ *fill*         0x00000000000041ee        0x2 00
  .rodata.str1.4
-                0x0000000000003f5c       0x1f modules/communication.o
+                0x00000000000041f0       0x1f modules/communication.o
                                          0x20 (size before relaxing)
- *fill*         0x0000000000003f7b        0x1 00
+ *fill*         0x000000000000420f        0x1 00
  .rodata.str1.4
-                0x0000000000003f7c       0x15 modules/task_control.o
+                0x0000000000004210       0x15 modules/task_control.o
                                          0x18 (size before relaxing)
- *fill*         0x0000000000003f91        0x3 00
+ *fill*         0x0000000000004225        0x3 00
  .rodata.str1.4
-                0x0000000000003f94       0x43 modules/task_location.o
+                0x0000000000004228       0x43 modules/task_location.o
                                          0x44 (size before relaxing)
- *fill*         0x0000000000003fd7        0x1 00
+ *fill*         0x000000000000426b        0x1 00
  .rodata.str1.4
-                0x0000000000003fd8       0xc4 modules/task_migration.o
+                0x000000000000426c       0xc4 modules/task_migration.o
                                          0xd4 (size before relaxing)
- .rodata        0x000000000000409c       0x58 modules/task_migration.o
+ .rodata        0x0000000000004330       0x58 modules/task_migration.o
  .rodata.str1.4
-                0x00000000000040f4       0x4c modules/task_scheduler.o
+                0x0000000000004388       0x4c modules/task_scheduler.o
                                          0x50 (size before relaxing)
 
 .rodata1
@@ -350,7 +350,7 @@ LOAD ../include/kernel_pkg.o
 
 .gcc_except_table
  *(.gcc_except_table .gcc_except_table.*)
-                0x0000000000004140                . = .
+                0x00000000000043d4                . = .
 
 .eh_frame
  *(.eh_frame)
@@ -365,22 +365,22 @@ LOAD ../include/kernel_pkg.o
  *(.tbss .tbss.* .gnu.linkonce.tb.*)
  *(.tcommon)
 
-.preinit_array  0x0000000000004140        0x0
-                0x0000000000004140                PROVIDE (__preinit_array_start, .)
+.preinit_array  0x00000000000043d4        0x0
+                0x00000000000043d4                PROVIDE (__preinit_array_start, .)
  *(.preinit_array)
-                0x0000000000004140                PROVIDE (__preinit_array_end, .)
+                0x00000000000043d4                PROVIDE (__preinit_array_end, .)
 
-.init_array     0x0000000000004140        0x0
-                0x0000000000004140                PROVIDE (__init_array_start, .)
+.init_array     0x00000000000043d4        0x0
+                0x00000000000043d4                PROVIDE (__init_array_start, .)
  *(SORT(.init_array.*))
  *(.init_array)
-                0x0000000000004140                PROVIDE (__init_array_end, .)
+                0x00000000000043d4                PROVIDE (__init_array_end, .)
 
-.fini_array     0x0000000000004140        0x0
-                0x0000000000004140                PROVIDE (__fini_array_start, .)
+.fini_array     0x00000000000043d4        0x0
+                0x00000000000043d4                PROVIDE (__fini_array_start, .)
  *(.fini_array)
  *(SORT(.fini_array.*))
-                0x0000000000004140                PROVIDE (__fini_array_end, .)
+                0x00000000000043d4                PROVIDE (__fini_array_end, .)
 
 .ctors
  *crtbegin*.o(.ctors)
@@ -401,29 +401,29 @@ LOAD ../include/kernel_pkg.o
  *(.data.rel.ro.local* .gnu.linkonce.d.rel.ro.local.*)
  *(.data.rel.ro* .gnu.linkonce.d.rel.ro.*)
 
-.data           0x0000000000004140      0x388
-                0x0000000000004140                _fdata = .
+.data           0x00000000000043d4       0x24
+                0x00000000000043d4                _fdata = .
  *(.data .data.* .gnu.linkonce.d.*)
- .data          0x0000000000004140        0x0 boot_slave.o
- .data          0x0000000000004140        0x0 kernel_slave.o
- .data          0x0000000000004140        0x0 modules/utils.o
- .data          0x0000000000004140        0x0 modules/packet.o
- .data          0x0000000000004140        0x0 modules/pending_service.o
- .data          0x0000000000004140        0x4 modules/communication.o
-                0x0000000000004140                pipe_free_positions
- .data          0x0000000000004144        0x0 modules/task_control.o
- .data          0x0000000000004144        0x0 modules/task_location.o
- .data          0x0000000000004144        0x0 modules/task_migration.o
- .data          0x0000000000004144        0x4 modules/task_scheduler.o
-                0x0000000000004144                schedule_overhead
- .data          0x0000000000004148      0x380 ../include/kernel_pkg.o
-                0x0000000000004148                cluster_info
+ .data          0x00000000000043d4        0x0 boot_slave.o
+ .data          0x00000000000043d4        0x0 kernel_slave.o
+ .data          0x00000000000043d4        0x0 modules/utils.o
+ .data          0x00000000000043d4        0x0 modules/packet.o
+ .data          0x00000000000043d4        0x0 modules/pending_service.o
+ .data          0x00000000000043d4        0x4 modules/communication.o
+                0x00000000000043d4                pipe_free_positions
+ .data          0x00000000000043d8        0x0 modules/task_control.o
+ .data          0x00000000000043d8        0x0 modules/task_location.o
+ .data          0x00000000000043d8        0x0 modules/task_migration.o
+ .data          0x00000000000043d8        0x4 modules/task_scheduler.o
+                0x00000000000043d8                schedule_overhead
+ .data          0x00000000000043dc       0x1c ../include/kernel_pkg.o
+                0x00000000000043dc                cluster_info
  *(.gnu.linkonce.d.*personality*)
 
 .data1
  *(.data1)
-                0x00000000000044c8                . = .
-                0x000000000000c4c0                _gp = (ALIGN (0x10) + 0x7ff0)
+                0x00000000000043f8                . = .
+                0x000000000000c3f0                _gp = (ALIGN (0x10) + 0x7ff0)
 
 .got
  *(.got.plt)
@@ -437,68 +437,68 @@ LOAD ../include/kernel_pkg.o
 
 .lit4
  *(.lit4)
-                0x00000000000044c8                _edata = .
-                0x00000000000044c8                PROVIDE (edata, .)
-                0x00000000000044c8                __bss_start = .
-                0x00000000000044c8                _fbss = .
+                0x00000000000043f8                _edata = .
+                0x00000000000043f8                PROVIDE (edata, .)
+                0x00000000000043f8                __bss_start = .
+                0x00000000000043f8                _fbss = .
 
-.sbss           0x00000000000044c8       0x20
+.sbss           0x00000000000043f8       0x20
  *(.dynsbss)
  *(.sbss .sbss.* .gnu.linkonce.sb.*)
  *(.scommon)
- .scommon       0x00000000000044c8       0x18 kernel_slave.o
-                0x00000000000044c8                cluster_master_address
-                0x00000000000044cc                total_slack_time
-                0x00000000000044d0                net_address
-                0x00000000000044d4                current
-                0x00000000000044d8                last_idle_time
-                0x00000000000044dc                schedule_after_syscall
- .scommon       0x00000000000044e0        0x8 modules/task_scheduler.o
-                0x00000000000044e0                time_slice
-                0x00000000000044e4                instant_overhead
+ .scommon       0x00000000000043f8       0x18 kernel_slave.o
+                0x00000000000043f8                cluster_master_address
+                0x00000000000043fc                total_slack_time
+                0x0000000000004400                net_address
+                0x0000000000004404                current
+                0x0000000000004408                last_idle_time
+                0x000000000000440c                schedule_after_syscall
+ .scommon       0x0000000000004410        0x8 modules/task_scheduler.o
+                0x0000000000004410                time_slice
+                0x0000000000004414                instant_overhead
 
-.bss            0x00000000000044e8      0xf3c
+.bss            0x0000000000004418     0x2e3c
  *(.dynbss)
  *(.bss .bss.* .gnu.linkonce.b.*)
- .bss           0x00000000000044e8        0x0 boot_slave.o
- .bss           0x00000000000044e8        0x0 kernel_slave.o
- .bss           0x00000000000044e8       0x44 modules/utils.o
- .bss           0x000000000000452c        0x4 modules/packet.o
-                0x000000000000452c                global_inst
- .bss           0x0000000000004530        0xc modules/pending_service.o
-                0x0000000000004534                pending_service_last
-                0x0000000000004538                add_fifo
-                0x0000000000004530                pending_service_first
- .bss           0x000000000000453c        0x0 modules/communication.o
- .bss           0x000000000000453c        0x0 modules/task_control.o
- .bss           0x000000000000453c        0x0 modules/task_location.o
- .bss           0x000000000000453c        0x0 modules/task_migration.o
- .bss           0x000000000000453c        0x8 modules/task_scheduler.o
-                0x000000000000453c                cpu_utilization
- .bss           0x0000000000004544        0x0 ../include/kernel_pkg.o
+ .bss           0x0000000000004418        0x0 boot_slave.o
+ .bss           0x0000000000004418        0x0 kernel_slave.o
+ .bss           0x0000000000004418       0x44 modules/utils.o
+ .bss           0x000000000000445c        0x4 modules/packet.o
+                0x000000000000445c                global_inst
+ .bss           0x0000000000004460        0xc modules/pending_service.o
+                0x0000000000004464                pending_service_last
+                0x0000000000004468                add_fifo
+                0x0000000000004460                pending_service_first
+ .bss           0x000000000000446c        0x0 modules/communication.o
+ .bss           0x000000000000446c        0x0 modules/task_control.o
+ .bss           0x000000000000446c        0x0 modules/task_location.o
+ .bss           0x000000000000446c        0x0 modules/task_migration.o
+ .bss           0x000000000000446c        0x8 modules/task_scheduler.o
+                0x000000000000446c                cpu_utilization
+ .bss           0x0000000000004474        0x0 ../include/kernel_pkg.o
  *(COMMON)
- COMMON         0x0000000000004544      0x2a0 kernel_slave.o
-                0x0000000000004544                idle_tcb
-                0x00000000000045e0                msg_write_pipe
- COMMON         0x00000000000047e4       0x70 modules/packet.o
-                0x00000000000047e4                sh_slot2
-                0x000000000000481c                sh_slot1
- COMMON         0x0000000000004854      0x410 modules/pending_service.o
-                0x0000000000004854                pending_services_FIFO
- COMMON         0x0000000000004c64      0x6a8 modules/communication.o
-                0x0000000000004c64                pipe
-                0x00000000000052a0                message_request
- COMMON         0x000000000000530c       0x9c modules/task_control.o
-                0x000000000000530c                tcbs
- COMMON         0x00000000000053a8       0x50 modules/task_location.o
-                0x00000000000053a8                task_location
- COMMON         0x00000000000053f8       0x2c modules/task_scheduler.o
-                0x00000000000053f8                scheduling
-                0x0000000000005424                . = ALIGN ((. != 0x0)?0x4:0x1)
-                0x0000000000005424                . = ALIGN (0x4)
-                0x0000000000005424                . = ALIGN (0x4)
-                0x0000000000005424                _end = .
-                0x0000000000005424                PROVIDE (end, .)
+ COMMON         0x0000000000004474      0x2a0 kernel_slave.o
+                0x0000000000004474                idle_tcb
+                0x0000000000004510                msg_write_pipe
+ COMMON         0x0000000000004714       0x70 modules/packet.o
+                0x0000000000004714                sh_slot2
+                0x000000000000474c                sh_slot1
+ COMMON         0x0000000000004784      0x410 modules/pending_service.o
+                0x0000000000004784                pending_services_FIFO
+ COMMON         0x0000000000004b94     0x2148 modules/communication.o
+                0x0000000000004b94                pipe
+                0x0000000000006ac0                message_request
+ COMMON         0x0000000000006cdc      0x30c modules/task_control.o
+                0x0000000000006cdc                tcbs
+ COMMON         0x0000000000006fe8      0x190 modules/task_location.o
+                0x0000000000006fe8                task_location
+ COMMON         0x0000000000007178       0xdc modules/task_scheduler.o
+                0x0000000000007178                scheduling
+                0x0000000000007254                . = ALIGN ((. != 0x0)?0x4:0x1)
+                0x0000000000007254                . = ALIGN (0x4)
+                0x0000000000007254                . = ALIGN (0x4)
+                0x0000000000007254                _end = .
+                0x0000000000007254                PROVIDE (end, .)
 
 .stab
  *(.stab)
