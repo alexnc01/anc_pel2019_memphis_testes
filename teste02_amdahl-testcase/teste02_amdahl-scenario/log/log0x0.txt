@@ -12,21 +12,23 @@ Selected cluster: 0
 Descriptor size: 19
 App ID 0
 Creating task: 0
-	code_size: 413
+	code_size: 409
 	initial_address: 76
-	allocated proc: : 4294967295
+	allocated proc: : 1
 Creating task: 1
 	code_size: 1804
-	initial_address: 1728
+	initial_address: 1712
 	allocated proc: : 1
 Creating task: 2
 	code_size: 397
-	initial_address: 8944
-	allocated proc: : 4294967295
+	initial_address: 8928
+	allocated proc: : 1
 Seleted initial PE at: 0x00000001
+Task id 0 statically mapped at processor 0x00000001
+Task id 0 dynamically mapped at processor 0x00000001
 Task id 1 statically mapped at processor 0x00000001
 Task id 1 dynamically mapped at processor 0x00000001
-Task id 0 dynamically mapped at processor 0x00000001
+Task id 2 statically mapped at processor 0x00000001
 Task id 2 dynamically mapped at processor 0x00000001
 App have all its task mapped
 Send new APP REQUEST to master - id: 0

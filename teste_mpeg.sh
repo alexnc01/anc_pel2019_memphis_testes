@@ -21,9 +21,11 @@ for i in $( seq 0 $((NUM_APPS-1)) ); do
     printf "   cluster: %d\n" $i          >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
     printf "   start_time: 0\n"           >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
     printf "   static_mapping:\n"         >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
-    printf "     conv_1: [0,1]\n"         >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
-    printf "     ativacao_1: [0,1]\n"     >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
-    printf "     pooling_1: [0,1]\n"      >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
+    printf "     start: [0,1]\n"          >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
+    printf "     ivlc: [0,1]\n"           >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
+    printf "     iquant: [0,1]\n"         >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;    
+    printf "     idct: [0,1]\n"           >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
+    printf "     print: [0,1]\n"          >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
 done
 
 echo GEN  +++

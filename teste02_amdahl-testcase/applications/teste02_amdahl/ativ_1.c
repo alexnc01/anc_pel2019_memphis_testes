@@ -5,14 +5,14 @@ const int IDENTIFIER = 1 ;
 const int DIM_SQUARE_KERNEL = 3 ;
 const int DIM_SQUARE_IMAGE = 100;  
 
-int value = 0;
+unsigned int value = 0;
 int numExpectedMessages = 0;
 
 Message msgInConv;
 Message msgOutPooling;	
 
 
-int aSimpleReLu(int value) {
+int aSimpleReLu(unsigned int value) {
 	// A simple ReLu
 	if (value >= 0) {
 		return value;

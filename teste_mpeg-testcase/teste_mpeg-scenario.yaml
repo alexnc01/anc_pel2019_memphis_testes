@@ -3,6 +3,8 @@
    cluster: 0
    start_time: 0
    static_mapping:
-     conv_1: [0,1]
-     ativacao_1: [0,1]
-     pooling_1: [0,1]
+     start: [0,1]
+     ivlc: [0,1]
+     iquant: [0,1]
+     idct: [0,1]
+     print: [0,1]

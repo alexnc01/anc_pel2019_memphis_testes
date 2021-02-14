@@ -1,0 +1,6 @@
+apps:
+- name: teste01_pooling
+  cluster: 0
+  start_time: 0
+
+

@@ -6,7 +6,7 @@
 
 int serialized_encoded_apple_dim[] = {100, 100};
 
-int serialized_encoded_apple[] = {
+unsigned int serialized_encoded_apple[] = {
  255,255,255,255,255,255,255,255,255,255,255,255,240
 ,255,255,255,255,255,255,135,255,255,255,255,255,240
 ,255,255,255,255,255,255,199,255,255,255,255,255,240

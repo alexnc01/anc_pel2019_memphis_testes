@@ -15,7 +15,7 @@ void main() {
     msg.length = DIM_SQUARE_KERNEL * DIM_SQUARE_KERNEL + 1;  // number of activations, plus an Identifier.
     msg.msg[0] = IDENTIFIER;  // an Identifier
 
-    int kernel[] = {-1, 1, -1, 1, -1, 1, -1, 1, -1};  // a serialized kernel
+    unsigned int kernel[] = {-1, 1, -1, 1, -1, 1, -1, 1, -1};  // a serialized kernel
 
     for (lin = 0; lin <= DIM_SQUARE_IMAGE - DIM_SQUARE_KERNEL; lin++) {
         for (col = 0; col <= DIM_SQUARE_IMAGE - DIM_SQUARE_KERNEL; col++) {
