@@ -1,6 +1,6 @@
 #include "kernel_pkg.h"
 
 ClusterInfo cluster_info[CLUSTER_NUMBER] = {
-	{0, 0, 0, 0, 1, 1, 9},
+	{0, 0, 0, 0, 0, 1, 3},
 };
 
