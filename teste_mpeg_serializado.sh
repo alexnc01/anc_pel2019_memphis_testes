@@ -30,7 +30,8 @@ sleep 2
 
 echo COPY +++
 mkdir $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP
-cp $MEMPHIS_HOME/mpeg_serial/* $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/.;
+cp $MEMPHIS_HOME/mpeg_serial/sr* $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/.;
+cp $MEMPHIS_HOME/mpeg_serial/*.h $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/.;
 sleep 2
 
 echo APP  +++

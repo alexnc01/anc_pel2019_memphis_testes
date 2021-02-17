@@ -13,6 +13,10 @@ DESCRIPTION: This file contains the task2
 #include <api.h>
 #include <stdlib.h>
 #include "mpeg_std.h"
+#include "srivlc.c"
+#include "sriquant.c"
+#include "sridct.c"
+#include "srprint.c"
 
 unsigned int vlc_array[128] = { // array containing the compressed data stream
                                  // It must be specified as an input
@@ -27,9 +31,12 @@ unsigned int vlc_array[128] = { // array containing the compressed data stream
                                  0xa7,0x3c,0x73,0xb6,0x31,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
                                  1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1};
 
-Message msg1;
 
-int main(){
+
+int main()
+{
+
+   Message msg1;
 
    unsigned int time_a, time_b;
    int i;

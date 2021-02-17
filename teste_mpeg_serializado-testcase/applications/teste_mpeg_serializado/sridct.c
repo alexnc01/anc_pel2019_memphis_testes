@@ -218,9 +218,9 @@ void idct_func(type_DATA *block,int lx)
     idctcol(block,i,lx);
 }
 
-void sridct (Message *msg)
+void sridct(Message *msgInSrIDCT)
 {
-    Message msgFromIQuant = *msg;
+    Message msgFromIQuant = *msgInSrIDCT;
 
     unsigned int time_a, time_b;
     int i,j;

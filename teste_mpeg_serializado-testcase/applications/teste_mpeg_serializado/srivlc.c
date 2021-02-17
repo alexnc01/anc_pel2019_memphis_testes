@@ -476,8 +476,6 @@ void srivlc(Message *msg)
 	for(j=0;j<MPEG_FRAMES;j++)
 	{
 
-		// Receive(&msg1,start);
-
 		for(i=0; i<msgFromStart.length; i++)
 			vlc_array[i] = msgFromStart.msg[i];
 

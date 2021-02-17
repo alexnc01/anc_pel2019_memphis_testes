@@ -1,11 +1,5 @@
-#define	idct	0
-#define	iquant	1
-#define	ivlc	2
-#define	mpeg_serial	3
-#define	print	4
-#define	sridct	5
-#define	sriquant	6
-#define	srivlc	7
-#define	srprint	8
-#define	srstart	9
-#define	start	10
+#define	sridct	0
+#define	sriquant	1
+#define	srivlc	2
+#define	srprint	3
+#define	srstart	4

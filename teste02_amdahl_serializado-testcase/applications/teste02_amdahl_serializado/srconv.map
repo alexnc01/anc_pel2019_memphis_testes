@@ -1,14 +1,7 @@
 
-Allocating common symbols
-Common symbol       size              file
-
-msg                 0x204             srconv.o
-msgOutPooling       0x204             srconv.o
-
 Discarded input sections
 
  .reginfo       0x0000000000000000        0x0 srconv.o
- .got           0x0000000000000000        0x0 srconv.o
 
 Memory Configuration
 
@@ -50,9 +43,6 @@ LOAD srconv.o
 
 .gnu.version_r
  *(.gnu.version_r)
-
-.rel.dyn        0x0000000000400018        0x0
- .rel.dyn       0x0000000000000000        0x0 srconv.o
 
 .rel.init
  *(.rel.init)
@@ -164,23 +154,23 @@ LOAD srconv.o
 .plt
  *(.plt)
 
-.text           0x0000000000000024      0x95c
+.text           0x0000000000000024      0x8a8
                 0x0000000000000024                _ftext = .
  *(.text .stub .text.* .gnu.linkonce.t.*)
  .text          0x0000000000000024       0x10 boot_task.o
                 0x0000000000000024                SystemCall
- .text          0x0000000000000034      0x94c srconv.o
+ .text          0x0000000000000034      0x898 srconv.o
                 0x00000000000004d0                strcpy
                 0x0000000000000150                itoh
-                0x0000000000000518                srativ
+                0x00000000000005f0                srativ
                 0x0000000000000034                itoa
                 0x0000000000000220                add
                 0x000000000000025c                fixetoa
                 0x00000000000001f4                rand
                 0x0000000000000510                aSimpleReLu
                 0x0000000000000230                memset
-                0x0000000000000670                main
-                0x00000000000005e4                srpool
+                0x0000000000000620                main
+                0x0000000000000518                srpool
                 0x00000000000004f0                strlen
                 0x00000000000001dc                abs
                 0x0000000000000228                sub
@@ -191,19 +181,18 @@ LOAD srconv.o
 
 .fini
  *(.fini)
-                0x0000000000000980                PROVIDE (__etext, .)
-                0x0000000000000980                PROVIDE (_etext, .)
-                0x0000000000000980                PROVIDE (etext, .)
+                0x00000000000008cc                PROVIDE (__etext, .)
+                0x00000000000008cc                PROVIDE (_etext, .)
+                0x00000000000008cc                PROVIDE (etext, .)
 
-.rodata         0x0000000000000980       0x58
+.rodata         0x00000000000008cc       0x88
  *(.rodata .rodata.* .gnu.linkonce.r.*)
  .rodata.str1.4
-                0x0000000000000980       0x1c srconv.o
- .rodata.cst4   0x000000000000099c        0xc srconv.o
- .rodata        0x00000000000009a8       0x30 srconv.o
-                0x00000000000009b0                DIM_SQUARE_IMAGE
-                0x00000000000009a8                IDENTIFIER
-                0x00000000000009ac                DIM_SQUARE_KERNEL
+                0x00000000000008cc       0x58 srconv.o
+ .rodata        0x0000000000000924       0x30 srconv.o
+                0x000000000000092c                DIM_SQUARE_IMAGE
+                0x0000000000000924                IDENTIFIER
+                0x0000000000000928                DIM_SQUARE_KERNEL
 
 .rodata1
  *(.rodata1)
@@ -222,7 +211,7 @@ LOAD srconv.o
 
 .gcc_except_table
  *(.gcc_except_table .gcc_except_table.*)
-                0x00000000000009d8                . = .
+                0x0000000000000954                . = .
 
 .eh_frame
  *(.eh_frame)
@@ -237,22 +226,22 @@ LOAD srconv.o
  *(.tbss .tbss.* .gnu.linkonce.tb.*)
  *(.tcommon)
 
-.preinit_array  0x00000000000009d8        0x0
-                0x00000000000009d8                PROVIDE (__preinit_array_start, .)
+.preinit_array  0x0000000000000954        0x0
+                0x0000000000000954                PROVIDE (__preinit_array_start, .)
  *(.preinit_array)
-                0x00000000000009d8                PROVIDE (__preinit_array_end, .)
+                0x0000000000000954                PROVIDE (__preinit_array_end, .)
 
-.init_array     0x00000000000009d8        0x0
-                0x00000000000009d8                PROVIDE (__init_array_start, .)
+.init_array     0x0000000000000954        0x0
+                0x0000000000000954                PROVIDE (__init_array_start, .)
  *(SORT(.init_array.*))
  *(.init_array)
-                0x00000000000009d8                PROVIDE (__init_array_end, .)
+                0x0000000000000954                PROVIDE (__init_array_end, .)
 
-.fini_array     0x00000000000009d8        0x0
-                0x00000000000009d8                PROVIDE (__fini_array_start, .)
+.fini_array     0x0000000000000954        0x0
+                0x0000000000000954                PROVIDE (__fini_array_start, .)
  *(.fini_array)
  *(SORT(.fini_array.*))
-                0x00000000000009d8                PROVIDE (__fini_array_end, .)
+                0x0000000000000954                PROVIDE (__fini_array_end, .)
 
 .ctors
  *crtbegin*.o(.ctors)
@@ -273,19 +262,21 @@ LOAD srconv.o
  *(.data.rel.ro.local* .gnu.linkonce.d.rel.ro.local.*)
  *(.data.rel.ro* .gnu.linkonce.d.rel.ro.*)
 
-.data           0x00000000000009d8     0x1458
-                0x00000000000009d8                _fdata = .
+.data           0x0000000000000954     0xaa60
+                0x0000000000000954                _fdata = .
  *(.data .data.* .gnu.linkonce.d.*)
- .data          0x00000000000009d8        0x0 boot_task.o
- .data          0x00000000000009d8     0x1458 srconv.o
-                0x00000000000009e0                serialized_encoded_apple
-                0x00000000000009d8                serialized_encoded_apple_dim
+ .data          0x0000000000000954        0x0 boot_task.o
+ .data          0x0000000000000954     0xaa60 srconv.o
+                0x0000000000001774                serialized_encoded_apple100
+                0x0000000000000964                serialized_encoded_apple
+                0x0000000000000954                serialized_encoded_apple_dim
+                0x000000000000095c                serialized_encoded_apple100_dim
  *(.gnu.linkonce.d.*personality*)
 
 .data1
  *(.data1)
-                0x0000000000001e30                . = .
-                0x0000000000009e20                _gp = (ALIGN (0x10) + 0x7ff0)
+                0x000000000000b3b4                . = .
+                0x00000000000133b0                _gp = (ALIGN (0x10) + 0x7ff0)
 
 .got
  *(.got.plt)
@@ -299,37 +290,34 @@ LOAD srconv.o
 
 .lit4
  *(.lit4)
-                0x0000000000001e30                _edata = .
-                0x0000000000001e30                PROVIDE (edata, .)
-                0x0000000000001e30                __bss_start = .
-                0x0000000000001e30                _fbss = .
+                0x000000000000b3b4                _edata = .
+                0x000000000000b3b4                PROVIDE (edata, .)
+                0x000000000000b3b4                __bss_start = .
+                0x000000000000b3b4                _fbss = .
 
 .sbss
  *(.dynsbss)
  *(.sbss .sbss.* .gnu.linkonce.sb.*)
  *(.scommon)
 
-.bss            0x0000000000001e30      0x468
+.bss            0x000000000000b3b4       0x60
  *(.dynbss)
  *(.bss .bss.* .gnu.linkonce.b.*)
- .bss           0x0000000000001e30        0x0 boot_task.o
- .bss           0x0000000000001e30       0x60 srconv.o
-                0x0000000000001e34                j
-                0x0000000000001e38                k
-                0x0000000000001e44                col
-                0x0000000000001e40                lin
-                0x0000000000001e3c                index_image
-                0x0000000000001e48                numExpectedMessages
-                0x0000000000001e30                value
+ .bss           0x000000000000b3b4        0x0 boot_task.o
+ .bss           0x000000000000b3b4       0x60 srconv.o
+                0x000000000000b3b8                j
+                0x000000000000b3bc                k
+                0x000000000000b3c8                col
+                0x000000000000b3c4                lin
+                0x000000000000b3c0                index_image
+                0x000000000000b3cc                numExpectedMessages
+                0x000000000000b3b4                value
  *(COMMON)
- COMMON         0x0000000000001e90      0x408 srconv.o
-                0x0000000000001e90                msg
-                0x0000000000002094                msgOutPooling
-                0x0000000000002298                . = ALIGN ((. != 0x0)?0x4:0x1)
-                0x0000000000002298                . = ALIGN (0x4)
-                0x0000000000002298                . = ALIGN (0x4)
-                0x0000000000002298                _end = .
-                0x0000000000002298                PROVIDE (end, .)
+                0x000000000000b414                . = ALIGN ((. != 0x0)?0x4:0x1)
+                0x000000000000b414                . = ALIGN (0x4)
+                0x000000000000b414                . = ALIGN (0x4)
+                0x000000000000b414                _end = .
+                0x000000000000b414                PROVIDE (end, .)
 
 .stab
  *(.stab)

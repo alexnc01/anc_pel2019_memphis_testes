@@ -4,9 +4,6 @@
 
 unsigned int value = 0;
 
-Message msgOutPooling;	
-
-
 int aSimpleReLu(unsigned int value) {
 	// A simple ReLu
 	if (value >= 0) {
@@ -16,7 +13,13 @@ int aSimpleReLu(unsigned int value) {
 	}
 }
 
-Message srativ(Message msgInConv) {
+Message * srativ(Message *msg) {
+
+	Message msgInConv = *msg;
+	Message msgOutPooling;
+	Message *msgOut = &msgOutPooling;
+
+	Echo(":: ATIVACAO ::");
 	
 	msgInConv.length = DIM_SQUARE_KERNEL * DIM_SQUARE_KERNEL + 1;  // number of activations, plus an Identifier.
 	msgInConv.msg[0] = IDENTIFIER;  // an Identifier
@@ -30,7 +33,7 @@ Message srativ(Message msgInConv) {
 
     }	
 
-	return msgOutPooling;
+	return msgOut;
 
 }
 
