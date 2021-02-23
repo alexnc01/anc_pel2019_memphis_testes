@@ -8,7 +8,8 @@ void srpool(Message *msg) {
 
 	Message msgFromAtiv = *msg;
 
-	Echo(":: POOLING ::");
+	Echo("** Pooling: iniciando em...");
+	Echo(itoa(GetTick()));
 
 	int max = 0;
 
@@ -16,9 +17,11 @@ void srpool(Message *msg) {
 		if (max < msgFromAtiv.msg[msg_index + 1]) max = msgFromAtiv.msg[msg_index + 1];
 	}
 
-		// echo the max value
-		Echo("Pooling:");
-		Echo(itoa(max));
+	// echo the max value
+	Echo("Resultado do Pooling:");
+	Echo(itoa(max));
+	Echo("** Pooling: encerrada em...");
+	Echo(itoa(GetTick()));		
 
 }
 

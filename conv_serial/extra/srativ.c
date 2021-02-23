@@ -19,7 +19,8 @@ Message * srativ(Message *msg) {
 	Message msgOutPooling;
 	Message *msgOut = &msgOutPooling;
 
-	Echo(":: ATIVACAO ::");
+	Echo("** Ativacao: iniciando em...");
+	Echo(itoa(GetTick()));
 	
 	msgInConv.length = DIM_SQUARE_KERNEL * DIM_SQUARE_KERNEL + 1;  // number of activations, plus an Identifier.
 	msgInConv.msg[0] = IDENTIFIER;  // an Identifier
@@ -32,6 +33,9 @@ Message * srativ(Message *msg) {
         msgOutPooling.msg[msg_index] = aSimpleReLu(msgInConv.msg[msg_index]);
 
     }	
+
+	Echo("** Ativacao: encerrada em...");
+	Echo(itoa(GetTick()));
 
 	return msgOut;
 

@@ -7,7 +7,7 @@ DIM_SQUARE_IMAGE=30
 DIM_SQUARE_KERNEL=3
 NUM_APPS=1
 
-SERIALIZED_KERNEL="{0, 1, 0, 1, 0, 1, 0, 1, 0}"  # TODO: checar a codificacao de negativos! (todos signed?)
+SERIALIZED_KERNEL="{-1, 1, -1, 1, -1, 1, -1, 1, -1}"  # TODO: checar a codificacao de negativos! (todos signed?)
 PE_ALOCADA="0,1"
 
 ########################################################
@@ -55,7 +55,7 @@ sleep 2
 
 echo RUN  +++
 memphis-run $NOME_APP-testcase.yaml $NOME_APP-scenario.yaml 500
-sleep2
+sleep 2
 
 echo TAIL +++
 tail -f $MEMPHIS_HOME/$NOME_APP-testcase/$NOME_APP-scenario/log/log0x1.txt  # modificar
