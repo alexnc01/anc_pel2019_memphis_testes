@@ -1,0 +1,8 @@
+ apps:
+ - name: teste02_amdahl_pipeline
+   cluster: 0
+   start_time: 0
+   static_mapping:
+     conv_1: [0,1]
+     ativ_1: [1,1]
+     pool_1: [1,0]

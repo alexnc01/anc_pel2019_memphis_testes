@@ -20,15 +20,21 @@ void main() {
 	while (numExpectedMessages > 0) {
 
 		Receive(&msg, ativ_1);
+
+		Echo("** Pooling: iniciando em...");
+		Echo(itoa(GetTick()));
+
 		numExpectedMessages--;
 
-		for (int msg_index = 1; msg_index < DIM_SQUARE_KERNEL; msg_index++) {
+		for (int msg_index = 1; msg_index < DIM_SQUARE_KERNEL * DIM_SQUARE_KERNEL; msg_index++) {
 			if (max < msg.msg[msg_index + 1]) max = msg.msg[msg_index + 1];
 		}
 
 		// echo the max value
-		Echo("Max Pooling 1, valor:");
+		Echo("Resultado do Pooling:");
 		Echo(itoa(max));
+		Echo("** Pooling: encerrada em...");
+		Echo(itoa(GetTick()));	
 	}
 
 

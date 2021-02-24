@@ -34,13 +34,20 @@ void main() {
 	while (numExpectedMessages > 0) {
 
 		Receive(&msgInConv, conv_1);
+
 		numExpectedMessages--;
-	
+
+		Echo("** Ativacao: iniciando em...");
+		Echo(itoa(GetTick()));
+
 		for (int msg_index = 1; msg_index <= DIM_SQUARE_KERNEL * DIM_SQUARE_KERNEL; msg_index++) {
 
 			msgOutPooling.msg[msg_index] = aSimpleReLu(msgInConv.msg[msg_index]);
 
 		}	
+
+		Echo("** Ativacao: encerrada em...");
+		Echo(itoa(GetTick()));
 
 		Send(&msgOutPooling, pool_1);
 

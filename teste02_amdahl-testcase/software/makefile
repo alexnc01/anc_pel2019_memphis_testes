@@ -78,4 +78,4 @@ clean:
 	@rm -rf *.elf
 
 PAGE_SP_INIT = 131071
-MEM_SP_INIT  = 524287
+MEM_SP_INIT  = 262143

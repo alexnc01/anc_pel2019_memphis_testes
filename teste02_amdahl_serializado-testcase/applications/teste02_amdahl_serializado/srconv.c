@@ -28,7 +28,7 @@ int main() {
                 Echo("++ Num.execucoes a fazer:");
                 Echo(itoa(numExpectedMessages));
 
-                Echo(">> Convolucao: iniciando em...");
+                Echo("** Convolucao: iniciando em...");
                 Echo(itoa(GetTick()));
 
                 for (j = 0; j < DIM_SQUARE_KERNEL; j++) {
@@ -38,10 +38,10 @@ int main() {
                     }
                 }
                 
-                srpool(srativ(&msg1));
-
-                Echo("<< Convolucao: encerrada em...");
+                Echo("** Convolucao: encerrada em...");
                 Echo(itoa(GetTick()));
+
+                srpool(srativ(&msg1));
                 
                 numExpectedMessages--;
 

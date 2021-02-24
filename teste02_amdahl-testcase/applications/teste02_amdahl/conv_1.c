@@ -19,6 +19,10 @@ void main() {
 
     for (lin = 0; lin <= DIM_SQUARE_IMAGE - DIM_SQUARE_KERNEL; lin++) {
         for (col = 0; col <= DIM_SQUARE_IMAGE - DIM_SQUARE_KERNEL; col++) {
+
+            Echo("** Convolucao: iniciando em...");
+            Echo(itoa(GetTick()));
+
             for (j = 0; j < DIM_SQUARE_KERNEL; j++) {
                 for (k = 0; k < DIM_SQUARE_KERNEL; k++) {
                     index_image = (DIM_SQUARE_IMAGE * (lin + j)) + (col + k);
@@ -28,11 +32,13 @@ void main() {
             }
 
             // TODO: debugando; remover
-            Echo("Conv 1, enviando mensagem...");
+
             for (int i = 0; i < (DIM_SQUARE_KERNEL * DIM_SQUARE_KERNEL); i++) {
                 Echo(itoa(msg.msg[i]));
             }
 
+            Echo("** Convolucao: encerrada em...");
+            Echo(itoa(GetTick()));
 
             Send(&msg, ativ_1);
         }

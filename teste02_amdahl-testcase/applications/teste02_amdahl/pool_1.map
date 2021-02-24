@@ -159,12 +159,12 @@ LOAD pool_1.o
 .plt
  *(.plt)
 
-.text           0x0000000000000024      0x5ec
+.text           0x0000000000000024      0x69c
                 0x0000000000000024                _ftext = .
  *(.text .stub .text.* .gnu.linkonce.t.*)
  .text          0x0000000000000024       0x10 boot_task.o
                 0x0000000000000024                SystemCall
- .text          0x0000000000000034      0x5dc pool_1.o
+ .text          0x0000000000000034      0x68c pool_1.o
                 0x00000000000004d0                strcpy
                 0x0000000000000150                itoh
                 0x0000000000000034                itoa
@@ -183,18 +183,18 @@ LOAD pool_1.o
 
 .fini
  *(.fini)
-                0x0000000000000610                PROVIDE (__etext, .)
-                0x0000000000000610                PROVIDE (_etext, .)
-                0x0000000000000610                PROVIDE (etext, .)
+                0x00000000000006c0                PROVIDE (__etext, .)
+                0x00000000000006c0                PROVIDE (_etext, .)
+                0x00000000000006c0                PROVIDE (etext, .)
 
-.rodata         0x0000000000000610       0x24
+.rodata         0x00000000000006c0       0x5c
  *(.rodata .rodata.* .gnu.linkonce.r.*)
  .rodata.str1.4
-                0x0000000000000610       0x18 pool_1.o
- .rodata        0x0000000000000628        0xc pool_1.o
-                0x0000000000000630                DIM_SQUARE_IMAGE
-                0x0000000000000628                IDENTIFIER
-                0x000000000000062c                DIM_SQUARE_KERNEL
+                0x00000000000006c0       0x50 pool_1.o
+ .rodata        0x0000000000000710        0xc pool_1.o
+                0x0000000000000718                DIM_SQUARE_IMAGE
+                0x0000000000000710                IDENTIFIER
+                0x0000000000000714                DIM_SQUARE_KERNEL
 
 .rodata1
  *(.rodata1)
@@ -213,7 +213,7 @@ LOAD pool_1.o
 
 .gcc_except_table
  *(.gcc_except_table .gcc_except_table.*)
-                0x0000000000000634                . = .
+                0x000000000000071c                . = .
 
 .eh_frame
  *(.eh_frame)
@@ -228,22 +228,22 @@ LOAD pool_1.o
  *(.tbss .tbss.* .gnu.linkonce.tb.*)
  *(.tcommon)
 
-.preinit_array  0x0000000000000634        0x0
-                0x0000000000000634                PROVIDE (__preinit_array_start, .)
+.preinit_array  0x000000000000071c        0x0
+                0x000000000000071c                PROVIDE (__preinit_array_start, .)
  *(.preinit_array)
-                0x0000000000000634                PROVIDE (__preinit_array_end, .)
+                0x000000000000071c                PROVIDE (__preinit_array_end, .)
 
-.init_array     0x0000000000000634        0x0
-                0x0000000000000634                PROVIDE (__init_array_start, .)
+.init_array     0x000000000000071c        0x0
+                0x000000000000071c                PROVIDE (__init_array_start, .)
  *(SORT(.init_array.*))
  *(.init_array)
-                0x0000000000000634                PROVIDE (__init_array_end, .)
+                0x000000000000071c                PROVIDE (__init_array_end, .)
 
-.fini_array     0x0000000000000634        0x0
-                0x0000000000000634                PROVIDE (__fini_array_start, .)
+.fini_array     0x000000000000071c        0x0
+                0x000000000000071c                PROVIDE (__fini_array_start, .)
  *(.fini_array)
  *(SORT(.fini_array.*))
-                0x0000000000000634                PROVIDE (__fini_array_end, .)
+                0x000000000000071c                PROVIDE (__fini_array_end, .)
 
 .ctors
  *crtbegin*.o(.ctors)
@@ -264,17 +264,17 @@ LOAD pool_1.o
  *(.data.rel.ro.local* .gnu.linkonce.d.rel.ro.local.*)
  *(.data.rel.ro* .gnu.linkonce.d.rel.ro.*)
 
-.data           0x0000000000000634        0x0
-                0x0000000000000634                _fdata = .
+.data           0x000000000000071c        0x0
+                0x000000000000071c                _fdata = .
  *(.data .data.* .gnu.linkonce.d.*)
- .data          0x0000000000000634        0x0 boot_task.o
- .data          0x0000000000000634        0x0 pool_1.o
+ .data          0x000000000000071c        0x0 boot_task.o
+ .data          0x000000000000071c        0x0 pool_1.o
  *(.gnu.linkonce.d.*personality*)
 
 .data1
  *(.data1)
-                0x0000000000000634                . = .
-                0x0000000000008630                _gp = (ALIGN (0x10) + 0x7ff0)
+                0x000000000000071c                . = .
+                0x0000000000008710                _gp = (ALIGN (0x10) + 0x7ff0)
 
 .got
  *(.got.plt)
@@ -288,30 +288,30 @@ LOAD pool_1.o
 
 .lit4
  *(.lit4)
-                0x0000000000000634                _edata = .
-                0x0000000000000634                PROVIDE (edata, .)
-                0x0000000000000634                __bss_start = .
-                0x0000000000000634                _fbss = .
+                0x000000000000071c                _edata = .
+                0x000000000000071c                PROVIDE (edata, .)
+                0x000000000000071c                __bss_start = .
+                0x000000000000071c                _fbss = .
 
 .sbss
  *(.dynsbss)
  *(.sbss .sbss.* .gnu.linkonce.sb.*)
  *(.scommon)
 
-.bss            0x0000000000000634      0x24c
+.bss            0x000000000000071c      0x24c
  *(.dynbss)
  *(.bss .bss.* .gnu.linkonce.b.*)
- .bss           0x0000000000000634        0x0 boot_task.o
- .bss           0x0000000000000634       0x48 pool_1.o
-                0x0000000000000634                numExpectedMessages
+ .bss           0x000000000000071c        0x0 boot_task.o
+ .bss           0x000000000000071c       0x48 pool_1.o
+                0x000000000000071c                numExpectedMessages
  *(COMMON)
- COMMON         0x000000000000067c      0x204 pool_1.o
-                0x000000000000067c                msg
-                0x0000000000000880                . = ALIGN ((. != 0x0)?0x4:0x1)
-                0x0000000000000880                . = ALIGN (0x4)
-                0x0000000000000880                . = ALIGN (0x4)
-                0x0000000000000880                _end = .
-                0x0000000000000880                PROVIDE (end, .)
+ COMMON         0x0000000000000764      0x204 pool_1.o
+                0x0000000000000764                msg
+                0x0000000000000968                . = ALIGN ((. != 0x0)?0x4:0x1)
+                0x0000000000000968                . = ALIGN (0x4)
+                0x0000000000000968                . = ALIGN (0x4)
+                0x0000000000000968                _end = .
+                0x0000000000000968                PROVIDE (end, .)
 
 .stab
  *(.stab)

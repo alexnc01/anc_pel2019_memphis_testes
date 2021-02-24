@@ -26,7 +26,7 @@ for i in $(seq $NUM_APPS); do
     printf "   cluster: 0\n"                 >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
     printf "   start_time: 0\n"              >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
     printf "   static_mapping:\n"            >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
-    printf "     srconv_1: [$s]\n" $PE_ALOCADA >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
+    printf "     srconv: [$s]\n" $PE_ALOCADA >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
 done
 
 echo GEN  +++

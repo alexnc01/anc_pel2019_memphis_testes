@@ -1,45 +1,42 @@
-**Edit a file, create a new file, and clone from Bitbucket in under 2 minutes**
+# ANC_PEL2019_MEMPHIS_TESTES
 
-When you're done, you can delete the content in this README and update the file with details for others getting started with your repository.
-
-*We recommend that you open this README in another tab as you perform the tasks below. You can [watch our video](https://youtu.be/0ocf7u76WSo) for a full demo of all the steps in this tutorial. Open the video in a new tab to avoid leaving Bitbucket.*
+Repositório para a manutenção de código atinente a testes realizados com a plataforma de simulação de MPSoCs MEMPHIS, do [GAPH/PUC-RS](https://www.inf.pucrs.br/hemps/memphis.html)
 
 ---
 
-## Edit a file
+A montagem de arquivos de cenário, *testcase* e código atinente às tarefas estão eventualmente automatizadas ou semiautomatizadas por meio de scripts Python e, antes disso, scripts Bash.
 
-You’ll start by editing this README file to learn how to edit a file in Bitbucket.
+Para a execução dos testes, uma vez configurada a MEMPHIS, deve-se executar o script Bash atinente ao experimento, que contém as instruções necessárias para a organização dos arquivos relacionados ao experimento e evocação da MEMPHIS. Por exemplo:
 
-1. Click **Source** on the left side.
-2. Click the README.md link from the list of files.
-3. Click the **Edit** button.
-4. Delete the following text: *Delete this line to make a change to the README from Bitbucket.*
-5. After making your change, click **Commit** and then **Commit** again in the dialog. The commit page will open and you’ll see the change you just made.
-6. Go back to the **Source** page.
+```bash
+$ bash ./teste01_pooling.sh
+```
+
+Os arquivos fonte em C têm campos marcados para a referência dos scripts de montagem, usando a sintaxe `#nome-do-campo#`. Por exemplo: 
+
+```C
+const int IDENTIFIER = #identificador# ;
+const int DIM_SQUARE_KERNEL = #dim_square_kernel#;
+const int DIM_SQUARE_IMAGE = #dim_square_image#;
+```
+
+...que, depois de editados pelos scripts de montagem, pode ficar eventualmente assim, no arquivo de destino (lembrando que os fontes em C pelos scripts de montagem mas os arquivos YAML, eventualmente sim)...
+
+```C
+const int IDENTIFIER = 1 ;
+const int DIM_SQUARE_KERNEL = 3 ;
+const int DIM_SQUARE_IMAGE = 100; 
+```
+
+Os arquivos YAML eventualmente recebem campos notados do mesmo modo, porém usando o símbolo % em lugar de #, dado que este último é marcador de comentários no léxico YAML.
+
+O fluxo de trabalho, e consequente hierarquia de edição, é:
+
+1. Escrever o código básico das tarefas (em C), usando-se os campos marcados como denotado acima. Estes deverão estar no diretório denotado pela variável de ambiente `$MEMPHIS_HOME`, cuja configuração e uso são descritos no manual de utilização da MEMPHIS.
+2. Configuração dos scripts Python responsáveis por complementar a configuração do experimento, em especial os arquivos YAML que definem cenários e *testcases*.
+3. Configuração dos scripts Bash que eventualmente farão a substituição dos valores dos campos marcados no código em C e YAML, ou evocação dos scripts Python para realizar a tarefa, e posterior animação do experimento evocando as ferramentas da MEMPHIS para a construção do *testcase* do experimento, a geração das aplicações e subsequente execução das aplicações na plataforma.
+
+Divirtamo-nos! :nerd_face: 
 
 ---
 
-## Create a file
-
-Next, you’ll add a new file to this repository.
-
-1. Click the **New file** button at the top of the **Source** page.
-2. Give the file a filename of **contributors.txt**.
-3. Enter your name in the empty file space.
-4. Click **Commit** and then **Commit** again in the dialog.
-5. Go back to the **Source** page.
-
-Before you move on, go ahead and explore the repository. You've already seen the **Source** page, but check out the **Commits**, **Branches**, and **Settings** pages.
-
----
-
-## Clone a repository
-
-Use these steps to clone from SourceTree, our client for using the repository command-line free. Cloning allows you to work on your files locally. If you don't yet have SourceTree, [download and install first](https://www.sourcetreeapp.com/). If you prefer to clone from the command line, see [Clone a repository](https://confluence.atlassian.com/x/4whODQ).
-
-1. You’ll see the clone button under the **Source** heading. Click that button.
-2. Now click **Check out in SourceTree**. You may need to create a SourceTree account or log in.
-3. When you see the **Clone New** dialog in SourceTree, update the destination path and name if you’d like to and then click **Clone**.
-4. Open the directory you just created to see your repository’s files.
-
-Now that you're more familiar with your Bitbucket repository, go ahead and add a new file locally. You can [push your change back to Bitbucket with SourceTree](https://confluence.atlassian.com/x/iqyBMg), or you can [add, commit,](https://confluence.atlassian.com/x/8QhODQ) and [push from the command line](https://confluence.atlassian.com/x/NQ0zDQ).
