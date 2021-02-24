@@ -93,22 +93,22 @@ LOAD srconv.o
 .plt
  *(.plt)
 
-.text           0x0000000000000024      0x96c
+.text           0x0000000000000024      0x994
                 0x0000000000000024                _ftext = .
  *(.text .stub .text.* .gnu.linkonce.t.*)
  .text          0x0000000000000024       0x10 boot_task.o
                 0x0000000000000024                SystemCall
- .text          0x0000000000000034      0x95c srconv.o
+ .text          0x0000000000000034      0x984 srconv.o
                 0x00000000000004d0                strcpy
                 0x0000000000000150                itoh
-                0x0000000000000668                srativ
+                0x0000000000000690                srativ
                 0x0000000000000034                itoa
                 0x0000000000000220                add
                 0x000000000000025c                fixetoa
                 0x00000000000001f4                rand
                 0x0000000000000510                aSimpleReLu
                 0x0000000000000230                memset
-                0x00000000000007b0                main
+                0x00000000000007d8                main
                 0x0000000000000518                srpool
                 0x00000000000004f0                strlen
                 0x00000000000001dc                abs
@@ -120,18 +120,18 @@ LOAD srconv.o
 
 .fini
  *(.fini)
-                0x0000000000000990                PROVIDE (__etext, .)
-                0x0000000000000990                PROVIDE (_etext, .)
-                0x0000000000000990                PROVIDE (etext, .)
+                0x00000000000009b8                PROVIDE (__etext, .)
+                0x00000000000009b8                PROVIDE (_etext, .)
+                0x00000000000009b8                PROVIDE (etext, .)
 
-.rodata         0x0000000000000990      0x10c
+.rodata         0x00000000000009b8      0x10c
  *(.rodata .rodata.* .gnu.linkonce.r.*)
  .rodata.str1.4
-                0x0000000000000990      0x100 srconv.o
- .rodata        0x0000000000000a90        0xc srconv.o
-                0x0000000000000a98                DIM_SQUARE_IMAGE
-                0x0000000000000a90                IDENTIFIER
-                0x0000000000000a94                DIM_SQUARE_KERNEL
+                0x00000000000009b8      0x100 srconv.o
+ .rodata        0x0000000000000ab8        0xc srconv.o
+                0x0000000000000ac0                DIM_SQUARE_IMAGE
+                0x0000000000000ab8                IDENTIFIER
+                0x0000000000000abc                DIM_SQUARE_KERNEL
 
 .rodata1
  *(.rodata1)
@@ -150,7 +150,7 @@ LOAD srconv.o
 
 .gcc_except_table
  *(.gcc_except_table .gcc_except_table.*)
-                0x0000000000000a9c                . = (ALIGN (0x40000) - ((0x40000 - .) & 0x3ffff))
+                0x0000000000000ac4                . = (ALIGN (0x40000) - ((0x40000 - .) & 0x3ffff))
                 0x0000000000041000                . = (0x40000 DATA_SEGMENT_ALIGN 0x1000)
 
 .eh_frame
