@@ -14,7 +14,6 @@ void srpool(Message *msg) {
 	int max = 0;
 
 	for (int msg_index = 1; msg_index < DIM_SQUARE_KERNEL * DIM_SQUARE_KERNEL; msg_index++) {
-		Echo(itoa(msgFromAtiv.msg[msg_index + 1]));
 		if (max < msgFromAtiv.msg[msg_index + 1]) max = msgFromAtiv.msg[msg_index + 1];
 	}
 

@@ -11,15 +11,14 @@ int numExpectedMessages = 0;
 
 int main() {
 
-    Message *msg1;
-    Message msg = *msg1;
+    Message msg1;
 
     Echo(":: CONVOLUCAO ::");
 
     numExpectedMessages = (DIM_SQUARE_IMAGE - DIM_SQUARE_KERNEL + 1) * (DIM_SQUARE_IMAGE - DIM_SQUARE_KERNEL + 1);
 
-    msg.length = DIM_SQUARE_KERNEL * DIM_SQUARE_KERNEL + 1;  // number of activations, plus an Identifier.
-    msg.msg[0] = IDENTIFIER;  // an Identifier
+    msg1.length = DIM_SQUARE_KERNEL * DIM_SQUARE_KERNEL + 1;  // number of activations, plus an Identifier.
+    msg1.msg[0] = IDENTIFIER;  // an Identifier
 
     int kernel[] = #a_serialized_kernel#;  // a serialized kernel
 
@@ -35,11 +34,11 @@ int main() {
                 for (j = 0; j < DIM_SQUARE_KERNEL; j++) {
                     for (k = 0; k < DIM_SQUARE_KERNEL; k++) {
                         index_image = (DIM_SQUARE_IMAGE * (lin + j)) + (col + k);
-                        msg.msg[DIM_SQUARE_KERNEL * j + k + 1] = serialized_encoded_apple[index_image] * kernel[DIM_SQUARE_KERNEL * j + k];
+                        msg1.msg[DIM_SQUARE_KERNEL * j + k + 1] = serialized_encoded_apple[index_image] * kernel[DIM_SQUARE_KERNEL * j + k];
                     }
                 }
                 
-                srpool(srativ(msg1));
+                srpool(srativ(&msg1));
 
                 Echo("<< Convolucao: encerrada em...");
                 Echo(itoa(GetTick()));

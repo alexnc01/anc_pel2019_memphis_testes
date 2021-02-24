@@ -17,7 +17,6 @@ Message * srativ(Message *msg) {
 
 	Message msgInConv = *msg;
 	Message msgOutPooling;
-	Message *msgOut = &msgOutPooling;
 
 	Echo("** Ativacao: iniciando em...");
 	Echo(itoa(GetTick()));
@@ -37,7 +36,7 @@ Message * srativ(Message *msg) {
 	Echo("** Ativacao: encerrada em...");
 	Echo(itoa(GetTick()));
 
-	return msgOut;
+	return &msgOutPooling;
 
 }
 
