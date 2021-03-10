@@ -460,7 +460,7 @@ void ivlc_func(type_DATA *block, short int comp, short int lx, type_DATA *buffer
   return;
 }
 
-void srivlc(Message *mensagem)
+void func_srivlc(Message *mensagem)
 {
   Message msgFromStart = *mensagem;
 
@@ -488,7 +488,7 @@ void srivlc(Message *mensagem)
 		for(i=0; i<msgFromStart.length; i++)
 		   msgFromStart.msg[i] = block[i];
 
-        sriquant(&msgFromStart);
+        func_sriquant(&msgFromStart);
 
 	}
 

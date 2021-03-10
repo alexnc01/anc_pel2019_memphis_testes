@@ -81,7 +81,7 @@ void iquant_func(type_DATA *src, int lx, int dc_prec, int mquant)
   src[offs+7] ^= 1;
 }
 
-void sriquant(Message *mensagem)
+void func_sriquant(Message *mensagem)
 {
   Message msgFromIVlc = *mensagem;
 
@@ -108,7 +108,7 @@ void sriquant(Message *mensagem)
         for(i=0; i<msgFromIVlc.length; i++)
             msgFromIVlc.msg[i] = block[i];
 
-        sridct(&msgFromIVlc);
+        fund_sridct(&msgFromIVlc);
 
     }
 

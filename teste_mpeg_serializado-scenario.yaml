@@ -3,4 +3,4 @@
    cluster: 0
    start_time: 0
    static_mapping:
-     srstart: [0,1]
+     mpeg_serial: [0,1]

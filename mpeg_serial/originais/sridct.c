@@ -218,7 +218,7 @@ void idct_func(type_DATA *block,int lx)
     idctcol(block,i,lx);
 }
 
-void sridct(Message *mensagem)
+void func_sridct(Message *mensagem)
 {
     unsigned int time_a, time_b;
     int i,j;
@@ -242,7 +242,7 @@ void sridct(Message *mensagem)
             msgFromIQuant.msg[i] = block[i];
 
 
-        srprint(&msgFromIQuant);
+        func_srprint(&msgFromIQuant);
 
     }
 

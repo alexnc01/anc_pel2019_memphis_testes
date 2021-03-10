@@ -16,7 +16,7 @@ DESCRIPTION: This file contains the task3
 
 typedef int type_DATA; //unsigned
 
-void srprint(Message *msg)
+void func_srprint(Message *msg)
 {
     Message msgFromIDCT = *msg;
 

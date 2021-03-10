@@ -13,10 +13,10 @@ DESCRIPTION: This file contains the task2
 #include <api.h>
 #include <stdlib.h>
 #include "mpeg_std.h"
-#include "srivlc.c"
-#include "sriquant.c"
-#include "sridct.c"
-#include "srprint.c"
+// #include "srivlc.c"
+// #include "sriquant.c"
+// #include "sridct.c"
+// #include "srprint.c"
 
 unsigned int vlc_array[128] = { // array containing the compressed data stream
                                  // It must be specified as an input
@@ -54,7 +54,7 @@ int main()
     for(i=0;i<MPEG_FRAMES;i++)                          // send 8 times the array to task 2
 	   {
 		   time_a = GetTick();
-		   srivlc(&msg1);
+		   func_srivlc(&msg1);
 		   time_b = GetTick();
 
 		   Echo("T1");
