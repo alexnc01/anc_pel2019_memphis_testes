@@ -460,9 +460,9 @@ void ivlc_func(type_DATA *block, short int comp, short int lx, type_DATA *buffer
   return;
 }
 
-void srivlc(Message *msg)
+void srivlc(Message *mensagem)
 {
-  Message msgFromStart = *msg;
+  Message msgFromStart = *mensagem;
 
 	unsigned int time_a, time_b;
 	int i,j;

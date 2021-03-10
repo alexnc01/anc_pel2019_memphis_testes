@@ -32,10 +32,17 @@ echo COPY +++
 mkdir $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP
 cp $MEMPHIS_HOME/mpeg_serial/sr* $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/.;
 cp $MEMPHIS_HOME/mpeg_serial/*.h $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/.;
+cp $MEMPHIS_HOME/mpeg_serial/*.cfg $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/.;
+
+printf "#define	srstart 0\n" > $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/id_tasks.h
+# chmod a-w $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/id_tasks.h
+
 sleep 2
 
 echo APP  +++
 memphis-app $NOME_APP-testcase.yaml -all $NOME_APP-scenario.yaml
+# chmod a+w $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/id_tasks.h
+sed -i "s/\t/ /" $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/id_tasks.h;
 sleep 2
 
 echo RUN  +++

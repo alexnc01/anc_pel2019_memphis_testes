@@ -218,13 +218,13 @@ void idct_func(type_DATA *block,int lx)
     idctcol(block,i,lx);
 }
 
-void sridct(Message *msg)
+void sridct(Message *mensagem)
 {
-    Message msgFromIQuant = *msg;
-
     unsigned int time_a, time_b;
     int i,j;
     type_DATA block[64];
+    
+    Message msgFromIQuant = *mensagem;
 
     Echo("MPEG Task D start: iDCT ");
     Echo(itoa(GetTick()));

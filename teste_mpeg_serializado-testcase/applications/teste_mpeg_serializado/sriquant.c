@@ -81,9 +81,9 @@ void iquant_func(type_DATA *src, int lx, int dc_prec, int mquant)
   src[offs+7] ^= 1;
 }
 
-void sriquant(Message *msg)
+void sriquant(Message *mensagem)
 {
-  Message msgFromIVlc = *msg;
+  Message msgFromIVlc = *mensagem;
 
   unsigned int time_a, time_b;
 	int i,j;
