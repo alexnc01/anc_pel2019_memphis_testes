@@ -7,7 +7,7 @@ FILENAME: mpeg_serial.c
 PROJECT: 
 COPYRIGHT: Software placed into the public domain by the author.
            Software 'as is' without warranty.  Author liable for nothing.
-DESCRIPTION: This file contain a "serial" version of MPEG app, 
+DESCRIPTION: This file contains a "serial" (broken) version of MPEG app, 
              written by Nicolas Saint-Jean and distributed with GAPH Memphis.
 ---------------------------------------------------------------------*/
 

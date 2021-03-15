@@ -41,4 +41,4 @@ memphis-app $NOME_APP-testcase.yaml -all $NOME_APP-scenario.yaml
 sleep 2
 
 echo RUN  +++
-memphis-run $NOME_APP-testcase.yaml $NOME_APP-scenario.yaml 1000
+memphis-run $NOME_APP-testcase.yaml $NOME_APP-scenario.yaml 100000

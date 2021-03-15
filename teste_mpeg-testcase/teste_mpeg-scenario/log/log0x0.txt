@@ -14,32 +14,32 @@ App ID 0
 Creating task: 0
 	code_size: 1386
 	initial_address: 124
-	allocated proc: : 1
+	allocated proc: : 257
 Creating task: 1
 	code_size: 521
 	initial_address: 5668
-	allocated proc: : 1
+	allocated proc: : 258
 Creating task: 2
 	code_size: 1130
 	initial_address: 7752
-	allocated proc: : 1
+	allocated proc: : 2
 Creating task: 3
 	code_size: 388
 	initial_address: 12272
-	allocated proc: : 1
+	allocated proc: : 256
 Creating task: 4
 	code_size: 592
 	initial_address: 13824
 	allocated proc: : 1
-Seleted initial PE at: 0x00000001
-Task id 0 statically mapped at processor 0x00000001
-Task id 0 dynamically mapped at processor 0x00000001
-Task id 1 statically mapped at processor 0x00000001
-Task id 1 dynamically mapped at processor 0x00000001
-Task id 2 statically mapped at processor 0x00000001
-Task id 2 dynamically mapped at processor 0x00000001
-Task id 3 statically mapped at processor 0x00000001
-Task id 3 dynamically mapped at processor 0x00000001
+Seleted initial PE at: 0x00000002
+Task id 0 statically mapped at processor 0x00000101
+Task id 0 dynamically mapped at processor 0x00000101
+Task id 1 statically mapped at processor 0x00000102
+Task id 1 dynamically mapped at processor 0x00000102
+Task id 2 statically mapped at processor 0x00000002
+Task id 2 dynamically mapped at processor 0x00000002
+Task id 3 statically mapped at processor 0x00000100
+Task id 3 dynamically mapped at processor 0x00000100
 Task id 4 statically mapped at processor 0x00000001
 Task id 4 dynamically mapped at processor 0x00000001
 App have all its task mapped

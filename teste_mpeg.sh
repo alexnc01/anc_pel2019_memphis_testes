@@ -22,10 +22,10 @@ for i in $( seq 0 $((NUM_APPS-1)) ); do
     printf "   start_time: 0\n"           >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
     printf "   static_mapping:\n"         >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
     printf "     start: [0,1]\n"          >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
-    printf "     ivlc: [0,1]\n"           >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
-    printf "     iquant: [0,1]\n"         >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;    
-    printf "     idct: [0,1]\n"           >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
-    printf "     print: [0,1]\n"          >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
+    printf "     ivlc: [0,2]\n"           >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
+    printf "     iquant: [1,2]\n"         >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;    
+    printf "     idct: [1,1]\n"           >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
+    printf "     print: [1,0]\n"          >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
 done
 
 echo GEN  +++
@@ -42,4 +42,4 @@ memphis-app $NOME_APP-testcase.yaml -all $NOME_APP-scenario.yaml
 sleep 2
 
 echo RUN  +++
-memphis-run $NOME_APP-testcase.yaml $NOME_APP-scenario.yaml 100
+memphis-run $NOME_APP-testcase.yaml $NOME_APP-scenario.yaml 1000

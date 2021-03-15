@@ -3,8 +3,8 @@ Allocating common symbols
 Common symbol       size              file
 
 is_global_master    0x1               kernel_master.o
-processors          0x6c              modules/processors.o
-applications        0x4740            modules/applications.o
+processors          0x120             modules/processors.o
+applications        0xbe00            modules/applications.o
 pipe                0x1f2c            modules/communication.o
 terminated_task_master
                     0x28              kernel_master.o
@@ -130,7 +130,7 @@ LOAD ../include/kernel_pkg.o
 .plt
  *(.plt)
 
-.text           0x0000000000000018     0x3bbc
+.text           0x0000000000000018     0x3bac
                 0x0000000000000018                _ftext = .
  *(.text .stub .text.* .gnu.linkonce.t.*)
  .text          0x0000000000000018        0x0 boot_master.o
@@ -201,27 +201,27 @@ LOAD ../include/kernel_pkg.o
                 0x0000000000002b6c                get_PIPE_free_position
                 0x0000000000002d88                remove_message_request
                 0x00000000000029a8                init_communication
- .text          0x0000000000002f3c      0x4d8 modules/processors.o
+ .text          0x0000000000002f3c      0x4c8 modules/processors.o
                 0x0000000000002f60                init_procesors
                 0x0000000000003078                search_processor
-                0x0000000000003390                get_proc_slack_time
+                0x0000000000003380                get_proc_slack_time
                 0x0000000000002f3c                get_proc_address
-                0x00000000000033d8                update_proc_slack_time
-                0x000000000000333c                add_procesor
-                0x000000000000313c                remove_task
-                0x0000000000003118                get_proc_free_pages
+                0x00000000000033c8                update_proc_slack_time
+                0x000000000000332c                add_procesor
+                0x000000000000312c                remove_task
+                0x0000000000003108                get_proc_free_pages
                 0x0000000000002fb0                get_task_location
-                0x0000000000003214                add_task
- .text          0x0000000000003414      0x7c0 modules/resource_manager.o
-                0x00000000000034e0                reclustering_map
-                0x00000000000035b0                diamond_search_initial
-                0x0000000000003480                SearchCluster
-                0x0000000000003414                allocate_cluster_resource
-                0x000000000000383c                application_mapping
-                0x0000000000003808                page_used
-                0x0000000000003454                release_cluster_resources
-                0x00000000000037d4                page_released
- .text          0x0000000000003bd4        0x0 ../include/kernel_pkg.o
+                0x0000000000003204                add_task
+ .text          0x0000000000003404      0x7c0 modules/resource_manager.o
+                0x00000000000034d0                reclustering_map
+                0x00000000000035a0                diamond_search_initial
+                0x0000000000003470                SearchCluster
+                0x0000000000003404                allocate_cluster_resource
+                0x000000000000382c                application_mapping
+                0x00000000000037f8                page_used
+                0x0000000000003444                release_cluster_resources
+                0x00000000000037c4                page_released
+ .text          0x0000000000003bc4        0x0 ../include/kernel_pkg.o
  *(.text.*personality*)
  *(.gnu.warning)
  *(.mips16.fn.*)
@@ -229,33 +229,33 @@ LOAD ../include/kernel_pkg.o
 
 .fini
  *(.fini)
-                0x0000000000003bd4                PROVIDE (__etext, .)
-                0x0000000000003bd4                PROVIDE (_etext, .)
-                0x0000000000003bd4                PROVIDE (etext, .)
+                0x0000000000003bc4                PROVIDE (__etext, .)
+                0x0000000000003bc4                PROVIDE (_etext, .)
+                0x0000000000003bc4                PROVIDE (etext, .)
 
-.rodata         0x0000000000003bd4      0x6d0
+.rodata         0x0000000000003bc4      0x6d0
  *(.rodata .rodata.* .gnu.linkonce.r.*)
  .rodata.str1.4
-                0x0000000000003bd4      0x3ce kernel_master.o
+                0x0000000000003bc4      0x3ce kernel_master.o
                                         0x3d4 (size before relaxing)
- *fill*         0x0000000000003fa2        0x2 00
+ *fill*         0x0000000000003f92        0x2 00
  .rodata.str1.4
-                0x0000000000003fa4       0xa8 modules/applications.o
+                0x0000000000003f94       0xa8 modules/applications.o
                                          0xac (size before relaxing)
  .rodata.str1.4
-                0x000000000000404c       0xa1 modules/reclustering.o
+                0x000000000000403c       0xa1 modules/reclustering.o
                                          0xa8 (size before relaxing)
- *fill*         0x00000000000040ed        0x3 00
+ *fill*         0x00000000000040dd        0x3 00
  .rodata.str1.4
-                0x00000000000040f0       0x1f modules/communication.o
+                0x00000000000040e0       0x1f modules/communication.o
                                          0x20 (size before relaxing)
- *fill*         0x000000000000410f        0x1 00
+ *fill*         0x00000000000040ff        0x1 00
  .rodata.str1.4
-                0x0000000000004110      0x105 modules/processors.o
+                0x0000000000004100      0x105 modules/processors.o
                                         0x10c (size before relaxing)
- *fill*         0x0000000000004215        0x3 00
+ *fill*         0x0000000000004205        0x3 00
  .rodata.str1.4
-                0x0000000000004218       0x8c modules/resource_manager.o
+                0x0000000000004208       0x8c modules/resource_manager.o
                                          0x90 (size before relaxing)
 
 .rodata1
@@ -275,8 +275,8 @@ LOAD ../include/kernel_pkg.o
 
 .gcc_except_table
  *(.gcc_except_table .gcc_except_table.*)
-                0x00000000000042a4                . = (ALIGN (0x40000) - ((0x40000 - .) & 0x3ffff))
-                0x00000000000442a4                . = (0x40000 DATA_SEGMENT_ALIGN 0x1000)
+                0x0000000000004294                . = (ALIGN (0x40000) - ((0x40000 - .) & 0x3ffff))
+                0x0000000000044294                . = (0x40000 DATA_SEGMENT_ALIGN 0x1000)
 
 .eh_frame
  *(.eh_frame)
@@ -291,22 +291,22 @@ LOAD ../include/kernel_pkg.o
  *(.tbss .tbss.* .gnu.linkonce.tb.*)
  *(.tcommon)
 
-.preinit_array  0x00000000000442a4        0x0
-                0x00000000000442a4                PROVIDE (__preinit_array_start, .)
+.preinit_array  0x0000000000044294        0x0
+                0x0000000000044294                PROVIDE (__preinit_array_start, .)
  *(.preinit_array)
-                0x00000000000442a4                PROVIDE (__preinit_array_end, .)
+                0x0000000000044294                PROVIDE (__preinit_array_end, .)
 
-.init_array     0x00000000000442a4        0x0
-                0x00000000000442a4                PROVIDE (__init_array_start, .)
+.init_array     0x0000000000044294        0x0
+                0x0000000000044294                PROVIDE (__init_array_start, .)
  *(SORT(.init_array.*))
  *(.init_array)
-                0x00000000000442a4                PROVIDE (__init_array_end, .)
+                0x0000000000044294                PROVIDE (__init_array_end, .)
 
-.fini_array     0x00000000000442a4        0x0
-                0x00000000000442a4                PROVIDE (__fini_array_start, .)
+.fini_array     0x0000000000044294        0x0
+                0x0000000000044294                PROVIDE (__fini_array_start, .)
  *(.fini_array)
  *(SORT(.fini_array.*))
-                0x00000000000442a4                PROVIDE (__fini_array_end, .)
+                0x0000000000044294                PROVIDE (__fini_array_end, .)
 
 .ctors
  *crtbegin*.o(.ctors)
@@ -326,30 +326,30 @@ LOAD ../include/kernel_pkg.o
 .data.rel.ro
  *(.data.rel.ro.local* .gnu.linkonce.d.rel.ro.local.*)
  *(.data.rel.ro* .gnu.linkonce.d.rel.ro.*)
-                0x00000000000442a4                . = (. DATA_SEGMENT_RELRO_END 0x0)
+                0x0000000000044294                . = (. DATA_SEGMENT_RELRO_END 0x0)
 
-.data           0x00000000000442a4       0x24
-                0x00000000000442a4                _fdata = .
+.data           0x0000000000044294       0x24
+                0x0000000000044294                _fdata = .
  *(.data .data.* .gnu.linkonce.d.*)
- .data          0x00000000000442a4        0x0 boot_master.o
- .data          0x00000000000442a4        0x4 kernel_master.o
-                0x00000000000442a4                total_mpsoc_resources
- .data          0x00000000000442a8        0x0 modules/utils.o
- .data          0x00000000000442a8        0x0 modules/packet.o
- .data          0x00000000000442a8        0x0 modules/applications.o
- .data          0x00000000000442a8        0x0 modules/reclustering.o
- .data          0x00000000000442a8        0x4 modules/communication.o
-                0x00000000000442a8                pipe_free_positions
- .data          0x00000000000442ac        0x0 modules/processors.o
- .data          0x00000000000442ac        0x0 modules/resource_manager.o
- .data          0x00000000000442ac       0x1c ../include/kernel_pkg.o
-                0x00000000000442ac                cluster_info
+ .data          0x0000000000044294        0x0 boot_master.o
+ .data          0x0000000000044294        0x4 kernel_master.o
+                0x0000000000044294                total_mpsoc_resources
+ .data          0x0000000000044298        0x0 modules/utils.o
+ .data          0x0000000000044298        0x0 modules/packet.o
+ .data          0x0000000000044298        0x0 modules/applications.o
+ .data          0x0000000000044298        0x0 modules/reclustering.o
+ .data          0x0000000000044298        0x4 modules/communication.o
+                0x0000000000044298                pipe_free_positions
+ .data          0x000000000004429c        0x0 modules/processors.o
+ .data          0x000000000004429c        0x0 modules/resource_manager.o
+ .data          0x000000000004429c       0x1c ../include/kernel_pkg.o
+                0x000000000004429c                cluster_info
  *(.gnu.linkonce.d.*personality*)
 
 .data1
  *(.data1)
-                0x00000000000442c8                . = .
-                0x000000000004c2c0                _gp = (ALIGN (0x10) + 0x7ff0)
+                0x00000000000442b8                . = .
+                0x000000000004c2b0                _gp = (ALIGN (0x10) + 0x7ff0)
 
 .got
  *(.got.plt)
@@ -363,62 +363,62 @@ LOAD ../include/kernel_pkg.o
 
 .lit4
  *(.lit4)
-                0x00000000000442c8                _edata = .
-                0x00000000000442c8                PROVIDE (edata, .)
-                0x00000000000442c8                __bss_start = .
-                0x00000000000442c8                _fbss = .
+                0x00000000000442b8                _edata = .
+                0x00000000000442b8                PROVIDE (edata, .)
+                0x00000000000442b8                __bss_start = .
+                0x00000000000442b8                _fbss = .
 
-.sbss           0x00000000000442c8       0x14
+.sbss           0x00000000000442b8       0x14
  *(.dynsbss)
  *(.sbss .sbss.* .gnu.linkonce.sb.*)
  *(.scommon)
- .scommon       0x00000000000442c8        0x8 kernel_master.o
-                0x00000000000442c8                is_global_master
-                0x00000000000442cc                global_master_address
- .scommon       0x00000000000442d0        0xc modules/reclustering.o
-                0x00000000000442d0                starting_y_cluster_size
-                0x00000000000442d4                starting_x_cluster_size
-                0x00000000000442d8                clusterID
+ .scommon       0x00000000000442b8        0x8 kernel_master.o
+                0x00000000000442b8                is_global_master
+                0x00000000000442bc                global_master_address
+ .scommon       0x00000000000442c0        0xc modules/reclustering.o
+                0x00000000000442c0                starting_y_cluster_size
+                0x00000000000442c4                starting_x_cluster_size
+                0x00000000000442c8                clusterID
 
-.bss            0x00000000000442dc     0x6a04
+.bss            0x00000000000442cc     0xe178
  *(.dynbss)
  *(.bss .bss.* .gnu.linkonce.b.*)
- .bss           0x00000000000442dc        0x0 boot_master.o
- .bss           0x00000000000442dc       0x10 kernel_master.o
-                0x00000000000442e0                terminated_app_count
-                0x00000000000442dc                pending_app_to_map
-                0x00000000000442e4                waiting_app_allocation
- .bss           0x00000000000442ec       0x44 modules/utils.o
- .bss           0x0000000000044330        0x4 modules/packet.o
-                0x0000000000044330                global_inst
- .bss           0x0000000000044334        0x0 modules/applications.o
- .bss           0x0000000000044334        0x4 modules/reclustering.o
-                0x0000000000044334                max_neighbors_level
- .bss           0x0000000000044338        0x0 modules/communication.o
- .bss           0x0000000000044338        0x0 modules/processors.o
- .bss           0x0000000000044338        0x0 modules/resource_manager.o
- .bss           0x0000000000044338        0x0 ../include/kernel_pkg.o
+ .bss           0x00000000000442cc        0x0 boot_master.o
+ .bss           0x00000000000442cc       0x10 kernel_master.o
+                0x00000000000442d0                terminated_app_count
+                0x00000000000442cc                pending_app_to_map
+                0x00000000000442d4                waiting_app_allocation
+ .bss           0x00000000000442dc       0x44 modules/utils.o
+ .bss           0x0000000000044320        0x4 modules/packet.o
+                0x0000000000044320                global_inst
+ .bss           0x0000000000044324        0x0 modules/applications.o
+ .bss           0x0000000000044324        0x4 modules/reclustering.o
+                0x0000000000044324                max_neighbors_level
+ .bss           0x0000000000044328        0x0 modules/communication.o
+ .bss           0x0000000000044328        0x0 modules/processors.o
+ .bss           0x0000000000044328        0x0 modules/resource_manager.o
+ .bss           0x0000000000044328        0x0 ../include/kernel_pkg.o
  *(COMMON)
- COMMON         0x0000000000044338       0x28 kernel_master.o
-                0x0000000000044338                terminated_task_master
- COMMON         0x0000000000044360       0x70 modules/packet.o
-                0x0000000000044360                sh_slot2
-                0x0000000000044398                sh_slot1
- COMMON         0x00000000000443d0     0x4740 modules/applications.o
-                0x00000000000443d0                applications
- COMMON         0x0000000000048b10       0x1c modules/reclustering.o
-                0x0000000000048b10                reclustering
- COMMON         0x0000000000048b2c     0x2148 modules/communication.o
-                0x0000000000048b2c                pipe
-                0x000000000004aa58                message_request
- COMMON         0x000000000004ac74       0x6c modules/processors.o
-                0x000000000004ac74                processors
-                0x000000000004ace0                . = ALIGN ((. != 0x0)?0x4:0x1)
-                0x000000000004ace0                . = ALIGN (0x4)
-                0x000000000004ace0                . = ALIGN (0x4)
-                0x000000000004ace0                _end = .
-                0x000000000004ace0                PROVIDE (end, .)
-                0x000000000004ace0                . = DATA_SEGMENT_END (.)
+ COMMON         0x0000000000044328       0x28 kernel_master.o
+                0x0000000000044328                terminated_task_master
+ COMMON         0x0000000000044350       0x70 modules/packet.o
+                0x0000000000044350                sh_slot2
+                0x0000000000044388                sh_slot1
+ COMMON         0x00000000000443c0     0xbe00 modules/applications.o
+                0x00000000000443c0                applications
+ COMMON         0x00000000000501c0       0x1c modules/reclustering.o
+                0x00000000000501c0                reclustering
+ COMMON         0x00000000000501dc     0x2148 modules/communication.o
+                0x00000000000501dc                pipe
+                0x0000000000052108                message_request
+ COMMON         0x0000000000052324      0x120 modules/processors.o
+                0x0000000000052324                processors
+                0x0000000000052444                . = ALIGN ((. != 0x0)?0x4:0x1)
+                0x0000000000052444                . = ALIGN (0x4)
+                0x0000000000052444                . = ALIGN (0x4)
+                0x0000000000052444                _end = .
+                0x0000000000052444                PROVIDE (end, .)
+                0x0000000000052444                . = DATA_SEGMENT_END (.)
 
 .stab
  *(.stab)
