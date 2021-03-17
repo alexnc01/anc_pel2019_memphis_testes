@@ -486,7 +486,7 @@ Disassembly of section .text:
  714:	1040fffb 	beqz	v0,704 <main+0x110>
  718:	24040001 	li	a0,1
  71c:	26520001 	addiu	s2,s2,1
- 720:	2a420014 	slti	v0,s2,20
+ 720:	2a42000d 	slti	v0,s2,13
  724:	1440ffd2 	bnez	v0,670 <main+0x7c>
  728:	24040002 	li	a0,2
  72c:	00002821 	move	a1,zero

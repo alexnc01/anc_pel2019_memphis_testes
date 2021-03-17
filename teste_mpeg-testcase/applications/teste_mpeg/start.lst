@@ -398,7 +398,7 @@ Disassembly of section .text:
  5b8:	00009821 	move	s3,zero
  5bc:	3c150000 	lui	s5,0x0
  5c0:	3c160000 	lui	s6,0x0
- 5c4:	24140014 	li	s4,20
+ 5c4:	2414000d 	li	s4,13
  5c8:	24040003 	li	a0,3
  5cc:	00002821 	move	a1,zero
  5d0:	00003021 	move	a2,zero

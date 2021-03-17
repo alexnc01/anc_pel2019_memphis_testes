@@ -787,7 +787,7 @@ Disassembly of section .text:
  bb4:	1040fffb 	beqz	v0,ba4 <main+0x12c>
  bb8:	24040001 	li	a0,1
  bbc:	26730001 	addiu	s3,s3,1
- bc0:	2a620014 	slti	v0,s3,20
+ bc0:	2a62000d 	slti	v0,s3,13
  bc4:	1440ffcd 	bnez	v0,afc <main+0x84>
  bc8:	24040002 	li	a0,2
  bcc:	00002821 	move	a1,zero

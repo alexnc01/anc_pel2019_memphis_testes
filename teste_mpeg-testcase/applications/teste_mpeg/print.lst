@@ -365,7 +365,7 @@ Disassembly of section .text:
  534:	00003821 	move	a3,zero
  538:	3c030004 	lui	v1,0x4
  53c:	24710654 	addiu	s1,v1,1620
- 540:	24100013 	li	s0,19
+ 540:	2410000c 	li	s0,12
  544:	24040002 	li	a0,2
  548:	02202821 	move	a1,s1
  54c:	00003021 	move	a2,zero

@@ -856,7 +856,7 @@ Disassembly of section .text:
  cd8:	1040fffb 	beqz	v0,cc8 <main+0x108>
  cdc:	24040001 	li	a0,1
  ce0:	26520001 	addiu	s2,s2,1
- ce4:	2a420014 	slti	v0,s2,20
+ ce4:	2a42000d 	slti	v0,s2,13
  ce8:	1440ffd4 	bnez	v0,c3c <main+0x7c>
  cec:	24040002 	li	a0,2
  cf0:	00002821 	move	a1,zero
