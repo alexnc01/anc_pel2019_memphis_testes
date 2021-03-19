@@ -36,6 +36,8 @@ O fluxo de trabalho, e consequente hierarquia de edição, é:
 2. Configuração dos scripts Python responsáveis por complementar a configuração do experimento, em especial os arquivos YAML que definem cenários e *testcases*.
 3. Configuração dos scripts Bash que eventualmente farão a substituição dos valores dos campos marcados no código em C e YAML, ou evocação dos scripts Python para realizar a tarefa, e posterior animação do experimento evocando as ferramentas da MEMPHIS para a construção do *testcase* do experimento, a geração das aplicações e subsequente execução das aplicações na plataforma.
 
+Ainda sobre o item 3: a implementação dos testes é feita mediante a introdução e eventual modificação dos arquivos de código-fonte associados às tarefas, bem como dos arquivos de configuração de cenário e testcase, para posterior geração e execução dos cenários usando o ferramental específico distribuído com a plataforma Memphis. Por conveniência, utilizamos scripts para o shell de comandos Bash para automatizar a construção, organização e posterior submissão à plataforma para execução, destes arquivos.
+
 Divirtamo-nos! :nerd_face: 
 
 ---
