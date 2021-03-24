@@ -3,7 +3,8 @@
         {
             "name": "Linux",
             "includePath": [
-                "${workspaceFolder}/**"
+                "${workspaceFolder}/**",
+                "${MEMPHIS_PATH}/software/include/**"
             ],
             "defines": [],
             "compilerPath": "/usr/bin/gcc",
