@@ -17,11 +17,11 @@ void main() {
 
     int kernel[] = {-1, 1, -1, 1, -1, 1, -1, 1, -1};  // a serialized kernel
 
+    Echo("conv_1, INICIANDO,");
+    Echo(itoa(GetTick()));
+
     for (lin = 0; lin <= DIM_SQUARE_IMAGE - DIM_SQUARE_KERNEL; lin++) {
         for (col = 0; col <= DIM_SQUARE_IMAGE - DIM_SQUARE_KERNEL; col++) {
-
-            Echo("** Convolucao: iniciando em...");
-            Echo(itoa(GetTick()));
 
             for (j = 0; j < DIM_SQUARE_KERNEL; j++) {
                 for (k = 0; k < DIM_SQUARE_KERNEL; k++) {
@@ -30,12 +30,12 @@ void main() {
                 }
             }
 
-            Echo("** Convolucao: enviando mensagem em...");
+            Echo("conv_1, MSG_ENVIANDO,");
             Echo(itoa(GetTick()));
 
             Send(&msg, ativ_1);
 
-            Echo("** Convolucao: mensagem enviada e encerrando em...");
+            Echo("conv_1, MSG_ENVIADA,");
             Echo(itoa(GetTick()));
             
         }

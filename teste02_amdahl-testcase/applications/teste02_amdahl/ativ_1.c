@@ -33,13 +33,14 @@ void main() {
 
 	while (numExpectedMessages > 0) {
 
-		Echo("** Ativacao: aguardando mensagem em...");
+		Echo("ativ_1, MSG_AGUARDANDO,");
 		Echo(itoa(GetTick()));
 
 		Receive(&msgInConv, conv_1);
 
-		Echo("** Ativacao: mensagem recebida e iniciando em...");
+		Echo("ativ_1, MSG_RECEBIDA,");
 		Echo(itoa(GetTick()));
+
 
 		numExpectedMessages--;
 
@@ -49,12 +50,12 @@ void main() {
 
 		}	
 
-		Echo("** Ativacao: enviando mensagem em...");
+		Echo("ativ_1, MSG_ENVIANDO,");
 		Echo(itoa(GetTick()));
 
 		Send(&msgOutPooling, pool_1);
 
-		Echo("** Ativacao: mensagem enviada e encerrando em...");
+		Echo("ativ_1, MSG_ENVIADA,");
 		Echo(itoa(GetTick()));
 
 	}

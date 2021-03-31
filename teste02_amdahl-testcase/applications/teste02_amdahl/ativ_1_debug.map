@@ -130,15 +130,15 @@ LOAD ativ_1.o
                 0x0000000000000774                PROVIDE (_etext, .)
                 0x0000000000000774                PROVIDE (etext, .)
 
-.rodata         0x0000000000000774       0xcc
+.rodata         0x0000000000000774       0x74
  *(.rodata .rodata.* .gnu.linkonce.r.*)
  .rodata.str1.4
-                0x0000000000000774       0xb8 ativ_1.o
- .rodata.cst4   0x000000000000082c        0x8 ativ_1.o
- .rodata        0x0000000000000834        0xc ativ_1.o
-                0x000000000000083c                DIM_SQUARE_IMAGE
-                0x0000000000000834                IDENTIFIER
-                0x0000000000000838                DIM_SQUARE_KERNEL
+                0x0000000000000774       0x60 ativ_1.o
+ .rodata.cst4   0x00000000000007d4        0x8 ativ_1.o
+ .rodata        0x00000000000007dc        0xc ativ_1.o
+                0x00000000000007e4                DIM_SQUARE_IMAGE
+                0x00000000000007dc                IDENTIFIER
+                0x00000000000007e0                DIM_SQUARE_KERNEL
 
 .rodata1
  *(.rodata1)
@@ -157,8 +157,8 @@ LOAD ativ_1.o
 
 .gcc_except_table
  *(.gcc_except_table .gcc_except_table.*)
-                0x0000000000000840                . = (ALIGN (0x40000) - ((0x40000 - .) & 0x3ffff))
-                0x0000000000040840                . = (0x40000 DATA_SEGMENT_ALIGN 0x1000)
+                0x00000000000007e8                . = (ALIGN (0x40000) - ((0x40000 - .) & 0x3ffff))
+                0x00000000000407e8                . = (0x40000 DATA_SEGMENT_ALIGN 0x1000)
 
 .eh_frame
  *(.eh_frame)
@@ -173,22 +173,22 @@ LOAD ativ_1.o
  *(.tbss .tbss.* .gnu.linkonce.tb.*)
  *(.tcommon)
 
-.preinit_array  0x0000000000040840        0x0
-                0x0000000000040840                PROVIDE (__preinit_array_start, .)
+.preinit_array  0x00000000000407e8        0x0
+                0x00000000000407e8                PROVIDE (__preinit_array_start, .)
  *(.preinit_array)
-                0x0000000000040840                PROVIDE (__preinit_array_end, .)
+                0x00000000000407e8                PROVIDE (__preinit_array_end, .)
 
-.init_array     0x0000000000040840        0x0
-                0x0000000000040840                PROVIDE (__init_array_start, .)
+.init_array     0x00000000000407e8        0x0
+                0x00000000000407e8                PROVIDE (__init_array_start, .)
  *(SORT(.init_array.*))
  *(.init_array)
-                0x0000000000040840                PROVIDE (__init_array_end, .)
+                0x00000000000407e8                PROVIDE (__init_array_end, .)
 
-.fini_array     0x0000000000040840        0x0
-                0x0000000000040840                PROVIDE (__fini_array_start, .)
+.fini_array     0x00000000000407e8        0x0
+                0x00000000000407e8                PROVIDE (__fini_array_start, .)
  *(.fini_array)
  *(SORT(.fini_array.*))
-                0x0000000000040840                PROVIDE (__fini_array_end, .)
+                0x00000000000407e8                PROVIDE (__fini_array_end, .)
 
 .ctors
  *crtbegin*.o(.ctors)
@@ -208,19 +208,19 @@ LOAD ativ_1.o
 .data.rel.ro
  *(.data.rel.ro.local* .gnu.linkonce.d.rel.ro.local.*)
  *(.data.rel.ro* .gnu.linkonce.d.rel.ro.*)
-                0x0000000000040840                . = (. DATA_SEGMENT_RELRO_END 0x0)
+                0x00000000000407e8                . = (. DATA_SEGMENT_RELRO_END 0x0)
 
-.data           0x0000000000040840        0x0
-                0x0000000000040840                _fdata = .
+.data           0x00000000000407e8        0x0
+                0x00000000000407e8                _fdata = .
  *(.data .data.* .gnu.linkonce.d.*)
- .data          0x0000000000040840        0x0 boot_task.o
- .data          0x0000000000040840        0x0 ativ_1.o
+ .data          0x00000000000407e8        0x0 boot_task.o
+ .data          0x00000000000407e8        0x0 ativ_1.o
  *(.gnu.linkonce.d.*personality*)
 
 .data1
  *(.data1)
-                0x0000000000040840                . = .
-                0x0000000000048830                _gp = (ALIGN (0x10) + 0x7ff0)
+                0x00000000000407e8                . = .
+                0x00000000000487e0                _gp = (ALIGN (0x10) + 0x7ff0)
 
 .got
  *(.got.plt)
@@ -234,33 +234,33 @@ LOAD ativ_1.o
 
 .lit4
  *(.lit4)
-                0x0000000000040840                _edata = .
-                0x0000000000040840                PROVIDE (edata, .)
-                0x0000000000040840                __bss_start = .
-                0x0000000000040840                _fbss = .
+                0x00000000000407e8                _edata = .
+                0x00000000000407e8                PROVIDE (edata, .)
+                0x00000000000407e8                __bss_start = .
+                0x00000000000407e8                _fbss = .
 
 .sbss
  *(.dynsbss)
  *(.sbss .sbss.* .gnu.linkonce.sb.*)
  *(.scommon)
 
-.bss            0x0000000000040840      0x454
+.bss            0x00000000000407e8      0x454
  *(.dynbss)
  *(.bss .bss.* .gnu.linkonce.b.*)
- .bss           0x0000000000040840        0x0 boot_task.o
- .bss           0x0000000000040840       0x4c ativ_1.o
-                0x0000000000040844                numExpectedMessages
-                0x0000000000040840                value
+ .bss           0x00000000000407e8        0x0 boot_task.o
+ .bss           0x00000000000407e8       0x4c ativ_1.o
+                0x00000000000407ec                numExpectedMessages
+                0x00000000000407e8                value
  *(COMMON)
- COMMON         0x000000000004088c      0x408 ativ_1.o
-                0x000000000004088c                msgOutPooling
-                0x0000000000040a90                msgInConv
-                0x0000000000040c94                . = ALIGN ((. != 0x0)?0x4:0x1)
-                0x0000000000040c94                . = ALIGN (0x4)
-                0x0000000000040c94                . = ALIGN (0x4)
-                0x0000000000040c94                _end = .
-                0x0000000000040c94                PROVIDE (end, .)
-                0x0000000000040c94                . = DATA_SEGMENT_END (.)
+ COMMON         0x0000000000040834      0x408 ativ_1.o
+                0x0000000000040834                msgOutPooling
+                0x0000000000040a38                msgInConv
+                0x0000000000040c3c                . = ALIGN ((. != 0x0)?0x4:0x1)
+                0x0000000000040c3c                . = ALIGN (0x4)
+                0x0000000000040c3c                . = ALIGN (0x4)
+                0x0000000000040c3c                _end = .
+                0x0000000000040c3c                PROVIDE (end, .)
+                0x0000000000040c3c                . = DATA_SEGMENT_END (.)
 
 .stab
  *(.stab)

@@ -19,12 +19,12 @@ void main() {
 
 	while (numExpectedMessages > 0) {
 
-		Echo("** Pooling: aguardando mensagem em...");
+		Echo("pool_#identificador#, MSG_AGUARDANDO,");
 		Echo(itoa(GetTick()));
 
 		Receive(&msg, ativ_#identificador#);
 
-		Echo("** Pooling: mensagem recebida em...");
+		Echo("pool_#identificador#, MSG_RECEBIDA,");
 		Echo(itoa(GetTick()));
 
 		numExpectedMessages--;
@@ -34,9 +34,9 @@ void main() {
 		}
 
 		// echo the max value
-		Echo("... Resultado do Pooling:");
+		Echo("pool_#identificador#, RESULTADO,");
 		Echo(itoa(max));
-		Echo("** Pooling: encerrada em...");
+		Echo("pool_#identificador#, FIM_ITERACAO,");
 		Echo(itoa(GetTick()));	
 	}
 

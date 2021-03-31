@@ -17,7 +17,7 @@ void main() {
 
     int kernel[] = #a_serialized_kernel#;  // a serialized kernel
 
-    Echo("** Kernel: iniciando em...");
+    Echo("kernel_#identificador#, INICIANDO,");
     Echo(itoa(GetTick()));
 
     for (lin = 0; lin <= DIM_SQUARE_IMAGE - DIM_SQUARE_KERNEL; lin++) {
@@ -30,12 +30,12 @@ void main() {
                 }
             }
 
-            Echo("** Kernel: enviando mensagem em...");
+            Echo("kernel_#identificador#, MSG_ENVIANDO,");
             Echo(itoa(GetTick()));
 
             Send(&msg, ativ_#identificador#);
 
-            Echo("** Kernel: mensagem enviada e encerrando em...");
+            Echo("kernel_#identificador#, MSG_ENVIADA,");
             Echo(itoa(GetTick()));
             
         }

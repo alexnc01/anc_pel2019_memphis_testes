@@ -128,15 +128,15 @@ LOAD conv_1.o
                 0x00000000000007dc                PROVIDE (_etext, .)
                 0x00000000000007dc                PROVIDE (etext, .)
 
-.rodata         0x00000000000007dc       0xb0
+.rodata         0x00000000000007dc       0x78
  *(.rodata .rodata.* .gnu.linkonce.r.*)
  .rodata.str1.4
-                0x00000000000007dc       0x7c conv_1.o
- .rodata.cst4   0x0000000000000858        0x4 conv_1.o
- .rodata        0x000000000000085c       0x30 conv_1.o
-                0x0000000000000864                DIM_SQUARE_IMAGE
-                0x000000000000085c                IDENTIFIER
-                0x0000000000000860                DIM_SQUARE_KERNEL
+                0x00000000000007dc       0x44 conv_1.o
+ .rodata.cst4   0x0000000000000820        0x4 conv_1.o
+ .rodata        0x0000000000000824       0x30 conv_1.o
+                0x000000000000082c                DIM_SQUARE_IMAGE
+                0x0000000000000824                IDENTIFIER
+                0x0000000000000828                DIM_SQUARE_KERNEL
 
 .rodata1
  *(.rodata1)
@@ -155,7 +155,7 @@ LOAD conv_1.o
 
 .gcc_except_table
  *(.gcc_except_table .gcc_except_table.*)
-                0x000000000000088c                . = (ALIGN (0x40000) - ((0x40000 - .) & 0x3ffff))
+                0x0000000000000854                . = (ALIGN (0x40000) - ((0x40000 - .) & 0x3ffff))
                 0x0000000000041000                . = (0x40000 DATA_SEGMENT_ALIGN 0x1000)
 
 .eh_frame
