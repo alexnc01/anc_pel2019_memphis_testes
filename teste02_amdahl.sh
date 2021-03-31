@@ -25,10 +25,10 @@ for i in $(seq $NUM_APPS); do
     printf " - name: %s\n" $NOME_APP      >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
     printf "   cluster: 0\n"              >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
     printf "   start_time: 0\n"           >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
-    printf "   static_mapping:\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
-    printf "     conv_1: [0,1]\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
-    printf "     ativ_1: [0,1]\n"   >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
-    printf "     pool_1: [0,1]\n"    >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
+    # printf "   static_mapping:\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
+    # printf "     conv_1: [0,1]\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
+    # printf "     ativ_1: [0,1]\n"   >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
+    # printf "     pool_1: [0,1]\n"    >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
 done
 
 echo GEN  +++

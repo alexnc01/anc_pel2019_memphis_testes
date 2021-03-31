@@ -163,12 +163,12 @@ LOAD conv_1.o
 .plt
  *(.plt)
 
-.text           0x0000000000000024      0x7d4
+.text           0x0000000000000024      0x7b8
                 0x0000000000000024                _ftext = .
  *(.text .stub .text.* .gnu.linkonce.t.*)
  .text          0x0000000000000024       0x10 boot_task.o
                 0x0000000000000024                SystemCall
- .text          0x0000000000000034      0x7c4 conv_1.o
+ .text          0x0000000000000034      0x7a8 conv_1.o
                 0x00000000000004d0                strcpy
                 0x0000000000000150                itoh
                 0x0000000000000034                itoa
@@ -187,19 +187,19 @@ LOAD conv_1.o
 
 .fini
  *(.fini)
-                0x00000000000007f8                PROVIDE (__etext, .)
-                0x00000000000007f8                PROVIDE (_etext, .)
-                0x00000000000007f8                PROVIDE (etext, .)
+                0x00000000000007dc                PROVIDE (__etext, .)
+                0x00000000000007dc                PROVIDE (_etext, .)
+                0x00000000000007dc                PROVIDE (etext, .)
 
-.rodata         0x00000000000007f8       0x78
+.rodata         0x00000000000007dc       0xb0
  *(.rodata .rodata.* .gnu.linkonce.r.*)
  .rodata.str1.4
-                0x00000000000007f8       0x40 conv_1.o
- .rodata.cst4   0x0000000000000838        0x8 conv_1.o
- .rodata        0x0000000000000840       0x30 conv_1.o
-                0x0000000000000848                DIM_SQUARE_IMAGE
-                0x0000000000000840                IDENTIFIER
-                0x0000000000000844                DIM_SQUARE_KERNEL
+                0x00000000000007dc       0x7c conv_1.o
+ .rodata.cst4   0x0000000000000858        0x4 conv_1.o
+ .rodata        0x000000000000085c       0x30 conv_1.o
+                0x0000000000000864                DIM_SQUARE_IMAGE
+                0x000000000000085c                IDENTIFIER
+                0x0000000000000860                DIM_SQUARE_KERNEL
 
 .rodata1
  *(.rodata1)
@@ -218,7 +218,7 @@ LOAD conv_1.o
 
 .gcc_except_table
  *(.gcc_except_table .gcc_except_table.*)
-                0x0000000000000870                . = .
+                0x000000000000088c                . = .
 
 .eh_frame
  *(.eh_frame)
@@ -233,22 +233,22 @@ LOAD conv_1.o
  *(.tbss .tbss.* .gnu.linkonce.tb.*)
  *(.tcommon)
 
-.preinit_array  0x0000000000000870        0x0
-                0x0000000000000870                PROVIDE (__preinit_array_start, .)
+.preinit_array  0x000000000000088c        0x0
+                0x000000000000088c                PROVIDE (__preinit_array_start, .)
  *(.preinit_array)
-                0x0000000000000870                PROVIDE (__preinit_array_end, .)
+                0x000000000000088c                PROVIDE (__preinit_array_end, .)
 
-.init_array     0x0000000000000870        0x0
-                0x0000000000000870                PROVIDE (__init_array_start, .)
+.init_array     0x000000000000088c        0x0
+                0x000000000000088c                PROVIDE (__init_array_start, .)
  *(SORT(.init_array.*))
  *(.init_array)
-                0x0000000000000870                PROVIDE (__init_array_end, .)
+                0x000000000000088c                PROVIDE (__init_array_end, .)
 
-.fini_array     0x0000000000000870        0x0
-                0x0000000000000870                PROVIDE (__fini_array_start, .)
+.fini_array     0x000000000000088c        0x0
+                0x000000000000088c                PROVIDE (__fini_array_start, .)
  *(.fini_array)
  *(SORT(.fini_array.*))
-                0x0000000000000870                PROVIDE (__fini_array_end, .)
+                0x000000000000088c                PROVIDE (__fini_array_end, .)
 
 .ctors
  *crtbegin*.o(.ctors)
@@ -269,21 +269,21 @@ LOAD conv_1.o
  *(.data.rel.ro.local* .gnu.linkonce.d.rel.ro.local.*)
  *(.data.rel.ro* .gnu.linkonce.d.rel.ro.*)
 
-.data           0x0000000000000870     0xaa60
-                0x0000000000000870                _fdata = .
+.data           0x000000000000088c     0xaa60
+                0x000000000000088c                _fdata = .
  *(.data .data.* .gnu.linkonce.d.*)
- .data          0x0000000000000870        0x0 boot_task.o
- .data          0x0000000000000870     0xaa60 conv_1.o
-                0x0000000000001690                serialized_encoded_apple100
-                0x0000000000000880                serialized_encoded_apple
-                0x0000000000000870                serialized_encoded_apple_dim
-                0x0000000000000878                serialized_encoded_apple100_dim
+ .data          0x000000000000088c        0x0 boot_task.o
+ .data          0x000000000000088c     0xaa60 conv_1.o
+                0x00000000000016ac                serialized_encoded_apple100
+                0x000000000000089c                serialized_encoded_apple
+                0x000000000000088c                serialized_encoded_apple_dim
+                0x0000000000000894                serialized_encoded_apple100_dim
  *(.gnu.linkonce.d.*personality*)
 
 .data1
  *(.data1)
-                0x000000000000b2d0                . = .
-                0x00000000000132c0                _gp = (ALIGN (0x10) + 0x7ff0)
+                0x000000000000b2ec                . = .
+                0x00000000000132e0                _gp = (ALIGN (0x10) + 0x7ff0)
 
 .got
  *(.got.plt)
@@ -297,34 +297,34 @@ LOAD conv_1.o
 
 .lit4
  *(.lit4)
-                0x000000000000b2d0                _edata = .
-                0x000000000000b2d0                PROVIDE (edata, .)
-                0x000000000000b2d0                __bss_start = .
-                0x000000000000b2d0                _fbss = .
+                0x000000000000b2ec                _edata = .
+                0x000000000000b2ec                PROVIDE (edata, .)
+                0x000000000000b2ec                __bss_start = .
+                0x000000000000b2ec                _fbss = .
 
 .sbss
  *(.dynsbss)
  *(.sbss .sbss.* .gnu.linkonce.sb.*)
  *(.scommon)
 
-.bss            0x000000000000b2d0      0x25c
+.bss            0x000000000000b2ec      0x25c
  *(.dynbss)
  *(.bss .bss.* .gnu.linkonce.b.*)
- .bss           0x000000000000b2d0        0x0 boot_task.o
- .bss           0x000000000000b2d0       0x58 conv_1.o
-                0x000000000000b2d0                j
-                0x000000000000b2d4                k
-                0x000000000000b2e0                col
-                0x000000000000b2dc                lin
-                0x000000000000b2d8                index_image
+ .bss           0x000000000000b2ec        0x0 boot_task.o
+ .bss           0x000000000000b2ec       0x58 conv_1.o
+                0x000000000000b2ec                j
+                0x000000000000b2f0                k
+                0x000000000000b2fc                col
+                0x000000000000b2f8                lin
+                0x000000000000b2f4                index_image
  *(COMMON)
- COMMON         0x000000000000b328      0x204 conv_1.o
-                0x000000000000b328                msg
-                0x000000000000b52c                . = ALIGN ((. != 0x0)?0x4:0x1)
-                0x000000000000b52c                . = ALIGN (0x4)
-                0x000000000000b52c                . = ALIGN (0x4)
-                0x000000000000b52c                _end = .
-                0x000000000000b52c                PROVIDE (end, .)
+ COMMON         0x000000000000b344      0x204 conv_1.o
+                0x000000000000b344                msg
+                0x000000000000b548                . = ALIGN ((. != 0x0)?0x4:0x1)
+                0x000000000000b548                . = ALIGN (0x4)
+                0x000000000000b548                . = ALIGN (0x4)
+                0x000000000000b548                _end = .
+                0x000000000000b548                PROVIDE (end, .)
 
 .stab
  *(.stab)
