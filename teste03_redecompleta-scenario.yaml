@@ -1,4 +1,4 @@
  apps:
- - name: teste02_amdahl
+ - name: teste03_redecompleta
    cluster: 0
    start_time: 0

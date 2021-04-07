@@ -7,7 +7,7 @@ DIM_SQUARE_IMAGE=100
 DIM_SQUARE_KERNEL=3
 NUM_APPS=1
 NUM_CAMADAS_CONV=1
-NUM_FILTROS_CAMADA=8
+NUM_FILTROS_CAMADA=5
 NUM_APPS=1
 
 SERIALIZED_KERNEL="{-1, 1, -1, 1, -1, 1, -1, 1, -1}"  # TODO: checar a codificacao de negativos! (todos signed?)
@@ -22,8 +22,9 @@ rm -rf $MEMPHIS_HOME/$NOME_APP-testcase  # remove a pasta do testcase
 sleep 2
 
 echo SCENARIO +++
+# TODO: Revisar!
 printf " apps:\n" > $MEMPHIS_HOME/$NOME_APP-scenario.yaml
-for i in $(seq $NUM_APPS); do
+for i in $(seq 0 $((NUM_APPS-1))); do
     printf " - name: %s\n" $NOME_APP      >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
     printf "   cluster: 0\n"              >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
     printf "   start_time: 0\n"           >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
@@ -45,23 +46,23 @@ cp $MEMPHIS_HOME/anencodedapple.c $MEMPHIS_HOME/$NOME_APP-testcase/applications/
 for nta in $(seq 0 $((NUM_APPS-1))); do
     for ncc in $(seq 0 $((NUM_CAMADAS_CONV-1))); do
         for nfc in $(seq 0 $((NUM_FILTROS_CAMADA-1))); do
-            cp $MEMPHIS_HOME/kernel.c $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/kern_$nta_$ncc_$nfc.c;
-            cp $MEMPHIS_HOME/ativpool.c $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/atpl_$nta_$ncc_$nfc.c;
-            # cp $MEMPHIS_HOME/pooling.c $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/pool_$nta_$ncc_$nfc.c;
+            cp $MEMPHIS_HOME/kernel.c $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/kern_$nta\_$ncc\_$nfc.c;
+            cp $MEMPHIS_HOME/ativpool.c $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/atpl_$nta\_$ncc\_$nfc.c;
+            # cp $MEMPHIS_HOME/pooling.c $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/pool_$nta\_$ncc\_$nfc.c;
             
-            sed -i "s/#identifier_app#/$nta/" $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/kern_$nta_$ncc_$nfc.c;
-            sed -i "s/#identifier_convlayer#/$ncc/" $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/kern_$nta_$ncc_$nfc.c;
-            sed -i "s/#identifier_convlayer_filter#/$nfc/" $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/kern_$nta_$ncc_$nfc.c;
-            sed -i "s/#dim_square_kernel#/$DIM_SQUARE_KERNEL/" $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/kern_$nta_$ncc_$nfc.c;
-            sed -i "s/#dim_square_image#/$DIM_SQUARE_IMAGE/" $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/kern_$nta_$ncc_$nfc.c;
-            sed -i "s/#a_serialized_kernel#/$SERIALIZED_KERNEL/" $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/kern_$nta_$ncc_$nfc.c;
+            sed -i "s/#identifier_app#/$nta/" $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/kern_$nta\_$ncc\_$nfc.c;
+            sed -i "s/#identifier_convlayer#/$ncc/" $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/kern_$nta\_$ncc\_$nfc.c;
+            sed -i "s/#identifier_convlayer_filter#/$nfc/" $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/kern_$nta\_$ncc\_$nfc.c;
+            sed -i "s/#dim_square_kernel#/$DIM_SQUARE_KERNEL/" $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/kern_$nta\_$ncc\_$nfc.c;
+            sed -i "s/#dim_square_image#/$DIM_SQUARE_IMAGE/" $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/kern_$nta\_$ncc\_$nfc.c;
+            sed -i "s/#a_serialized_kernel#/$SERIALIZED_KERNEL/" $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/kern_$nta\_$ncc\_$nfc.c;
 
 
-            sed -i "s/#identifier_app#/$nta/" $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/atpl_$nta_$ncc_$nfc.c;
-            sed -i "s/#identifier_convlayer#/$ncc/" $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/atpl_$nta_$ncc_$nfc.c;
-            sed -i "s/#identifier_convlayer_filter#/$nfc/" $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/atpl_$nta_$ncc_$nfc.c;
-            sed -i "s/#dim_square_kernel#/$DIM_SQUARE_KERNEL/" $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/atpl_$nta_$ncc_$nfc.c;
-            sed -i "s/#dim_square_image#/$DIM_SQUARE_IMAGE/" $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/atpl_$nta_$ncc_$nfc.c;
+            sed -i "s/#identifier_app#/$nta/" $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/atpl_$nta\_$ncc\_$nfc.c;
+            sed -i "s/#identifier_convlayer#/$ncc/" $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/atpl_$nta\_$ncc\_$nfc.c;
+            sed -i "s/#identifier_convlayer_filter#/$nfc/" $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/atpl_$nta\_$ncc\_$nfc.c;
+            sed -i "s/#dim_square_kernel#/$DIM_SQUARE_KERNEL/" $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/atpl_$nta\_$ncc\_$nfc.c;
+            sed -i "s/#dim_square_image#/$DIM_SQUARE_IMAGE/" $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/atpl_$nta\_$ncc\_$nfc.c;
             
 
             # sed -i "s/#identificador#/$i/" $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/pool_$i.c;
