@@ -33,12 +33,12 @@ void main() {
 
 	while (numExpectedMessages > 0) {
 
-		Echo("ativ_#identificador#, MSG_AGUARDANDO,");
+		Echo("ativ_#identificador#, MSG_WAITING,");
 		Echo(itoa(GetTick()));
 
 		Receive(&msgInConv, conv_#identificador#);
 
-		Echo("ativ_#identificador#, MSG_RECEBIDA,");
+		Echo("ativ_#identificador#, MSG_RECEIVED,");
 		Echo(itoa(GetTick()));
 
 
@@ -50,12 +50,12 @@ void main() {
 
 		}	
 
-		Echo("ativ_#identificador#, MSG_ENVIANDO,");
+		Echo("ativ_#identificador#, MSG_SENDING,");
 		Echo(itoa(GetTick()));
 
 		Send(&msgOutPooling, pool_#identificador#);
 
-		Echo("ativ_#identificador#, MSG_ENVIADA,");
+		Echo("ativ_#identificador#, MSG_SENT,");
 		Echo(itoa(GetTick()));
 
 	}

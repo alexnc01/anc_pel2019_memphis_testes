@@ -19,12 +19,12 @@ void main() {
 
 	while (numExpectedMessages > 0) {
 
-		Echo("pool_#identificador#, MSG_AGUARDANDO,");
+		Echo("pool_#identificador#, MSG_WAITING,");
 		Echo(itoa(GetTick()));
 
 		Receive(&msg, ativ_#identificador#);
 
-		Echo("pool_#identificador#, MSG_RECEBIDA,");
+		Echo("pool_#identificador#, MSG_RECEIVED,");
 		Echo(itoa(GetTick()));
 
 		numExpectedMessages--;
@@ -34,9 +34,9 @@ void main() {
 		}
 
 		// echo the max value
-		Echo("pool_#identificador#, RESULTADO,");
+		Echo("pool_#identificador#, RESULT,");
 		Echo(itoa(max));
-		Echo("pool_#identificador#, FIM_ITERACAO,");
+		Echo("pool_#identificador#, END_ITERATION,");
 		Echo(itoa(GetTick()));	
 	}
 
