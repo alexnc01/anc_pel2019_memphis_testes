@@ -19,7 +19,7 @@ void main() {
     msg.msg[1] = IDENTIFIER_CONVLAYER;  // Convolutional Layer Identifier
     msg.msg[2] = IDENTIFIER_CONVLAYER_FILTER;  // Convolutional Layer Filter Identifier
 
-    int kernel[] = {-1, 1, -1, 1, -1, 1, -1, 1, -1};  // a serialized kernel
+    int kernel[] = {-1, 0, 1, -2, 0, 2, -1, 0, 1};  // a serialized kernel
 
     Echo("kern_0_0_0, INITIALIZING,");
     Echo(itoa(GetTick()));

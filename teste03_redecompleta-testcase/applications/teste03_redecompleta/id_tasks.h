@@ -1,10 +1,2 @@
 #define	atpl_0_0_0	0
-#define	atpl_0_0_1	1
-#define	atpl_0_0_2	2
-#define	atpl_0_0_3	3
-#define	atpl_0_0_4	4
-#define	kern_0_0_0	5
-#define	kern_0_0_1	6
-#define	kern_0_0_2	7
-#define	kern_0_0_3	8
-#define	kern_0_0_4	9
+#define	kern_0_0_0	1
