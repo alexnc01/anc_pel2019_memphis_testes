@@ -100,12 +100,12 @@ LOAD conv_1.o
 .plt
  *(.plt)
 
-.text           0x0000000000000024      0x76c
+.text           0x0000000000000024      0x7b0
                 0x0000000000000024                _ftext = .
  *(.text .stub .text.* .gnu.linkonce.t.*)
  .text          0x0000000000000024       0x10 boot_task.o
                 0x0000000000000024                SystemCall
- .text          0x0000000000000034      0x75c conv_1.o
+ .text          0x0000000000000034      0x7a0 conv_1.o
                 0x00000000000004d0                strcpy
                 0x0000000000000150                itoh
                 0x0000000000000034                itoa
@@ -124,19 +124,19 @@ LOAD conv_1.o
 
 .fini
  *(.fini)
-                0x0000000000000790                PROVIDE (__etext, .)
-                0x0000000000000790                PROVIDE (_etext, .)
-                0x0000000000000790                PROVIDE (etext, .)
+                0x00000000000007d4                PROVIDE (__etext, .)
+                0x00000000000007d4                PROVIDE (_etext, .)
+                0x00000000000007d4                PROVIDE (etext, .)
 
-.rodata         0x0000000000000790       0x74
+.rodata         0x00000000000007d4       0x78
  *(.rodata .rodata.* .gnu.linkonce.r.*)
  .rodata.str1.4
-                0x0000000000000790       0x40 conv_1.o
- .rodata.cst4   0x00000000000007d0        0x4 conv_1.o
- .rodata        0x00000000000007d4       0x30 conv_1.o
-                0x00000000000007dc                DIM_SQUARE_IMAGE
-                0x00000000000007d4                IDENTIFIER
-                0x00000000000007d8                DIM_SQUARE_KERNEL
+                0x00000000000007d4       0x44 conv_1.o
+ .rodata.cst4   0x0000000000000818        0x4 conv_1.o
+ .rodata        0x000000000000081c       0x30 conv_1.o
+                0x0000000000000824                DIM_SQUARE_IMAGE
+                0x000000000000081c                IDENTIFIER
+                0x0000000000000820                DIM_SQUARE_KERNEL
 
 .rodata1
  *(.rodata1)
@@ -155,7 +155,7 @@ LOAD conv_1.o
 
 .gcc_except_table
  *(.gcc_except_table .gcc_except_table.*)
-                0x0000000000000804                . = (ALIGN (0x40000) - ((0x40000 - .) & 0x3ffff))
+                0x000000000000084c                . = (ALIGN (0x40000) - ((0x40000 - .) & 0x3ffff))
                 0x0000000000041000                . = (0x40000 DATA_SEGMENT_ALIGN 0x1000)
 
 .eh_frame

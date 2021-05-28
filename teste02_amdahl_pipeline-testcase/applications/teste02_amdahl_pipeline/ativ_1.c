@@ -33,12 +33,16 @@ void main() {
 
 	while (numExpectedMessages > 0) {
 
+		Echo("ativ_1, MSG_WAITING,");
+		Echo(itoa(GetTick()));
+
 		Receive(&msgInConv, conv_1);
 
-		numExpectedMessages--;
-
-		Echo("** Ativacao: iniciando em...");
+		Echo("ativ_1, MSG_RECEIVED,");
 		Echo(itoa(GetTick()));
+
+
+		numExpectedMessages--;
 
 		for (int msg_index = 1; msg_index <= DIM_SQUARE_KERNEL * DIM_SQUARE_KERNEL; msg_index++) {
 
@@ -46,10 +50,13 @@ void main() {
 
 		}	
 
-		Echo("** Ativacao: encerrada em...");
+		Echo("ativ_1, MSG_SENDING,");
 		Echo(itoa(GetTick()));
 
 		Send(&msgOutPooling, pool_1);
+
+		Echo("ativ_1, MSG_SENT,");
+		Echo(itoa(GetTick()));
 
 	}
 

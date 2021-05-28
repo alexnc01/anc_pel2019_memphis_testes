@@ -12,16 +12,16 @@ Selected cluster: 0
 Descriptor size: 19
 App ID 0
 Creating task: 0
-	code_size: 464
+	code_size: 505
 	initial_address: 76
 	allocated proc: : 257
 Creating task: 1
-	code_size: 11417
-	initial_address: 1932
+	code_size: 11435
+	initial_address: 2096
 	allocated proc: : 1
 Creating task: 2
-	code_size: 455
-	initial_address: 47600
+	code_size: 477
+	initial_address: 47836
 	allocated proc: : 256
 Seleted initial PE at: 0x00000001
 Task id 0 statically mapped at processor 0x00000101

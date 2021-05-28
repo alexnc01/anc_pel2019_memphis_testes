@@ -4,17 +4,17 @@ Common symbol       size              file
 
 is_global_master    0x1               kernel_master.o
 processors          0x3c              modules/processors.o
-applications        0xe40             modules/applications.o
+applications        0x16b0            modules/applications.o
 pipe                0x63c             modules/communication.o
 terminated_task_master
-                    0x28              kernel_master.o
+                    0x40              kernel_master.o
 reclustering        0x1c              modules/reclustering.o
 starting_y_cluster_size
                     0x4               modules/reclustering.o
 sh_slot2            0x38              modules/packet.o
 global_master_address
                     0x4               kernel_master.o
-message_request     0x6c              modules/communication.o
+message_request     0xb4              modules/communication.o
 sh_slot1            0x38              modules/packet.o
 starting_x_cluster_size
                     0x4               modules/reclustering.o
@@ -439,7 +439,7 @@ LOAD ../include/kernel_pkg.o
                 0x0000000000004270                starting_x_cluster_size
                 0x0000000000004274                clusterID
 
-.bss            0x0000000000004278     0x1634
+.bss            0x0000000000004278     0x1f04
  *(.dynbss)
  *(.bss .bss.* .gnu.linkonce.b.*)
  .bss           0x0000000000004278        0x0 boot_master.o
@@ -458,25 +458,25 @@ LOAD ../include/kernel_pkg.o
  .bss           0x00000000000042d4        0x0 modules/resource_manager.o
  .bss           0x00000000000042d4        0x0 ../include/kernel_pkg.o
  *(COMMON)
- COMMON         0x00000000000042d4       0x28 kernel_master.o
+ COMMON         0x00000000000042d4       0x40 kernel_master.o
                 0x00000000000042d4                terminated_task_master
- COMMON         0x00000000000042fc       0x70 modules/packet.o
-                0x00000000000042fc                sh_slot2
-                0x0000000000004334                sh_slot1
- COMMON         0x000000000000436c      0xe40 modules/applications.o
-                0x000000000000436c                applications
- COMMON         0x00000000000051ac       0x1c modules/reclustering.o
-                0x00000000000051ac                reclustering
- COMMON         0x00000000000051c8      0x6a8 modules/communication.o
-                0x00000000000051c8                pipe
-                0x0000000000005804                message_request
- COMMON         0x0000000000005870       0x3c modules/processors.o
-                0x0000000000005870                processors
-                0x00000000000058ac                . = ALIGN ((. != 0x0)?0x4:0x1)
-                0x00000000000058ac                . = ALIGN (0x4)
-                0x00000000000058ac                . = ALIGN (0x4)
-                0x00000000000058ac                _end = .
-                0x00000000000058ac                PROVIDE (end, .)
+ COMMON         0x0000000000004314       0x70 modules/packet.o
+                0x0000000000004314                sh_slot2
+                0x000000000000434c                sh_slot1
+ COMMON         0x0000000000004384     0x16b0 modules/applications.o
+                0x0000000000004384                applications
+ COMMON         0x0000000000005a34       0x1c modules/reclustering.o
+                0x0000000000005a34                reclustering
+ COMMON         0x0000000000005a50      0x6f0 modules/communication.o
+                0x0000000000005a50                pipe
+                0x000000000000608c                message_request
+ COMMON         0x0000000000006140       0x3c modules/processors.o
+                0x0000000000006140                processors
+                0x000000000000617c                . = ALIGN ((. != 0x0)?0x4:0x1)
+                0x000000000000617c                . = ALIGN (0x4)
+                0x000000000000617c                . = ALIGN (0x4)
+                0x000000000000617c                _end = .
+                0x000000000000617c                PROVIDE (end, .)
 
 .stab
  *(.stab)
