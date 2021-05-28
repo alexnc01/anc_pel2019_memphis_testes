@@ -31,12 +31,12 @@ Creating task: 4
 	code_size: 592
 	initial_address: 13824
 	allocated proc: : 4294967295
-Seleted initial PE at: 0x00000002
-Task id 0 dynamically mapped at processor 0x00000002
-Task id 1 dynamically mapped at processor 0x00000001
-Task id 2 dynamically mapped at processor 0x00000102
-Task id 3 dynamically mapped at processor 0x00000101
-Task id 4 dynamically mapped at processor 0x00000202
+Seleted initial PE at: 0x00000003
+Task id 0 dynamically mapped at processor 0x00000003
+Task id 1 dynamically mapped at processor 0x00000002
+Task id 2 dynamically mapped at processor 0x00000103
+Task id 3 dynamically mapped at processor 0x00000001
+Task id 4 dynamically mapped at processor 0x00000102
 App have all its task mapped
 Send new APP REQUEST to master - id: 0
  app id: 0
@@ -67,9 +67,9 @@ Creating task: 257
 	code_size: 392
 	initial_address: 1656
 	allocated proc: : 4294967295
-Seleted initial PE at: 0x00000400
-Task id 256 dynamically mapped at processor 0x00000400
-Task id 257 dynamically mapped at processor 0x00000401
+Seleted initial PE at: 0x00000300
+Task id 256 dynamically mapped at processor 0x00000300
+Task id 257 dynamically mapped at processor 0x00000301
 App have all its task mapped
 Send new APP REQUEST to master - id: 4
  app id: 1
@@ -108,10 +108,10 @@ Creating task: 516
 	allocated proc: : 4294967295
 Seleted initial PE at: 0x00000100
 Task id 512 dynamically mapped at processor 0x00000100
-Task id 513 dynamically mapped at processor 0x00000200
-Task id 514 dynamically mapped at processor 0x00000300
+Task id 513 dynamically mapped at processor 0x00000101
+Task id 514 dynamically mapped at processor 0x00000200
 Task id 515 dynamically mapped at processor 0x00000201
-Task id 516 dynamically mapped at processor 0x00000301
+Task id 516 dynamically mapped at processor 0x00000202
 App have all its task mapped
 Send new APP REQUEST to master - id: 257
  app id: 2
@@ -142,9 +142,9 @@ Creating task: 769
 	code_size: 392
 	initial_address: 1656
 	allocated proc: : 4294967295
-Seleted initial PE at: 0x00000302
-Task id 768 dynamically mapped at processor 0x00000302
-Task id 769 dynamically mapped at processor 0x00000402
+Seleted initial PE at: 0x00000203
+Task id 768 dynamically mapped at processor 0x00000203
+Task id 769 dynamically mapped at processor 0x00000303
 App have all its task mapped
 Send new APP REQUEST to master - id: 516
  app id: 3

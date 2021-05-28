@@ -1,28 +1,10 @@
 Initializing PE: 0x00000101
 Slave initialized by cluster address: 0
-Task id: 3 allocated at 26990
-Code lenght: 388
+Task id: 513 allocated at 71952
+Code lenght: 521
 Master ID: 0
-$$$_1x1_0_3_MPEG Task PRINT start:
-$$$_1x1_0_3_90380
-$$$_1x1_0_3_132509
-$$$_1x1_0_3_174891
-$$$_1x1_0_3_217311
-$$$_1x1_0_3_259770
-$$$_1x1_0_3_302015
-$$$_1x1_0_3_344470
-$$$_1x1_0_3_386929
-$$$_1x1_0_3_429381
-$$$_1x1_0_3_471836
-$$$_1x1_0_3_514295
-$$$_1x1_0_3_556540
-$$$_1x1_0_3_598995
-$$$_1x1_0_3_641454
-$$$_1x1_0_3_683906
-$$$_1x1_0_3_726361
-$$$_1x1_0_3_768820
-$$$_1x1_0_3_811160
-$$$_1x1_0_3_853261
-$$$_1x1_0_3_895618
-$$$_1x1_0_3_End Task E - MPEG
-Task id: 3 terminated at 897452
+$$$_1x1_2_1_MPEG Task C start: iquant 
+$$$_1x1_2_1_81694
+$$$_1x1_2_1_940645
+$$$_1x1_2_1_End Task C- MPEG
+Task id: 513 terminated at 942615
