@@ -3,7 +3,7 @@
 
 #define MAX_LOCAL_TASKS             1  //max task allowed to execute into a single slave processor 
 #define PAGE_SIZE                   131072//bytes
-#define MAX_TASKS_APP               10 //max number of tasks for the APPs described into testcase file
+#define MAX_TASKS_APP               16 //max number of tasks for the APPs described into testcase file
 
 //Only used by kernel master
 #define MAX_SLAVE_PROCESSORS        11    //total of slave processors for the whole mpsoc

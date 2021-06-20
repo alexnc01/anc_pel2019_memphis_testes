@@ -93,7 +93,7 @@ void main() {
 		Echo(itoa(GetTick()));
 
 		// Send(&msgOutAtivPool, buff_0_0_0);
-        Send(&msgOutAtivPool, bfic_1);  // TODO: remover; desenvolvimento apenas
+        // Send(&msgOutAtivPool, bfic_1);  // TODO: remover; desenvolvimento apenas
         // Send(&msgOutAtivPool, 256);  // TODO: remover; desenvolvimento apenas
         Echo("Work-In-Progress");  // TODO: remover; desenvolvimento apenas (aguardando buffer)
 
