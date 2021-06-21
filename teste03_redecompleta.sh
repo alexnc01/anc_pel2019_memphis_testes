@@ -7,7 +7,7 @@ DIM_SQUARE_IMAGE=100
 DIM_SQUARE_KERNEL=3
 NUM_APPS=1
 NUM_CAMADAS_CONV=1
-NUM_FILTROS_CAMADA=1
+NUM_FILTROS_CAMADA=8
 
 SERIALIZED_KERNEL="{-1, 0, 1, -2, 0, 2, -1, 0, 1}"  # TODO: checar a codificacao de negativos! (todos signed?)
 
@@ -28,17 +28,10 @@ for i in $(seq 0 $((NUM_APPS-1))); do
     printf "   cluster: 0\n"              >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
     printf "   start_time: 0\n"           >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
     # printf "   static_mapping:\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
-    # printf "     conv_1: [0,1]\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
-    # printf "     ativ_1: [0,1]\n"   >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
-    # printf "     pool_1: [0,1]\n"    >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
+    # printf "     task_1: [0,1]\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
+    # printf "     task_2: [0,2]\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
+    # printf "     task_3: [0,3]\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
 done
-
-
-# TODO: desenvolvimento apenas
-    printf " - name: bfic\n"              >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
-    printf "   cluster: 0\n"              >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
-    printf "   start_time: 0\n"           >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
-
 
 echo GEN  +++
 memphis-gen $NOME_APP-testcase.yaml  # gera um novo testcase
@@ -47,16 +40,14 @@ sleep 2
 echo COPY +++
 mkdir $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP
 
-# TODO: remover; desenvolvimento apenas
-mkdir $MEMPHIS_HOME/$NOME_APP-testcase/applications/bfic
-cp $MEMPHIS_HOME/bfic.c $MEMPHIS_HOME/$NOME_APP-testcase/applications/bfic/bfic\_1.c;
-# ###
-
 mkdir $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/extra
 cp $MEMPHIS_HOME/anencodedapple.c $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/extra/anencodedapple.c;
 
 for nta in $(seq 0 $((NUM_APPS-1))); do
     for ncc in $(seq 0 $((NUM_CAMADAS_CONV-1))); do
+
+        python constroiBFIC.py $ncc $NUM_FILTROS_CAMADA $DIM_SQUARE_IMAGE $DIM_SQUARE_KERNEL $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP
+
         for nfc in $(seq 0 $((NUM_FILTROS_CAMADA-1))); do
             cp $MEMPHIS_HOME/kernel.c $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/kern_$nta\_$ncc\_$nfc.c;
             cp $MEMPHIS_HOME/ativpool.c $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/atpl_$nta\_$ncc\_$nfc.c;
@@ -77,8 +68,6 @@ for nta in $(seq 0 $((NUM_APPS-1))); do
             
         done
     done
-
-
 done
 
 sleep 2

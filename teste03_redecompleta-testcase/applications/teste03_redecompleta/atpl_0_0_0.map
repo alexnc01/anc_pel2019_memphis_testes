@@ -166,12 +166,12 @@ LOAD atpl_0_0_0.o
 .plt
  *(.plt)
 
-.text           0x0000000000000024      0x858
+.text           0x0000000000000024      0x874
                 0x0000000000000024                _ftext = .
  *(.text .stub .text.* .gnu.linkonce.t.*)
  .text          0x0000000000000024       0x10 boot_task.o
                 0x0000000000000024                SystemCall
- .text          0x0000000000000034      0x848 atpl_0_0_0.o
+ .text          0x0000000000000034      0x864 atpl_0_0_0.o
                 0x00000000000004d0                strcpy
                 0x0000000000000150                itoh
                 0x0000000000000034                itoa
@@ -191,21 +191,21 @@ LOAD atpl_0_0_0.o
 
 .fini
  *(.fini)
-                0x000000000000087c                PROVIDE (__etext, .)
-                0x000000000000087c                PROVIDE (_etext, .)
-                0x000000000000087c                PROVIDE (etext, .)
+                0x0000000000000898                PROVIDE (__etext, .)
+                0x0000000000000898                PROVIDE (_etext, .)
+                0x0000000000000898                PROVIDE (etext, .)
 
-.rodata         0x000000000000087c       0xd8
+.rodata         0x0000000000000898       0xd8
  *(.rodata .rodata.* .gnu.linkonce.r.*)
  .rodata.str1.4
-                0x000000000000087c       0xbc atpl_0_0_0.o
- .rodata.cst4   0x0000000000000938        0x8 atpl_0_0_0.o
- .rodata        0x0000000000000940       0x14 atpl_0_0_0.o
-                0x0000000000000944                IDENTIFIER_CONVLAYER
-                0x0000000000000948                IDENTIFIER_CONVLAYER_FILTER
-                0x0000000000000950                DIM_SQUARE_IMAGE
-                0x0000000000000940                IDENTIFIER_APP
-                0x000000000000094c                DIM_SQUARE_KERNEL
+                0x0000000000000898       0xbc atpl_0_0_0.o
+ .rodata.cst4   0x0000000000000954        0x8 atpl_0_0_0.o
+ .rodata        0x000000000000095c       0x14 atpl_0_0_0.o
+                0x0000000000000960                IDENTIFIER_CONVLAYER
+                0x0000000000000964                IDENTIFIER_CONVLAYER_FILTER
+                0x000000000000096c                DIM_SQUARE_IMAGE
+                0x000000000000095c                IDENTIFIER_APP
+                0x0000000000000968                DIM_SQUARE_KERNEL
 
 .rodata1
  *(.rodata1)
@@ -224,7 +224,7 @@ LOAD atpl_0_0_0.o
 
 .gcc_except_table
  *(.gcc_except_table .gcc_except_table.*)
-                0x0000000000000954                . = .
+                0x0000000000000970                . = .
 
 .eh_frame
  *(.eh_frame)
@@ -239,22 +239,22 @@ LOAD atpl_0_0_0.o
  *(.tbss .tbss.* .gnu.linkonce.tb.*)
  *(.tcommon)
 
-.preinit_array  0x0000000000000954        0x0
-                0x0000000000000954                PROVIDE (__preinit_array_start, .)
+.preinit_array  0x0000000000000970        0x0
+                0x0000000000000970                PROVIDE (__preinit_array_start, .)
  *(.preinit_array)
-                0x0000000000000954                PROVIDE (__preinit_array_end, .)
+                0x0000000000000970                PROVIDE (__preinit_array_end, .)
 
-.init_array     0x0000000000000954        0x0
-                0x0000000000000954                PROVIDE (__init_array_start, .)
+.init_array     0x0000000000000970        0x0
+                0x0000000000000970                PROVIDE (__init_array_start, .)
  *(SORT(.init_array.*))
  *(.init_array)
-                0x0000000000000954                PROVIDE (__init_array_end, .)
+                0x0000000000000970                PROVIDE (__init_array_end, .)
 
-.fini_array     0x0000000000000954        0x0
-                0x0000000000000954                PROVIDE (__fini_array_start, .)
+.fini_array     0x0000000000000970        0x0
+                0x0000000000000970                PROVIDE (__fini_array_start, .)
  *(.fini_array)
  *(SORT(.fini_array.*))
-                0x0000000000000954                PROVIDE (__fini_array_end, .)
+                0x0000000000000970                PROVIDE (__fini_array_end, .)
 
 .ctors
  *crtbegin*.o(.ctors)
@@ -275,17 +275,17 @@ LOAD atpl_0_0_0.o
  *(.data.rel.ro.local* .gnu.linkonce.d.rel.ro.local.*)
  *(.data.rel.ro* .gnu.linkonce.d.rel.ro.*)
 
-.data           0x0000000000000954        0x0
-                0x0000000000000954                _fdata = .
+.data           0x0000000000000970        0x0
+                0x0000000000000970                _fdata = .
  *(.data .data.* .gnu.linkonce.d.*)
- .data          0x0000000000000954        0x0 boot_task.o
- .data          0x0000000000000954        0x0 atpl_0_0_0.o
+ .data          0x0000000000000970        0x0 boot_task.o
+ .data          0x0000000000000970        0x0 atpl_0_0_0.o
  *(.gnu.linkonce.d.*personality*)
 
 .data1
  *(.data1)
-                0x0000000000000954                . = .
-                0x0000000000008950                _gp = (ALIGN (0x10) + 0x7ff0)
+                0x0000000000000970                . = .
+                0x0000000000008960                _gp = (ALIGN (0x10) + 0x7ff0)
 
 .got
  *(.got.plt)
@@ -299,33 +299,33 @@ LOAD atpl_0_0_0.o
 
 .lit4
  *(.lit4)
-                0x0000000000000954                _edata = .
-                0x0000000000000954                PROVIDE (edata, .)
-                0x0000000000000954                __bss_start = .
-                0x0000000000000954                _fbss = .
+                0x0000000000000970                _edata = .
+                0x0000000000000970                PROVIDE (edata, .)
+                0x0000000000000970                __bss_start = .
+                0x0000000000000970                _fbss = .
 
 .sbss
  *(.dynsbss)
  *(.sbss .sbss.* .gnu.linkonce.sb.*)
  *(.scommon)
 
-.bss            0x0000000000000954      0x658
+.bss            0x0000000000000970      0x658
  *(.dynbss)
  *(.bss .bss.* .gnu.linkonce.b.*)
- .bss           0x0000000000000954        0x0 boot_task.o
- .bss           0x0000000000000954       0x4c atpl_0_0_0.o
-                0x0000000000000954                value_from_activation
-                0x0000000000000958                numExpectedMessages
+ .bss           0x0000000000000970        0x0 boot_task.o
+ .bss           0x0000000000000970       0x4c atpl_0_0_0.o
+                0x0000000000000970                value_from_activation
+                0x0000000000000974                numExpectedMessages
  *(COMMON)
- COMMON         0x00000000000009a0      0x60c atpl_0_0_0.o
-                0x00000000000009a0                msgOutAtivPoolSetup
-                0x0000000000000ba4                msgOutAtivPool
-                0x0000000000000da8                msgInConv
-                0x0000000000000fac                . = ALIGN ((. != 0x0)?0x4:0x1)
-                0x0000000000000fac                . = ALIGN (0x4)
-                0x0000000000000fac                . = ALIGN (0x4)
-                0x0000000000000fac                _end = .
-                0x0000000000000fac                PROVIDE (end, .)
+ COMMON         0x00000000000009bc      0x60c atpl_0_0_0.o
+                0x00000000000009bc                msgOutAtivPoolSetup
+                0x0000000000000bc0                msgOutAtivPool
+                0x0000000000000dc4                msgInConv
+                0x0000000000000fc8                . = ALIGN ((. != 0x0)?0x4:0x1)
+                0x0000000000000fc8                . = ALIGN (0x4)
+                0x0000000000000fc8                . = ALIGN (0x4)
+                0x0000000000000fc8                _end = .
+                0x0000000000000fc8                PROVIDE (end, .)
 
 .stab
  *(.stab)
