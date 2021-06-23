@@ -4,7 +4,7 @@ atpl_0_0_7_debug.elf:     file format elf32-bigmips
 Disassembly of section .init:
 
 00000000 <_start>:
-   0:	3c1d0003 	lui	sp,0x3
+   0:	3c1d0007 	lui	sp,0x7
    4:	37bdffff 	ori	sp,sp,0xffff
    8:	0c000146 	jal	518 <main>
    c:	00000000 	nop

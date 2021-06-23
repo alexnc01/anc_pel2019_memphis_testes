@@ -7,6 +7,7 @@ const int MSGTYPE_ITSDATA  = 1;
 
 bool finishedFilters[#numberOfFilters#];
 
+int dataBody[#numberOfFilters#][#dimensionOfResultSide#][#dimensionOfResultSide#];
 
 void markAFilterAsInactive(int filterNumber) {
     finishedFilters[filterNumber] = true;
@@ -20,7 +21,7 @@ int digestMessage(Message *msgInAtivPool) {
 		Echo(itoa(GetTick()));
         return 0;
     }
-    // TODO: tratamento das mensagens que contém dados!
+    // TODO: tratamento das mensagens que contém dados! Incorporar dados a dataBody!
     return 0;
 }
 
