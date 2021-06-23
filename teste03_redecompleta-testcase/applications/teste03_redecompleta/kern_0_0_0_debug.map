@@ -100,12 +100,12 @@ LOAD kern_0_0_0.o
 .plt
  *(.plt)
 
-.text           0x0000000000000024      0x7bc
+.text           0x0000000000000024      0x778
                 0x0000000000000024                _ftext = .
  *(.text .stub .text.* .gnu.linkonce.t.*)
  .text          0x0000000000000024       0x10 boot_task.o
                 0x0000000000000024                SystemCall
- .text          0x0000000000000034      0x7ac kern_0_0_0.o
+ .text          0x0000000000000034      0x768 kern_0_0_0.o
                 0x00000000000004d0                strcpy
                 0x0000000000000150                itoh
                 0x0000000000000034                itoa
@@ -124,21 +124,21 @@ LOAD kern_0_0_0.o
 
 .fini
  *(.fini)
-                0x00000000000007e0                PROVIDE (__etext, .)
-                0x00000000000007e0                PROVIDE (_etext, .)
-                0x00000000000007e0                PROVIDE (etext, .)
+                0x000000000000079c                PROVIDE (__etext, .)
+                0x000000000000079c                PROVIDE (_etext, .)
+                0x000000000000079c                PROVIDE (etext, .)
 
-.rodata         0x00000000000007e0       0x8c
+.rodata         0x000000000000079c       0x74
  *(.rodata .rodata.* .gnu.linkonce.r.*)
  .rodata.str1.4
-                0x00000000000007e0       0x50 kern_0_0_0.o
- .rodata.cst4   0x0000000000000830        0x4 kern_0_0_0.o
- .rodata        0x0000000000000834       0x38 kern_0_0_0.o
-                0x0000000000000838                IDENTIFIER_CONVLAYER
-                0x000000000000083c                IDENTIFIER_CONVLAYER_FILTER
-                0x0000000000000844                DIM_SQUARE_IMAGE
-                0x0000000000000834                IDENTIFIER_APP
-                0x0000000000000840                DIM_SQUARE_KERNEL
+                0x000000000000079c       0x38 kern_0_0_0.o
+ .rodata.cst4   0x00000000000007d4        0x4 kern_0_0_0.o
+ .rodata        0x00000000000007d8       0x38 kern_0_0_0.o
+                0x00000000000007dc                IDENTIFIER_CONVLAYER
+                0x00000000000007e0                IDENTIFIER_CONVLAYER_FILTER
+                0x00000000000007e8                DIM_SQUARE_IMAGE
+                0x00000000000007d8                IDENTIFIER_APP
+                0x00000000000007e4                DIM_SQUARE_KERNEL
 
 .rodata1
  *(.rodata1)
@@ -157,7 +157,7 @@ LOAD kern_0_0_0.o
 
 .gcc_except_table
  *(.gcc_except_table .gcc_except_table.*)
-                0x000000000000086c                . = (ALIGN (0x40000) - ((0x40000 - .) & 0x3ffff))
+                0x0000000000000810                . = (ALIGN (0x40000) - ((0x40000 - .) & 0x3ffff))
                 0x0000000000041000                . = (0x40000 DATA_SEGMENT_ALIGN 0x1000)
 
 .eh_frame

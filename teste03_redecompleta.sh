@@ -20,6 +20,7 @@ killall -9 $NOME_APP-scenario            # encerra todos os processos atinentes 
 rm -rf $MEMPHIS_HOME/$NOME_APP-testcase  # remove a pasta do testcase
 sleep 2
 
+# configura o cenário
 echo SCENARIO +++
 # TODO: Revisar!
 printf " apps:\n" > $MEMPHIS_HOME/$NOME_APP-scenario.yaml
@@ -33,16 +34,25 @@ for i in $(seq 0 $((NUM_APPS-1))); do
     # printf "     task_3: [0,3]\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
 done
 
+# gera o cenário
 echo GEN  +++
 memphis-gen $NOME_APP-testcase.yaml  # gera um novo testcase
 sleep 2
 
+# copia arquivos referentes à aplicação
 echo COPY +++
 mkdir $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP
 
+# copia e configura arquivos extras atinentes às aplicações
 mkdir $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/extra
-cp $MEMPHIS_HOME/anencodedapple.c $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/extra/anencodedapple.c;
 
+cp $MEMPHIS_HOME/anencodedapple.c $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/extra/anencodedapple.c;
+cp $MEMPHIS_HOME/bfic_extra.c $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/extra/bfic_extra.c;
+
+# edita o arquivo bfic_extra.c
+sed -i "s/#numberOfFilters#/$NUM_FILTROS_CAMADA/" $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/extra/bfic_extra.c;
+
+# copia e edita arquivos atinentes a kernels e "ativ-pools"
 for nta in $(seq 0 $((NUM_APPS-1))); do
     for ncc in $(seq 0 $((NUM_CAMADAS_CONV-1))); do
 
@@ -72,9 +82,11 @@ done
 
 sleep 2
 
+# constroi as aplicações
 echo APP  +++
 memphis-app $NOME_APP-testcase.yaml -all $NOME_APP-scenario.yaml
 sleep 2
 
+# finalmente, executa o cenário
 echo RUN  +++
 memphis-run $NOME_APP-testcase.yaml $NOME_APP-scenario.yaml 500

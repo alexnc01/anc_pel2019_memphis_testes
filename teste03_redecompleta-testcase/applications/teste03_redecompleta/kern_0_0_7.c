@@ -34,16 +34,15 @@ void main() {
                 }
             }
 
-            Echo("kern_0_0_7, MSG_SENDING,");
-            Echo(itoa(GetTick()));
+            // Echo("kern_0_0_7, MSG_SENDING,");
+            // Echo(itoa(GetTick()));
 
             Send(&msg, atpl_0_0_7);
-
-            Echo("kern_0_0_7, MSG_SENT,");
-            Echo(itoa(GetTick()));
-            
         }
     }
+
+    Echo("kern_0_0_7, FINISHING_HERE,");
+    Echo(itoa(GetTick()));
 
     exit();
 

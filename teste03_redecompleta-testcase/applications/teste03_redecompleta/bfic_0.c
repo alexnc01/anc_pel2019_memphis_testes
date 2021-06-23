@@ -1,62 +1,65 @@
 // Inter-convolutional-layers buffer number #0
 
 #include <api.h>
+#include <stdbool.h>
 #include <stdlib.h>
+#include "./extra/bfic_extra.c"
 
-int numExpectedMessages = 9604;
 Message msgInAtivPool;            // will receive the messages from filters
+int numExpectedMessages = 9604;
 
-void main() {
+int main() {
 
-	while (numExpectedMessages > 0) {
+	while (numExpectedMessages > 0 && checkActiveFiltersFlagsArray()) {
 
-		Echo("atpl_0_0_0, MSG_WAITING,");
-		Echo(itoa(GetTick()));
-		Receive(&msgInAtivPool, atpl_0_0_0);
-		Echo("atpl_0_0_0, MSG_RECEIVED,");
-		Echo(itoa(GetTick()));
+		if (finishedFilters[0] == false)
+		{
+			Receive(&msgInAtivPool, atpl_0_0_0);
+			digestMessage(&msgInAtivPool);
+		}
 
-		Echo("atpl_0_0_1, MSG_WAITING,");
-		Echo(itoa(GetTick()));
-		Receive(&msgInAtivPool, atpl_0_0_1);
-		Echo("atpl_0_0_1, MSG_RECEIVED,");
-		Echo(itoa(GetTick()));
+		if (finishedFilters[1] == false)
+		{
+			Receive(&msgInAtivPool, atpl_0_0_1);
+			digestMessage(&msgInAtivPool);
+		}
 
-		Echo("atpl_0_0_2, MSG_WAITING,");
-		Echo(itoa(GetTick()));
-		Receive(&msgInAtivPool, atpl_0_0_2);
-		Echo("atpl_0_0_2, MSG_RECEIVED,");
-		Echo(itoa(GetTick()));
+		if (finishedFilters[2] == false)
+		{
+			Receive(&msgInAtivPool, atpl_0_0_2);
+			digestMessage(&msgInAtivPool);
+		}
 
-		Echo("atpl_0_0_3, MSG_WAITING,");
-		Echo(itoa(GetTick()));
-		Receive(&msgInAtivPool, atpl_0_0_3);
-		Echo("atpl_0_0_3, MSG_RECEIVED,");
-		Echo(itoa(GetTick()));
+		if (finishedFilters[3] == false)
+		{
+			Receive(&msgInAtivPool, atpl_0_0_3);
+			digestMessage(&msgInAtivPool);
+		}
 
-		Echo("atpl_0_0_4, MSG_WAITING,");
-		Echo(itoa(GetTick()));
-		Receive(&msgInAtivPool, atpl_0_0_4);
-		Echo("atpl_0_0_4, MSG_RECEIVED,");
-		Echo(itoa(GetTick()));
+		if (finishedFilters[4] == false)
+		{
+			Receive(&msgInAtivPool, atpl_0_0_4);
+			digestMessage(&msgInAtivPool);
+		}
 
-		Echo("atpl_0_0_5, MSG_WAITING,");
-		Echo(itoa(GetTick()));
-		Receive(&msgInAtivPool, atpl_0_0_5);
-		Echo("atpl_0_0_5, MSG_RECEIVED,");
-		Echo(itoa(GetTick()));
+		if (finishedFilters[5] == false)
+		{
+			Receive(&msgInAtivPool, atpl_0_0_5);
+			digestMessage(&msgInAtivPool);
+		}
 
-		Echo("atpl_0_0_6, MSG_WAITING,");
-		Echo(itoa(GetTick()));
-		Receive(&msgInAtivPool, atpl_0_0_6);
-		Echo("atpl_0_0_6, MSG_RECEIVED,");
-		Echo(itoa(GetTick()));
+		if (finishedFilters[6] == false)
+		{
+			Receive(&msgInAtivPool, atpl_0_0_6);
+			digestMessage(&msgInAtivPool);
+		}
 
-		Echo("atpl_0_0_7, MSG_WAITING,");
-		Echo(itoa(GetTick()));
-		Receive(&msgInAtivPool, atpl_0_0_7);
-		Echo("atpl_0_0_7, MSG_RECEIVED,");
-		Echo(itoa(GetTick()));
+		if (finishedFilters[7] == false)
+		{
+			Receive(&msgInAtivPool, atpl_0_0_7);
+			digestMessage(&msgInAtivPool);
+		}
 
 	}
+	exit();
 }

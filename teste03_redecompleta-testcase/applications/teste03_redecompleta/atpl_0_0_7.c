@@ -7,13 +7,16 @@ const int IDENTIFIER_CONVLAYER_FILTER = 7;
 const int DIM_SQUARE_KERNEL = 3 ;
 const int DIM_SQUARE_IMAGE = 100;  
 
+// these are the codes that will be put on msg[3] to inform buffer what sort of message it is.
+const int MSGTYPE_FINISHED = 0;
+const int MSGTYPE_ITSDATA  = 1;
+
 unsigned int value_from_activation = 0;
 
 int numExpectedMessages = 0;
 
 Message msgInConv;            // will receive the message from conv task
 Message msgOutAtivPool;	      // will contain the activation + pooling result
-Message msgOutAtivPoolSetup;  // will contain the setup information for the following buffer task
 
 int aSimpleReLu(unsigned int value) {
 	// A simple ReLu
@@ -24,7 +27,7 @@ int aSimpleReLu(unsigned int value) {
 	}
 }
 
-void main() {
+int main() {
 
 	numExpectedMessages = (DIM_SQUARE_IMAGE - DIM_SQUARE_KERNEL + 1) * (DIM_SQUARE_IMAGE - DIM_SQUARE_KERNEL + 1);
 	
@@ -37,41 +40,12 @@ void main() {
     msgOutAtivPool.msg[0] = IDENTIFIER_APP;  // App Identifier
     msgOutAtivPool.msg[1] = IDENTIFIER_CONVLAYER;  // Convolutional Layer Identifier
     msgOutAtivPool.msg[2] = IDENTIFIER_CONVLAYER_FILTER;  // Convolutional Layer Filter Identifier
-
-    // building the setup message payload, 
-    // containing this ativpool task ID, the image dimension and the kernel dimension
-    msgOutAtivPoolSetup.length = 11;  // setup information, plus eight positions for addressing and control purposes.
-    msgOutAtivPoolSetup.msg[1] = DIM_SQUARE_IMAGE;
-    msgOutAtivPoolSetup.msg[2] = DIM_SQUARE_KERNEL;
-
-    msgOutAtivPoolSetup.msg[0] = IDENTIFIER_APP;  // App Identifier
-    msgOutAtivPoolSetup.msg[1] = IDENTIFIER_CONVLAYER;  // Convolutional Layer Identifier
-    msgOutAtivPoolSetup.msg[2] = IDENTIFIER_CONVLAYER_FILTER;  // Convolutional Layer Filter Identifier
-    msgOutAtivPoolSetup.msg[8] = DIM_SQUARE_IMAGE;  // the (side) size of the input image
-    msgOutAtivPoolSetup.msg[9] = DIM_SQUARE_KERNEL;  // the (side) size of the kernel
-
-
-    // sending the setup information to the buffer task
-    Echo("atpl_0_0_7, MSG_SETUP_SENDING,");
-    Echo(itoa(GetTick()));
-
-    // Send(&msgOutAtivPoolSetup, buff_0_0_7);
-    Echo("Work-In-Progress");  // TODO: remover; desenvolvimento apenas (aguardando buffer)
-
-    Echo("atpl_0_0_7, MSG_SETUP_SENT,");
-    Echo(itoa(GetTick()));
-
+    msgOutAtivPool.msg[3] = MSGTYPE_ITSDATA;  // because the first message will contain data
 
     // processing the information stream sent by the kernel...
 	while (numExpectedMessages > 0) {
 
-		Echo("atpl_0_0_7, MSG_WAITING,");
-		Echo(itoa(GetTick()));
-
 		Receive(&msgInConv, kern_0_0_7);
-
-		Echo("atpl_0_0_7, MSG_RECEIVED,");
-		Echo(itoa(GetTick()));
 
         // decreases the expected messages counter
 		numExpectedMessages--;
@@ -89,18 +63,18 @@ void main() {
 
 		}	
 
-		Echo("atpl_0_0_7, MSG_SENDING,");
-		Echo(itoa(GetTick()));
-
-		// Send(&msgOutAtivPool, buff_0_0_7);
-        Send(&msgOutAtivPool, bfic_0);  // TODO: remover; desenvolvimento apenas
-        // Send(&msgOutAtivPool, 256);  // TODO: remover; desenvolvimento apenas
-        Echo("Work-In-Progress");  // TODO: remover; desenvolvimento apenas (aguardando buffer)
-
-		Echo("atpl_0_0_7, MSG_SENT,");
-		Echo(itoa(GetTick()));
-
+        Send(&msgOutAtivPool, bfic_0);
+        
 	}
+
+    // Say buffer this filter is done with data.
+    msgOutAtivPool.msg[8] = 0;  // being tidy.
+    msgOutAtivPool.msg[3] = MSGTYPE_FINISHED;  // Will inform buffer that this filter is no longer transmiting data.
+
+    Send(&msgOutAtivPool, bfic_0);
+
+    Echo("atpl_0_0_7, FINISHING_HERE,");
+    Echo(itoa(GetTick()));
 
 	exit();
 

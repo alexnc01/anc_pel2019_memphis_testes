@@ -34,16 +34,15 @@ void main() {
                 }
             }
 
-            Echo("kern_#identifier_app#_#identifier_convlayer#_#identifier_convlayer_filter#, MSG_SENDING,");
-            Echo(itoa(GetTick()));
+            // Echo("kern_#identifier_app#_#identifier_convlayer#_#identifier_convlayer_filter#, MSG_SENDING,");
+            // Echo(itoa(GetTick()));
 
             Send(&msg, atpl_#identifier_app#_#identifier_convlayer#_#identifier_convlayer_filter#);
-
-            Echo("kern_#identifier_app#_#identifier_convlayer#_#identifier_convlayer_filter#, MSG_SENT,");
-            Echo(itoa(GetTick()));
-            
         }
     }
+
+    Echo("kern_#identifier_app#_#identifier_convlayer#_#identifier_convlayer_filter#, FINISHING_HERE,");
+    Echo(itoa(GetTick()));
 
     exit();
 

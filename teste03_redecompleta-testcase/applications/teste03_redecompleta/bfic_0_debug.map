@@ -3,10 +3,12 @@ Allocating common symbols
 Common symbol       size              file
 
 msgInAtivPool       0x204             bfic_0.o
+finishedFilters     0x8               bfic_0.o
 
 Discarded input sections
 
  .reginfo       0x0000000000000000        0x0 bfic_0.o
+ .got           0x0000000000000000        0x0 bfic_0.o
 
 Memory Configuration
 
@@ -49,7 +51,7 @@ LOAD bfic_0.o
 .gnu.version_r
  *(.gnu.version_r)
 
-.rel.dyn
+.rel.dyn        0x0000000000400018        0x0
  *(.rel.init)
  *(.rel.text .rel.text.* .rel.gnu.linkonce.t.*)
  *(.rel.fini)
@@ -66,6 +68,7 @@ LOAD bfic_0.o
  *(.rel.sdata2 .rel.sdata2.* .rel.gnu.linkonce.s2.*)
  *(.rel.sbss2 .rel.sbss2.* .rel.gnu.linkonce.sb2.*)
  *(.rel.bss .rel.bss.* .rel.gnu.linkonce.b.*)
+ .rel.dyn       0x0000000000000000        0x0 bfic_0.o
 
 .rela.dyn
  *(.rela.init)
@@ -98,20 +101,23 @@ LOAD bfic_0.o
 .plt
  *(.plt)
 
-.text           0x0000000000000024      0xab0
+.text           0x0000000000000024      0x87c
                 0x0000000000000024                _ftext = .
  *(.text .stub .text.* .gnu.linkonce.t.*)
  .text          0x0000000000000024       0x10 boot_task.o
                 0x0000000000000024                SystemCall
- .text          0x0000000000000034      0xaa0 bfic_0.o
+ .text          0x0000000000000034      0x86c bfic_0.o
                 0x00000000000004d0                strcpy
                 0x0000000000000150                itoh
+                0x0000000000000528                checkActiveFiltersFlagsArray
                 0x0000000000000034                itoa
+                0x0000000000000510                markAFilterAsInactive
                 0x0000000000000220                add
                 0x000000000000025c                fixetoa
+                0x0000000000000568                digestMessage
                 0x00000000000001f4                rand
                 0x0000000000000230                memset
-                0x0000000000000510                main
+                0x000000000000060c                main
                 0x00000000000004f0                strlen
                 0x00000000000001dc                abs
                 0x0000000000000228                sub
@@ -122,14 +128,18 @@ LOAD bfic_0.o
 
 .fini
  *(.fini)
-                0x0000000000000ad4                PROVIDE (__etext, .)
-                0x0000000000000ad4                PROVIDE (_etext, .)
-                0x0000000000000ad4                PROVIDE (etext, .)
+                0x00000000000008a0                PROVIDE (__etext, .)
+                0x00000000000008a0                PROVIDE (_etext, .)
+                0x00000000000008a0                PROVIDE (etext, .)
 
-.rodata         0x0000000000000ad4      0x1c0
+.rodata         0x00000000000008a0       0x38
  *(.rodata .rodata.* .gnu.linkonce.r.*)
  .rodata.str1.4
-                0x0000000000000ad4      0x1c0 bfic_0.o
+                0x00000000000008a0       0x2c bfic_0.o
+ .rodata.cst4   0x00000000000008cc        0x4 bfic_0.o
+ .rodata        0x00000000000008d0        0x8 bfic_0.o
+                0x00000000000008d4                MSGTYPE_ITSDATA
+                0x00000000000008d0                MSGTYPE_FINISHED
 
 .rodata1
  *(.rodata1)
@@ -148,8 +158,8 @@ LOAD bfic_0.o
 
 .gcc_except_table
  *(.gcc_except_table .gcc_except_table.*)
-                0x0000000000000c94                . = (ALIGN (0x40000) - ((0x40000 - .) & 0x3ffff))
-                0x0000000000040c94                . = (0x40000 DATA_SEGMENT_ALIGN 0x1000)
+                0x00000000000008d8                . = (ALIGN (0x40000) - ((0x40000 - .) & 0x3ffff))
+                0x00000000000408d8                . = (0x40000 DATA_SEGMENT_ALIGN 0x1000)
 
 .eh_frame
  *(.eh_frame)
@@ -164,22 +174,22 @@ LOAD bfic_0.o
  *(.tbss .tbss.* .gnu.linkonce.tb.*)
  *(.tcommon)
 
-.preinit_array  0x0000000000040c94        0x0
-                0x0000000000040c94                PROVIDE (__preinit_array_start, .)
+.preinit_array  0x00000000000408d8        0x0
+                0x00000000000408d8                PROVIDE (__preinit_array_start, .)
  *(.preinit_array)
-                0x0000000000040c94                PROVIDE (__preinit_array_end, .)
+                0x00000000000408d8                PROVIDE (__preinit_array_end, .)
 
-.init_array     0x0000000000040c94        0x0
-                0x0000000000040c94                PROVIDE (__init_array_start, .)
+.init_array     0x00000000000408d8        0x0
+                0x00000000000408d8                PROVIDE (__init_array_start, .)
  *(SORT(.init_array.*))
  *(.init_array)
-                0x0000000000040c94                PROVIDE (__init_array_end, .)
+                0x00000000000408d8                PROVIDE (__init_array_end, .)
 
-.fini_array     0x0000000000040c94        0x0
-                0x0000000000040c94                PROVIDE (__fini_array_start, .)
+.fini_array     0x00000000000408d8        0x0
+                0x00000000000408d8                PROVIDE (__fini_array_start, .)
  *(.fini_array)
  *(SORT(.fini_array.*))
-                0x0000000000040c94                PROVIDE (__fini_array_end, .)
+                0x00000000000408d8                PROVIDE (__fini_array_end, .)
 
 .ctors
  *crtbegin*.o(.ctors)
@@ -199,20 +209,20 @@ LOAD bfic_0.o
 .data.rel.ro
  *(.data.rel.ro.local* .gnu.linkonce.d.rel.ro.local.*)
  *(.data.rel.ro* .gnu.linkonce.d.rel.ro.*)
-                0x0000000000040c94                . = (. DATA_SEGMENT_RELRO_END 0x0)
+                0x00000000000408d8                . = (. DATA_SEGMENT_RELRO_END 0x0)
 
-.data           0x0000000000040c94        0x4
-                0x0000000000040c94                _fdata = .
+.data           0x00000000000408d8        0x4
+                0x00000000000408d8                _fdata = .
  *(.data .data.* .gnu.linkonce.d.*)
- .data          0x0000000000040c94        0x0 boot_task.o
- .data          0x0000000000040c94        0x4 bfic_0.o
-                0x0000000000040c94                numExpectedMessages
+ .data          0x00000000000408d8        0x0 boot_task.o
+ .data          0x00000000000408d8        0x4 bfic_0.o
+                0x00000000000408d8                numExpectedMessages
  *(.gnu.linkonce.d.*personality*)
 
 .data1
  *(.data1)
-                0x0000000000040c98                . = .
-                0x0000000000048c90                _gp = (ALIGN (0x10) + 0x7ff0)
+                0x00000000000408dc                . = .
+                0x00000000000488d0                _gp = (ALIGN (0x10) + 0x7ff0)
 
 .got
  *(.got.plt)
@@ -226,30 +236,32 @@ LOAD bfic_0.o
 
 .lit4
  *(.lit4)
-                0x0000000000040c98                _edata = .
-                0x0000000000040c98                PROVIDE (edata, .)
-                0x0000000000040c98                __bss_start = .
-                0x0000000000040c98                _fbss = .
+                0x00000000000408dc                _edata = .
+                0x00000000000408dc                PROVIDE (edata, .)
+                0x00000000000408dc                __bss_start = .
+                0x00000000000408dc                _fbss = .
 
-.sbss
+.sbss           0x00000000000408dc        0x8
  *(.dynsbss)
  *(.sbss .sbss.* .gnu.linkonce.sb.*)
  *(.scommon)
+ .scommon       0x00000000000408dc        0x8 bfic_0.o
+                0x00000000000408dc                finishedFilters
 
-.bss            0x0000000000040c98      0x248
+.bss            0x00000000000408e4      0x248
  *(.dynbss)
  *(.bss .bss.* .gnu.linkonce.b.*)
- .bss           0x0000000000040c98        0x0 boot_task.o
- .bss           0x0000000000040c98       0x44 bfic_0.o
+ .bss           0x00000000000408e4        0x0 boot_task.o
+ .bss           0x00000000000408e4       0x44 bfic_0.o
  *(COMMON)
- COMMON         0x0000000000040cdc      0x204 bfic_0.o
-                0x0000000000040cdc                msgInAtivPool
-                0x0000000000040ee0                . = ALIGN ((. != 0x0)?0x4:0x1)
-                0x0000000000040ee0                . = ALIGN (0x4)
-                0x0000000000040ee0                . = ALIGN (0x4)
-                0x0000000000040ee0                _end = .
-                0x0000000000040ee0                PROVIDE (end, .)
-                0x0000000000040ee0                . = DATA_SEGMENT_END (.)
+ COMMON         0x0000000000040928      0x204 bfic_0.o
+                0x0000000000040928                msgInAtivPool
+                0x0000000000040b2c                . = ALIGN ((. != 0x0)?0x4:0x1)
+                0x0000000000040b2c                . = ALIGN (0x4)
+                0x0000000000040b2c                . = ALIGN (0x4)
+                0x0000000000040b2c                _end = .
+                0x0000000000040b2c                PROVIDE (end, .)
+                0x0000000000040b2c                . = DATA_SEGMENT_END (.)
 
 .stab
  *(.stab)
@@ -361,6 +373,6 @@ LOAD bfic_0.o
  *(.note.GNU-stack)
 OUTPUT(bfic_0_debug.elf elf32-bigmips)
 
-.pdr            0x0000000000000000      0x1a0
+.pdr            0x0000000000000000      0x200
  .pdr           0x0000000000000000       0x40 boot_task.o
- .pdr           0x0000000000000040      0x160 bfic_0.o
+ .pdr           0x0000000000000040      0x1c0 bfic_0.o

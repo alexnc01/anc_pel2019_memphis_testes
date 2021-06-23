@@ -1,9 +1,8 @@
-#include <stdlib.h>
-
 // A 100x100px (serialized) dessaturated apple image, from Fruits360 dataset.
 // with a 30x30 version.
 // https://www.kaggle.com/moltean/fruits
 
+#include <stdlib.h>
 
 int serialized_encoded_apple_dim[] = {30, 30};
 int serialized_encoded_apple100_dim[] = {100, 100};
