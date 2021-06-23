@@ -7,13 +7,16 @@ const int MSGTYPE_ITSDATA  = 1;
 
 bool finishedFilters[#numberOfFilters#];
 
+// dataBody[filter#][line][column]
 int dataBody[#numberOfFilters#][#dimensionOfResultSide#][#dimensionOfResultSide#];
+
 
 void markAFilterAsInactive(int filterNumber) {
     finishedFilters[filterNumber] = true;
 }
 
-int digestMessage(Message *msgInAtivPool) {
+int digestMessage(Message *msgInAtivPool, int numExpectedMessages) {
+
     if ( (*msgInAtivPool).msg[3] == MSGTYPE_FINISHED ) {
         markAFilterAsInactive( (*msgInAtivPool).msg[2] );
 		Echo("Received a MSGTYPE_FINISHED from filter #");
@@ -21,14 +24,17 @@ int digestMessage(Message *msgInAtivPool) {
 		Echo(itoa(GetTick()));
         return 0;
     }
-    // TODO: tratamento das mensagens que contém dados! Incorporar dados a dataBody!
+    // incorporating a value into the dataBody
+    int j = (#numberOfExpectedMessages# - numExpectedMessages) / #dimensionOfResultSide#;
+    int i = (#numberOfExpectedMessages# - numExpectedMessages) % #dimensionOfResultSide#; 
+    dataBody[(*msgInAtivPool).msg[2]][i][j] = (*msgInAtivPool).msg[8]; 
     return 0;
 }
 
 bool checkActiveFiltersFlagsArray(void) {
     bool filtersAreInactive = false;
-    for (int i = 0; i < #numberOfFilters#; i++) {
-        filtersAreInactive = filtersAreInactive || finishedFilters[i];
+    for (int k = 0; k < #numberOfFilters#; k++) {
+        filtersAreInactive = filtersAreInactive || finishedFilters[k];
     }
     return !filtersAreInactive;
 }
