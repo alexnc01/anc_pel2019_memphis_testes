@@ -1,10 +1,8 @@
 Initializing PE: 0x00000400
 Slave initialized by cluster address: 0
-Task id: 13 allocated at 115162
-Code lenght: 11421
+Task id: 4 allocated at 59992
+Code lenght: 466
 Master ID: 0
-$$$_4x0_0_13_kern_0_0_4, INITIALIZING,
-$$$_4x0_0_13_190895
-$$$_4x0_0_13_kern_0_0_4, FINISHING_HERE,
-$$$_4x0_0_13_168645207
-Task id: 13 terminated at 168695773
+$$$_4x0_0_4_atpl_0_0_4, FINISHING_HERE,
+$$$_4x0_0_4_168960016
+Task id: 4 terminated at 169007221

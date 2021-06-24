@@ -1,10 +1,8 @@
 Initializing PE: 0x00000202
 Slave initialized by cluster address: 0
-Task id: 16 allocated at 151905
-Code lenght: 11421
+Task id: 7 allocated at 63657
+Code lenght: 466
 Master ID: 0
-$$$_2x2_0_16_kern_0_0_7, INITIALIZING,
-$$$_2x2_0_16_192221
-$$$_2x2_0_16_kern_0_0_7, FINISHING_HERE,
-$$$_2x2_0_16_168651055
-Task id: 16 terminated at 168703046
+$$$_2x2_0_7_atpl_0_0_7, FINISHING_HERE,
+$$$_2x2_0_7_168966391
+Task id: 7 terminated at 169018964

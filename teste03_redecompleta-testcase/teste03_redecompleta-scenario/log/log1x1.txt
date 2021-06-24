@@ -1,10 +1,8 @@
 Initializing PE: 0x00000101
 Slave initialized by cluster address: 0
-Task id: 15 allocated at 139652
-Code lenght: 11421
+Task id: 6 allocated at 62430
+Code lenght: 466
 Master ID: 0
-$$$_1x1_0_15_kern_0_0_6, INITIALIZING,
-$$$_1x1_0_15_191781
-$$$_1x1_0_15_kern_0_0_6, FINISHING_HERE,
-$$$_1x1_0_15_168648493
-Task id: 15 terminated at 168700484
+$$$_1x1_0_6_atpl_0_0_6, FINISHING_HERE,
+$$$_1x1_0_6_168963817
+Task id: 6 terminated at 169015278
