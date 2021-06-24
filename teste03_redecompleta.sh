@@ -92,4 +92,4 @@ sleep 2
 
 # finalmente, executa o cenário
 echo RUN  +++
-memphis-run $NOME_APP-testcase.yaml $NOME_APP-scenario.yaml 500
+memphis-run $NOME_APP-testcase.yaml $NOME_APP-scenario.yaml 2000
