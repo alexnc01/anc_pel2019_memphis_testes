@@ -28,10 +28,26 @@ for i in $(seq 0 $((NUM_APPS-1))); do
     printf " - name: %s\n" $NOME_APP      >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
     printf "   cluster: 0\n"              >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
     printf "   start_time: 0\n"           >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
-    # printf "   static_mapping:\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
-    # printf "     task_1: [0,1]\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
-    # printf "     task_2: [0,2]\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
-    # printf "     task_3: [0,3]\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
+    printf "   static_mapping:\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
+    printf "     atpl_0_0_0: [0,2]\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
+    printf "     kern_0_0_0: [0,1]\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
+    printf "     atpl_0_0_1: [1,3]\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
+    printf "     kern_0_0_1: [0,3]\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
+    printf "     atpl_0_0_2: [3,3]\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
+    printf "     kern_0_0_2: [2,3]\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
+    printf "     atpl_0_0_3: [4,2]\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
+    printf "     kern_0_0_3: [4,3]\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
+    printf "     atpl_0_0_4: [4,0]\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
+    printf "     kern_0_0_4: [4,1]\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
+    printf "     atpl_0_0_5: [2,0]\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
+    printf "     kern_0_0_5: [3,0]\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
+    printf "     atpl_0_0_6: [1,1]\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
+    printf "     kern_0_0_6: [1,0]\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
+    printf "     atpl_0_0_7: [2,2]\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
+    printf "     kern_0_0_7: [1,2]\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ; 
+    printf "     bfic_0: [2,1]\n"           >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
+           
+ 
 done
 
 # gera o cenário

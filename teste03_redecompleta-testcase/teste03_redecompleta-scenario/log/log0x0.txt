@@ -14,89 +14,106 @@ App ID 0
 Creating task: 0
 	code_size: 465
 	initial_address: 412
-	allocated proc: : 4294967295
+	allocated proc: : 1
 Creating task: 1
 	code_size: 465
 	initial_address: 2272
-	allocated proc: : 4294967295
+	allocated proc: : 3
 Creating task: 2
 	code_size: 466
 	initial_address: 4132
-	allocated proc: : 4294967295
+	allocated proc: : 515
 Creating task: 3
 	code_size: 466
 	initial_address: 5996
-	allocated proc: : 4294967295
+	allocated proc: : 1027
 Creating task: 4
 	code_size: 466
 	initial_address: 7860
-	allocated proc: : 4294967295
+	allocated proc: : 1025
 Creating task: 5
 	code_size: 466
 	initial_address: 9724
-	allocated proc: : 4294967295
+	allocated proc: : 768
 Creating task: 6
 	code_size: 466
 	initial_address: 11588
-	allocated proc: : 4294967295
+	allocated proc: : 256
 Creating task: 7
 	code_size: 466
 	initial_address: 13452
-	allocated proc: : 4294967295
+	allocated proc: : 258
 Creating task: 8
 	code_size: 617
 	initial_address: 15316
-	allocated proc: : 4294967295
+	allocated proc: : 513
 Creating task: 9
 	code_size: 11420
 	initial_address: 17784
-	allocated proc: : 4294967295
+	allocated proc: : 2
 Creating task: 10
 	code_size: 11421
 	initial_address: 63464
-	allocated proc: : 4294967295
+	allocated proc: : 259
 Creating task: 11
 	code_size: 11421
 	initial_address: 109148
-	allocated proc: : 4294967295
+	allocated proc: : 771
 Creating task: 12
 	code_size: 11421
 	initial_address: 154832
-	allocated proc: : 4294967295
+	allocated proc: : 1026
 Creating task: 13
 	code_size: 11421
 	initial_address: 200516
-	allocated proc: : 4294967295
+	allocated proc: : 1024
 Creating task: 14
 	code_size: 11421
 	initial_address: 246200
-	allocated proc: : 4294967295
+	allocated proc: : 512
 Creating task: 15
 	code_size: 11421
 	initial_address: 291884
-	allocated proc: : 4294967295
+	allocated proc: : 257
 Creating task: 16
 	code_size: 11421
 	initial_address: 337568
-	allocated proc: : 4294967295
+	allocated proc: : 514
 Seleted initial PE at: 0x00000003
-Task id 0 dynamically mapped at processor 0x00000003
-Task id 1 dynamically mapped at processor 0x00000002
-Task id 2 dynamically mapped at processor 0x00000103
-Task id 3 dynamically mapped at processor 0x00000001
-Task id 4 dynamically mapped at processor 0x00000102
-Task id 5 dynamically mapped at processor 0x00000203
-Task id 6 dynamically mapped at processor 0x00000101
-Task id 7 dynamically mapped at processor 0x00000202
-Task id 8 dynamically mapped at processor 0x00000303
-Task id 9 dynamically mapped at processor 0x00000100
-Task id 10 dynamically mapped at processor 0x00000201
-Task id 11 dynamically mapped at processor 0x00000302
-Task id 12 dynamically mapped at processor 0x00000403
-Task id 13 dynamically mapped at processor 0x00000200
-Task id 14 dynamically mapped at processor 0x00000301
-Task id 15 dynamically mapped at processor 0x00000402
-Task id 16 dynamically mapped at processor 0x00000300
+Task id 0 statically mapped at processor 0x00000001
+Task id 0 dynamically mapped at processor 0x00000001
+Task id 1 statically mapped at processor 0x00000003
+Task id 1 dynamically mapped at processor 0x00000003
+Task id 2 statically mapped at processor 0x00000203
+Task id 2 dynamically mapped at processor 0x00000203
+Task id 3 statically mapped at processor 0x00000403
+Task id 3 dynamically mapped at processor 0x00000403
+Task id 4 statically mapped at processor 0x00000401
+Task id 4 dynamically mapped at processor 0x00000401
+Task id 5 statically mapped at processor 0x00000300
+Task id 5 dynamically mapped at processor 0x00000300
+Task id 6 statically mapped at processor 0x00000100
+Task id 6 dynamically mapped at processor 0x00000100
+Task id 7 statically mapped at processor 0x00000102
+Task id 7 dynamically mapped at processor 0x00000102
+Task id 8 statically mapped at processor 0x00000201
+Task id 8 dynamically mapped at processor 0x00000201
+Task id 9 statically mapped at processor 0x00000002
+Task id 9 dynamically mapped at processor 0x00000002
+Task id 10 statically mapped at processor 0x00000103
+Task id 10 dynamically mapped at processor 0x00000103
+Task id 11 statically mapped at processor 0x00000303
+Task id 11 dynamically mapped at processor 0x00000303
+Task id 12 statically mapped at processor 0x00000402
+Task id 12 dynamically mapped at processor 0x00000402
+Task id 13 statically mapped at processor 0x00000400
+Task id 13 dynamically mapped at processor 0x00000400
+Task id 14 statically mapped at processor 0x00000200
+Task id 14 dynamically mapped at processor 0x00000200
+Task id 15 statically mapped at processor 0x00000101
+Task id 15 dynamically mapped at processor 0x00000101
+Task id 16 statically mapped at processor 0x00000202
+Task id 16 dynamically mapped at processor 0x00000202
 App have all its task mapped
 Send new APP REQUEST to master - id: 0
  app id: 0

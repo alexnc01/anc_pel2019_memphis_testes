@@ -1,30 +1,10 @@
 Initializing PE: 0x00000303
 Slave initialized by cluster address: 0
-Task id: 8 allocated at 89476
-Code lenght: 617
+Task id: 11 allocated at 90679
+Code lenght: 11421
 Master ID: 0
-$$$_3x3_0_8_Received a MSGTYPE_FINISHED from filter #
-$$$_3x3_0_8_0
-$$$_3x3_0_8_169379474
-$$$_3x3_0_8_Received a MSGTYPE_FINISHED from filter #
-$$$_3x3_0_8_1
-$$$_3x3_0_8_169383579
-$$$_3x3_0_8_Received a MSGTYPE_FINISHED from filter #
-$$$_3x3_0_8_2
-$$$_3x3_0_8_169387519
-$$$_3x3_0_8_Received a MSGTYPE_FINISHED from filter #
-$$$_3x3_0_8_3
-$$$_3x3_0_8_169391652
-$$$_3x3_0_8_Received a MSGTYPE_FINISHED from filter #
-$$$_3x3_0_8_4
-$$$_3x3_0_8_169395777
-$$$_3x3_0_8_Received a MSGTYPE_FINISHED from filter #
-$$$_3x3_0_8_5
-$$$_3x3_0_8_169399549
-$$$_3x3_0_8_Received a MSGTYPE_FINISHED from filter #
-$$$_3x3_0_8_6
-$$$_3x3_0_8_169403726
-$$$_3x3_0_8_Received a MSGTYPE_FINISHED from filter #
-$$$_3x3_0_8_7
-$$$_3x3_0_8_169407833
-Task id: 8 terminated at 169409196
+$$$_3x3_0_11_kern_0_0_2, INITIALIZING,
+$$$_3x3_0_11_190081
+$$$_3x3_0_11_kern_0_0_2, FINISHING_HERE,
+$$$_3x3_0_11_168642728
+Task id: 11 terminated at 168691941
