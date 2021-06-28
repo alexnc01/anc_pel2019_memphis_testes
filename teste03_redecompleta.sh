@@ -67,10 +67,10 @@ cp $MEMPHIS_HOME/bfic_extra.c $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOM
 
 # edita o arquivo bfic_extra.c
 RESULTING_SQUARE_MATRIX_FROM_POOLING_SIDE_SIZE=$((DIM_SQUARE_IMAGE - 2))
-NUMBER_OF_EXPECTED_MESSAGES=$((RESULTING_SQUARE_MATRIX_FROM_POOLING_SIDE_SIZE ** 2))
+NUMBER_OF_EXPECTED_MESSAGES_PER_FILTER=$((RESULTING_SQUARE_MATRIX_FROM_POOLING_SIDE_SIZE ** 2))
 sed -i "s/#numberOfFilters#/$NUM_FILTROS_CAMADA/g" $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/extra/bfic_extra.c;
 sed -i "s/#dimensionOfResultSide#/$RESULTING_SQUARE_MATRIX_FROM_POOLING_SIDE_SIZE/g" $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/extra/bfic_extra.c;
-sed -i "s/#numberOfExpectedMessages#/$NUMBER_OF_EXPECTED_MESSAGES/g" $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/extra/bfic_extra.c;
+sed -i "s/#numberOfExpectedMessages#/$NUMBER_OF_EXPECTED_MESSAGES_PER_FILTER/g" $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/extra/bfic_extra.c;
 
 # copia e edita arquivos atinentes a kernels e "ativ-pools"
 for nta in $(seq 0 $((NUM_APPS-1))); do
@@ -104,7 +104,7 @@ done
 cp $MEMPHIS_HOME/camada0Serial.c $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/l0sr.c;
 sed -i "s/#numberOfFilters#/$NUM_FILTROS_CAMADA/g" $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/l0sr.c;
 sed -i "s/#dimensionOfResultSide#/$RESULTING_SQUARE_MATRIX_FROM_POOLING_SIDE_SIZE/g" $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/l0sr.c;
-sed -i "s/#numberOfExpectedMessages#/$NUMBER_OF_EXPECTED_MESSAGES/g" $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/l0sr.c;
+sed -i "s/#numberOfExpectedMessages#/$NUMBER_OF_EXPECTED_MESSAGES_PER_FILTER/g" $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/l0sr.c;
 sed -i "s/#dim_square_image#/$DIM_SQUARE_IMAGE/g" $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/l0sr.c;
 sed -i "s/#dim_square_kernel#/$DIM_SQUARE_KERNEL/g" $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/l0sr.c;
 
