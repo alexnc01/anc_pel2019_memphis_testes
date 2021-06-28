@@ -38,7 +38,7 @@ preamble = [
     f'int numExpectedMessages = {bfic_expectedNumberOfMessages};\n',
     '\n',
     'int main(void) {\n\n',
-    '\tEcho("bfic_{bfic_identifier}, SETTING_SAIL,")\n;',
+    f'\tEcho("bfic_{bfic_identifier}, SETTING_SAIL,")\n;',
     '\tEcho(itoa(GetTick()));\n\n',
     '\twhile (numExpectedMessages > 0 && checkActiveFiltersFlagsArray()) {\n\n',
 ]

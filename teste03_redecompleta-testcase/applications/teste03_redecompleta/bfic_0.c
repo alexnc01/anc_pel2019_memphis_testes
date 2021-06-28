@@ -10,7 +10,7 @@ int numExpectedMessages = 9604;
 
 int main(void) {
 
-	Echo("bfic_{bfic_identifier}, SETTING_SAIL,")
+	Echo("bfic_0, SETTING_SAIL,")
 ;	Echo(itoa(GetTick()));
 
 	while (numExpectedMessages > 0 && checkActiveFiltersFlagsArray()) {
