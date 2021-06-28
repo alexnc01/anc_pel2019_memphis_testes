@@ -142,7 +142,7 @@ int kernel(int filterNumber) {
                 }
             }
             atpl();
-            digestMessage();  // TODO: era aqui que a mágica deveria acontecer... Complementar
+            digestMessage();
         }
     }
     return 0;
@@ -155,9 +155,9 @@ int main(void) {
     Echo("l0sr, SETTING_SAIL,");
     Echo(itoa(GetTick()));
 
-    numExpectedMessages = (DIM_SQUARE_IMAGE -2 ) * (DIM_SQUARE_IMAGE -2 );
+    numExpectedMessages = ((DIM_SQUARE_IMAGE -2 ) * (DIM_SQUARE_IMAGE -2 )) * NUMBER_OF_FILTERS;
 
-    for (int i = 0; i < 8; i++) {
+    for (int i = 0; i < NUMBER_OF_FILTERS; i++) {
         kernel(i);
     }
 
