@@ -15,3 +15,4 @@
 #define	kern_0_0_5	14
 #define	kern_0_0_6	15
 #define	kern_0_0_7	16
+#define	l0sr	17

@@ -99,6 +99,16 @@ for nta in $(seq 0 $((NUM_APPS-1))); do
     done
 done
 
+
+# copia e configura camada0Serial.c
+cp $MEMPHIS_HOME/camada0Serial.c $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/l0sr.c;
+sed -i "s/#numberOfFilters#/$NUM_FILTROS_CAMADA/g" $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/l0sr.c;
+sed -i "s/#dimensionOfResultSide#/$RESULTING_SQUARE_MATRIX_FROM_POOLING_SIDE_SIZE/g" $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/l0sr.c;
+sed -i "s/#numberOfExpectedMessages#/$NUMBER_OF_EXPECTED_MESSAGES/g" $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/l0sr.c;
+sed -i "s/#dim_square_image#/$DIM_SQUARE_IMAGE/g" $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/l0sr.c;
+sed -i "s/#dim_square_kernel#/$DIM_SQUARE_KERNEL/g" $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/l0sr.c;
+
+
 sleep 2
 
 # constroi as aplicações

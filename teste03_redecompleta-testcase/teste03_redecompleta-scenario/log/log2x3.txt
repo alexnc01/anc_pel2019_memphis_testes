@@ -1,10 +1,7 @@
 Initializing PE: 0x00000203
 Slave initialized by cluster address: 0
-Task id: 11 allocated at 90674
-Code lenght: 11421
+Task id: 11 allocated at 95704
+Code lenght: 11416
 Master ID: 0
-$$$_2x3_0_11_kern_0_0_2, INITIALIZING,
-$$$_2x3_0_11_190059
-$$$_2x3_0_11_kern_0_0_2, FINISHING_HERE,
-$$$_2x3_0_11_168871454
-Task id: 11 terminated at 168919113
+$$$_2x3_0_11_kern_0_0_2, SETTING_SAIL,
+$$$_2x3_0_11_208707

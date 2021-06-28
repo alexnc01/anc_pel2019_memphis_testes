@@ -34,10 +34,12 @@ preamble = [
     '#include <stdlib.h>\n',
     '#include "./extra/bfic_extra.c"\n',
     '\n',
-    'Message msgInAtivPool;            // will receive the messages from filters\n',
+    'Message msgOutAtivPool;            // will receive the messages from filters\n',
     f'int numExpectedMessages = {bfic_expectedNumberOfMessages};\n',
     '\n',
-    'int main() {\n\n',
+    'int main(void) {\n\n',
+    '\tEcho("bfic_{bfic_identifier}, SETTING_SAIL,")\n;',
+    '\tEcho(itoa(GetTick()));\n\n',
     '\twhile (numExpectedMessages > 0 && checkActiveFiltersFlagsArray()) {\n\n',
 ]
 
@@ -54,13 +56,15 @@ for filterNumber in range(bfic_numberOfFilters):  # instructions for collecting 
 
     f.write(f'\t\tif (finishedFilters[{filterNumber}] == false)\n')
     f.write('\t\t{\n')
-    f.write(f'\t\t\tReceive(&msgInAtivPool, atpl_0_{bfic_identifier}_{filterNumber});\n')
-    f.write(f'\t\t\tdigestMessage(&msgInAtivPool, numExpectedMessages);\n')
+    f.write(f'\t\t\tReceive(&msgOutAtivPool, atpl_0_{bfic_identifier}_{filterNumber});\n')
+    f.write(f'\t\t\tdigestMessage(&msgOutAtivPool, numExpectedMessages);\n')
     f.write('\t\t}\n\n')
 
 # finally...
 f.write('\t}\n')
 f.write('\texit();\n')
+f.write('\tEcho("bfic_{bfic_identifier}, FINISHING_HERE,")\n;')
+f.write('\tEcho(itoa(GetTick()));\n\n')
 f.write('}\n')
 
 f.close()

@@ -1,11 +1,12 @@
 #include <api.h>
 #include <stdlib.h>
 
-const int IDENTIFIER_APP = 0 ;
-const int IDENTIFIER_CONVLAYER = 0;
-const int IDENTIFIER_CONVLAYER_FILTER = 3;
-const int DIM_SQUARE_KERNEL = 3 ;
-const int DIM_SQUARE_IMAGE = 100;  
+#define IDENTIFIER_APP 0
+#define IDENTIFIER_CONVLAYER 0
+#define IDENTIFIER_CONVLAYER_FILTER 3
+#define DIM_SQUARE_KERNEL 3
+#define DIM_SQUARE_IMAGE 100
+
 
 // these are the codes that will be put on msg[3] to inform buffer what sort of message it is.
 const int MSGTYPE_FINISHED = 0;
@@ -27,7 +28,10 @@ int aSimpleReLu(unsigned int value) {
 	}
 }
 
-int main() {
+int main(void) {
+
+    Echo("atpl_0_0_3, SETTING_SAIL,");
+    Echo(itoa(GetTick()));
 
 	numExpectedMessages = (DIM_SQUARE_IMAGE - DIM_SQUARE_KERNEL + 1) * (DIM_SQUARE_IMAGE - DIM_SQUARE_KERNEL + 1);
 	

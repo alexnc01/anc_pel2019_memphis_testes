@@ -1,10 +1,7 @@
 Initializing PE: 0x00000001
 Slave initialized by cluster address: 0
-Task id: 9 allocated at 66239
-Code lenght: 11420
+Task id: 9 allocated at 71279
+Code lenght: 11415
 Master ID: 0
-$$$_0x1_0_9_kern_0_0_0, INITIALIZING,
-$$$_0x1_0_9_189142
-$$$_0x1_0_9_kern_0_0_0, FINISHING_HERE,
-$$$_0x1_0_9_168866345
-Task id: 9 terminated at 168914153
+$$$_0x1_0_9_kern_0_0_0, SETTING_SAIL,
+$$$_0x1_0_9_207998

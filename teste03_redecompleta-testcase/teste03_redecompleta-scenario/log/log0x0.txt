@@ -4,81 +4,85 @@ Global manager initialized!
 
 Kernel Initialized
 
------> NEW_APP_REQ from app injector. Task number is 17. App mapped at cluster 0
+-----> NEW_APP_REQ from app injector. Task number is 18. App mapped at cluster 0
 
 Handled new app with cluster mapping static
 Application ID: 0
 Selected cluster: 0
-Descriptor size: 103
+Descriptor size: 109
 App ID 0
 Creating task: 0
-	code_size: 465
-	initial_address: 412
+	code_size: 485
+	initial_address: 436
 	allocated proc: : 2
 Creating task: 1
-	code_size: 465
-	initial_address: 2272
+	code_size: 485
+	initial_address: 2376
 	allocated proc: : 259
 Creating task: 2
-	code_size: 466
-	initial_address: 4132
+	code_size: 486
+	initial_address: 4316
 	allocated proc: : 771
 Creating task: 3
-	code_size: 466
-	initial_address: 5996
+	code_size: 486
+	initial_address: 6260
 	allocated proc: : 1026
 Creating task: 4
-	code_size: 466
-	initial_address: 7860
+	code_size: 486
+	initial_address: 8204
 	allocated proc: : 1024
 Creating task: 5
-	code_size: 466
-	initial_address: 9724
+	code_size: 486
+	initial_address: 10148
 	allocated proc: : 512
 Creating task: 6
-	code_size: 466
-	initial_address: 11588
+	code_size: 486
+	initial_address: 12092
 	allocated proc: : 257
 Creating task: 7
-	code_size: 466
-	initial_address: 13452
+	code_size: 486
+	initial_address: 14036
 	allocated proc: : 514
 Creating task: 8
-	code_size: 617
-	initial_address: 15316
+	code_size: 672
+	initial_address: 15980
 	allocated proc: : 513
 Creating task: 9
-	code_size: 11420
-	initial_address: 17784
+	code_size: 11415
+	initial_address: 18668
 	allocated proc: : 1
 Creating task: 10
-	code_size: 11421
-	initial_address: 63464
+	code_size: 11416
+	initial_address: 64328
 	allocated proc: : 3
 Creating task: 11
-	code_size: 11421
-	initial_address: 109148
+	code_size: 11416
+	initial_address: 109992
 	allocated proc: : 515
 Creating task: 12
-	code_size: 11421
-	initial_address: 154832
+	code_size: 11416
+	initial_address: 155656
 	allocated proc: : 1027
 Creating task: 13
-	code_size: 11421
-	initial_address: 200516
+	code_size: 11416
+	initial_address: 201320
 	allocated proc: : 1025
 Creating task: 14
-	code_size: 11421
-	initial_address: 246200
+	code_size: 11416
+	initial_address: 246984
 	allocated proc: : 768
 Creating task: 15
-	code_size: 11421
-	initial_address: 291884
+	code_size: 11416
+	initial_address: 292648
 	allocated proc: : 256
 Creating task: 16
-	code_size: 11421
-	initial_address: 337568
+	code_size: 11416
+	initial_address: 338312
 	allocated proc: : 258
+Creating task: 17
+	code_size: 11646
+	initial_address: 383976
+	allocated proc: : 4294967295
 Seleted initial PE at: 0x00000003
 Task id 0 statically mapped at processor 0x00000002
 Task id 0 dynamically mapped at processor 0x00000002
@@ -114,6 +118,7 @@ Task id 15 statically mapped at processor 0x00000100
 Task id 15 dynamically mapped at processor 0x00000100
 Task id 16 statically mapped at processor 0x00000102
 Task id 16 dynamically mapped at processor 0x00000102
+Task id 17 dynamically mapped at processor 0x00000302
 App have all its task mapped
 Send new APP REQUEST to master - id: 0
  app id: 0
@@ -135,6 +140,7 @@ Send new APP REQUEST to master - id: 0
 -> TASK ALLOCATED from task 14
 -> TASK ALLOCATED from task 15
 -> TASK ALLOCATED from task 16
+-> TASK ALLOCATED from task 17
 -> send TASK_RELEASE to task 0
 -> send TASK_RELEASE to task 1
 -> send TASK_RELEASE to task 2
@@ -152,3 +158,4 @@ Send new APP REQUEST to master - id: 0
 -> send TASK_RELEASE to task 14
 -> send TASK_RELEASE to task 15
 -> send TASK_RELEASE to task 16
+-> send TASK_RELEASE to task 17

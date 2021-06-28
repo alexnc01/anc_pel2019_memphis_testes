@@ -15,19 +15,19 @@ void markAFilterAsInactive(int filterNumber) {
     finishedFilters[filterNumber] = true;
 }
 
-int digestMessage(Message *msgInAtivPool, int numExpectedMessages) {
+int digestMessage(Message *msgOutAtivPool, int numExpectedMessages) {
 
-    if ( (*msgInAtivPool).msg[3] == MSGTYPE_FINISHED ) {
-        markAFilterAsInactive( (*msgInAtivPool).msg[2] );
+    if ( (*msgOutAtivPool).msg[3] == MSGTYPE_FINISHED ) {
+        markAFilterAsInactive( (*msgOutAtivPool).msg[2] );
 		Echo("Received a MSGTYPE_FINISHED from filter #");
-        Echo(itoa((*msgInAtivPool).msg[2]));
+        Echo(itoa((*msgOutAtivPool).msg[2]));
 		Echo(itoa(GetTick()));
         return 0;
     }
     // incorporating a value into the dataBody
     int j = (9604 - numExpectedMessages) / 98;
     int i = (9604 - numExpectedMessages) % 98; 
-    dataBody[(*msgInAtivPool).msg[2]][i][j] = (*msgInAtivPool).msg[8]; 
+    dataBody[(*msgOutAtivPool).msg[2]][i][j] = (*msgOutAtivPool).msg[8]; 
     return 0;
 }
 
