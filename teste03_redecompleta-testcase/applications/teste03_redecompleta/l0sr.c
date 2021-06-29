@@ -90,13 +90,6 @@ int digestMessage(void) {
 
 int atpl(void) {
 
-	numExpectedMessages = (DIM_SQUARE_IMAGE - DIM_SQUARE_KERNEL + 1) * (DIM_SQUARE_IMAGE - DIM_SQUARE_KERNEL + 1);
-	
-	// msgInConv.length = DIM_SQUARE_KERNEL * DIM_SQUARE_KERNEL + 8;  // number of activations, plus eight positions for addressing and control purposes.
-    // msgInConv.msg[0] = IDENTIFIER_APP;  // App Identifier
-    // msgInConv.msg[1] = IDENTIFIER_CONVLAYER;  // Convolutional Layer Identifier
-    // msgInConv.msg[2] = filterNumber;  // Convolutional Layer Filter Identifier
-
 	msgOutAtivPool.length = 10;  // max pooling result, plus eight positions for addressing and control purposes.
     msgOutAtivPool.msg[0] = IDENTIFIER_APP;  // App Identifier
     msgOutAtivPool.msg[1] = IDENTIFIER_CONVLAYER;  // Convolutional Layer Identifier
