@@ -151,6 +151,11 @@ int main(void) {
     numExpectedMessages = ((DIM_SQUARE_IMAGE -2 ) * (DIM_SQUARE_IMAGE -2 )) * NUMBER_OF_FILTERS;
 
     for (int i = 0; i < NUMBER_OF_FILTERS; i++) {
+
+        Echo("l0sr, running filter #");
+        Echo(itoa(i));
+        Echo(itoa(GetTick()));
+
         kernel(i);
     }
 

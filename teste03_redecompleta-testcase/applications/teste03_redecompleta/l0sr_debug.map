@@ -101,12 +101,12 @@ LOAD l0sr.o
 .plt
  *(.plt)
 
-.text           0x0000000000000024      0x9e4
+.text           0x0000000000000024      0xa54
                 0x0000000000000024                _ftext = .
  *(.text .stub .text.* .gnu.linkonce.t.*)
  .text          0x0000000000000024       0x10 boot_task.o
                 0x0000000000000024                SystemCall
- .text          0x0000000000000034      0x9d4 l0sr.o
+ .text          0x0000000000000034      0xa44 l0sr.o
                 0x00000000000004d0                strcpy
                 0x0000000000000570                atpl
                 0x0000000000000150                itoh
@@ -131,19 +131,19 @@ LOAD l0sr.o
 
 .fini
  *(.fini)
-                0x0000000000000a08                PROVIDE (__etext, .)
-                0x0000000000000a08                PROVIDE (_etext, .)
-                0x0000000000000a08                PROVIDE (etext, .)
+                0x0000000000000a78                PROVIDE (__etext, .)
+                0x0000000000000a78                PROVIDE (_etext, .)
+                0x0000000000000a78                PROVIDE (etext, .)
 
-.rodata         0x0000000000000a08       0x68
+.rodata         0x0000000000000a78       0x80
  *(.rodata .rodata.* .gnu.linkonce.r.*)
  .rodata.str1.4
-                0x0000000000000a08       0x58 l0sr.o
- .rodata        0x0000000000000a60       0x10 l0sr.o
-                0x0000000000000a64                IDENTIFIER_CONVLAYER
-                0x0000000000000a6c                MSGTYPE_ITSDATA
-                0x0000000000000a60                IDENTIFIER_APP
-                0x0000000000000a68                MSGTYPE_FINISHED
+                0x0000000000000a78       0x70 l0sr.o
+ .rodata        0x0000000000000ae8       0x10 l0sr.o
+                0x0000000000000aec                IDENTIFIER_CONVLAYER
+                0x0000000000000af4                MSGTYPE_ITSDATA
+                0x0000000000000ae8                IDENTIFIER_APP
+                0x0000000000000af0                MSGTYPE_FINISHED
 
 .rodata1
  *(.rodata1)
@@ -162,8 +162,8 @@ LOAD l0sr.o
 
 .gcc_except_table
  *(.gcc_except_table .gcc_except_table.*)
-                0x0000000000000a70                . = (ALIGN (0x40000) - ((0x40000 - .) & 0x3ffff))
-                0x0000000000040a70                . = (0x40000 DATA_SEGMENT_ALIGN 0x1000)
+                0x0000000000000af8                . = (ALIGN (0x40000) - ((0x40000 - .) & 0x3ffff))
+                0x0000000000040af8                . = (0x40000 DATA_SEGMENT_ALIGN 0x1000)
 
 .eh_frame
  *(.eh_frame)
@@ -178,22 +178,22 @@ LOAD l0sr.o
  *(.tbss .tbss.* .gnu.linkonce.tb.*)
  *(.tcommon)
 
-.preinit_array  0x0000000000040a70        0x0
-                0x0000000000040a70                PROVIDE (__preinit_array_start, .)
+.preinit_array  0x0000000000040af8        0x0
+                0x0000000000040af8                PROVIDE (__preinit_array_start, .)
  *(.preinit_array)
-                0x0000000000040a70                PROVIDE (__preinit_array_end, .)
+                0x0000000000040af8                PROVIDE (__preinit_array_end, .)
 
-.init_array     0x0000000000040a70        0x0
-                0x0000000000040a70                PROVIDE (__init_array_start, .)
+.init_array     0x0000000000040af8        0x0
+                0x0000000000040af8                PROVIDE (__init_array_start, .)
  *(SORT(.init_array.*))
  *(.init_array)
-                0x0000000000040a70                PROVIDE (__init_array_end, .)
+                0x0000000000040af8                PROVIDE (__init_array_end, .)
 
-.fini_array     0x0000000000040a70        0x0
-                0x0000000000040a70                PROVIDE (__fini_array_start, .)
+.fini_array     0x0000000000040af8        0x0
+                0x0000000000040af8                PROVIDE (__fini_array_start, .)
  *(.fini_array)
  *(SORT(.fini_array.*))
-                0x0000000000040a70                PROVIDE (__fini_array_end, .)
+                0x0000000000040af8                PROVIDE (__fini_array_end, .)
 
 .ctors
  *crtbegin*.o(.ctors)
@@ -213,24 +213,24 @@ LOAD l0sr.o
 .data.rel.ro
  *(.data.rel.ro.local* .gnu.linkonce.d.rel.ro.local.*)
  *(.data.rel.ro* .gnu.linkonce.d.rel.ro.*)
-                0x0000000000040a70                . = (. DATA_SEGMENT_RELRO_END 0x0)
+                0x0000000000040af8                . = (. DATA_SEGMENT_RELRO_END 0x0)
 
-.data           0x0000000000040a70     0xab80
-                0x0000000000040a70                _fdata = .
+.data           0x0000000000040af8     0xab80
+                0x0000000000040af8                _fdata = .
  *(.data .data.* .gnu.linkonce.d.*)
- .data          0x0000000000040a70        0x0 boot_task.o
- .data          0x0000000000040a70     0xab80 l0sr.o
-                0x000000000004b4d0                kernels
-                0x0000000000041890                serialized_encoded_apple100
-                0x0000000000040a80                serialized_encoded_apple
-                0x0000000000040a70                serialized_encoded_apple_dim
-                0x0000000000040a78                serialized_encoded_apple100_dim
+ .data          0x0000000000040af8        0x0 boot_task.o
+ .data          0x0000000000040af8     0xab80 l0sr.o
+                0x000000000004b558                kernels
+                0x0000000000041918                serialized_encoded_apple100
+                0x0000000000040b08                serialized_encoded_apple
+                0x0000000000040af8                serialized_encoded_apple_dim
+                0x0000000000040b00                serialized_encoded_apple100_dim
  *(.gnu.linkonce.d.*personality*)
 
 .data1
  *(.data1)
-                0x000000000004b5f0                . = .
-                0x00000000000535e0                _gp = (ALIGN (0x10) + 0x7ff0)
+                0x000000000004b678                . = .
+                0x0000000000053670                _gp = (ALIGN (0x10) + 0x7ff0)
 
 .got
  *(.got.plt)
@@ -244,41 +244,41 @@ LOAD l0sr.o
 
 .lit4
  *(.lit4)
-                0x000000000004b5f0                _edata = .
-                0x000000000004b5f0                PROVIDE (edata, .)
-                0x000000000004b5f0                __bss_start = .
-                0x000000000004b5f0                _fbss = .
+                0x000000000004b678                _edata = .
+                0x000000000004b678                PROVIDE (edata, .)
+                0x000000000004b678                __bss_start = .
+                0x000000000004b678                _fbss = .
 
-.sbss           0x000000000004b5f0        0x8
+.sbss           0x000000000004b678        0x8
  *(.dynsbss)
  *(.sbss .sbss.* .gnu.linkonce.sb.*)
  *(.scommon)
- .scommon       0x000000000004b5f0        0x8 l0sr.o
-                0x000000000004b5f0                finishedFilters
+ .scommon       0x000000000004b678        0x8 l0sr.o
+                0x000000000004b678                finishedFilters
 
-.bss            0x000000000004b5f8    0x4b4e8
+.bss            0x000000000004b680    0x4b4e8
  *(.dynbss)
  *(.bss .bss.* .gnu.linkonce.b.*)
- .bss           0x000000000004b5f8        0x0 boot_task.o
- .bss           0x000000000004b5f8       0x60 l0sr.o
-                0x000000000004b610                value_from_activation
-                0x000000000004b5f8                j
-                0x000000000004b5fc                k
-                0x000000000004b608                col
-                0x000000000004b604                lin
-                0x000000000004b600                index_image
-                0x000000000004b60c                numExpectedMessages
+ .bss           0x000000000004b680        0x0 boot_task.o
+ .bss           0x000000000004b680       0x60 l0sr.o
+                0x000000000004b698                value_from_activation
+                0x000000000004b680                j
+                0x000000000004b684                k
+                0x000000000004b690                col
+                0x000000000004b68c                lin
+                0x000000000004b688                index_image
+                0x000000000004b694                numExpectedMessages
  *(COMMON)
- COMMON         0x000000000004b658    0x4b488 l0sr.o
-                0x000000000004b658                msgInAtivPool
-                0x000000000004b85c                dataBody
-                0x00000000000968dc                msgOutAtivPool
-                0x0000000000096ae0                . = ALIGN ((. != 0x0)?0x4:0x1)
-                0x0000000000096ae0                . = ALIGN (0x4)
-                0x0000000000096ae0                . = ALIGN (0x4)
-                0x0000000000096ae0                _end = .
-                0x0000000000096ae0                PROVIDE (end, .)
-                0x0000000000096ae0                . = DATA_SEGMENT_END (.)
+ COMMON         0x000000000004b6e0    0x4b488 l0sr.o
+                0x000000000004b6e0                msgInAtivPool
+                0x000000000004b8e4                dataBody
+                0x0000000000096964                msgOutAtivPool
+                0x0000000000096b68                . = ALIGN ((. != 0x0)?0x4:0x1)
+                0x0000000000096b68                . = ALIGN (0x4)
+                0x0000000000096b68                . = ALIGN (0x4)
+                0x0000000000096b68                _end = .
+                0x0000000000096b68                PROVIDE (end, .)
+                0x0000000000096b68                . = DATA_SEGMENT_END (.)
 
 .stab
  *(.stab)
