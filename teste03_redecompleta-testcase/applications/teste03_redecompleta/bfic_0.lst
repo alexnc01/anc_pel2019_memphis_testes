@@ -516,7 +516,7 @@ Disassembly of section .text:
  778:	02c08021 	move	s0,s6
  77c:	24040002 	li	a0,2
  780:	02002821 	move	a1,s0
- 784:	00003021 	move	a2,zero
+ 784:	24060001 	li	a2,1
  788:	0c000009 	jal	24 <SystemCall>
  78c:	00003821 	move	a3,zero
  790:	1040fffb 	beqz	v0,780 <main+0xd4>
@@ -531,7 +531,7 @@ Disassembly of section .text:
  7b4:	02e08021 	move	s0,s7
  7b8:	24040002 	li	a0,2
  7bc:	02002821 	move	a1,s0
- 7c0:	24060001 	li	a2,1
+ 7c0:	24060002 	li	a2,2
  7c4:	0c000009 	jal	24 <SystemCall>
  7c8:	00003821 	move	a3,zero
  7cc:	1040fffb 	beqz	v0,7bc <main+0x110>
@@ -546,7 +546,7 @@ Disassembly of section .text:
  7f0:	02a08021 	move	s0,s5
  7f4:	24040002 	li	a0,2
  7f8:	02002821 	move	a1,s0
- 7fc:	24060002 	li	a2,2
+ 7fc:	24060003 	li	a2,3
  800:	0c000009 	jal	24 <SystemCall>
  804:	00003821 	move	a3,zero
  808:	1040fffb 	beqz	v0,7f8 <main+0x14c>
@@ -561,7 +561,7 @@ Disassembly of section .text:
  82c:	03c08021 	move	s0,s8
  830:	24040002 	li	a0,2
  834:	02002821 	move	a1,s0
- 838:	24060003 	li	a2,3
+ 838:	24060004 	li	a2,4
  83c:	0c000009 	jal	24 <SystemCall>
  840:	00003821 	move	a3,zero
  844:	1040fffb 	beqz	v0,834 <main+0x188>
@@ -576,7 +576,7 @@ Disassembly of section .text:
  868:	02608021 	move	s0,s3
  86c:	24040002 	li	a0,2
  870:	02002821 	move	a1,s0
- 874:	24060004 	li	a2,4
+ 874:	24060005 	li	a2,5
  878:	0c000009 	jal	24 <SystemCall>
  87c:	00003821 	move	a3,zero
  880:	1040fffb 	beqz	v0,870 <main+0x1c4>
@@ -592,7 +592,7 @@ Disassembly of section .text:
  8a8:	8c500000 	lw	s0,0(v0)
  8ac:	24040002 	li	a0,2
  8b0:	02002821 	move	a1,s0
- 8b4:	24060005 	li	a2,5
+ 8b4:	24060006 	li	a2,6
  8b8:	0c000009 	jal	24 <SystemCall>
  8bc:	00003821 	move	a3,zero
  8c0:	1040fffb 	beqz	v0,8b0 <main+0x204>
@@ -607,7 +607,7 @@ Disassembly of section .text:
  8e4:	02808021 	move	s0,s4
  8e8:	24040002 	li	a0,2
  8ec:	02002821 	move	a1,s0
- 8f0:	24060006 	li	a2,6
+ 8f0:	24060007 	li	a2,7
  8f4:	0c000009 	jal	24 <SystemCall>
  8f8:	00003821 	move	a3,zero
  8fc:	1040fffb 	beqz	v0,8ec <main+0x240>
@@ -623,7 +623,7 @@ Disassembly of section .text:
  924:	8c500000 	lw	s0,0(v0)
  928:	24040002 	li	a0,2
  92c:	02002821 	move	a1,s0
- 930:	24060007 	li	a2,7
+ 930:	24060008 	li	a2,8
  934:	0c000009 	jal	24 <SystemCall>
  938:	00003821 	move	a3,zero
  93c:	1040fffb 	beqz	v0,92c <main+0x280>

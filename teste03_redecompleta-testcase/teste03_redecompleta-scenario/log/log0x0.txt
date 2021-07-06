@@ -4,121 +4,64 @@ Global manager initialized!
 
 Kernel Initialized
 
------> NEW_APP_REQ from app injector. Task number is 18. App mapped at cluster 0
+-----> NEW_APP_REQ from app injector. Task number is 10. App mapped at cluster 0
 
 Handled new app with cluster mapping static
 Application ID: 0
 Selected cluster: 0
-Descriptor size: 109
+Descriptor size: 61
 App ID 0
 Creating task: 0
-	code_size: 485
-	initial_address: 436
-	allocated proc: : 2
-Creating task: 1
-	code_size: 485
-	initial_address: 2376
-	allocated proc: : 259
-Creating task: 2
-	code_size: 486
-	initial_address: 4316
-	allocated proc: : 771
-Creating task: 3
-	code_size: 486
-	initial_address: 6260
-	allocated proc: : 1026
-Creating task: 4
-	code_size: 486
-	initial_address: 8204
-	allocated proc: : 1024
-Creating task: 5
-	code_size: 486
-	initial_address: 10148
-	allocated proc: : 512
-Creating task: 6
-	code_size: 486
-	initial_address: 12092
-	allocated proc: : 257
-Creating task: 7
-	code_size: 486
-	initial_address: 14036
-	allocated proc: : 514
-Creating task: 8
 	code_size: 668
-	initial_address: 15980
-	allocated proc: : 513
+	initial_address: 244
+	allocated proc: : 4294967295
+Creating task: 1
+	code_size: 11491
+	initial_address: 2916
+	allocated proc: : 4294967295
+Creating task: 2
+	code_size: 11491
+	initial_address: 48880
+	allocated proc: : 4294967295
+Creating task: 3
+	code_size: 11491
+	initial_address: 94844
+	allocated proc: : 4294967295
+Creating task: 4
+	code_size: 11491
+	initial_address: 140808
+	allocated proc: : 4294967295
+Creating task: 5
+	code_size: 11491
+	initial_address: 186772
+	allocated proc: : 4294967295
+Creating task: 6
+	code_size: 11491
+	initial_address: 232736
+	allocated proc: : 4294967295
+Creating task: 7
+	code_size: 11491
+	initial_address: 278700
+	allocated proc: : 4294967295
+Creating task: 8
+	code_size: 11491
+	initial_address: 324664
+	allocated proc: : 4294967295
 Creating task: 9
-	code_size: 11415
-	initial_address: 18652
-	allocated proc: : 1
-Creating task: 10
-	code_size: 11416
-	initial_address: 64312
-	allocated proc: : 3
-Creating task: 11
-	code_size: 11416
-	initial_address: 109976
-	allocated proc: : 515
-Creating task: 12
-	code_size: 11416
-	initial_address: 155640
-	allocated proc: : 1027
-Creating task: 13
-	code_size: 11416
-	initial_address: 201304
-	allocated proc: : 1025
-Creating task: 14
-	code_size: 11416
-	initial_address: 246968
-	allocated proc: : 768
-Creating task: 15
-	code_size: 11416
-	initial_address: 292632
-	allocated proc: : 256
-Creating task: 16
-	code_size: 11416
-	initial_address: 338296
-	allocated proc: : 258
-Creating task: 17
 	code_size: 11678
-	initial_address: 383960
+	initial_address: 370628
 	allocated proc: : 4294967295
 Seleted initial PE at: 0x00000003
-Task id 0 statically mapped at processor 0x00000002
-Task id 0 dynamically mapped at processor 0x00000002
-Task id 1 statically mapped at processor 0x00000103
-Task id 1 dynamically mapped at processor 0x00000103
-Task id 2 statically mapped at processor 0x00000303
-Task id 2 dynamically mapped at processor 0x00000303
-Task id 3 statically mapped at processor 0x00000402
-Task id 3 dynamically mapped at processor 0x00000402
-Task id 4 statically mapped at processor 0x00000400
-Task id 4 dynamically mapped at processor 0x00000400
-Task id 5 statically mapped at processor 0x00000200
-Task id 5 dynamically mapped at processor 0x00000200
-Task id 6 statically mapped at processor 0x00000101
+Task id 0 dynamically mapped at processor 0x00000003
+Task id 1 dynamically mapped at processor 0x00000002
+Task id 2 dynamically mapped at processor 0x00000103
+Task id 3 dynamically mapped at processor 0x00000001
+Task id 4 dynamically mapped at processor 0x00000102
+Task id 5 dynamically mapped at processor 0x00000203
 Task id 6 dynamically mapped at processor 0x00000101
-Task id 7 statically mapped at processor 0x00000202
 Task id 7 dynamically mapped at processor 0x00000202
-Task id 8 statically mapped at processor 0x00000201
-Task id 8 dynamically mapped at processor 0x00000201
-Task id 9 statically mapped at processor 0x00000001
-Task id 9 dynamically mapped at processor 0x00000001
-Task id 10 statically mapped at processor 0x00000003
-Task id 10 dynamically mapped at processor 0x00000003
-Task id 11 statically mapped at processor 0x00000203
-Task id 11 dynamically mapped at processor 0x00000203
-Task id 12 statically mapped at processor 0x00000403
-Task id 12 dynamically mapped at processor 0x00000403
-Task id 13 statically mapped at processor 0x00000401
-Task id 13 dynamically mapped at processor 0x00000401
-Task id 14 statically mapped at processor 0x00000300
-Task id 14 dynamically mapped at processor 0x00000300
-Task id 15 statically mapped at processor 0x00000100
-Task id 15 dynamically mapped at processor 0x00000100
-Task id 16 statically mapped at processor 0x00000102
-Task id 16 dynamically mapped at processor 0x00000102
-Task id 17 dynamically mapped at processor 0x00000302
+Task id 8 dynamically mapped at processor 0x00000303
+Task id 9 dynamically mapped at processor 0x00000100
 App have all its task mapped
 Send new APP REQUEST to master - id: 0
  app id: 0
@@ -133,14 +76,6 @@ Send new APP REQUEST to master - id: 0
 -> TASK ALLOCATED from task 7
 -> TASK ALLOCATED from task 8
 -> TASK ALLOCATED from task 9
--> TASK ALLOCATED from task 10
--> TASK ALLOCATED from task 11
--> TASK ALLOCATED from task 12
--> TASK ALLOCATED from task 13
--> TASK ALLOCATED from task 14
--> TASK ALLOCATED from task 15
--> TASK ALLOCATED from task 16
--> TASK ALLOCATED from task 17
 -> send TASK_RELEASE to task 0
 -> send TASK_RELEASE to task 1
 -> send TASK_RELEASE to task 2
@@ -151,11 +86,3 @@ Send new APP REQUEST to master - id: 0
 -> send TASK_RELEASE to task 7
 -> send TASK_RELEASE to task 8
 -> send TASK_RELEASE to task 9
--> send TASK_RELEASE to task 10
--> send TASK_RELEASE to task 11
--> send TASK_RELEASE to task 12
--> send TASK_RELEASE to task 13
--> send TASK_RELEASE to task 14
--> send TASK_RELEASE to task 15
--> send TASK_RELEASE to task 16
--> send TASK_RELEASE to task 17

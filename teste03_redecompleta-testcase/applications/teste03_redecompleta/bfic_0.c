@@ -17,49 +17,49 @@ int main(void) {
 
 		if (finishedFilters[0] == false)
 		{
-			Receive(&msgOutAtivPool, atpl_0_0_0);
+			Receive(&msgOutAtivPool, fint_0_0_0);
 			digestMessage(&msgOutAtivPool, numExpectedMessages);
 		}
 
 		if (finishedFilters[1] == false)
 		{
-			Receive(&msgOutAtivPool, atpl_0_0_1);
+			Receive(&msgOutAtivPool, fint_0_0_1);
 			digestMessage(&msgOutAtivPool, numExpectedMessages);
 		}
 
 		if (finishedFilters[2] == false)
 		{
-			Receive(&msgOutAtivPool, atpl_0_0_2);
+			Receive(&msgOutAtivPool, fint_0_0_2);
 			digestMessage(&msgOutAtivPool, numExpectedMessages);
 		}
 
 		if (finishedFilters[3] == false)
 		{
-			Receive(&msgOutAtivPool, atpl_0_0_3);
+			Receive(&msgOutAtivPool, fint_0_0_3);
 			digestMessage(&msgOutAtivPool, numExpectedMessages);
 		}
 
 		if (finishedFilters[4] == false)
 		{
-			Receive(&msgOutAtivPool, atpl_0_0_4);
+			Receive(&msgOutAtivPool, fint_0_0_4);
 			digestMessage(&msgOutAtivPool, numExpectedMessages);
 		}
 
 		if (finishedFilters[5] == false)
 		{
-			Receive(&msgOutAtivPool, atpl_0_0_5);
+			Receive(&msgOutAtivPool, fint_0_0_5);
 			digestMessage(&msgOutAtivPool, numExpectedMessages);
 		}
 
 		if (finishedFilters[6] == false)
 		{
-			Receive(&msgOutAtivPool, atpl_0_0_6);
+			Receive(&msgOutAtivPool, fint_0_0_6);
 			digestMessage(&msgOutAtivPool, numExpectedMessages);
 		}
 
 		if (finishedFilters[7] == false)
 		{
-			Receive(&msgOutAtivPool, atpl_0_0_7);
+			Receive(&msgOutAtivPool, fint_0_0_7);
 			digestMessage(&msgOutAtivPool, numExpectedMessages);
 		}
 

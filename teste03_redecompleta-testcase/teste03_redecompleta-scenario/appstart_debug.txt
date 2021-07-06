@@ -1,23 +1,15 @@
 teste03_redecompleta	******** application name *********
 0	[teste03_redecompleta] start time in ms
 0	[teste03_redecompleta] cluster ID statically mapped. -1 when in dynamic mapping
-18	[teste03_redecompleta] task number
-2	task [atpl_0_0_0] is market to be statically mapped at PE 0x2
-259	task [atpl_0_0_1] is market to be statically mapped at PE 1x3
-771	task [atpl_0_0_2] is market to be statically mapped at PE 3x3
-1026	task [atpl_0_0_3] is market to be statically mapped at PE 4x2
-1024	task [atpl_0_0_4] is market to be statically mapped at PE 4x0
-512	task [atpl_0_0_5] is market to be statically mapped at PE 2x0
-257	task [atpl_0_0_6] is market to be statically mapped at PE 1x1
-514	task [atpl_0_0_7] is market to be statically mapped at PE 2x2
-513	task [bfic_0] is market to be statically mapped at PE 2x1
-1	task [kern_0_0_0] is market to be statically mapped at PE 0x1
-3	task [kern_0_0_1] is market to be statically mapped at PE 0x3
-515	task [kern_0_0_2] is market to be statically mapped at PE 2x3
-1027	task [kern_0_0_3] is market to be statically mapped at PE 4x3
-1025	task [kern_0_0_4] is market to be statically mapped at PE 4x1
-768	task [kern_0_0_5] is market to be statically mapped at PE 3x0
-256	task [kern_0_0_6] is market to be statically mapped at PE 1x0
-258	task [kern_0_0_7] is market to be statically mapped at PE 1x2
+10	[teste03_redecompleta] task number
+-1	task [bfic_0] is market to be dynamically mapped (-1)
+-1	task [fint_0_0_0] is market to be dynamically mapped (-1)
+-1	task [fint_0_0_1] is market to be dynamically mapped (-1)
+-1	task [fint_0_0_2] is market to be dynamically mapped (-1)
+-1	task [fint_0_0_3] is market to be dynamically mapped (-1)
+-1	task [fint_0_0_4] is market to be dynamically mapped (-1)
+-1	task [fint_0_0_5] is market to be dynamically mapped (-1)
+-1	task [fint_0_0_6] is market to be dynamically mapped (-1)
+-1	task [fint_0_0_7] is market to be dynamically mapped (-1)
 -1	task [l0sr] is market to be dynamically mapped (-1)
 deadc0de	end of file indicator

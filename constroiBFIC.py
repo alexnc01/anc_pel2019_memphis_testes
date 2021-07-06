@@ -56,7 +56,8 @@ for filterNumber in range(bfic_numberOfFilters):  # instructions for collecting 
 
     f.write(f'\t\tif (finishedFilters[{filterNumber}] == false)\n')
     f.write('\t\t{\n')
-    f.write(f'\t\t\tReceive(&msgOutAtivPool, atpl_0_{bfic_identifier}_{filterNumber});\n')
+    # f.write(f'\t\t\tReceive(&msgOutAtivPool, atpl_0_{bfic_identifier}_{filterNumber});\n')
+    f.write(f'\t\t\tReceive(&msgOutAtivPool, fint_0_{bfic_identifier}_{filterNumber});\n')
     f.write(f'\t\t\tdigestMessage(&msgOutAtivPool, numExpectedMessages);\n')
     f.write('\t\t}\n\n')
 

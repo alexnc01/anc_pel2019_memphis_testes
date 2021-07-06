@@ -28,26 +28,24 @@ for i in $(seq 0 $((NUM_APPS-1))); do
     printf " - name: %s\n" $NOME_APP      >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
     printf "   cluster: 0\n"              >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
     printf "   start_time: 0\n"           >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
-    printf "   static_mapping:\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
-    printf "     atpl_0_0_0: [0,2]\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
-    printf "     kern_0_0_0: [0,1]\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
-    printf "     atpl_0_0_1: [1,3]\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
-    printf "     kern_0_0_1: [0,3]\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
-    printf "     atpl_0_0_2: [3,3]\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
-    printf "     kern_0_0_2: [2,3]\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
-    printf "     atpl_0_0_3: [4,2]\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
-    printf "     kern_0_0_3: [4,3]\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
-    printf "     atpl_0_0_4: [4,0]\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
-    printf "     kern_0_0_4: [4,1]\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
-    printf "     atpl_0_0_5: [2,0]\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
-    printf "     kern_0_0_5: [3,0]\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
-    printf "     atpl_0_0_6: [1,1]\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
-    printf "     kern_0_0_6: [1,0]\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
-    printf "     atpl_0_0_7: [2,2]\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
-    printf "     kern_0_0_7: [1,2]\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ; 
-    printf "     bfic_0: [2,1]\n"           >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
-           
- 
+    # printf "   static_mapping:\n"           >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
+    # printf "     atpl_0_0_0: [0,2]\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
+    # printf "     kern_0_0_0: [0,1]\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
+    # printf "     atpl_0_0_1: [1,3]\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
+    # printf "     kern_0_0_1: [0,3]\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
+    # printf "     atpl_0_0_2: [3,3]\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
+    # printf "     kern_0_0_2: [2,3]\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
+    # printf "     atpl_0_0_3: [4,2]\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
+    # printf "     kern_0_0_3: [4,3]\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
+    # printf "     atpl_0_0_4: [4,0]\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
+    # printf "     kern_0_0_4: [4,1]\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
+    # printf "     atpl_0_0_5: [2,0]\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
+    # printf "     kern_0_0_5: [3,0]\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
+    # printf "     atpl_0_0_6: [1,1]\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
+    # printf "     kern_0_0_6: [1,0]\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
+    # printf "     atpl_0_0_7: [2,2]\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
+    # printf "     kern_0_0_7: [1,2]\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ; 
+    # printf "     bfic_0: [2,1]\n"           >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
 done
 
 # gera o cenário
@@ -79,21 +77,31 @@ for nta in $(seq 0 $((NUM_APPS-1))); do
         python constroiBFIC.py $ncc $NUM_FILTROS_CAMADA $DIM_SQUARE_IMAGE $DIM_SQUARE_KERNEL $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP
 
         for nfc in $(seq 0 $((NUM_FILTROS_CAMADA-1))); do
-            cp $MEMPHIS_HOME/kernel.c $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/kern_$nta\_$ncc\_$nfc.c;
-            cp $MEMPHIS_HOME/ativpool.c $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/atpl_$nta\_$ncc\_$nfc.c;
+            # cp $MEMPHIS_HOME/kernel.c $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/kern_$nta\_$ncc\_$nfc.c;
+            # cp $MEMPHIS_HOME/ativpool.c $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/atpl_$nta\_$ncc\_$nfc.c;
+            cp $MEMPHIS_HOME/filtroIntegrado.c $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/fint_$nta\_$ncc\_$nfc.c;
         
-            sed -i "s/#identifier_app#/$nta/g" $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/kern_$nta\_$ncc\_$nfc.c;
-            sed -i "s/#identifier_convlayer#/$ncc/g" $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/kern_$nta\_$ncc\_$nfc.c;
-            sed -i "s/#identifier_convlayer_filter#/$nfc/g" $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/kern_$nta\_$ncc\_$nfc.c;
-            sed -i "s/#dim_square_kernel#/$DIM_SQUARE_KERNEL/g" $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/kern_$nta\_$ncc\_$nfc.c;
-            sed -i "s/#dim_square_image#/$DIM_SQUARE_IMAGE/g" $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/kern_$nta\_$ncc\_$nfc.c;
-            sed -i "s/#a_serialized_kernel#/$SERIALIZED_KERNEL/g" $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/kern_$nta\_$ncc\_$nfc.c;
+            # sed -i "s/#identifier_app#/$nta/g" $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/kern_$nta\_$ncc\_$nfc.c;
+            # sed -i "s/#identifier_convlayer#/$ncc/g" $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/kern_$nta\_$ncc\_$nfc.c;
+            # sed -i "s/#identifier_convlayer_filter#/$nfc/g" $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/kern_$nta\_$ncc\_$nfc.c;
+            # sed -i "s/#dim_square_kernel#/$DIM_SQUARE_KERNEL/g" $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/kern_$nta\_$ncc\_$nfc.c;
+            # sed -i "s/#dim_square_image#/$DIM_SQUARE_IMAGE/g" $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/kern_$nta\_$ncc\_$nfc.c;
+            # sed -i "s/#a_serialized_kernel#/$SERIALIZED_KERNEL/g" $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/kern_$nta\_$ncc\_$nfc.c;
 
-            sed -i "s/#identifier_app#/$nta/g" $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/atpl_$nta\_$ncc\_$nfc.c;
-            sed -i "s/#identifier_convlayer#/$ncc/g" $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/atpl_$nta\_$ncc\_$nfc.c;
-            sed -i "s/#identifier_convlayer_filter#/$nfc/g" $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/atpl_$nta\_$ncc\_$nfc.c;
-            sed -i "s/#dim_square_kernel#/$DIM_SQUARE_KERNEL/g" $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/atpl_$nta\_$ncc\_$nfc.c;
-            sed -i "s/#dim_square_image#/$DIM_SQUARE_IMAGE/g" $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/atpl_$nta\_$ncc\_$nfc.c;
+            # sed -i "s/#identifier_app#/$nta/g" $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/atpl_$nta\_$ncc\_$nfc.c;
+            # sed -i "s/#identifier_convlayer#/$ncc/g" $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/atpl_$nta\_$ncc\_$nfc.c;
+            # sed -i "s/#identifier_convlayer_filter#/$nfc/g" $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/atpl_$nta\_$ncc\_$nfc.c;
+            # sed -i "s/#dim_square_kernel#/$DIM_SQUARE_KERNEL/g" $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/atpl_$nta\_$ncc\_$nfc.c;
+            # sed -i "s/#dim_square_image#/$DIM_SQUARE_IMAGE/g" $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/atpl_$nta\_$ncc\_$nfc.c;
+
+            # sed -i "s/#identifier_app#/$nta/g" $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/fint_$nta\_$ncc\_$nfc.c;
+            sed -i "s/#identifier_convlayer#/$ncc/g" $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/fint_$nta\_$ncc\_$nfc.c;
+            sed -i "s/#identifier_convlayer_filter#/$nfc/g" $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/fint_$nta\_$ncc\_$nfc.c;
+            sed -i "s/#dim_square_kernel#/$DIM_SQUARE_KERNEL/g" $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/fint_$nta\_$ncc\_$nfc.c;
+            sed -i "s/#dim_square_image#/$DIM_SQUARE_IMAGE/g" $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/fint_$nta\_$ncc\_$nfc.c;
+            sed -i "s/#dimensionOfResultSide#/$RESULTING_SQUARE_MATRIX_FROM_POOLING_SIDE_SIZE/g" $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/fint_$nta\_$ncc\_$nfc.c;
+            sed -i "s/#numberOfExpectedMessages#/$NUMBER_OF_EXPECTED_MESSAGES_PER_FILTER/g" $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/fint_$nta\_$ncc\_$nfc.c;
+            sed -i "s/#a_serialized_kernel#/$SERIALIZED_KERNEL/g" $MEMPHIS_HOME/$NOME_APP-testcase/applications/$NOME_APP/fint_$nta\_$ncc\_$nfc.c;
             
         done
     done
