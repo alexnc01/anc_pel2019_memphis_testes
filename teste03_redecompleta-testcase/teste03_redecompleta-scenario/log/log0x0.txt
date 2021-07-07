@@ -14,54 +14,63 @@ App ID 0
 Creating task: 0
 	code_size: 668
 	initial_address: 244
-	allocated proc: : 4294967295
+	allocated proc: : 258
 Creating task: 1
 	code_size: 11491
 	initial_address: 2916
-	allocated proc: : 4294967295
+	allocated proc: : 1
 Creating task: 2
 	code_size: 11491
 	initial_address: 48880
-	allocated proc: : 4294967295
+	allocated proc: : 2
 Creating task: 3
 	code_size: 11491
 	initial_address: 94844
-	allocated proc: : 4294967295
+	allocated proc: : 3
 Creating task: 4
 	code_size: 11491
 	initial_address: 140808
-	allocated proc: : 4294967295
+	allocated proc: : 259
 Creating task: 5
 	code_size: 11491
 	initial_address: 186772
-	allocated proc: : 4294967295
+	allocated proc: : 515
 Creating task: 6
 	code_size: 11491
 	initial_address: 232736
-	allocated proc: : 4294967295
+	allocated proc: : 514
 Creating task: 7
 	code_size: 11491
 	initial_address: 278700
-	allocated proc: : 4294967295
+	allocated proc: : 513
 Creating task: 8
 	code_size: 11491
 	initial_address: 324664
-	allocated proc: : 4294967295
+	allocated proc: : 257
 Creating task: 9
 	code_size: 11678
 	initial_address: 370628
 	allocated proc: : 4294967295
 Seleted initial PE at: 0x00000003
-Task id 0 dynamically mapped at processor 0x00000003
-Task id 1 dynamically mapped at processor 0x00000002
-Task id 2 dynamically mapped at processor 0x00000103
-Task id 3 dynamically mapped at processor 0x00000001
-Task id 4 dynamically mapped at processor 0x00000102
+Task id 0 statically mapped at processor 0x00000102
+Task id 0 dynamically mapped at processor 0x00000102
+Task id 1 statically mapped at processor 0x00000001
+Task id 1 dynamically mapped at processor 0x00000001
+Task id 2 statically mapped at processor 0x00000002
+Task id 2 dynamically mapped at processor 0x00000002
+Task id 3 statically mapped at processor 0x00000003
+Task id 3 dynamically mapped at processor 0x00000003
+Task id 4 statically mapped at processor 0x00000103
+Task id 4 dynamically mapped at processor 0x00000103
+Task id 5 statically mapped at processor 0x00000203
 Task id 5 dynamically mapped at processor 0x00000203
-Task id 6 dynamically mapped at processor 0x00000101
-Task id 7 dynamically mapped at processor 0x00000202
-Task id 8 dynamically mapped at processor 0x00000303
-Task id 9 dynamically mapped at processor 0x00000100
+Task id 6 statically mapped at processor 0x00000202
+Task id 6 dynamically mapped at processor 0x00000202
+Task id 7 statically mapped at processor 0x00000201
+Task id 7 dynamically mapped at processor 0x00000201
+Task id 8 statically mapped at processor 0x00000101
+Task id 8 dynamically mapped at processor 0x00000101
+Task id 9 dynamically mapped at processor 0x00000303
 App have all its task mapped
 Send new APP REQUEST to master - id: 0
  app id: 0

@@ -1,12 +1,34 @@
 Initializing PE: 0x00000303
 Slave initialized by cluster address: 0
-Task id: 8 allocated at 129683
-Code lenght: 11491
+Task id: 9 allocated at 136918
+Code lenght: 11678
 Master ID: 0
-$$$_3x3_0_8_Running filter #
-$$$_3x3_0_8_7
-$$$_3x3_0_8_SETTING_SAIL,
-$$$_3x3_0_8_171498
-$$$_3x3_0_8_FINISHING_HERE. Buffer notified.
-$$$_3x3_0_8_149294655
-Task id: 8 terminated at 149344976
+$$$_3x3_0_9_l0sr, SETTING_SAIL,
+$$$_3x3_0_9_165693
+$$$_3x3_0_9_l0sr, running filter #
+$$$_3x3_0_9_0
+$$$_3x3_0_9_167810
+$$$_3x3_0_9_l0sr, running filter #
+$$$_3x3_0_9_1
+$$$_3x3_0_9_4802120
+$$$_3x3_0_9_l0sr, running filter #
+$$$_3x3_0_9_2
+$$$_3x3_0_9_6977980
+$$$_3x3_0_9_l0sr, running filter #
+$$$_3x3_0_9_3
+$$$_3x3_0_9_11611923
+$$$_3x3_0_9_l0sr, running filter #
+$$$_3x3_0_9_4
+$$$_3x3_0_9_16265908
+$$$_3x3_0_9_l0sr, running filter #
+$$$_3x3_0_9_5
+$$$_3x3_0_9_20959087
+$$$_3x3_0_9_l0sr, running filter #
+$$$_3x3_0_9_6
+$$$_3x3_0_9_25652445
+$$$_3x3_0_9_l0sr, running filter #
+$$$_3x3_0_9_7
+$$$_3x3_0_9_30346211
+$$$_3x3_0_9_l0sr, FINISHING_HERE,
+$$$_3x3_0_9_35038999
+Task id: 9 terminated at 35040264

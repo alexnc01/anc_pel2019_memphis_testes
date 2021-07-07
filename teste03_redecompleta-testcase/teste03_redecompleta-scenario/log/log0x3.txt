@@ -1,32 +1,12 @@
 Initializing PE: 0x00000003
 Slave initialized by cluster address: 0
-Task id: 0 allocated at 42453
-Code lenght: 668
+Task id: 3 allocated at 63310
+Code lenght: 11491
 Master ID: 0
-$$$_0x3_0_0_bfic_0, SETTING_SAIL,
-$$$_0x3_0_0_167135
-$$$_0x3_0_0_Received a MSGTYPE_FINISHED from filter #
-$$$_0x3_0_0_0
-$$$_0x3_0_0_149320514
-$$$_0x3_0_0_Received a MSGTYPE_FINISHED from filter #
-$$$_0x3_0_0_1
-$$$_0x3_0_0_149324131
-$$$_0x3_0_0_Received a MSGTYPE_FINISHED from filter #
-$$$_0x3_0_0_2
-$$$_0x3_0_0_149327794
-$$$_0x3_0_0_Received a MSGTYPE_FINISHED from filter #
-$$$_0x3_0_0_3
-$$$_0x3_0_0_149331602
-$$$_0x3_0_0_Received a MSGTYPE_FINISHED from filter #
-$$$_0x3_0_0_4
-$$$_0x3_0_0_149335350
-$$$_0x3_0_0_Received a MSGTYPE_FINISHED from filter #
-$$$_0x3_0_0_5
-$$$_0x3_0_0_149339009
-$$$_0x3_0_0_Received a MSGTYPE_FINISHED from filter #
-$$$_0x3_0_0_6
-$$$_0x3_0_0_149342719
-$$$_0x3_0_0_Received a MSGTYPE_FINISHED from filter #
-$$$_0x3_0_0_7
-$$$_0x3_0_0_149346429
-Task id: 0 terminated at 149347684
+$$$_0x3_0_3_Running filter #
+$$$_0x3_0_3_2
+$$$_0x3_0_3_SETTING_SAIL,
+$$$_0x3_0_3_164393
+$$$_0x3_0_3_FINISHING_HERE. Buffer notified.
+$$$_0x3_0_3_160227310
+Task id: 3 terminated at 160270039
