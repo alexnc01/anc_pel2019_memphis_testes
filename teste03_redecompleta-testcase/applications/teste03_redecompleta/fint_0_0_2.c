@@ -15,7 +15,6 @@
 #define NUMBER_OF_EXPECTED_MESSAGES 9604
 #define A_SERIALIZED_KERNEL {-1, 0, 1, -2, 0, 2, -1, 0, 1}
 
-
 const int IDENTIFIER_APP = 0;
 const int IDENTIFIER_CONVLAYER = 0;
 const int MSGTYPE_FINISHED = 0;
@@ -42,18 +41,19 @@ int aSimpleReLu(unsigned int value) {
 }
 
 
-int atpl(void) {
+int atpl(int positionInLine) {
 
-	msgOutAtivPool.length = 10;  // max pooling result, plus eight positions for addressing and control purposes.
-    msgOutAtivPool.msg[0] = IDENTIFIER_APP;  // App Identifier
-    msgOutAtivPool.msg[1] = IDENTIFIER_CONVLAYER;  // Convolutional Layer Identifier
-    msgOutAtivPool.msg[2] = msgInAtivPool.msg[2];  // Convolutional Layer Filter Identifier
-    msgOutAtivPool.msg[3] = MSGTYPE_ITSDATA;  // because the first message will contain data
+    if (positionInLine == 0) {
+        msgOutAtivPool.msg[0] = IDENTIFIER_APP;  // App Identifier
+        msgOutAtivPool.msg[1] = IDENTIFIER_CONVLAYER;  // Convolutional Layer Identifier
+        msgOutAtivPool.msg[2] = msgInAtivPool.msg[2];  // Convolutional Layer Filter Identifier
+        msgOutAtivPool.msg[3] = MSGTYPE_ITSDATA;  // because the first message will contain data
+    };
 
     // processing the information stream sent by the kernel...
 
     // resets the max pooling value registry
-    msgOutAtivPool.msg[8] = 0;
+    msgOutAtivPool.msg[8 + positionInLine] = 0;
 
     for (int msg_index = 8; msg_index <= DIM_SQUARE_KERNEL * DIM_SQUARE_KERNEL + 8; msg_index++) {
 
@@ -72,7 +72,6 @@ int atpl(void) {
 
 int kernel(int filterNumber) {
 
-    msgInAtivPool.length = DIM_SQUARE_KERNEL * DIM_SQUARE_KERNEL + 8;  // number of activations, plus eight positions for addressing and control purposes.
     msgInAtivPool.msg[0] = IDENTIFIER_APP;  // App Identifier
     msgInAtivPool.msg[1] = IDENTIFIER_CONVLAYER;  // Convolutional Layer Identifier
     msgInAtivPool.msg[2] = filterNumber;  // Convolutional Layer Filter Identifier
@@ -86,16 +85,18 @@ int kernel(int filterNumber) {
                     msgInAtivPool.msg[DIM_SQUARE_KERNEL * j + k + 8] = serialized_encoded_apple[index_image] * kernels[DIM_SQUARE_KERNEL * j + k];
                 }
             }
-            atpl();
-            Send(&msgOutAtivPool, bfic_0);
+            atpl(col);
         }
+        Send(&msgOutAtivPool, bfic_0);  // send a line to the next stage
     }
     return 0;
 }
 
 
-
 int main(void) {
+
+    msgOutAtivPool.length = DIM_SQUARE_IMAGE - DIM_SQUARE_KERNEL + 1;  // max pooling results, plus eight positions for addressing and control purposes :: CANNOT BE GREATER THAN 128! (Memphis standard payload size)
+    msgInAtivPool.length = DIM_SQUARE_KERNEL * DIM_SQUARE_KERNEL + 8;  // number of activations, plus eight positions for addressing and control purposes.
 
     Echo("Running filter #");
     Echo(itoa(IDENTIFIER_CONVLAYER_FILTER));
@@ -107,7 +108,6 @@ int main(void) {
     kernel(IDENTIFIER_CONVLAYER_FILTER);
 
     // Say buffer this filter is done with data.
-    msgOutAtivPool.msg[8] = 0;  // being tidy.
     msgOutAtivPool.msg[3] = MSGTYPE_FINISHED;  // Will inform buffer that this filter is no longer transmiting data.
 
     Send(&msgOutAtivPool, bfic_0);

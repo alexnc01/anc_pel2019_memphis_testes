@@ -24,10 +24,11 @@ int digestMessage(Message *msgOutAtivPool, int numExpectedMessages) {
 		Echo(itoa(GetTick()));
         return 0;
     }
+    //  TODO: retirado para teste 'dry-run' do esquema de carroussel - restaurar! 
     // incorporating a value into the dataBody
-    int j = (#numberOfExpectedMessages# - numExpectedMessages) / #dimensionOfResultSide#;
-    int i = (#numberOfExpectedMessages# - numExpectedMessages) % #dimensionOfResultSide#; 
-    dataBody[(*msgOutAtivPool).msg[2]][i][j] = (*msgOutAtivPool).msg[8]; 
+    // int j = (#numberOfExpectedMessages# - numExpectedMessages) / #dimensionOfResultSide#;
+    // int i = (#numberOfExpectedMessages# - numExpectedMessages) % #dimensionOfResultSide#; 
+    // dataBody[(*msgOutAtivPool).msg[2]][i][j] = (*msgOutAtivPool).msg[8]; 
     return 0;
 }
 
