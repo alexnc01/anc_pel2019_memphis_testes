@@ -1,6 +1,0 @@
- apps:
- - name: teste02_amdahl_serializado
-   cluster: 0
-   start_time: 0
-   static_mapping:
-     srconv_1: []

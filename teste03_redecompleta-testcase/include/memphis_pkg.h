@@ -1,16 +1,16 @@
 #ifndef _MEMPHIS_PKG_
 #define _MEMPHIS_PKG_
 
-#define PAGE_SIZE_BYTES           131072
-#define MEMORY_SIZE_BYTES      262144
-#define N_PE_X              4
-#define N_PE_Y              3
-#define N_PE                12
+#define PAGE_SIZE_BYTES           524288
+#define MEMORY_SIZE_BYTES      1048576
+#define N_PE_X              5
+#define N_PE_Y              4
+#define N_PE                20
 
 //Peripheral Position
-#define APP_INJECTOR			4
+#define APP_INJECTOR			5
 
-const int pe_type[N_PE] = {1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
-const char io_port[N_PE]= {5, 5, 5, 5, 1, 5, 5, 5, 5, 5, 5, 5};
+const int pe_type[N_PE] = {1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+const char io_port[N_PE]= {5, 5, 5, 5, 5, 1, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5};
 
 #endif

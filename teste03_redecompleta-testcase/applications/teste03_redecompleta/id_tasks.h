@@ -1,2 +1,10 @@
-#define	atpl_0_0_0	0
-#define	kern_0_0_0	1
+#define	bfic_0	0
+#define	fint_0_0_0	1
+#define	fint_0_0_1	2
+#define	fint_0_0_2	3
+#define	fint_0_0_3	4
+#define	fint_0_0_4	5
+#define	fint_0_0_5	6
+#define	fint_0_0_6	7
+#define	fint_0_0_7	8
+#define	l0sr	9

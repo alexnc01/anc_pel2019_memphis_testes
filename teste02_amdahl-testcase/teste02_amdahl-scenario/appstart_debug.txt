@@ -1,8 +1,0 @@
-teste02_amdahl	******** application name *********
-0	[teste02_amdahl] start time in ms
-0	[teste02_amdahl] cluster ID statically mapped. -1 when in dynamic mapping
-3	[teste02_amdahl] task number
--1	task [ativ_1] is market to be dynamically mapped (-1)
--1	task [conv_1] is market to be dynamically mapped (-1)
--1	task [pool_1] is market to be dynamically mapped (-1)
-deadc0de	end of file indicator
