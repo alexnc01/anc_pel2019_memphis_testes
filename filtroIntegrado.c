@@ -18,7 +18,7 @@
 const int IDENTIFIER_APP = 0;
 const int IDENTIFIER_CONVLAYER = 0;
 const int MSGTYPE_FINISHED = 0;
-const int MSGTYPE_ITSDATA  = 1;
+const int MSGTYPE_ISDATA  = 1;
 
 int j = 0, k = 0, index_image = 0, lin = 0, col = 0;
 int numExpectedMessages = 0;
@@ -47,7 +47,7 @@ int atpl(int positionInLine) {
         msgOutAtivPool.msg[0] = IDENTIFIER_APP;  // App Identifier
         msgOutAtivPool.msg[1] = IDENTIFIER_CONVLAYER;  // Convolutional Layer Identifier
         msgOutAtivPool.msg[2] = msgInAtivPool.msg[2];  // Convolutional Layer Filter Identifier
-        msgOutAtivPool.msg[3] = MSGTYPE_ITSDATA;  // because the first message will contain data
+        msgOutAtivPool.msg[3] = MSGTYPE_ISDATA;  // because the first message will contain data
     };
 
     // processing the information stream sent by the kernel...
