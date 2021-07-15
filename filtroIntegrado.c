@@ -1,5 +1,5 @@
 /*
-    camada0Serial.c
+    filtroIntegrado.c
     A serial version of the first convolutional layer, with its filters, for running on a single PE.
 */
 
