@@ -1,10 +1,10 @@
 hw:
- page_size_KB: 512
+ page_size_KB: 2048
  tasks_per_PE: 1
  model_description: sc
- noc_buffer_size: 16
- mpsoc_dimension: [5,4]
- cluster_dimension: [5,4]
+ noc_buffer_size: 8
+ mpsoc_dimension: [8,8]
+ cluster_dimension: [8,8]
  Peripherals:  # TODO: adequar
  - name: APP_INJECTOR
    pe: 0,1
