@@ -21,40 +21,36 @@ const int MSGTYPE_FINISHED = 0;
 const int MSGTYPE_ISDATA  = 1;
 
 typedef struct {
-    int line[DIMENSION_OF_RESULT_SIDE];
+    int line[NUMBER_OF_FILTERS][DIMENSION_OF_RESULT_SIDE];
 } line;
 
 typedef struct {    
     line *lines[DIM_SQUARE_KERNEL];
 } trail;
 
-trail *filtersTrails[NUMBER_OF_FILTERS];
+trail filterTrail;
 
-// initialize trails
-void createFilterTrails(void) {
-    for (int i = 0; i < NUMBER_OF_FILTERS; i++) {
-        filtersTrails[i] = (trail *) malloc(sizeof(trail));
-        for (int j = 0; j < DIM_SQUARE_KERNEL; j++) {
-            filtersTrails[i]->lines[j] = (line *) malloc(sizeof(line));
-        }
+// initialize lines
+void initializeFilterTrail(void) {
+    for (int i = 0; i < DIM_SQUARE_KERNEL; i++) {
+        filterTrail.lines[i] = (line *) malloc(sizeof(line));
     }
 }
 
 // rotate pointers to lines in trail. 
-void rotateLines(int filterID){
-    line *temp = filtersTrails[filterID]->lines[0];
+void rotateLines(void){
+    line *temp = filterTrail.lines[0];
     for (int i = 0; i < DIM_SQUARE_KERNEL - 1; i++) {
-        filtersTrails[filterID]->lines[i] = filtersTrails[filterID]->lines[i+1];
+        filterTrail.lines[i] = filterTrail.lines[i+1];
     }
-    filtersTrails[filterID]->lines[DIM_SQUARE_KERNEL - 1] = temp;
+    filterTrail.lines[DIM_SQUARE_KERNEL - 1] = temp;
 }
 
-
 // insert a new line on a trail, rotating the queue
-void insertLine(int filterID, Message aMessage){
-    rotateLines(filterID);
+void insertLine(int numberOfFilter, Message aMessage){
+    rotateLines();
     for (int i = 0; i < DIMENSION_OF_RESULT_SIDE; i++) {
-        *filtersTrails[filterID]->lines[DIM_SQUARE_KERNEL - 1]->line[i] = aMessage.msg[8 + i];  //copies the payload of the message to the trail's last line.
+        filterTrail.lines[DIM_SQUARE_KERNEL - 1]->line[numberOfFilter][i] = aMessage.msg[8 + i];  //copies the payload of the message to the trail's last line.
     }
 }
 
@@ -62,15 +58,14 @@ void insertLine(int filterID, Message aMessage){
 int index_image = 0, lin = 0, col = 0, numExpectedMessages = 0;
 unsigned int value_from_activation = 0;
 
-
-// int kernels[8][9] = A_SERIALIZED_KERNEL;  // [number of filters on first layer][number of elements on kernel]
+//int kernel[8][9] = A_SERIALIZED_KERNEL;  // [number of filters on first layer][number of elements on kernel]  // TODO: consertar isso; eh um filtro 3D, nem o nome está bom.
 
 Message msgInConv0;            // will receive the message from a filter on msgInConv0;
 
 
 int main(void) {
 
-    createFilterTrails();
+    initializeFilterTrail();
     Echo("Filtros inicializados");
 
     // TODO: teste apenas!

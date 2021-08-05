@@ -12,6 +12,7 @@
 #define DIM_SQUARE_KERNEL 3
 #define DIMENSION_OF_RESULT_SIDE 98
 #define NUMBER_OF_EXPECTED_MESSAGES 9604
+#define NUMBER_OF_FILTERS 8
 #define A_SERIALIZED_KERNEL {-1, 0, 1, -2, 0, 2, -1, 0, 1}
 
 const int IDENTIFIER_APP = 0;
@@ -19,28 +20,90 @@ const int IDENTIFIER_CONVLAYER = 1;
 const int MSGTYPE_FINISHED = 0;
 const int MSGTYPE_ISDATA  = 1;
 
-int j = 0, k = 0, index_image = 0, lin = 0, col = 0;
-int numExpectedMessages = 0;
+typedef struct {
+    int line[NUMBER_OF_FILTERS][DIMENSION_OF_RESULT_SIDE];
+} line;
+
+typedef struct {    
+    line *lines[DIM_SQUARE_KERNEL];
+} trail;
+
+trail filterTrail;
+
+// initialize lines
+void initializeFilterTrail(void) {
+    for (int i = 0; i < DIM_SQUARE_KERNEL; i++) {
+        filterTrail.lines[i] = malloc(sizeof(line));
+    }
+}
+
+// rotate pointers to lines in trail. 
+void rotateLines(void){
+    line *temp = filterTrail.lines[0];
+    for (int i = 0; i < DIM_SQUARE_KERNEL - 1; i++) {
+        filterTrail.lines[i] = filterTrail.lines[i+1];
+    }
+    filterTrail.lines[DIM_SQUARE_KERNEL - 1] = temp;
+}
+
+// insert a new line on a trail, rotating the queue
+void insertLine(int numberOfFilter, Message aMessage){
+    rotateLines();
+    for (int i = 0; i < DIMENSION_OF_RESULT_SIDE; i++) {
+        filterTrail.lines[DIM_SQUARE_KERNEL - 1]->line[numberOfFilter][i] = aMessage.msg[8 + i];  //copies the payload of the message to the trail's last line.
+    }
+}
+
+
+int index_image = 0, lin = 0, col = 0, numExpectedMessages = 0;
 unsigned int value_from_activation = 0;
 
-// int kernels[8][9] = A_SERIALIZED_KERNEL;  // [number of filters on first layer][number of elements on kernel]
+//int kernel[8][9] = A_SERIALIZED_KERNEL;  // [number of filters on first layer][number of elements on kernel]  // TODO: consertar isso; eh um filtro 3D, nem o nome está bom.
 
 Message msgInConv0;            // will receive the message from a filter on msgInConv0;
 
 
 int main(void) {
 
+    initializeFilterTrail();
+    Echo("Filtros inicializados");
+
     // TODO: teste apenas!
     for (int i = 0; i < 99; i++) {   // 98 linhas + 1 de fim de lote
         Receive(&msgInConv0, fint_0_0_0);
+        insertLine(0, msgInConv0);
+        Echo("0");
+
         Receive(&msgInConv0, fint_0_0_1);
+        insertLine(1, msgInConv0);
+        Echo("1");
+
         Receive(&msgInConv0, fint_0_0_2);
+        insertLine(2, msgInConv0);
+        Echo("2");
+        
         Receive(&msgInConv0, fint_0_0_3);
+        insertLine(3, msgInConv0);
+        Echo("3");
+        
         Receive(&msgInConv0, fint_0_0_4);
+        insertLine(4, msgInConv0);
+        Echo("4");
+        
         Receive(&msgInConv0, fint_0_0_5);
+        insertLine(5, msgInConv0);
+        Echo("5");
+        
         Receive(&msgInConv0, fint_0_0_6);
+        insertLine(6, msgInConv0);
+        Echo("6");
+        
         Receive(&msgInConv0, fint_0_0_7);
+        insertLine(7, msgInConv0);
+        Echo("7");
+
     }
+        
 
     exit();
 

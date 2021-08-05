@@ -77,5 +77,5 @@ clean:
 	@rm -rf *.txt
 	@rm -rf *.elf
 
-PAGE_SP_INIT = 2097151
-MEM_SP_INIT  = 4194303
+PAGE_SP_INIT = 262143
+MEM_SP_INIT  = 524287

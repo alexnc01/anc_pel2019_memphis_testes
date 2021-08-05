@@ -41,4 +41,4 @@ clean:
 	@rm -rf *.txt
 	@rm -rf *.elf
 
-PAGE_SP_INIT = 2097151
+PAGE_SP_INIT = 262143
