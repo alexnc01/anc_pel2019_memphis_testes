@@ -32,9 +32,21 @@ trail filterTrail;
 
 // initialize lines
 void initializeFilterTrail(void) {
-    for (int i = 0; i < DIM_SQUARE_KERNEL; i++) {
-        filterTrail.lines[i] = (line *) malloc(sizeof(line));
-    }
+    // for (int i = 0; i < DIM_SQUARE_KERNEL; i++) {
+    //     filterTrail.lines[i] = (line *) malloc(sizeof(line));
+    // }
+
+    // the ugliest thing you will see today: allocating memory without malloc   // TODO: resolver com um script "construtor", de apoio.
+    line linha0;
+    line linha1;
+    line linha2;
+    
+    filterTrail.lines[0] = &linha0;
+    filterTrail.lines[1] = &linha1;
+    filterTrail.lines[2] = &linha2;
+
+    Echo("Filtros inicializados");
+
 }
 
 // rotate pointers to lines in trail. 
@@ -50,7 +62,7 @@ void rotateLines(void){
 void insertLine(int numberOfFilter, Message aMessage){
     rotateLines();
     for (int i = 0; i < DIMENSION_OF_RESULT_SIDE; i++) {
-        filterTrail.lines[DIM_SQUARE_KERNEL - 1]->line[numberOfFilter][i] = aMessage.msg[8 + i];  //copies the payload of the message to the trail's last line.
+        filterTrail.lines[DIM_SQUARE_KERNEL - 1] -> line[numberOfFilter][i] = aMessage.msg[8 + i];  //copies the payload of the message to the trail's last line.
     }
 }
 
@@ -65,45 +77,39 @@ Message msgInConv0;            // will receive the message from a filter on msgI
 
 int main(void) {
 
+    Echo("SETTING SAIL");
+
     initializeFilterTrail();
-    Echo("Filtros inicializados");
 
     // TODO: teste apenas!
     for (int i = 0; i < 99; i++) {   // 98 linhas + 1 de fim de lote
         Receive(&msgInConv0, fint_0_0_0);
         insertLine(0, msgInConv0);
-        Echo("0");
 
         Receive(&msgInConv0, fint_0_0_1);
         insertLine(1, msgInConv0);
-        Echo("1");
 
         Receive(&msgInConv0, fint_0_0_2);
         insertLine(2, msgInConv0);
-        Echo("2");
         
         Receive(&msgInConv0, fint_0_0_3);
         insertLine(3, msgInConv0);
-        Echo("3");
         
         Receive(&msgInConv0, fint_0_0_4);
         insertLine(4, msgInConv0);
-        Echo("4");
         
         Receive(&msgInConv0, fint_0_0_5);
         insertLine(5, msgInConv0);
-        Echo("5");
         
         Receive(&msgInConv0, fint_0_0_6);
         insertLine(6, msgInConv0);
-        Echo("6");
         
         Receive(&msgInConv0, fint_0_0_7);
         insertLine(7, msgInConv0);
-        Echo("7");
 
     }
-        
+
+    Echo("FINISHING HERE");        
 
     exit();
 
