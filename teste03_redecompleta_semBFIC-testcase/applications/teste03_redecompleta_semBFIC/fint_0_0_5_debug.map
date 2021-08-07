@@ -132,16 +132,16 @@ LOAD fint_0_0_5.o
                 0x0000000000000a1c                PROVIDE (_etext, .)
                 0x0000000000000a1c                PROVIDE (etext, .)
 
-.rodata         0x0000000000000a1c       0x5c
+.rodata         0x0000000000000a1c       0x48
  *(.rodata .rodata.* .gnu.linkonce.r.*)
  .rodata.cst4   0x0000000000000a1c        0x4 fint_0_0_5.o
  .rodata.str1.4
-                0x0000000000000a20       0x48 fint_0_0_5.o
- .rodata        0x0000000000000a68       0x10 fint_0_0_5.o
-                0x0000000000000a6c                IDENTIFIER_CONVLAYER
-                0x0000000000000a74                MSGTYPE_ISDATA
-                0x0000000000000a68                IDENTIFIER_APP
-                0x0000000000000a70                MSGTYPE_FINISHED
+                0x0000000000000a20       0x34 fint_0_0_5.o
+ .rodata        0x0000000000000a54       0x10 fint_0_0_5.o
+                0x0000000000000a58                IDENTIFIER_CONVLAYER
+                0x0000000000000a60                MSGTYPE_ISDATA
+                0x0000000000000a54                IDENTIFIER_APP
+                0x0000000000000a5c                MSGTYPE_FINISHED
 
 .rodata1
  *(.rodata1)
@@ -160,7 +160,7 @@ LOAD fint_0_0_5.o
 
 .gcc_except_table
  *(.gcc_except_table .gcc_except_table.*)
-                0x0000000000000a78                . = (ALIGN (0x40000) - ((0x40000 - .) & 0x3ffff))
+                0x0000000000000a64                . = (ALIGN (0x40000) - ((0x40000 - .) & 0x3ffff))
                 0x0000000000041000                . = (0x40000 DATA_SEGMENT_ALIGN 0x1000)
 
 .eh_frame

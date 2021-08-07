@@ -30,6 +30,23 @@ typedef struct {
 
 trail filterTrail;
 
+int index_image = 0, lin = 0, col = 0, numExpectedMessages = 0;
+unsigned int value_from_activation = 0;
+
+// [number of filters on first layer][number of elements on kernel]  // TODO: TESTE! consertar isso; eh um filtro 3D, nem o nome está bom.
+int kernel[8][9] = { A_SERIALIZED_KERNEL , 
+                     A_SERIALIZED_KERNEL , 
+                     A_SERIALIZED_KERNEL , 
+                     A_SERIALIZED_KERNEL , 
+                     A_SERIALIZED_KERNEL , 
+                     A_SERIALIZED_KERNEL , 
+                     A_SERIALIZED_KERNEL , 
+                     A_SERIALIZED_KERNEL 
+                    };  
+
+Message msgInConv0;            // will receive the message from a filter on msgInConv0;
+
+
 // initialize lines
 void initializeFilterTrail(void) {
     // for (int i = 0; i < DIM_SQUARE_KERNEL; i++) {
@@ -66,13 +83,6 @@ void insertLine(int numberOfFilter, Message aMessage){
     }
 }
 
-
-int index_image = 0, lin = 0, col = 0, numExpectedMessages = 0;
-unsigned int value_from_activation = 0;
-
-//int kernel[8][9] = A_SERIALIZED_KERNEL;  // [number of filters on first layer][number of elements on kernel]  // TODO: consertar isso; eh um filtro 3D, nem o nome está bom.
-
-Message msgInConv0;            // will receive the message from a filter on msgInConv0;
 
 
 int main(void) {

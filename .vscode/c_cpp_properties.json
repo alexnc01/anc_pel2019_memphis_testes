@@ -11,6 +11,29 @@
             "cStandard": "c11",
             "cppStandard": "c++14",
             "intelliSenseMode": "linux-clang-x64"
+        },
+        {
+            "name": "Memphis",
+            "includePath": [
+                "${workspaceFolder}/**",
+                "${MEMPHIS_PATH}/software/include"
+            ],
+            "defines": [],
+            "compilerPath": "/home/alexnc/opt/mips-elf-gcc-4.1.1/bin/mips-elf-gcc",
+            "cStandard": "gnu11",
+            "cppStandard": "gnu++14",
+            "intelliSenseMode": "linux-gcc-x64",
+            "compilerArgs": [
+                "-O2",
+                "-Wall",
+                "-fms-extensions",
+                "-c",
+                "-s",
+                "-std=c99",
+                "-G 0",
+                "--include id_tasks.h ",
+                "-I ../../software/include"
+            ]
         }
     ],
     "version": 4

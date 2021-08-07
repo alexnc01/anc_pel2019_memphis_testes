@@ -195,16 +195,16 @@ LOAD fint_0_0_6.o
                 0x0000000000000a1c                PROVIDE (_etext, .)
                 0x0000000000000a1c                PROVIDE (etext, .)
 
-.rodata         0x0000000000000a1c       0x5c
+.rodata         0x0000000000000a1c       0x48
  *(.rodata .rodata.* .gnu.linkonce.r.*)
  .rodata.cst4   0x0000000000000a1c        0x4 fint_0_0_6.o
  .rodata.str1.4
-                0x0000000000000a20       0x48 fint_0_0_6.o
- .rodata        0x0000000000000a68       0x10 fint_0_0_6.o
-                0x0000000000000a6c                IDENTIFIER_CONVLAYER
-                0x0000000000000a74                MSGTYPE_ISDATA
-                0x0000000000000a68                IDENTIFIER_APP
-                0x0000000000000a70                MSGTYPE_FINISHED
+                0x0000000000000a20       0x34 fint_0_0_6.o
+ .rodata        0x0000000000000a54       0x10 fint_0_0_6.o
+                0x0000000000000a58                IDENTIFIER_CONVLAYER
+                0x0000000000000a60                MSGTYPE_ISDATA
+                0x0000000000000a54                IDENTIFIER_APP
+                0x0000000000000a5c                MSGTYPE_FINISHED
 
 .rodata1
  *(.rodata1)
@@ -223,7 +223,7 @@ LOAD fint_0_0_6.o
 
 .gcc_except_table
  *(.gcc_except_table .gcc_except_table.*)
-                0x0000000000000a78                . = .
+                0x0000000000000a64                . = .
 
 .eh_frame
  *(.eh_frame)
@@ -238,22 +238,22 @@ LOAD fint_0_0_6.o
  *(.tbss .tbss.* .gnu.linkonce.tb.*)
  *(.tcommon)
 
-.preinit_array  0x0000000000000a78        0x0
-                0x0000000000000a78                PROVIDE (__preinit_array_start, .)
+.preinit_array  0x0000000000000a64        0x0
+                0x0000000000000a64                PROVIDE (__preinit_array_start, .)
  *(.preinit_array)
-                0x0000000000000a78                PROVIDE (__preinit_array_end, .)
+                0x0000000000000a64                PROVIDE (__preinit_array_end, .)
 
-.init_array     0x0000000000000a78        0x0
-                0x0000000000000a78                PROVIDE (__init_array_start, .)
+.init_array     0x0000000000000a64        0x0
+                0x0000000000000a64                PROVIDE (__init_array_start, .)
  *(SORT(.init_array.*))
  *(.init_array)
-                0x0000000000000a78                PROVIDE (__init_array_end, .)
+                0x0000000000000a64                PROVIDE (__init_array_end, .)
 
-.fini_array     0x0000000000000a78        0x0
-                0x0000000000000a78                PROVIDE (__fini_array_start, .)
+.fini_array     0x0000000000000a64        0x0
+                0x0000000000000a64                PROVIDE (__fini_array_start, .)
  *(.fini_array)
  *(SORT(.fini_array.*))
-                0x0000000000000a78                PROVIDE (__fini_array_end, .)
+                0x0000000000000a64                PROVIDE (__fini_array_end, .)
 
 .ctors
  *crtbegin*.o(.ctors)
@@ -274,22 +274,22 @@ LOAD fint_0_0_6.o
  *(.data.rel.ro.local* .gnu.linkonce.d.rel.ro.local.*)
  *(.data.rel.ro* .gnu.linkonce.d.rel.ro.*)
 
-.data           0x0000000000000a78     0xaa84
-                0x0000000000000a78                _fdata = .
+.data           0x0000000000000a64     0xaa84
+                0x0000000000000a64                _fdata = .
  *(.data .data.* .gnu.linkonce.d.*)
- .data          0x0000000000000a78        0x0 boot_task.o
- .data          0x0000000000000a78     0xaa84 fint_0_0_6.o
-                0x000000000000b4d8                kernels
-                0x0000000000001898                serialized_encoded_apple100
-                0x0000000000000a88                serialized_encoded_apple
-                0x0000000000000a78                serialized_encoded_apple_dim
-                0x0000000000000a80                serialized_encoded_apple100_dim
+ .data          0x0000000000000a64        0x0 boot_task.o
+ .data          0x0000000000000a64     0xaa84 fint_0_0_6.o
+                0x000000000000b4c4                kernels
+                0x0000000000001884                serialized_encoded_apple100
+                0x0000000000000a74                serialized_encoded_apple
+                0x0000000000000a64                serialized_encoded_apple_dim
+                0x0000000000000a6c                serialized_encoded_apple100_dim
  *(.gnu.linkonce.d.*personality*)
 
 .data1
  *(.data1)
-                0x000000000000b4fc                . = .
-                0x00000000000134f0                _gp = (ALIGN (0x10) + 0x7ff0)
+                0x000000000000b4e8                . = .
+                0x00000000000134e0                _gp = (ALIGN (0x10) + 0x7ff0)
 
 .got
  *(.got.plt)
@@ -303,37 +303,37 @@ LOAD fint_0_0_6.o
 
 .lit4
  *(.lit4)
-                0x000000000000b4fc                _edata = .
-                0x000000000000b4fc                PROVIDE (edata, .)
-                0x000000000000b4fc                __bss_start = .
-                0x000000000000b4fc                _fbss = .
+                0x000000000000b4e8                _edata = .
+                0x000000000000b4e8                PROVIDE (edata, .)
+                0x000000000000b4e8                __bss_start = .
+                0x000000000000b4e8                _fbss = .
 
 .sbss
  *(.dynsbss)
  *(.sbss .sbss.* .gnu.linkonce.sb.*)
  *(.scommon)
 
-.bss            0x000000000000b4fc      0x468
+.bss            0x000000000000b4e8      0x468
  *(.dynbss)
  *(.bss .bss.* .gnu.linkonce.b.*)
- .bss           0x000000000000b4fc        0x0 boot_task.o
- .bss           0x000000000000b4fc       0x60 fint_0_0_6.o
-                0x000000000000b514                value_from_activation
-                0x000000000000b4fc                j
-                0x000000000000b500                k
-                0x000000000000b50c                col
-                0x000000000000b508                lin
-                0x000000000000b504                index_image
-                0x000000000000b510                numExpectedMessages
+ .bss           0x000000000000b4e8        0x0 boot_task.o
+ .bss           0x000000000000b4e8       0x60 fint_0_0_6.o
+                0x000000000000b500                value_from_activation
+                0x000000000000b4e8                j
+                0x000000000000b4ec                k
+                0x000000000000b4f8                col
+                0x000000000000b4f4                lin
+                0x000000000000b4f0                index_image
+                0x000000000000b4fc                numExpectedMessages
  *(COMMON)
- COMMON         0x000000000000b55c      0x408 fint_0_0_6.o
-                0x000000000000b55c                msgInAtivPool
-                0x000000000000b760                msgOutAtivPool
-                0x000000000000b964                . = ALIGN ((. != 0x0)?0x4:0x1)
-                0x000000000000b964                . = ALIGN (0x4)
-                0x000000000000b964                . = ALIGN (0x4)
-                0x000000000000b964                _end = .
-                0x000000000000b964                PROVIDE (end, .)
+ COMMON         0x000000000000b548      0x408 fint_0_0_6.o
+                0x000000000000b548                msgInAtivPool
+                0x000000000000b74c                msgOutAtivPool
+                0x000000000000b950                . = ALIGN ((. != 0x0)?0x4:0x1)
+                0x000000000000b950                . = ALIGN (0x4)
+                0x000000000000b950                . = ALIGN (0x4)
+                0x000000000000b950                _end = .
+                0x000000000000b950                PROVIDE (end, .)
 
 .stab
  *(.stab)

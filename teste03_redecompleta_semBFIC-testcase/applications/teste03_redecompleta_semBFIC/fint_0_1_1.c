@@ -45,7 +45,7 @@ void initializeFilterTrail(void) {
     filterTrail.lines[1] = &linha1;
     filterTrail.lines[2] = &linha2;
 
-    Echo("Filtros inicializados");
+    Echo("Trail initialized.");
 
 }
 
@@ -77,11 +77,14 @@ Message msgInConv0;            // will receive the message from a filter on msgI
 
 int main(void) {
 
-    Echo("SETTING SAIL");
+    Echo("Running filter #");
+    Echo(itoa(IDENTIFIER_CONVLAYER_FILTER));
+    Echo("SETTING_SAIL,");
+    Echo(itoa(GetTick()));
 
     initializeFilterTrail();
 
-    // TODO: teste apenas!
+    // TODO: resolver com um script "construtor", de apoio.
     for (int i = 0; i < 99; i++) {   // 98 linhas + 1 de fim de lote
         Receive(&msgInConv0, fint_0_0_0);
         insertLine(0, msgInConv0);
@@ -109,7 +112,8 @@ int main(void) {
 
     }
 
-    Echo("FINISHING HERE");        
+    Echo("FINISHING_HERE.");
+    Echo(itoa(GetTick()));     
 
     exit();
 

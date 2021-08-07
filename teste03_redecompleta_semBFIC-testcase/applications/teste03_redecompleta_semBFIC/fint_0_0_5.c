@@ -127,7 +127,7 @@ int main(void) {
     Send(&msgOutAtivPool, fint_0_1_6);  // send a line to the next stage
     Send(&msgOutAtivPool, fint_0_1_7);  // send a line to the next stage
 
-    Echo("FINISHING_HERE. Buffer notified.");
+    Echo("FINISHING_HERE.");
     Echo(itoa(GetTick()));
 
     exit();
