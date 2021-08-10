@@ -187,7 +187,7 @@ int main(void) {
         Receive(&msgInConv0, fint_0_0_7);
         insertLine(7, msgInConv0);
 
-        if (i >= 2) {  // execute kernel if three or more lines had arrived
+        if (i >= 2 && i != 99) {  // execute kernel if three or more lines had arrived
             kernelOverTrail();
         };
 
