@@ -11,7 +11,7 @@
 #define IDENTIFIER_CONVLAYER_FILTER #identifier_convlayer_filter#
 #define DIM_SQUARE_IMAGE #dim_square_image#
 #define DIM_SQUARE_KERNEL #dim_square_kernel#
-#define DIMENSION_OF_RESULT_SIDE #dimensionOfResultSide#
+#define DIMENSION_OF_CONV0_RESULT_SIDE #dimensionOfConv0ResultSide#
 #define NUMBER_OF_EXPECTED_MESSAGES #numberOfExpectedMessages#
 #define A_SERIALIZED_KERNEL #a_serialized_kernel#
 
@@ -31,7 +31,7 @@ Message msgOutAtivPool;	          // will contain the activation + pooling resul
 Message msgInAtivPool;            // will receive the messages from filters
 
 
-int aSimpleReLu(unsigned int value) {
+int aSimpleReLu(int value) {
 	// A simple ReLu
 	if (value >= 0) {
 		return value;

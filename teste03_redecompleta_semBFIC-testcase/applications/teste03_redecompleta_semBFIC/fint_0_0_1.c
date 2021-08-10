@@ -11,7 +11,7 @@
 #define IDENTIFIER_CONVLAYER_FILTER 1
 #define DIM_SQUARE_IMAGE 100
 #define DIM_SQUARE_KERNEL 3
-#define DIMENSION_OF_RESULT_SIDE 98
+#define DIMENSION_OF_CONV0_RESULT_SIDE 98
 #define NUMBER_OF_EXPECTED_MESSAGES 9604
 #define A_SERIALIZED_KERNEL {-1, 0, 1, -2, 0, 2, -1, 0, 1}
 
@@ -31,7 +31,7 @@ Message msgOutAtivPool;	          // will contain the activation + pooling resul
 Message msgInAtivPool;            // will receive the messages from filters
 
 
-int aSimpleReLu(unsigned int value) {
+int aSimpleReLu(int value) {
 	// A simple ReLu
 	if (value >= 0) {
 		return value;

@@ -1,6 +1,6 @@
 
-Allocating common symbols
-Common symbol       size              file
+Alocação de símbolos comuns
+Símbolo comum       tamanho           arquivo
 
 is_global_master    0x1               kernel_master.o
 processors          0x17c             modules/processors.o
@@ -20,7 +20,7 @@ starting_x_cluster_size
                     0x4               modules/reclustering.o
 clusterID           0x4               modules/reclustering.o
 
-Discarded input sections
+Seções de entrada descartadas
 
  .reginfo       0x0000000000000000        0x0 kernel_master.o
  .reginfo       0x0000000000000000        0x0 modules/utils.o
@@ -32,14 +32,14 @@ Discarded input sections
  .reginfo       0x0000000000000000        0x0 modules/resource_manager.o
  .reginfo       0x0000000000000000        0x0 ../include/kernel_pkg.o
 
-Memory Configuration
+Configuração de memória
 
-Name             Origin             Length             Attributes
+Nome             Origem             Tamanho            Atributos
 *default*        0x0000000000000000 0xffffffffffffffff
 
-Linker script and memory map
+Mapa de memória e script de vinculador
 
-Address of section .init set to 0x0
+Endereço de seção .init definido para 0x0
 LOAD boot_master.o
 LOAD kernel_master.o
 LOAD modules/utils.o
@@ -298,26 +298,26 @@ LOAD ../include/kernel_pkg.o
  *(.rodata .rodata.* .gnu.linkonce.r.*)
  .rodata.str1.4
                 0x0000000000003b64      0x3ce kernel_master.o
-                                        0x3d4 (size before relaxing)
+                                        0x3d4 (tamanho antes de relaxar)
  *fill*         0x0000000000003f32        0x2 00
  .rodata.str1.4
                 0x0000000000003f34       0xa8 modules/applications.o
-                                         0xac (size before relaxing)
+                                         0xac (tamanho antes de relaxar)
  .rodata.str1.4
                 0x0000000000003fdc       0xa1 modules/reclustering.o
-                                         0xa8 (size before relaxing)
+                                         0xa8 (tamanho antes de relaxar)
  *fill*         0x000000000000407d        0x3 00
  .rodata.str1.4
                 0x0000000000004080       0x1f modules/communication.o
-                                         0x20 (size before relaxing)
+                                         0x20 (tamanho antes de relaxar)
  *fill*         0x000000000000409f        0x1 00
  .rodata.str1.4
                 0x00000000000040a0      0x105 modules/processors.o
-                                        0x10c (size before relaxing)
+                                        0x10c (tamanho antes de relaxar)
  *fill*         0x00000000000041a5        0x3 00
  .rodata.str1.4
                 0x00000000000041a8       0x8c modules/resource_manager.o
-                                         0x90 (size before relaxing)
+                                         0x90 (tamanho antes de relaxar)
 
 .rodata1
  *(.rodata1)

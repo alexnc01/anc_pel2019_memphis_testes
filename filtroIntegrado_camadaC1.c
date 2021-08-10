@@ -10,7 +10,7 @@
 #define IDENTIFIER_CONVLAYER_FILTER #identifier_convlayer_filter#
 #define DIM_SQUARE_IMAGE #dim_square_image#
 #define DIM_SQUARE_KERNEL #dim_square_kernel#
-#define DIMENSION_OF_RESULT_SIDE #dimensionOfResultSide#
+#define DIMENSION_OF_CONV0_RESULT_SIDE #dimensionOfConv0ResultSide#
 #define NUMBER_OF_EXPECTED_MESSAGES #numberOfExpectedMessages#
 #define NUMBER_OF_FILTERS #numberOfFilters#
 #define A_SERIALIZED_KERNEL #a_serialized_kernel#
@@ -21,30 +21,35 @@ const int MSGTYPE_FINISHED = 0;
 const int MSGTYPE_ISDATA  = 1;
 
 typedef struct {
-    int line[NUMBER_OF_FILTERS][DIMENSION_OF_RESULT_SIDE];
+    int line[NUMBER_OF_FILTERS][DIMENSION_OF_CONV0_RESULT_SIDE];
 } line;
 
 typedef struct {    
     line *lines[DIM_SQUARE_KERNEL];
 } trail;
 
+typedef struct {
+    int kernel[NUMBER_OF_FILTERS][DIM_SQUARE_KERNEL * DIM_SQUARE_KERNEL];
+} kernel;
+
+
+// the set of lines the kernel will slide onto
 trail filterTrail;
 
-int index_image = 0, lin = 0, col = 0, numExpectedMessages = 0;
-unsigned int value_from_activation = 0;
-
 // [number of filters on first layer][number of elements on kernel]  // TODO: TESTE! consertar isso; eh um filtro 3D, nem o nome está bom.
-int kernel[8][9] = { A_SERIALIZED_KERNEL , 
-                     A_SERIALIZED_KERNEL , 
-                     A_SERIALIZED_KERNEL , 
-                     A_SERIALIZED_KERNEL , 
-                     A_SERIALIZED_KERNEL , 
-                     A_SERIALIZED_KERNEL , 
-                     A_SERIALIZED_KERNEL , 
-                     A_SERIALIZED_KERNEL 
-                    };  
+kernel theKernel;
 
-Message msgInConv0;            // will receive the message from a filter on msgInConv0;
+// the structure that will achieve the result of the "convolution" operation.
+kernel theConvolutionResult;  
+
+// will receive the message from a filter on msgInConv0;
+Message msgInConv0;
+
+// will port the message for sending to a next stage of the net; will keep a single line of results.
+Message msgOutConv1;
+
+
+int index_image = 0, numExpectedMessages = 0;
 
 
 // initialize lines
@@ -77,9 +82,62 @@ void rotateLines(void){
 
 // insert a new line on a trail, rotating the queue
 void insertLine(int numberOfFilter, Message aMessage){
-    rotateLines();
-    for (int i = 0; i < DIMENSION_OF_RESULT_SIDE; i++) {
+    for (int i = 0; i < DIMENSION_OF_CONV0_RESULT_SIDE; i++) {
         filterTrail.lines[DIM_SQUARE_KERNEL - 1] -> line[numberOfFilter][i] = aMessage.msg[8 + i];  //copies the payload of the message to the trail's last line.
+    }
+}
+
+int aSimpleReLu(int value) {
+	// A simple ReLu
+	if (value >= 0) {
+		return value;
+	} else {
+		return 0;
+	}
+}
+
+// operates a convolution over a slice of the input data, with kernel dimensions.
+void doA3DConvolution(kernel *inputData){
+    for (int f = 0; f < NUMBER_OF_FILTERS; f++) {
+        for (int pos = 0; pos < DIM_SQUARE_KERNEL * DIM_SQUARE_KERNEL; pos++) {
+            inputData -> kernel[f][pos] = inputData -> kernel[f][pos] * theKernel.kernel[f][pos];
+        }
+    }
+}
+
+// applies activations and max pooling over a "convolution" result.
+int atpl(kernel *inputData) {
+    int value_after_activation = 0, result_of_pooling = 0;
+    for (int f = 0; f < NUMBER_OF_FILTERS; f++) {
+        for (int pos = 0; pos < DIM_SQUARE_KERNEL * DIM_SQUARE_KERNEL; pos++) {
+            value_after_activation = aSimpleReLu(inputData -> kernel[f][pos]);
+            if (value_after_activation > result_of_pooling) {
+                result_of_pooling = value_after_activation;
+                }
+        }
+    }
+    Echo(itoa(result_of_pooling));  //TODO: desenvolvimento apenas
+    return result_of_pooling;
+}
+
+// makes the kernel scan a trail of lines.
+void kernelOverTrail(void) {
+
+    msgOutConv1.msg[0] = IDENTIFIER_APP;  // App Identifier
+    msgOutConv1.msg[1] = IDENTIFIER_CONVLAYER;  // Convolutional Layer Identifier
+    msgOutConv1.msg[2] = IDENTIFIER_CONVLAYER_FILTER;  // Convolutional Layer Filter Identifier
+    msgOutConv1.msg[3] = MSGTYPE_ISDATA;  // because the first message will contain data
+
+    // sliding the kernel through a trail.
+    for (int col = 0; col <= DIMENSION_OF_CONV0_RESULT_SIDE - DIM_SQUARE_KERNEL; col++) {
+        for (int f = 0; f < NUMBER_OF_FILTERS; f++) {
+            for (int j = 0; j < DIM_SQUARE_KERNEL; j++) {
+                for (int k = 0; k < DIM_SQUARE_KERNEL; k++) {
+                    theConvolutionResult.kernel[f][DIM_SQUARE_KERNEL * j + k] = theKernel.kernel[f][DIM_SQUARE_KERNEL * j + k] * filterTrail.lines[j] -> line[f][col + k];
+                }
+            }
+        }
+        msgOutConv1.msg[8 + col] = atpl( &theConvolutionResult );
     }
 }
 
@@ -89,6 +147,15 @@ int main(void) {
 
     Echo("Running filter #");
     Echo(itoa(IDENTIFIER_CONVLAYER_FILTER));
+
+    // populating theKernel   // TODO: teste apenas; melhorar!
+    int a_serialized_kernel[DIM_SQUARE_KERNEL * DIM_SQUARE_KERNEL] = A_SERIALIZED_KERNEL;
+    for (int i = 0; i < NUMBER_OF_FILTERS; i++) {
+        for (int j = 0; j < DIM_SQUARE_KERNEL * DIM_SQUARE_KERNEL; j++) {
+            theKernel.kernel[i][j] =  a_serialized_kernel[j];
+        }
+    }
+
     Echo("SETTING_SAIL,");
     Echo(itoa(GetTick()));
 
@@ -119,6 +186,10 @@ int main(void) {
         
         Receive(&msgInConv0, fint_0_0_7);
         insertLine(7, msgInConv0);
+
+        kernelOverTrail();
+        // Send(&msgOutConv1, linearizador);  // send a line of results to the Linearizador
+        rotateLines();
 
     }
 

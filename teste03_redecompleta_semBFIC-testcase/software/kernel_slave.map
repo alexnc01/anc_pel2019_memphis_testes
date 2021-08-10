@@ -1,6 +1,6 @@
 
-Allocating common symbols
-Common symbol       size              file
+Alocação de símbolos comuns
+Símbolo comum       tamanho           arquivo
 
 time_slice          0x4               modules/task_scheduler.o
 cluster_master_address
@@ -24,7 +24,7 @@ sh_slot1            0x38              modules/packet.o
 pending_services_FIFO
                     0x410             modules/pending_service.o
 
-Discarded input sections
+Seções de entrada descartadas
 
  .reginfo       0x0000000000000000        0x0 kernel_slave.o
  .reginfo       0x0000000000000000        0x0 modules/utils.o
@@ -37,14 +37,14 @@ Discarded input sections
  .reginfo       0x0000000000000000        0x0 modules/task_scheduler.o
  .reginfo       0x0000000000000000        0x0 ../include/kernel_pkg.o
 
-Memory Configuration
+Configuração de memória
 
-Name             Origin             Length             Attributes
+Nome             Origem             Tamanho            Atributos
 *default*        0x0000000000000000 0xffffffffffffffff
 
-Linker script and memory map
+Mapa de memória e script de vinculador
 
-Address of section .init set to 0x0
+Endereço de seção .init definido para 0x0
 LOAD boot_slave.o
 LOAD kernel_slave.o
 LOAD modules/utils.o
@@ -306,32 +306,32 @@ LOAD ../include/kernel_pkg.o
  *(.rodata .rodata.* .gnu.linkonce.r.*)
  .rodata.str1.4
                 0x0000000000003c4c      0x2bf kernel_slave.o
-                                        0x2c4 (size before relaxing)
+                                        0x2c4 (tamanho antes de relaxar)
  *fill*         0x0000000000003f0b        0x1 00
  .rodata        0x0000000000003f0c       0x20 kernel_slave.o
  .rodata.str1.4
                 0x0000000000003f2c       0x22 modules/pending_service.o
-                                         0x24 (size before relaxing)
+                                         0x24 (tamanho antes de relaxar)
  *fill*         0x0000000000003f4e        0x2 00
  .rodata.str1.4
                 0x0000000000003f50       0x1f modules/communication.o
-                                         0x20 (size before relaxing)
+                                         0x20 (tamanho antes de relaxar)
  *fill*         0x0000000000003f6f        0x1 00
  .rodata.str1.4
                 0x0000000000003f70       0x15 modules/task_control.o
-                                         0x18 (size before relaxing)
+                                         0x18 (tamanho antes de relaxar)
  *fill*         0x0000000000003f85        0x3 00
  .rodata.str1.4
                 0x0000000000003f88       0x43 modules/task_location.o
-                                         0x44 (size before relaxing)
+                                         0x44 (tamanho antes de relaxar)
  *fill*         0x0000000000003fcb        0x1 00
  .rodata.str1.4
                 0x0000000000003fcc       0xc4 modules/task_migration.o
-                                         0xd4 (size before relaxing)
+                                         0xd4 (tamanho antes de relaxar)
  .rodata        0x0000000000004090       0x58 modules/task_migration.o
  .rodata.str1.4
                 0x00000000000040e8       0x4c modules/task_scheduler.o
-                                         0x50 (size before relaxing)
+                                         0x50 (tamanho antes de relaxar)
 
 .rodata1
  *(.rodata1)
