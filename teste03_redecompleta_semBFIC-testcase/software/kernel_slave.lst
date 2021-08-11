@@ -4,7 +4,7 @@ kernel_slave_debug.elf: formato do arquivo elf32-bigmips
 Disassembly of section .init:
 
 00000000 <_start>:
-   0:	3c1d0003 	lui	sp,0x3
+   0:	3c1d000f 	lui	sp,0xf
    4:	37bdffff 	ori	sp,sp,0xffff
    8:	0c0000d2 	jal	348 <main>
    c:	00000000 	nop
@@ -58,7 +58,7 @@ Disassembly of section .text:
       d0:	af7a0074 	sw	k0,116(k1)
       d4:	401a7000 	mfc0	k0,$14
       d8:	af7a0078 	sw	k0,120(k1)
-      dc:	3c1d0003 	lui	sp,0x3
+      dc:	3c1d000f 	lui	sp,0xf
       e0:	37bdffff 	ori	sp,sp,0xffff
       e4:	3c052000 	lui	a1,0x2000
       e8:	8ca40020 	lw	a0,32(a1)
@@ -78,7 +78,7 @@ Disassembly of section .text:
      118:	af7f006c 	sw	ra,108(k1)
      11c:	401a7000 	mfc0	k0,$14
      120:	af7a0078 	sw	k0,120(k1)
-     124:	3c1d0003 	lui	sp,0x3
+     124:	3c1d000f 	lui	sp,0xf
      128:	37bdffff 	ori	sp,sp,0xffff
      12c:	0c0004ad 	jal	12b4 <Syscall>
      130:	00000000 	nop
@@ -384,7 +384,7 @@ Disassembly of section .text:
      578:	afb00018 	sw	s0,24(sp)
      57c:	8c830064 	lw	v1,100(a0)
      580:	00809821 	move	s3,a0
-     584:	3c040004 	lui	a0,0x4
+     584:	3c040010 	lui	a0,0x10
      588:	0083b023 	subu	s6,a0,v1
      58c:	00063600 	sll	a2,a2,0x18
      590:	00073e00 	sll	a3,a3,0x18
@@ -445,7 +445,7 @@ Disassembly of section .text:
      66c:	0c000618 	jal	1860 <puts>
      670:	24843cdc 	addiu	a0,a0,15580
      674:	0c000643 	jal	190c <itoa>
-     678:	3c040004 	lui	a0,0x4
+     678:	3c040010 	lui	a0,0x10
      67c:	0c000618 	jal	1860 <puts>
      680:	00402021 	move	a0,v0
      684:	3c040000 	lui	a0,0x0
@@ -2666,7 +2666,7 @@ Disassembly of section .text:
     27c8:	3c100004 	lui	s0,0x4
     27cc:	26105524 	addiu	s0,s0,21796
     27d0:	2403ffff 	li	v1,-1
-    27d4:	3c020004 	lui	v0,0x4
+    27d4:	3c020010 	lui	v0,0x10
     27d8:	3c040004 	lui	a0,0x4
     27dc:	afbf0014 	sw	ra,20(sp)
     27e0:	248455bc 	addiu	a0,a0,21948
@@ -3137,7 +3137,7 @@ Disassembly of section .text:
     2eb4:	afb00888 	sw	s0,2184(sp)
     2eb8:	8c820064 	lw	v0,100(a0)
     2ebc:	0080b021 	move	s6,a0
-    2ec0:	3c040004 	lui	a0,0x4
+    2ec0:	3c040010 	lui	a0,0x10
     2ec4:	00823023 	subu	a2,a0,v0
     2ec8:	afa20884 	sw	v0,2180(sp)
     2ecc:	30c30003 	andi	v1,a2,0x3

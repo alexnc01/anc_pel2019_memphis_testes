@@ -116,7 +116,6 @@ int atpl(kernel *inputData) {
                 }
         }
     }
-    Echo(itoa(result_of_pooling));
     return result_of_pooling;
 }
 
@@ -187,11 +186,11 @@ int main(void) {
         Receive(&msgInConv0, fint_0_0_7);
         insertLine(7, msgInConv0);
 
-        if (i >= 2) {  // execute kernel if three or more lines had arrived
+        if (i >= 2 && i != 99) {  // execute kernel if three or more lines had arrived
             kernelOverTrail();
         };
 
-        // Send(&msgOutConv1, linearizador);  // send a line of results to the Linearizador
+        // Send(&msgOutConv1, flatter);  // send a line of results to the Linearizador
         rotateLines();
 
     }

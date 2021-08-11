@@ -116,7 +116,6 @@ int atpl(kernel *inputData) {
                 }
         }
     }
-    Echo(itoa(result_of_pooling));
     return result_of_pooling;
 }
 
@@ -191,7 +190,7 @@ int main(void) {
             kernelOverTrail();
         };
 
-        // Send(&msgOutConv1, linearizador);  // send a line of results to the Linearizador
+        // Send(&msgOutConv1, flatter);  // send a line of results to the Linearizador
         rotateLines();
 
     }

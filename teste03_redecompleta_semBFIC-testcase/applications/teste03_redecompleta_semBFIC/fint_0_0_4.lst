@@ -4,7 +4,7 @@ fint_0_0_4_debug.elf: formato do arquivo elf32-bigmips
 Disassembly of section .init:
 
 00000000 <_start>:
-   0:	3c1d0003 	lui	sp,0x3
+   0:	3c1d000f 	lui	sp,0xf
    4:	37bdffff 	ori	sp,sp,0xffff
    8:	0c00020d 	jal	834 <main>
    c:	00000000 	nop
