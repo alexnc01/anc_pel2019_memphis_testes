@@ -29,22 +29,22 @@ for i in $(seq 0 $((NUM_APPS-1))); do
     printf "   cluster: 0\n"              >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
     printf "   start_time: 0\n"           >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
     printf "   static_mapping:\n"           >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
-    printf "     fint_0_0_0: [1,0]\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
-    printf "     fint_0_0_1: [1,1]\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
-    printf "     fint_0_0_2: [1,2]\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
-    printf "     fint_0_0_3: [1,3]\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
-    printf "     fint_0_0_4: [1,4]\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
-    printf "     fint_0_0_5: [1,5]\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
-    printf "     fint_0_0_6: [1,6]\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
-    printf "     fint_0_0_7: [1,7]\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
-    printf "     fint_0_1_0: [7,0]\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
-    printf "     fint_0_1_1: [7,1]\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
-    printf "     fint_0_1_2: [7,2]\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
-    printf "     fint_0_1_3: [7,3]\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
-    printf "     fint_0_1_4: [7,4]\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
-    printf "     fint_0_1_5: [7,5]\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
-    printf "     fint_0_1_6: [7,6]\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
-    printf "     fint_0_1_7: [7,7]\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
+    printf "     fint_0_0_0: [0,7]\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
+    printf "     fint_0_0_1: [1,7]\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
+    printf "     fint_0_0_2: [2,7]\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
+    printf "     fint_0_0_3: [3,7]\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
+    printf "     fint_0_0_4: [4,7]\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
+    printf "     fint_0_0_5: [5,7]\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
+    printf "     fint_0_0_6: [6,7]\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
+    printf "     fint_0_0_7: [7,7]\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
+    printf "     fint_0_1_0: [0,1]\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
+    printf "     fint_0_1_1: [1,1]\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
+    printf "     fint_0_1_2: [2,1]\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
+    printf "     fint_0_1_3: [3,1]\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
+    printf "     fint_0_1_4: [4,1]\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
+    printf "     fint_0_1_5: [5,1]\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
+    printf "     fint_0_1_6: [6,1]\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
+    printf "     fint_0_1_7: [7,1]\n"       >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
     # printf "     bfic_0: [1,2]\n"           >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
 done
 
