@@ -2,20 +2,20 @@ teste03_redecompleta_semBFIC	******** application name *********
 0	[teste03_redecompleta_semBFIC] start time in ms
 0	[teste03_redecompleta_semBFIC] cluster ID statically mapped. -1 when in dynamic mapping
 16	[teste03_redecompleta_semBFIC] task number
-7	task [fint_0_0_0] is market to be statically mapped at PE 0x7
-263	task [fint_0_0_1] is market to be statically mapped at PE 1x7
-519	task [fint_0_0_2] is market to be statically mapped at PE 2x7
-775	task [fint_0_0_3] is market to be statically mapped at PE 3x7
-1031	task [fint_0_0_4] is market to be statically mapped at PE 4x7
-1287	task [fint_0_0_5] is market to be statically mapped at PE 5x7
-1543	task [fint_0_0_6] is market to be statically mapped at PE 6x7
-1799	task [fint_0_0_7] is market to be statically mapped at PE 7x7
-1	task [fint_0_1_0] is market to be statically mapped at PE 0x1
-257	task [fint_0_1_1] is market to be statically mapped at PE 1x1
-513	task [fint_0_1_2] is market to be statically mapped at PE 2x1
-769	task [fint_0_1_3] is market to be statically mapped at PE 3x1
-1025	task [fint_0_1_4] is market to be statically mapped at PE 4x1
-1281	task [fint_0_1_5] is market to be statically mapped at PE 5x1
-1537	task [fint_0_1_6] is market to be statically mapped at PE 6x1
-1793	task [fint_0_1_7] is market to be statically mapped at PE 7x1
+-1	task [fint_0_0_0] is market to be dynamically mapped (-1)
+-1	task [fint_0_0_1] is market to be dynamically mapped (-1)
+-1	task [fint_0_0_2] is market to be dynamically mapped (-1)
+-1	task [fint_0_0_3] is market to be dynamically mapped (-1)
+-1	task [fint_0_0_4] is market to be dynamically mapped (-1)
+-1	task [fint_0_0_5] is market to be dynamically mapped (-1)
+-1	task [fint_0_0_6] is market to be dynamically mapped (-1)
+-1	task [fint_0_0_7] is market to be dynamically mapped (-1)
+-1	task [fint_0_1_0] is market to be dynamically mapped (-1)
+-1	task [fint_0_1_1] is market to be dynamically mapped (-1)
+-1	task [fint_0_1_2] is market to be dynamically mapped (-1)
+-1	task [fint_0_1_3] is market to be dynamically mapped (-1)
+-1	task [fint_0_1_4] is market to be dynamically mapped (-1)
+-1	task [fint_0_1_5] is market to be dynamically mapped (-1)
+-1	task [fint_0_1_6] is market to be dynamically mapped (-1)
+-1	task [fint_0_1_7] is market to be dynamically mapped (-1)
 deadc0de	end of file indicator
