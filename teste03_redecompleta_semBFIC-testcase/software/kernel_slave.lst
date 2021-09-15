@@ -1,5 +1,5 @@
 
-kernel_slave_debug.elf: formato do arquivo elf32-bigmips
+kernel_slave_debug.elf:     file format elf32-bigmips
 
 Disassembly of section .init:
 

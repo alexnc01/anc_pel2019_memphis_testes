@@ -1,23 +1,23 @@
 
-Alocação de símbolos comuns
-Símbolo comum       tamanho           arquivo
+Allocating common symbols
+Common symbol       size              file
 
 msgInAtivPool       0x204             fint_0_0_0.o
 msgOutAtivPool      0x204             fint_0_0_0.o
 
-Seções de entrada descartadas
+Discarded input sections
 
  .reginfo       0x0000000000000000        0x0 fint_0_0_0.o
  .got           0x0000000000000000        0x0 fint_0_0_0.o
 
-Configuração de memória
+Memory Configuration
 
-Nome             Origem             Tamanho            Atributos
+Name             Origin             Length             Attributes
 *default*        0x0000000000000000 0xffffffffffffffff
 
-Mapa de memória e script de vinculador
+Linker script and memory map
 
-Endereço de seção .init definido para 0x0
+Address of section .init set to 0x0
 LOAD boot_task.o
 LOAD fint_0_0_0.o
                 0x0000000000400000                PROVIDE (__executable_start, 0x400000)

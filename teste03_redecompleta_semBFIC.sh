@@ -1,5 +1,7 @@
 #!/usr/bin/bash
 
+source /home/$USER/anaconda3/bin/activate python2
+
 ### PARAMETROS #########################################
 
 NOME_APP='teste03_redecompleta_semBFIC'
@@ -20,10 +22,10 @@ echo KILL +++
 killall -9 $NOME_APP-scenario            # encerra todos os processos atinentes a um suposto teste anterior
 rm -rf $MEMPHIS_HOME/$NOME_APP-testcase  # remove a pasta do testcase
 sleep 2
+sleep 2
 
 # configura o cenário
 echo SCENARIO +++
-# TODO: Revisar!
 printf " apps:\n" > $MEMPHIS_HOME/$NOME_APP-scenario.yaml
 for i in $(seq 0 $((NUM_APPS-1))); do
     printf " - name: %s\n" $NOME_APP      >> $MEMPHIS_HOME/$NOME_APP-scenario.yaml ;
