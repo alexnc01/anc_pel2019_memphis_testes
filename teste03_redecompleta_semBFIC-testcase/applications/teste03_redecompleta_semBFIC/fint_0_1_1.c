@@ -116,6 +116,9 @@ int atpl(kernel *inputData) {
                 }
         }
     }
+
+    Echo(itoa(result_of_pooling));  // TODO: PARA VALIDACAO APENAS! Remover depois
+
     return result_of_pooling;
 }
 

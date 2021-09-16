@@ -7,8 +7,6 @@
 '''
 
 import sys
-from time import sleep
-from traceback import print_exc
 
 
 class GeraTestes:
