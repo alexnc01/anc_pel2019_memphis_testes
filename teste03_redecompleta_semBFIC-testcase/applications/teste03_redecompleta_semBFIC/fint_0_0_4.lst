@@ -427,7 +427,7 @@ Disassembly of section .text:
  61c:	afb00010 	sw	s0,16(sp)
  620:	afbf0034 	sw	ra,52(sp)
  624:	afb10014 	sw	s1,20(sp)
- 628:	24521010 	addiu	s2,v0,4112
+ 628:	24521e20 	addiu	s2,v0,7712
  62c:	aca4000c 	sw	a0,12(a1)
  630:	aca00004 	sw	zero,4(a1)
  634:	aca00008 	sw	zero,8(a1)

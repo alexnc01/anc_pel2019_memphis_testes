@@ -6,7 +6,7 @@
 #include <api.h>
 #include <stdlib.h>
 #include <stdbool.h>
-#include "./extra/anencodedapple.c"
+#include "./extra/inputdata.c"
 
 #define IDENTIFIER_CONVLAYER_FILTER 5
 #define DIM_SQUARE_IMAGE 100
@@ -82,7 +82,7 @@ int kernel(int filterNumber) {
             for (j = 0; j < DIM_SQUARE_KERNEL; j++) {
                 for (k = 0; k < DIM_SQUARE_KERNEL; k++) {
                     index_image = (DIM_SQUARE_IMAGE * (lin + j)) + (col + k);
-                    msgInAtivPool.msg[DIM_SQUARE_KERNEL * j + k + 8] = serialized_encoded_apple[index_image] * kernels[DIM_SQUARE_KERNEL * j + k];
+                    msgInAtivPool.msg[DIM_SQUARE_KERNEL * j + k + 8] = serialized_input_data[index_image] * kernels[DIM_SQUARE_KERNEL * j + k];
                 }
             }
             atpl(col);

@@ -1,0 +1,1 @@
+/usr/bin/cc -g CMakeFiles/memphis_testes.dir/extra/inputdata.c.o CMakeFiles/memphis_testes.dir/filtroIntegrado_camadaC0.c.o CMakeFiles/memphis_testes.dir/filtroIntegrado_camadaC1.c.o -o memphis_testes 

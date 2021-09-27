@@ -6,8 +6,6 @@
     A class that define methods and parameters for validating project components and modules.
 '''
 
-import sys
-
 
 class GeraTestes:
 
@@ -146,8 +144,8 @@ class GeraTestes:
             '};',
             ]
 
-    def aSimpleMaxPooling(self, linearized_values=[]):
-        return max(values)
+    def aSimpleMaxPooling(self, linearized_values=()):
+        return max(linearized_values)
 
     def aSimpleKernelReluMaxPooling(self, input=None, kernel=None):
         values_versus_kernel = []
@@ -163,10 +161,19 @@ class GeraTestes:
         # pooling the values and returning its Max
         return max(values_versus_kernel)
 
-    def buildTestPattern(self, mode='mono', serialElements=None):  # TODO: provisório, melhorar
+    def buildTestPattern(self, mode='mono', serialElements=None, dimensions=None):
+        '''
+        Builds a test pattern, based on certain parameters, repeating a giving data chunk along the structure.
+        :param mode:
+        :param serialElements:
+        :param dimensions:
+        :return:
+        '''
         filling = []
         if serialElements is None:
             serialElements = ['0']
+        if dimensions is None:
+            dimensions = self.dimInput
         for line in range(dimensions[0]):
             a_line = '\t'
             for column in range(dimensions[1]):
@@ -181,11 +188,11 @@ class GeraTestes:
             fillWith = []
         f = open(name=filename, mode='w')
         f.truncate()
-        for line in preamble:
+        for line in self.preamble:
             f.write(line + '\n')
         for line in fillWith:
             f.write('\t' + line + '\n')
-        for line in appendix:
+        for line in self.appendix:
             f.write(line)
         f.close()
 
@@ -245,6 +252,6 @@ class GeraTestes:
         return resultFromLayer1
 
     def prepareATest(self):
-        dumpATest(fillWith=buildTestPattern())
+        self.dumpATest(fillWith=self.buildTestPattern())
 
 

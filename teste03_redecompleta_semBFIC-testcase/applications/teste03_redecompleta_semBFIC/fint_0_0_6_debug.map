@@ -218,11 +218,11 @@ LOAD fint_0_0_6.o
  *(.data .data.* .gnu.linkonce.d.*)
  .data          0x0000000000041000        0x0 boot_task.o
  .data          0x0000000000041000     0xaa84 fint_0_0_6.o
+                0x0000000000041008                serialized_input_data_dim
                 0x000000000004ba60                kernels
-                0x0000000000041e20                serialized_encoded_apple100
+                0x0000000000041e20                serialized_input_data
                 0x0000000000041010                serialized_encoded_apple
                 0x0000000000041000                serialized_encoded_apple_dim
-                0x0000000000041008                serialized_encoded_apple100_dim
  *(.gnu.linkonce.d.*personality*)
 
 .data1
