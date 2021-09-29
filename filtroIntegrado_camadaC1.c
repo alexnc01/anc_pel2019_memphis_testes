@@ -147,6 +147,8 @@ void kernelOverTrail(void) {
 
 int main(void) {
 
+    // clues to the log parser.
+    Echo("A C1 member.");
     Echo("Running filter #");
     Echo(itoa(IDENTIFIER_CONVLAYER_FILTER));
 
@@ -158,10 +160,12 @@ int main(void) {
         }
     }
 
-    Echo("SETTING_SAIL,");
+    Echo("SETTING-SAIL");
     Echo(itoa(GetTick()));
 
     initializeFilterTrail();
+
+    Echo("DATA-START");
 
     // TODO: resolver com um script "construtor", de apoio.
     for (int i = 0; i < 99; i++) {   // 98 linhas + 1 de fim de lote
@@ -198,7 +202,9 @@ int main(void) {
 
     }
 
-    Echo("FINISHING_HERE.");
+    Echo("DATA-END");
+
+    Echo("FINISHING-HERE");
     Echo(itoa(GetTick()));     
 
     exit();

@@ -106,9 +106,11 @@ int main(void) {
     msgOutAtivPool.length = DIM_SQUARE_IMAGE - DIM_SQUARE_KERNEL + 1;  // max pooling results, plus eight positions for addressing and control purposes :: CANNOT BE GREATER THAN 128! (Memphis standard payload size)
     msgInAtivPool.length = DIM_SQUARE_KERNEL * DIM_SQUARE_KERNEL + 8;  // number of activations, plus eight positions for addressing and control purposes.
 
+    // clues to the log parser.
+    Echo("A C0 member.");
     Echo("Running filter #");
     Echo(itoa(IDENTIFIER_CONVLAYER_FILTER));
-    Echo("SETTING_SAIL,");
+    Echo("SETTING-SAIL,");
     Echo(itoa(GetTick()));
 
     numExpectedMessages = ((DIM_SQUARE_IMAGE -2 ) * (DIM_SQUARE_IMAGE -2 ));
@@ -127,7 +129,7 @@ int main(void) {
     Send(&msgOutAtivPool, fint_0_1_6);  // send a line to the next stage
     Send(&msgOutAtivPool, fint_0_1_7);  // send a line to the next stage
 
-    Echo("FINISHING_HERE.");
+    Echo("FINISHING-HERE");
     Echo(itoa(GetTick()));
 
     exit();

@@ -1,12 +1,13 @@
 Initializing PE: 0x00000207
 Slave initialized by cluster address: 0
-Task id: 5 allocated at 163776
-Code lenght: 11582
+Task id: 5 allocated at 163826
+Code lenght: 11592
 Master ID: 0
+$$$_2x7_0_5_A C0 member.
 $$$_2x7_0_5_Running filter #
 $$$_2x7_0_5_5
-$$$_2x7_0_5_SETTING_SAIL,
-$$$_2x7_0_5_238017
-$$$_2x7_0_5_FINISHING_HERE.
-$$$_2x7_0_5_32782500
-Task id: 5 terminated at 32783765
+$$$_2x7_0_5_SETTING-SAIL,
+$$$_2x7_0_5_239088
+$$$_2x7_0_5_FINISHING-HERE
+$$$_2x7_0_5_32793868
+Task id: 5 terminated at 32795133

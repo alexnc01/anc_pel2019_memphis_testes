@@ -1,8 +1,11 @@
 #!/usr/bin/bash
 
+printf 'Hello!\n'
+
 # cria um ambiente Python 2.7 via conda, para a execução da Memphis.
-conda create -y -n memphis-testes python=2.7
-source /home/alexnc/anaconda3/bin/activate memphis-testes
+# conda create -y -n memphis-testes python=2.7
+# source /home/alexnc/anaconda3/bin/activate memphis-testes
+# conda install -y pyaml
 
 ### PARAMETROS #########################################
 
@@ -17,7 +20,7 @@ SERIALIZED_KERNEL="{1, 1, 1, 1, 1, 1, 1, 1, 1}"  # TODO: checar a codificacao de
 
 ########################################################
 
-printf '%s\n\n' "$NOME_APP"
+printf 'launching %s...\n\n' "$NOME_APP"
 
 echo KILL +++
 killall -9 $NOME_APP-scenario            # encerra todos os processos atinentes a um suposto teste anterior

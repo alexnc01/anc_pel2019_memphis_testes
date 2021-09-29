@@ -6,11 +6,15 @@
     A class that define methods and parameters for validating project components and modules.
 '''
 
+import yaml
+import glob
 
 class GeraTestes:
 
-    def __init__(self):
+    def __init__(self, app_name=None, base_path='./'):
 
+        self.app_name = app_name
+        self.base_path = base_path
         self.dimInput = [100, 100]
         self.dimKernel = [3, 3, 1]
 
@@ -144,6 +148,83 @@ class GeraTestes:
             '};',
             ]
 
+    def parseTestcaseYaml(self):
+        """
+        Parses the Testcase YAML file pointed by 'path'.
+        :type path: str
+        :return: dictionary
+        """
+        path = self.base_path + self.app_name + '-testcase.yaml'
+
+        with open(path, "r") as content:
+            try:
+                testcase_info = yaml.safe_load(content)
+            except yaml.YAMLError as exc:
+                print(exc)
+
+        return testcase_info
+
+    def parseIDTasks(self):
+        """
+        Parsers the file id_tasks.h, returning the tasks IDs and its names
+        :param path: str
+        :return:
+        """
+        path = self.base_path + self.app_name + '-testcase/' + 'applications/' + self.app_name + '/' + 'id_tasks.h'
+        tasks = {}
+        with open(path, "r") as content:
+            for line in content:
+                split_line = line.split()
+                if split_line[0] == '#define':
+                    tasks[split_line[2]] = split_line[1]
+        return tasks
+
+    def parsePeLogs(self):
+        """
+        Parses the Scenario PE's log files
+        :param path:
+        :return:
+        """
+        path = self.base_path + self.app_name + '-testcase/' + self.app_name + '-scenario/' + 'log/'
+        tasks_ids = self.parseIDTasks()
+
+        # initialize 'logs' structure
+        logs = {
+                task_id: {
+                    'task_name': tasks_ids[task_id],
+                    'task_name_explained': {
+                        'type': tasks_ids[task_id].split('_')[0],
+                        'application': tasks_ids[task_id].split('_')[1],
+                        'layer': tasks_ids[task_id].split('_')[2],
+                        'filter': tasks_ids[task_id].split('_')[3]
+                    },
+                    'pe': '',
+                    'cluster': '',
+                    'data_stream': []
+                    }
+                for task_id in tasks_ids.keys()
+        }
+
+        for path_to_log in glob.iglob(path + 'log*.txt'):
+            reachedPayload = False  # for controlling whether we are reading data or just a preamble, or something.
+            with open(path_to_log, "r") as content:
+                for line in content:
+                    split_line = line.split('_')
+                    if split_line[0] == '$$$':
+                        split_line[-1] = split_line[-1][:-1]  # removes the \n character captured during lines reading
+                        if split_line[-1] == 'DATA-START':
+                            reachedPayload = True
+                            continue  # skips to the next line.
+                        elif split_line[-1] == 'DATA-END':
+                            reachedPayload = False
+                            break  # ends the lines loop and moves to the next file.
+                        else:
+                            if reachedPayload:
+                                logs[split_line[3]]['cluster'] = split_line[2]  # _TODO:sub-ótimo. Só precisaria coletar isto uma vez.
+                                logs[split_line[3]]['pe'] = split_line[1]  # _TODO:sub-ótimo. Só precisaria coletar isto uma vez.
+                                logs[split_line[3]]['data_stream'] += [split_line[4]]
+        return logs
+
     def aSimpleMaxPooling(self, linearized_values=()):
         return max(linearized_values)
 
@@ -162,13 +243,13 @@ class GeraTestes:
         return max(values_versus_kernel)
 
     def buildTestPattern(self, mode='mono', serialElements=None, dimensions=None):
-        '''
+        """
         Builds a test pattern, based on certain parameters, repeating a giving data chunk along the structure.
-        :param mode:
-        :param serialElements:
-        :param dimensions:
-        :return:
-        '''
+        :param mode: str
+        :param serialElements: list
+        :param dimensions: list
+        :return: list
+        """
         filling = []
         if serialElements is None:
             serialElements = ['0']
@@ -205,8 +286,6 @@ class GeraTestes:
         if input is None:
             input = self.serialized_encoded_apple100
             dim_kernel = dim_kernel[:2] + [1]  # if no input is supplied, forces the kernel dimensions to be as a flat kernel.
-
-        print(len(input), dim_kernel[0], dim_kernel[1], dim_kernel[2], dim_input[0], dim_input[1], conv_layer, conv_filter)  # TODO: remover; desenvolvimento apenas
 
         for lin in range(dim_input[0] - dim_kernel[0] + 1):
             for col in range(dim_input[1] - dim_kernel[1] + 1):

@@ -101,12 +101,12 @@ LOAD fint_0_0_6.o
 .plt
  *(.plt)
 
-.text           0x0000000000000024      0xa08
+.text           0x0000000000000024      0xa20
                 0x0000000000000024                _ftext = .
  *(.text .stub .text.* .gnu.linkonce.t.*)
  .text          0x0000000000000024       0x10 boot_task.o
                 0x0000000000000024                SystemCall
- .text          0x0000000000000034      0x9f8 fint_0_0_6.o
+ .text          0x0000000000000034      0xa10 fint_0_0_6.o
                 0x00000000000004d0                strcpy
                 0x0000000000000528                atpl
                 0x0000000000000150                itoh
@@ -128,20 +128,20 @@ LOAD fint_0_0_6.o
 
 .fini
  *(.fini)
-                0x0000000000000a2c                PROVIDE (__etext, .)
-                0x0000000000000a2c                PROVIDE (_etext, .)
-                0x0000000000000a2c                PROVIDE (etext, .)
+                0x0000000000000a44                PROVIDE (__etext, .)
+                0x0000000000000a44                PROVIDE (_etext, .)
+                0x0000000000000a44                PROVIDE (etext, .)
 
-.rodata         0x0000000000000a2c       0x48
+.rodata         0x0000000000000a44       0x58
  *(.rodata .rodata.* .gnu.linkonce.r.*)
- .rodata.cst4   0x0000000000000a2c        0x4 fint_0_0_6.o
+ .rodata.cst4   0x0000000000000a44        0x4 fint_0_0_6.o
  .rodata.str1.4
-                0x0000000000000a30       0x34 fint_0_0_6.o
- .rodata        0x0000000000000a64       0x10 fint_0_0_6.o
-                0x0000000000000a68                IDENTIFIER_CONVLAYER
-                0x0000000000000a70                MSGTYPE_ISDATA
-                0x0000000000000a64                IDENTIFIER_APP
-                0x0000000000000a6c                MSGTYPE_FINISHED
+                0x0000000000000a48       0x44 fint_0_0_6.o
+ .rodata        0x0000000000000a8c       0x10 fint_0_0_6.o
+                0x0000000000000a90                IDENTIFIER_CONVLAYER
+                0x0000000000000a98                MSGTYPE_ISDATA
+                0x0000000000000a8c                IDENTIFIER_APP
+                0x0000000000000a94                MSGTYPE_FINISHED
 
 .rodata1
  *(.rodata1)
@@ -160,7 +160,7 @@ LOAD fint_0_0_6.o
 
 .gcc_except_table
  *(.gcc_except_table .gcc_except_table.*)
-                0x0000000000000a74                . = (ALIGN (0x40000) - ((0x40000 - .) & 0x3ffff))
+                0x0000000000000a9c                . = (ALIGN (0x40000) - ((0x40000 - .) & 0x3ffff))
                 0x0000000000041000                . = (0x40000 DATA_SEGMENT_ALIGN 0x1000)
 
 .eh_frame
