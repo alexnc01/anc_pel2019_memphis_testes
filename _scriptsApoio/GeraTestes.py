@@ -8,6 +8,7 @@
 
 import yaml
 import glob
+import random
 
 class GeraTestes:
 
@@ -148,6 +149,36 @@ class GeraTestes:
             '};',
             ]
 
+    def setZeroKernels(self):
+        '''
+        Set kernels to zero.
+        :return:
+        '''
+        for k in self.conv_kernels.keys():
+            self.conv_kernels[k] = [0] * len(self.conv_kernels[k])
+        return None
+
+    def setIdentityKernels(self):
+        '''
+        Set kernels to 1
+        :return:
+        '''
+        for k in self.conv_kernels.keys():
+            self.conv_kernels[k] = [1] * len(self.conv_kernels[k])
+        return None
+
+    def setRandomKernels(self, min=0, max=255, seed=None):
+        '''
+        Set integer randomized kernels.
+        :param min:
+        :param max:
+        :return:
+        '''
+        random.seed(seed)
+        for k in self.conv_kernels.keys():
+            self.conv_kernels[k] = [random.randint(min, max) for i in range(len(self.conv_kernels[k]))]
+        return None
+
     def parseTestcaseYaml(self):
         """
         Parses the Testcase YAML file pointed by 'path'.
@@ -222,7 +253,7 @@ class GeraTestes:
                             if reachedPayload:
                                 logs[split_line[3]]['cluster'] = split_line[2]  # _TODO:sub-ótimo. Só precisaria coletar isto uma vez.
                                 logs[split_line[3]]['pe'] = split_line[1]  # _TODO:sub-ótimo. Só precisaria coletar isto uma vez.
-                                logs[split_line[3]]['data_stream'] += [split_line[4]]
+                                logs[split_line[3]]['data_stream'] += [int(split_line[4])]  # picks the numerical values on logs. Assume they are integers.
         return logs
 
     def aSimpleMaxPooling(self, linearized_values=()):

@@ -1,6 +1,11 @@
 #!/usr/bin/bash
 
-printf 'Hello!\n'
+printf ' _   _ _____ ____     _       ____  _____ _\n'
+printf '| | | | ____|  _ \   | |     |  _ \| ____| |\n'
+printf '| | | |  _| | |_) |  | |_____| |_) |  _| | | \n'
+printf '| |_| | |___|  _ < |_| |_____|  __/| |___| |___\n'
+printf '\___/|_____|_| \_\___/      |_|   |_____|_____|\n'
+
 
 # cria um ambiente Python 2.7 via conda, para a execução da Memphis.
 # conda create -y -n memphis-testes python=2.7
@@ -108,3 +113,9 @@ sleep 2
 # finalmente, executa o cenário
 echo RUN  +++
 memphis-run $NOME_APP-testcase.yaml $NOME_APP-scenario.yaml 2000
+
+printf '\n\n** Experimento em curso. Seguem-se logs da Memphis. **\n\n'
+sleep 5
+
+# exibe o arquivo log_tasks_full.txt na console, progressivamente.
+tail -f $NOME_APP-testcase/$NOME_APP-scenario/log_tasks_full.txt
