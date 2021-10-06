@@ -110,7 +110,7 @@ int main(void) {
     Echo("A C0 member.");
     Echo("Running filter #");
     Echo(itoa(IDENTIFIER_CONVLAYER_FILTER));
-    Echo("SETTING-SAIL,");
+    Echo("SETTING-SAIL");
     Echo(itoa(GetTick()));
 
     numExpectedMessages = ((DIM_SQUARE_IMAGE -2 ) * (DIM_SQUARE_IMAGE -2 ));

@@ -219,7 +219,7 @@ class GeraTestes:
         path = self.base_path + self.app_name + '-testcase/' + self.app_name + '-scenario/' + 'log/'
         tasks_ids = self.parseIDTasks()
 
-        # initialize 'logs' structure
+        # initialize 'logs' structure.
         logs = {
                 task_id: {
                     'task_name': tasks_ids[task_id],
@@ -255,6 +255,26 @@ class GeraTestes:
                                 logs[split_line[3]]['pe'] = split_line[1]  # _TODO:sub-ótimo. Só precisaria coletar isto uma vez.
                                 logs[split_line[3]]['data_stream'] += [int(split_line[4])]  # picks the numerical values on logs. Assume they are integers.
         return logs
+
+    def translateLogsForLayerConvfilter(self, parsedLog=None):  # TODO: verificar o porquê dos dados da camada 0 não estarem sendo portados
+        '''
+        Transforms the original log dictionary produced by parsePeLogs() to a structure indexed by (layer, filter), like self.conv_kernels.
+        :param parsedLog: dictionary
+        :return translatedLog: dictionary
+        '''
+        if parsedLog is None:
+            parsedLog = self.parsePeLogs()
+        translatedLog = {}
+        for t in parsedLog.keys():
+            translatedLog[(int(parsedLog[t]['task_name_explained']['layer']), int(parsedLog[t]['task_name_explained']['filter']))] = {
+                'cluster':             parsedLog[t]['cluster'],
+                'pe':                  parsedLog[t]['pe'],
+                'task_id':             t,
+                'task_name':           parsedLog[t]['task_name'],
+                'task_name_explained': parsedLog[t]['task_name_explained'],
+                'data_stream':         parsedLog[t]['data_stream']
+            }
+        return translatedLog
 
     def aSimpleMaxPooling(self, linearized_values=()):
         return max(linearized_values)
@@ -355,11 +375,31 @@ class GeraTestes:
         dimKernel[-1] = len(indexes_filters[layer])  # thw dimension will correspond to the number of filters in the previous layer: eight, in our architecture.
 
         layer = 1
-        resultFromLayer1 = []
+        resultFromLayer1 = {}
         for filter in indexes_filters[layer]:
-            resultFromLayer1 += self.runAFilter(input=resultFromLayer0, conv_layer=layer, conv_filter=filter, dim_kernel=dimKernel, dim_input=[dim_input[0] - dim_kernel[0] + 1, dim_input[1] - dim_kernel[1] + 1])  # TODO: a dimensão real da entrada só está correspondendo às duas primeiras dimensões, sendo a terceira explicitada pela dimensão do Kernel. Melhorar isso!
+            resultFromLayer1[(layer, filter)] = self.runAFilter(input=resultFromLayer0, conv_layer=layer, conv_filter=filter, dim_kernel=dimKernel, dim_input=[dim_input[0] - dim_kernel[0] + 1, dim_input[1] - dim_kernel[1] + 1])  # TODO: a dimensão real da entrada só está correspondendo às duas primeiras dimensões, sendo a terceira explicitada pela dimensão do Kernel. Melhorar isso!
 
         return resultFromLayer1
+
+    def compareFilterResults(self, device_result=None, testbench_result=None):
+        '''
+        Compares a result produced by testbench with data produced by Memphis
+        :param device_result:
+        :param testbench_result:
+        :return:
+        '''
+        if testbench_result is None:
+            testbench_result = self.simulateConvLayers()
+        if device_result is None:
+            device_result = self.translateLogsForLayerConvfilter()
+        result = {}
+        for k in testbench_result.keys():
+            matches = [device_result[k]['data_stream'][i] == testbench_result[k] for i in range(len(testbench_result[k]))]
+            result[k] = {
+                'match_rate': sum(matches) / len(matches),
+                'matches':    matches
+            }
+        return result
 
     def prepareATest(self):
         self.dumpATest(fillWith=self.buildTestPattern())

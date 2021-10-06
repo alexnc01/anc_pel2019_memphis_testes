@@ -160,7 +160,7 @@ int main(void) {
         }
     }
 
-    Echo("SETTING-SAIL,");
+    Echo("SETTING-SAIL");
     Echo(itoa(GetTick()));
 
     initializeFilterTrail();
@@ -193,7 +193,7 @@ int main(void) {
         Receive(&msgInConv0, fint_0_0_7);
         insertLine(7, msgInConv0);
 
-        if (i >= 2 && i != 99) {  // execute kernel if three or more lines had arrived
+        if (i >= 2 && i < 98) {  // execute kernel if three or more lines had arrived  // TODO: novamente, amarro aqui o número de linhas na entrada (i: 0 a 97) - melhorar!
             kernelOverTrail();
         };
 
