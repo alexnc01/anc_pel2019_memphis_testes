@@ -168,7 +168,7 @@ int main(void) {
     Echo("DATA-START");
 
     // TODO: resolver com um script "construtor", de apoio.
-    for (int i = 0; i < 99; i++) {   // 98 linhas + 1 de fim de lote
+    for (int i = 0; i <= DIMENSION_OF_CONV0_RESULT_SIDE; i++) {   // 98 linhas + 1 de fim de lote
         Receive(&msgInConv0, fint_0_0_0);
         insertLine(0, msgInConv0);
 
@@ -193,7 +193,7 @@ int main(void) {
         Receive(&msgInConv0, fint_0_0_7);
         insertLine(7, msgInConv0);
 
-        if (i >= 2 && i < 98) {  // execute kernel if three or more lines had arrived  // TODO: novamente, amarro aqui o número de linhas na entrada (i: 0 a 97) - melhorar!
+        if (i >= 2 && i != DIMENSION_OF_CONV0_RESULT_SIDE + 1) {  // execute kernel if three or more lines had arrived
             kernelOverTrail();
         };
 

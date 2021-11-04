@@ -61,7 +61,7 @@ int atpl(int positionInLine) {
         value_from_activation = aSimpleReLu(msgInAtivPool.msg[msg_index]);
 
         // updates the max pooling value registry
-        if (msgOutAtivPool.msg[1] < value_from_activation) msgOutAtivPool.msg[8] = value_from_activation;
+        if (msgOutAtivPool.msg[8 + positionInLine] < value_from_activation) msgOutAtivPool.msg[8 + positionInLine] = value_from_activation;
 
     }	
 
@@ -113,7 +113,7 @@ int main(void) {
     Echo("SETTING-SAIL");
     Echo(itoa(GetTick()));
 
-    numExpectedMessages = ((DIM_SQUARE_IMAGE -2 ) * (DIM_SQUARE_IMAGE -2 ));
+    numExpectedMessages = ((DIM_SQUARE_IMAGE-2) * (DIM_SQUARE_IMAGE-2));
 
     kernel(IDENTIFIER_CONVLAYER_FILTER);
 
