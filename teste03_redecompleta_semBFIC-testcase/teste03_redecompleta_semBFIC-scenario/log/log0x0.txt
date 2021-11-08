@@ -44,36 +44,36 @@ Creating task: 7
 	initial_address: 325104
 	allocated proc: : 4294967295
 Creating task: 8
-	code_size: 964
+	code_size: 786
 	initial_address: 371492
 	allocated proc: : 4294967295
 Creating task: 9
-	code_size: 964
-	initial_address: 375348
+	code_size: 786
+	initial_address: 374636
 	allocated proc: : 4294967295
 Creating task: 10
-	code_size: 965
-	initial_address: 379204
+	code_size: 787
+	initial_address: 377780
 	allocated proc: : 4294967295
 Creating task: 11
-	code_size: 965
-	initial_address: 383064
+	code_size: 787
+	initial_address: 380928
 	allocated proc: : 4294967295
 Creating task: 12
-	code_size: 965
-	initial_address: 386924
+	code_size: 787
+	initial_address: 384076
 	allocated proc: : 4294967295
 Creating task: 13
-	code_size: 965
-	initial_address: 390784
+	code_size: 787
+	initial_address: 387224
 	allocated proc: : 4294967295
 Creating task: 14
-	code_size: 965
-	initial_address: 394644
+	code_size: 787
+	initial_address: 390372
 	allocated proc: : 4294967295
 Creating task: 15
-	code_size: 965
-	initial_address: 398504
+	code_size: 787
+	initial_address: 393520
 	allocated proc: : 4294967295
 Seleted initial PE at: 0x00000003
 Task id 0 dynamically mapped at processor 0x00000003

@@ -103,26 +103,26 @@ LOAD fint_0_1_0.o
 .plt
  *(.plt)
 
-.text           0x0000000000000024      0xe48
+.text           0x0000000000000024      0xb80
                 0x0000000000000024                _ftext = .
  *(.text .stub .text.* .gnu.linkonce.t.*)
  .text          0x0000000000000024       0x10 boot_task.o
                 0x0000000000000024                SystemCall
- .text          0x0000000000000034      0xe38 fint_0_1_0.o
+ .text          0x0000000000000034      0xb70 fint_0_1_0.o
                 0x00000000000004d0                strcpy
-                0x0000000000000604                atpl
-                0x00000000000006b8                kernelOverTrail
+                0x00000000000005fc                atpl
+                0x00000000000006b0                kernelOverTrail
                 0x0000000000000150                itoh
                 0x0000000000000034                itoa
                 0x0000000000000510                rotateLines
-                0x000000000000059c                doA3DConvolution
+                0x0000000000000594                doA3DConvolution
                 0x0000000000000220                add
                 0x000000000000025c                fixetoa
                 0x00000000000001f4                rand
-                0x0000000000000584                aSimpleReLu
+                0x000000000000057c                aSimpleReLu
                 0x0000000000000230                memset
-                0x0000000000000850                main
-                0x0000000000000800                initializeFilterTrail
+                0x0000000000000848                main
+                0x00000000000007f8                initializeFilterTrail
                 0x00000000000004f0                strlen
                 0x0000000000000534                insertLine
                 0x00000000000001dc                abs
@@ -134,19 +134,19 @@ LOAD fint_0_1_0.o
 
 .fini
  *(.fini)
-                0x0000000000000e6c                PROVIDE (__etext, .)
-                0x0000000000000e6c                PROVIDE (_etext, .)
-                0x0000000000000e6c                PROVIDE (etext, .)
+                0x0000000000000ba4                PROVIDE (__etext, .)
+                0x0000000000000ba4                PROVIDE (_etext, .)
+                0x0000000000000ba4                PROVIDE (etext, .)
 
-.rodata         0x0000000000000e6c       0xa4
+.rodata         0x0000000000000ba4       0xa4
  *(.rodata .rodata.* .gnu.linkonce.r.*)
  .rodata.str1.4
-                0x0000000000000e6c       0x70 fint_0_1_0.o
- .rodata        0x0000000000000edc       0x34 fint_0_1_0.o
-                0x0000000000000ee0                IDENTIFIER_CONVLAYER
-                0x0000000000000ee8                MSGTYPE_ISDATA
-                0x0000000000000edc                IDENTIFIER_APP
-                0x0000000000000ee4                MSGTYPE_FINISHED
+                0x0000000000000ba4       0x70 fint_0_1_0.o
+ .rodata        0x0000000000000c14       0x34 fint_0_1_0.o
+                0x0000000000000c18                IDENTIFIER_CONVLAYER
+                0x0000000000000c20                MSGTYPE_ISDATA
+                0x0000000000000c14                IDENTIFIER_APP
+                0x0000000000000c1c                MSGTYPE_FINISHED
 
 .rodata1
  *(.rodata1)
@@ -165,7 +165,7 @@ LOAD fint_0_1_0.o
 
 .gcc_except_table
  *(.gcc_except_table .gcc_except_table.*)
-                0x0000000000000f10                . = (ALIGN (0x40000) - ((0x40000 - .) & 0x3ffff))
+                0x0000000000000c48                . = (ALIGN (0x40000) - ((0x40000 - .) & 0x3ffff))
                 0x0000000000041000                . = (0x40000 DATA_SEGMENT_ALIGN 0x1000)
 
 .eh_frame

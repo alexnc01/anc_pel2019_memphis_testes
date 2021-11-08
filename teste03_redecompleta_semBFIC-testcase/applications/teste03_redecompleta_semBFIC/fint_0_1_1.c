@@ -81,9 +81,9 @@ void rotateLines(void){
 }
 
 // insert a new line on a trail, rotating the queue
-void insertLine(int numberOfFilter, Message aMessage){
+void insertLine(int numberOfFilter, Message *aMessage){
     for (int i = 0; i < DIMENSION_OF_CONV0_RESULT_SIDE; i++) {
-        filterTrail.lines[DIM_SQUARE_KERNEL - 1] -> line[numberOfFilter][i] = aMessage.msg[8 + i];  //copies the payload of the message to the trail's last line.
+        filterTrail.lines[DIM_SQUARE_KERNEL - 1] -> line[numberOfFilter][i] = aMessage -> msg[8 + i];  //copies the payload of the message to the trail's last line.
     }
 }
 
@@ -139,7 +139,7 @@ void kernelOverTrail(void) {
                 }
             }
         }
-        msgOutConv1.msg[8 + col] = atpl( &theConvolutionResult );
+        msgOutConv1.msg[8 + col] = atpl( &theConvolutionResult );  // Disposes activation/pooling results into the message payload.
     }
 }
 
@@ -170,30 +170,30 @@ int main(void) {
     // TODO: resolver com um script "construtor", de apoio.
     for (int i = 0; i <= DIMENSION_OF_CONV0_RESULT_SIDE; i++) {   // 98 linhas + 1 de fim de lote
         Receive(&msgInConv0, fint_0_0_0);
-        insertLine(0, msgInConv0);
+        insertLine(0, &msgInConv0);
 
         Receive(&msgInConv0, fint_0_0_1);
-        insertLine(1, msgInConv0);
+        insertLine(1, &msgInConv0);
 
         Receive(&msgInConv0, fint_0_0_2);
-        insertLine(2, msgInConv0);
+        insertLine(2, &msgInConv0);
         
         Receive(&msgInConv0, fint_0_0_3);
-        insertLine(3, msgInConv0);
+        insertLine(3, &msgInConv0);
         
         Receive(&msgInConv0, fint_0_0_4);
-        insertLine(4, msgInConv0);
+        insertLine(4, &msgInConv0);
         
         Receive(&msgInConv0, fint_0_0_5);
-        insertLine(5, msgInConv0);
+        insertLine(5, &msgInConv0);
         
         Receive(&msgInConv0, fint_0_0_6);
-        insertLine(6, msgInConv0);
+        insertLine(6, &msgInConv0);
         
         Receive(&msgInConv0, fint_0_0_7);
-        insertLine(7, msgInConv0);
+        insertLine(7, &msgInConv0);
 
-        if (i >= 2 && i != DIMENSION_OF_CONV0_RESULT_SIDE + 1) {  // execute kernel if three or more lines had arrived
+        if (i >= 2 && i < DIMENSION_OF_CONV0_RESULT_SIDE) {  // execute kernel if three or more lines had arrived (but ignores the "last", "end of data" line)
             kernelOverTrail();
         };
 
