@@ -2,7 +2,7 @@
 #define _KERNEL_PKG_
 
 #define MAX_LOCAL_TASKS             1  //max task allowed to execute into a single slave processor 
-#define PAGE_SIZE                   1048576//bytes
+#define PAGE_SIZE                   524288//bytes
 #define MAX_TASKS_APP               128 //max number of tasks for the APPs described into testcase file
 
 //Only used by kernel master

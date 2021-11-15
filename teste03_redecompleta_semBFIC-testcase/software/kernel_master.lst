@@ -4,7 +4,7 @@ kernel_master_debug.elf:     file format elf32-bigmips
 Disassembly of section .init:
 
 00000000 <_start>:
-   0:	3c1d001f 	lui	sp,0x1f
+   0:	3c1d000f 	lui	sp,0xf
    4:	37bdffff 	ori	sp,sp,0xffff
    8:	0c0004b2 	jal	12c8 <main>
    c:	00000000 	nop

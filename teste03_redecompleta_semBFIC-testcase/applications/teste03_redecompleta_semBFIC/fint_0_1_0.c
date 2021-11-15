@@ -52,25 +52,6 @@ Message msgOutConv1;
 int index_image = 0, numExpectedMessages = 0;
 
 
-// initialize lines
-void initializeFilterTrail(void) {
-    // for (int i = 0; i < DIM_SQUARE_KERNEL; i++) {
-    //     filterTrail.lines[i] = (line *) malloc(sizeof(line));
-    // }
-
-    // the ugliest thing you will see today: allocating memory without malloc   // TODO: resolver com um script "construtor", de apoio.
-    line linha0;
-    line linha1;
-    line linha2;
-    
-    filterTrail.lines[0] = &linha0;
-    filterTrail.lines[1] = &linha1;
-    filterTrail.lines[2] = &linha2;
-
-    Echo("Trail initialized.");
-
-}
-
 // rotate pointers to lines in trail. 
 void rotateLines(void){
     line *temp = filterTrail.lines[0];
@@ -109,17 +90,20 @@ void doA3DConvolution(kernel *inputData){
 int atpl(kernel *inputData) {
     int value_after_activation = 0, result_of_pooling = 0;
     for (int f = 0; f < NUMBER_OF_FILTERS; f++) {
-        for (int pos = 0; pos < DIM_SQUARE_KERNEL * DIM_SQUARE_KERNEL; pos++) {
-            value_after_activation = aSimpleReLu(inputData -> kernel[f][pos]);
-            if (value_after_activation > result_of_pooling) {
-                result_of_pooling = value_after_activation;
+        for (int j = 0; j < DIM_SQUARE_KERNEL; j++) {
+            for (int k = 0; k < DIM_SQUARE_KERNEL; k++) {
+                value_after_activation = aSimpleReLu(inputData->kernel[f][DIM_SQUARE_KERNEL * j + k]);
+                if (value_after_activation > result_of_pooling) {
+                    result_of_pooling = value_after_activation;
                 }
+            }
         }
     }
 
     Echo(itoa(result_of_pooling));  // TODO: PARA VALIDACAO APENAS! Remover depois
 
     return result_of_pooling;
+
 }
 
 // makes the kernel scan a trail of lines.
@@ -131,18 +115,18 @@ void kernelOverTrail(void) {
     msgOutConv1.msg[3] = MSGTYPE_ISDATA;  // because the first message will contain data
 
     // sliding the kernel through a trail.
-    for (int col = 0; col <= DIMENSION_OF_CONV0_RESULT_SIDE - DIM_SQUARE_KERNEL; col++) {
-        for (int f = 0; f < NUMBER_OF_FILTERS; f++) {
-            for (int j = 0; j < DIM_SQUARE_KERNEL; j++) {
-                for (int k = 0; k < DIM_SQUARE_KERNEL; k++) {
-                    theConvolutionResult.kernel[f][DIM_SQUARE_KERNEL * j + k] = theKernel.kernel[f][DIM_SQUARE_KERNEL * j + k] * filterTrail.lines[j] -> line[f][col + k];
+    for (int col = 0; col <= DIMENSION_OF_CONV0_RESULT_SIDE - DIM_SQUARE_KERNEL; col++) {  // the line's column the kernel is visiting
+        for (int f = 0; f < NUMBER_OF_FILTERS; f++) {  // the number of the filter, which gives the third dimension of the data structure
+            for (int j = 0; j < DIM_SQUARE_KERNEL; j++) {  // an auxiliary index to refer the 'lines' of the kernel
+                for (int k = 0; k < DIM_SQUARE_KERNEL; k++) {  // an auxiliary index to refer the 'columns' of the kernel
+                    theConvolutionResult.kernel[f][DIM_SQUARE_KERNEL * j + k] =
+                            theKernel.kernel[f][DIM_SQUARE_KERNEL * j + k] * filterTrail.lines[j] -> line[f][col + k];
                 }
             }
         }
         msgOutConv1.msg[8 + col] = atpl( &theConvolutionResult );  // Disposes activation/pooling results into the message payload.
     }
 }
-
 
 
 int main(void) {
@@ -160,10 +144,19 @@ int main(void) {
         }
     }
 
+    // Initializing Filter Trail.
+    // the ugliest thing you will see today: allocating memory without malloc   // TODO: resolver com um script "construtor", de apoio.
+    line linha0;
+    line linha1;
+    line linha2;
+    filterTrail.lines[0] = &linha0;
+    filterTrail.lines[1] = &linha1;
+    filterTrail.lines[2] = &linha2;
+    Echo("Trail initialized.");
+
+    // Starting...
     Echo("SETTING-SAIL");
     Echo(itoa(GetTick()));
-
-    initializeFilterTrail();
 
     Echo("DATA-START");
 

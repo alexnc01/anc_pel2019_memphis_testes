@@ -1,8 +1,8 @@
 #ifndef _MEMPHIS_PKG_
 #define _MEMPHIS_PKG_
 
-#define PAGE_SIZE_BYTES           1048576
-#define MEMORY_SIZE_BYTES      2097152
+#define PAGE_SIZE_BYTES           524288
+#define MEMORY_SIZE_BYTES      1048576
 #define N_PE_X              5
 #define N_PE_Y              4
 #define N_PE                20
