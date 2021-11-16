@@ -137,6 +137,9 @@ int main(void) {
     Echo("Running filter #");
     Echo(itoa(IDENTIFIER_CONVLAYER_FILTER));
 
+    msgInConv0.length = (DIM_SQUARE_IMAGE - DIM_SQUARE_KERNEL + 1) + 8;  //  Data messages supplied from C0. "Plus 8" due message header.
+    msgOutConv1.length = (DIMENSION_OF_CONV0_RESULT_SIDE - DIM_SQUARE_KERNEL) + 8;  //  Data message containing the output. "Plus 8" due message header.
+
     // populating theKernel   // TODO: teste apenas; melhorar!
     int a_serialized_kernel[DIM_SQUARE_KERNEL * DIM_SQUARE_KERNEL] = A_SERIALIZED_KERNEL;
     for (int i = 0; i < NUMBER_OF_FILTERS; i++) {

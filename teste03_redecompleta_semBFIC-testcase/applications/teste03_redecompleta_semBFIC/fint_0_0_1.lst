@@ -568,7 +568,7 @@ Disassembly of section .text:
  848:	27bdffe8 	addiu	sp,sp,-24
  84c:	3c050000 	lui	a1,0x0
  850:	24080011 	li	t0,17
- 854:	24030062 	li	v1,98
+ 854:	2403006a 	li	v1,106
  858:	afb00010 	sw	s0,16(sp)
  85c:	24a50a5c 	addiu	a1,a1,2652
  860:	3c100005 	lui	s0,0x5

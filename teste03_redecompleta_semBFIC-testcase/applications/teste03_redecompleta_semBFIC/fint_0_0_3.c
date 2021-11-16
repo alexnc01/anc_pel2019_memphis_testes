@@ -103,8 +103,8 @@ int kernel(int filterNumber) {
 
 int main(void) {
 
-    msgOutAtivPool.length = DIM_SQUARE_IMAGE - DIM_SQUARE_KERNEL + 1;  // max pooling results, plus eight positions for addressing and control purposes :: CANNOT BE GREATER THAN 128! (Memphis standard payload size)
-    msgInAtivPool.length = DIM_SQUARE_KERNEL * DIM_SQUARE_KERNEL + 8;  // number of activations, plus eight positions for addressing and control purposes.
+    msgOutAtivPool.length = (DIM_SQUARE_IMAGE - DIM_SQUARE_KERNEL + 1) + 8;  // max pooling results, plus eight positions for addressing and control purposes.  "Plus 8" due message header. :: CANNOT BE GREATER THAN 128! (Memphis standard payload size)
+    msgInAtivPool.length = (DIM_SQUARE_KERNEL * DIM_SQUARE_KERNEL) + 8;  // number of activations, plus eight positions for addressing and control purposes. "Plus 8" due message header.
 
     // clues to the log parser.
     Echo("A C0 member.");
