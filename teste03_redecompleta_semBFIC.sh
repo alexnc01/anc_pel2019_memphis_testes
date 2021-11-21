@@ -21,7 +21,10 @@ NUM_APPS=1
 NUM_CAMADAS_CONV=2
 NUM_FILTROS_CAMADA=8
 
-SERIALIZED_KERNEL="{1, 1, 1, 1, 1, 1, 1, 1, 1}"  # TODO: checar a codificacao de negativos! (todos signed?)
+# SERIALIZED_KERNEL="{1, 1, 1, 1, 1, 1, 1, 1, 1}"  # TODO: checar a codificacao de negativos! (todos signed?)
+SERIALIZED_KERNEL="{-2, -1, 0, 1, 2, 1, 0, -1, -2}"  # TODO: checar a codificacao de negativos! (todos signed?)
+
+
 
 ########################################################
 

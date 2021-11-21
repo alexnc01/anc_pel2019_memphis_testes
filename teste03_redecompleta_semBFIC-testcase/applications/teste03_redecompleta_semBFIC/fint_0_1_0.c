@@ -13,7 +13,7 @@
 #define DIMENSION_OF_CONV0_RESULT_SIDE 98
 #define NUMBER_OF_EXPECTED_MESSAGES 9604
 #define NUMBER_OF_FILTERS 8
-#define A_SERIALIZED_KERNEL {1, 1, 1, 1, 1, 1, 1, 1, 1}
+#define A_SERIALIZED_KERNEL {-2, -1, 0, 1, 2, 1, 0, -1, -2}
 
 const int IDENTIFIER_APP = 0;
 const int IDENTIFIER_CONVLAYER = 1;
@@ -65,13 +65,6 @@ void rotateLines(void){
 void insertLine(int numberOfFilter, Message *aMessage){
     for (int i = 0; i < DIMENSION_OF_CONV0_RESULT_SIDE; i++) {
         filterTrail.lines[DIM_SQUARE_KERNEL - 1] -> line[numberOfFilter][i] = aMessage -> msg[8 + i];  //copies the payload of the message to the trail's last line.
-
-//        Echo("debug: i, aMessage -> msg[8 + i]");
-//        Echo(itoa(i));
-//        Echo(itoa(aMessage -> msg[8 + i]));
-//        Echo("fim do debug");
-
-
     }
 }
 
@@ -128,21 +121,6 @@ void kernelOverTrail(void) {
                 for (int k = 0; k < DIM_SQUARE_KERNEL; k++) {  // an auxiliary index to refer the 'columns' of the kernel
                     theConvolutionResult.kernel[f][DIM_SQUARE_KERNEL * j + k] =
                             theKernel.kernel[f][DIM_SQUARE_KERNEL * j + k] * filterTrail.lines[j] -> line[f][col + k];
-
-//                    // TODO: remover; teste apenas
-//                    if (col > 88) {
-//                        Echo("debug: col___f___j___k___theConvolutionalResult.kernel___theKernel.kernel___filterTrail.lines->line");
-//                        Echo(itoa(col));
-//                        Echo(itoa(f));
-//                        Echo(itoa(j));
-//                        Echo(itoa(k));
-//                        Echo(itoa(theConvolutionResult.kernel[f][DIM_SQUARE_KERNEL * j + k]));
-//                        Echo(itoa(theKernel.kernel[f][DIM_SQUARE_KERNEL * j + k]));
-//                        Echo(itoa(filterTrail.lines[j] -> line[f][col + k]));
-//                        Echo("fim do debug");
-//                    }
-
-
                 }
             }
         }

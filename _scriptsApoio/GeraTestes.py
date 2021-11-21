@@ -9,6 +9,8 @@
 import yaml
 import glob
 import random
+import traceback
+import sys
 
 class GeraTestes:
 
@@ -149,13 +151,22 @@ class GeraTestes:
             '};',
             ]
 
+    def setUniformKernels(self, value=0):
+        '''
+        Set kernels to a certain value, completely
+        :param value: the number tha shall populate the kernels
+        :return:
+        '''
+        for k in self.conv_kernels.keys():
+            self.conv_kernels[k] = [value] * len(self.conv_kernels[k])
+        return None
+
     def setZeroKernels(self):
         '''
         Set kernels to zero.
         :return:
         '''
-        for k in self.conv_kernels.keys():
-            self.conv_kernels[k] = [0] * len(self.conv_kernels[k])
+        self.setUniformKernels(value=0)
         return None
 
     def setIdentityKernels(self):
@@ -163,20 +174,49 @@ class GeraTestes:
         Set kernels to 1
         :return:
         '''
+        self.setUniformKernels(value=1)
+        return None
+
+    def setPeriodicKernels(self, values=[0]):
+        '''
+        Set kernels following a given pattern
+        :param values: the pattern to be used
+        :return:
+        '''
+
+        if len(values) == 0 or values is None:
+            values = [0]
+
         for k in self.conv_kernels.keys():
-            self.conv_kernels[k] = [1] * len(self.conv_kernels[k])
+            patternLength = len(values)
+            patternIndex = 0
+            for indexKernel in range(len(self.conv_kernels[k])):
+                self.conv_kernels[k][indexKernel] = values[patternIndex]
+                patternIndex = patternIndex + 1
+                if patternIndex == patternLength:
+                    patternIndex = 0
         return None
 
     def setRandomKernels(self, min=0, max=255, seed=None):
         '''
         Set integer randomized kernels.
-        :param min:
-        :param max:
+        :param min: the range lower limit for the values to be supplied by the generator
+        :param max: the range top limit for the values to be supplied by the generator
+        :param seed: the random seed to be used by the numbers generator
         :return:
         '''
         random.seed(seed)
         for k in self.conv_kernels.keys():
             self.conv_kernels[k] = [random.randint(min, max) for i in range(len(self.conv_kernels[k]))]
+        return None
+
+    def showKernels(self):
+        '''
+        Show the actual kernels values.
+        :return:
+        '''
+        for k in self.conv_kernels.keys():
+            print(k, str(len(self.conv_kernels[k])), str(self.conv_kernels[k]))
         return None
 
     def parseTestcaseYaml(self):
@@ -344,8 +384,20 @@ class GeraTestes:
                 for i in range(dim_kernel[2]):  # a third dimension, which applies to the 2nd convolutional layer
                     for j in range(dim_kernel[0]):  # the number of lines of the kernel
                         for k in range(dim_kernel[1]):  # the number of columns of the kernel
-                            index_image = (dim_input[0] * dim_input[1] * i) + (dim_input[0] * (lin + j)) + (col + k)
-                            values_under_kernel += [input[index_image]]
+                            try:
+                                index_image = (dim_input[0] * dim_input[1] * i) + (dim_input[0] * (lin + j)) + (col + k)  # the data is entirely serialized; so it picks the address considering the filter, then the line, then the column.
+                                values_under_kernel += [input[index_image]]
+                            except:
+                                print('index_image: ', index_image)
+                                print('dim_input: ', dim_input)
+                                print('dim_kernel: ', dim_kernel)
+                                print('lin: ', lin)
+                                print('col: ', col)
+                                print('i: ', i)
+                                print('j: ', j)
+                                print('k: ', k)
+                                traceback.print_exc()
+                                sys.exit()
                 filter_output += [self.aSimpleKernelReluMaxPooling(input=values_under_kernel, kernel=self.conv_kernels[(conv_layer, conv_filter)])]
         return filter_output
 
