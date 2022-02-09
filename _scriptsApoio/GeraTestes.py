@@ -11,6 +11,7 @@ import glob
 import random
 import traceback
 import sys
+import numpy as np
 
 class GeraTestes:
 
@@ -385,7 +386,7 @@ class GeraTestes:
                     for j in range(dim_kernel[0]):  # the number of lines of the kernel
                         for k in range(dim_kernel[1]):  # the number of columns of the kernel
                             try:
-                                index_image = (dim_input[0] * dim_input[1] * i) + (dim_input[0] * (lin + j)) + (col + k)  # the data is entirely serialized; so it picks the address considering the filter, then the line, then the column.
+                                index_image = (dim_input[0] * dim_input[1] * i) + (dim_input[0] * (lin + j)) + (col + k) # the data is entirely serialized; so it picks the address considering the filter, then the line, then the column.
                                 values_under_kernel += [input[index_image]]
                             except:
                                 print('index_image: ', index_image)
@@ -396,6 +397,7 @@ class GeraTestes:
                                 print('i: ', i)
                                 print('j: ', j)
                                 print('k: ', k)
+                                print('values_under_kernel: ', values_under_kernel)
                                 traceback.print_exc()
                                 sys.exit()
                 filter_output += [self.aSimpleKernelReluMaxPooling(input=values_under_kernel, kernel=self.conv_kernels[(conv_layer, conv_filter)])]
@@ -444,16 +446,12 @@ class GeraTestes:
             testbench_result = self.simulateConvLayers()
         if device_result is None:
             device_result = self.translateLogsForLayerConvfilter()
-        result = {}
-        for k in testbench_result.keys():
-            matches = [device_result[k]['data_stream'][i] == testbench_result[k] for i in range(len(testbench_result[k]))]
-            result[k] = {
-                'match_rate': sum(matches) / len(matches),
-                'matches':    matches
-            }
-        return result
+
+        nparrayTestbenchResult = np.array(testbench_result)
+        nparrayMemphisResult = np.array(device_result)
+        matches = (nparrayTestbenchResult == nparrayMemphisResult)
+        print(f'Match Rate: {sum(matches) / len(matches)}')
+
 
     def prepareATest(self):
         self.dumpATest(fillWith=self.buildTestPattern())
-
-

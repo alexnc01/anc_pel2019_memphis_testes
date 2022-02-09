@@ -93,7 +93,7 @@ for nta in $(seq 0 $((NUM_APPS-1))); do
             sed -i "s/#numberOfExpectedMessages#/$NUMBER_OF_EXPECTED_MESSAGES_PER_FILTER/g" "$MEMPHIS_HOME"/$NOME_APP-testcase/applications/$NOME_APP/fint_"$nta"\_"$ncc"\_"$nfc".c;
             sed -i "s/#a_serialized_kernel#/$SERIALIZED_KERNEL/g" "$MEMPHIS_HOME"/$NOME_APP-testcase/applications/$NOME_APP/fint_"$nta"\_"$ncc"\_"$nfc".c;
             sed -i "s/#numberOfFilters#/$NUM_FILTROS_CAMADA/g" "$MEMPHIS_HOME"/$NOME_APP-testcase/applications/$NOME_APP/fint_"$nta"\_"$ncc"\_"$nfc".c;
-            
+
         done
     done
 done
@@ -117,7 +117,7 @@ sleep 2
 echo RUN  +++
 memphis-run $NOME_APP-testcase.yaml $NOME_APP-scenario.yaml 2000
 
-printf '\n\n** Experimento em curso. Seguem-se logs da Memphis. **\n\n'
+printf '\n\n** Experimento em curso. Seguem logs da Memphis. **\n\n'
 sleep 5
 
 # exibe o arquivo log_tasks_full.txt na console, progressivamente.

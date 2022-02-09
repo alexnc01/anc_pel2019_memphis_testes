@@ -3,7 +3,7 @@
 
 #define MAX_LOCAL_TASKS             1  //max task allowed to execute into a single slave processor 
 #define PAGE_SIZE                   524288//bytes
-#define MAX_TASKS_APP               128 //max number of tasks for the APPs described into testcase file
+#define MAX_TASKS_APP               32 //max number of tasks for the APPs described into testcase file
 
 //Only used by kernel master
 #define MAX_SLAVE_PROCESSORS        19    //total of slave processors for the whole mpsoc
@@ -17,6 +17,7 @@
 //Peripherals
 #define PERIPHERALS_NUMBER          1      //max number of peripherals
 #define APP_INJECTOR            0xa0000001    //This number is hot encoded (1 k bit + 3 n bits + 12 zeros + 8 x bits + 8 y bits). k bit when on enable routing to external peripheral, n bits signals the port between peripheral and PE, x bits stores the X address of PE, y bits stores the Y address of PE
+
 
 //This struct stores the cluster information
 typedef struct {

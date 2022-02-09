@@ -2,6 +2,7 @@
 import sys
 import math
 import os
+import multiprocessing
 from yaml_intf import *
 from build_utils import *
 
@@ -16,9 +17,9 @@ def main():
     yaml_r = get_yaml_reader(testcase_name)
     
     generate_sw_pkg( yaml_r )
-    
+    NCPU = multiprocessing.cpu_count()
     #compile_kernel master and slave and if exit status is equal to 0 (ok) then check page_size
-    exit_status = os.system("cd software/; make")
+    exit_status = os.system("cd software/; make "+"-j"+str(NCPU))
         
     if exit_status != 0:
         sys.exit("\nError compiling kernel source code\n");
@@ -62,7 +63,7 @@ def generate_sw_pkg( yaml_r ):
     
     file_lines.append("#define MAX_LOCAL_TASKS             "+str(max_local_tasks)+"  //max task allowed to execute into a single slave processor \n")
     file_lines.append("#define PAGE_SIZE                   "+str(page_size_KB*1024)+"//bytes\n")
-    file_lines.append("#define MAX_TASKS_APP               "+str(128)+" //max number of tasks for the APPs described into testcase file\n")
+    file_lines.append("#define MAX_TASKS_APP               "+str(32)+" //max number of tasks for the APPs described into testcase file\n")
     
     file_lines.append("\n//Only used by kernel master\n")
     file_lines.append("#define MAX_SLAVE_PROCESSORS        "+str(max_slave_processors)+"    //total of slave processors for the whole mpsoc\n")
@@ -89,7 +90,7 @@ def generate_sw_pkg( yaml_r ):
             port_encoded = 3221225472 # == 1100 0000 0000 0000 0000 0000 0000 0000 == IO routing On through port North
         elif (port == "S"):
             port_encoded = 3758096384 # == 1110 0000 0000 0000 0000 0000 0000 0000 == IO routing On through port South
-        file_lines.append("#define "+str(io_peripheral["name"])+"            "+hex(port_encoded|pe_addr)+"    //This number is hot encoded (1 k bit + 3 n bits + 12 zeros + 8 x bits + 8 y bits). k bit when on enable routing to external peripheral, n bits signals the port between peripheral and PE, x bits stores the X address of PE, y bits stores the Y address of PE")
+        file_lines.append("#define "+str(io_peripheral["name"])+"            "+hex(port_encoded|pe_addr)+"    //This number is hot encoded (1 k bit + 3 n bits + 12 zeros + 8 x bits + 8 y bits). k bit when on enable routing to external peripheral, n bits signals the port between peripheral and PE, x bits stores the X address of PE, y bits stores the Y address of PE\n")
          
     #file_lines.append("#ifdef IS_MASTER\n")
     file_lines.append("\n\n//This struct stores the cluster information\n")

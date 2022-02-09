@@ -1,6 +1,6 @@
 
-Allocating common symbols
-Common symbol       size              file
+Alocação de símbolos comuns
+Símbolo comum       tamanho           arquivo
 
 theKernel           0x120             fint_0_1_2.o
 theConvolutionResult
@@ -9,18 +9,18 @@ msgInConv0          0x204             fint_0_1_2.o
 filterTrail         0xc               fint_0_1_2.o
 msgOutConv1         0x204             fint_0_1_2.o
 
-Discarded input sections
+Seções de entrada descartadas
 
  .reginfo       0x0000000000000000        0x0 fint_0_1_2.o
 
-Memory Configuration
+Configuração de memória
 
-Name             Origin             Length             Attributes
+Nome             Origem             Tamanho            Atributos
 *default*        0x0000000000000000 0xffffffffffffffff
 
-Linker script and memory map
+Mapa de memória e script de vinculador
 
-Address of section .init set to 0x0
+Endereço de seção .init definido para 0x0
 LOAD boot_task.o
 LOAD fint_0_1_2.o
                 0x0000000000400000                PROVIDE (__executable_start, 0x400000)
