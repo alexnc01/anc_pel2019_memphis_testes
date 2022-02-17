@@ -452,6 +452,8 @@ class GeraTestes:
         matches = (nparrayTestbenchResult == nparrayMemphisResult)
         print(f'Match Rate: {sum(matches) / len(matches)}')
 
+        return matches
+
 
     def prepareATest(self):
         self.dumpATest(fillWith=self.buildTestPattern())
