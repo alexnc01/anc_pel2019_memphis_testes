@@ -24,7 +24,7 @@ typedef struct {
     int line[NUMBER_OF_FILTERS][DIMENSION_OF_CONV0_RESULT_SIDE];
 } line;
 
-typedef struct {    
+typedef struct {
     line *lines[DIM_SQUARE_KERNEL];
 } trail;
 
@@ -40,7 +40,7 @@ trail filterTrail;
 kernel theKernel;
 
 // the structure that will achieve the result of the "convolution" operation.
-kernel theConvolutionResult;  
+kernel theConvolutionResult;
 
 // will receive the message from a filter on msgInConv0;
 Message msgInConv0;
@@ -52,7 +52,7 @@ Message msgOutConv1;
 int index_image = 0, numExpectedMessages = 0;
 
 
-// rotate pointers to lines in trail. 
+// rotate pointers to lines in trail.
 void rotateLines(void){
     line *temp = filterTrail.lines[0];
     for (int i = 0; i < DIM_SQUARE_KERNEL - 1; i++) {
@@ -100,7 +100,7 @@ int atpl(kernel *inputData) {
         }
     }
 
-    Echo(itoa(result_of_pooling));  // TODO: PARA VALIDACAO APENAS! Remover depois
+    // Echo(itoa(result_of_pooling));  // TODO: PARA VALIDACAO APENAS! Remover depois
 
     return result_of_pooling;
 
@@ -162,7 +162,7 @@ int main(void) {
     Echo("SETTING-SAIL");
     Echo(itoa(GetTick()));
 
-    Echo("DATA-START");
+    // Echo("DATA-START");  // TODO: para uso com a testbench. Remover depois.
 
     // TODO: resolver com um script "construtor", de apoio.
     for (int i = 0; i <= DIMENSION_OF_CONV0_RESULT_SIDE; i++) {   // 98 linhas + 1 de fim de lote
@@ -174,19 +174,19 @@ int main(void) {
 
         Receive(&msgInConv0, fint_0_0_2);
         insertLine(2, &msgInConv0);
-        
+
         Receive(&msgInConv0, fint_0_0_3);
         insertLine(3, &msgInConv0);
-        
+
         Receive(&msgInConv0, fint_0_0_4);
         insertLine(4, &msgInConv0);
-        
+
         Receive(&msgInConv0, fint_0_0_5);
         insertLine(5, &msgInConv0);
-        
+
         Receive(&msgInConv0, fint_0_0_6);
         insertLine(6, &msgInConv0);
-        
+
         Receive(&msgInConv0, fint_0_0_7);
         insertLine(7, &msgInConv0);
 
@@ -199,10 +199,10 @@ int main(void) {
 
     }
 
-    Echo("DATA-END");
+    // Echo("DATA-END");  // TODO: para uso com a testbench; remover depois.
 
     Echo("FINISHING-HERE");
-    Echo(itoa(GetTick()));     
+    Echo(itoa(GetTick()));
 
     exit();
 
