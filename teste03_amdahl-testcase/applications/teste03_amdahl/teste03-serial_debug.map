@@ -99,12 +99,12 @@ LOAD teste03-serial.o
 .plt
  *(.plt)
 
-.text           0x0000000000000024      0xad4
+.text           0x0000000000000024      0xaf0
                 0x0000000000000024                _ftext = .
  *(.text .stub .text.* .gnu.linkonce.t.*)
  .text          0x0000000000000024       0x10 boot_task.o
                 0x0000000000000024                SystemCall
- .text          0x0000000000000034      0xac4 teste03-serial.o
+ .text          0x0000000000000034      0xae0 teste03-serial.o
                 0x00000000000004d0                strcpy
                 0x0000000000000150                itoh
                 0x0000000000000034                itoa
@@ -124,18 +124,18 @@ LOAD teste03-serial.o
 
 .fini
  *(.fini)
-                0x0000000000000af8                PROVIDE (__etext, .)
-                0x0000000000000af8                PROVIDE (_etext, .)
-                0x0000000000000af8                PROVIDE (etext, .)
+                0x0000000000000b14                PROVIDE (__etext, .)
+                0x0000000000000b14                PROVIDE (_etext, .)
+                0x0000000000000b14                PROVIDE (etext, .)
 
-.rodata         0x0000000000000af8       0x84
+.rodata         0x0000000000000b14       0x84
  *(.rodata .rodata.* .gnu.linkonce.r.*)
  .rodata.str1.4
-                0x0000000000000af8       0x78 teste03-serial.o
- .rodata        0x0000000000000b70        0xc teste03-serial.o
-                0x0000000000000b78                MSGTYPE_ISDATA
-                0x0000000000000b70                IDENTIFIER_APP
-                0x0000000000000b74                MSGTYPE_FINISHED
+                0x0000000000000b14       0x78 teste03-serial.o
+ .rodata        0x0000000000000b8c        0xc teste03-serial.o
+                0x0000000000000b94                MSGTYPE_ISDATA
+                0x0000000000000b8c                IDENTIFIER_APP
+                0x0000000000000b90                MSGTYPE_FINISHED
 
 .rodata1
  *(.rodata1)
@@ -154,7 +154,7 @@ LOAD teste03-serial.o
 
 .gcc_except_table
  *(.gcc_except_table .gcc_except_table.*)
-                0x0000000000000b7c                . = (ALIGN (0x40000) - ((0x40000 - .) & 0x3ffff))
+                0x0000000000000b98                . = (ALIGN (0x40000) - ((0x40000 - .) & 0x3ffff))
                 0x0000000000041000                . = (0x40000 DATA_SEGMENT_ALIGN 0x1000)
 
 .eh_frame

@@ -15,10 +15,10 @@
 #define IDENTIFIER_CONVLAYER_FILTER 0
 #define NUMBER_OF_FILTERS_C0 8
 #define NUMBER_OF_FILTERS_C1 8
-// #define A_SERIALIZED_KERNEL_C0 {-2, -1, 0, 1, 2, 1, 0, -1, -2}
-// #define A_SERIALIZED_KERNEL_C1 {{-2, -1, 0, 1, 2, 1, 0, -1, -2}, {-2, -1, 0, 1, 2, 1, 0, -1, -2}, {-2, -1, 0, 1, 2, 1, 0, -1, -2}, {-2, -1, 0, 1, 2, 1, 0, -1, -2}, {-2, -1, 0, 1, 2, 1, 0, -1, -2}, {-2, -1, 0, 1, 2, 1, 0, -1, -2}, {-2, -1, 0, 1, 2, 1, 0, -1, -2}, {-2, -1, 0, 1, 2, 1, 0, -1, -2}}
-#define A_SERIALIZED_KERNEL_C0 {1, 1, 1, 1, 1, 1, 1, 1, 1}
-#define A_SERIALIZED_KERNEL_C1 {{1, 1, 1, 1, 1, 1, 1, 1, 1}, {1, 1, 1, 1, 1, 1, 1, 1, 1}, {1, 1, 1, 1, 1, 1, 1, 1, 1}, {1, 1, 1, 1, 1, 1, 1, 1, 1}, {1, 1, 1, 1, 1, 1, 1, 1, 1}, {1, 1, 1, 1, 1, 1, 1, 1, 1}, {1, 1, 1, 1, 1, 1, 1, 1, 1}, {1, 1, 1, 1, 1, 1, 1, 1, 1}}
+#define A_SERIALIZED_KERNEL_C0 {-2, -1, 0, 1, 2, 1, 0, -1, -2}
+#define A_SERIALIZED_KERNEL_C1 {{-2, -1, 0, 1, 2, 1, 0, -1, -2}, {-2, -1, 0, 1, 2, 1, 0, -1, -2}, {-2, -1, 0, 1, 2, 1, 0, -1, -2}, {-2, -1, 0, 1, 2, 1, 0, -1, -2}, {-2, -1, 0, 1, 2, 1, 0, -1, -2}, {-2, -1, 0, 1, 2, 1, 0, -1, -2}, {-2, -1, 0, 1, 2, 1, 0, -1, -2}, {-2, -1, 0, 1, 2, 1, 0, -1, -2}}
+// #define A_SERIALIZED_KERNEL_C0 {1, 1, 1, 1, 1, 1, 1, 1, 1}
+// #define A_SERIALIZED_KERNEL_C1 {{1, 1, 1, 1, 1, 1, 1, 1, 1}, {1, 1, 1, 1, 1, 1, 1, 1, 1}, {1, 1, 1, 1, 1, 1, 1, 1, 1}, {1, 1, 1, 1, 1, 1, 1, 1, 1}, {1, 1, 1, 1, 1, 1, 1, 1, 1}, {1, 1, 1, 1, 1, 1, 1, 1, 1}, {1, 1, 1, 1, 1, 1, 1, 1, 1}, {1, 1, 1, 1, 1, 1, 1, 1, 1}}
 
 
 
@@ -67,7 +67,7 @@ int main(void) {
                     if (temp_linearcomb > maxpooling) maxpooling = temp_linearcomb;
                 }
             }
-            output_C0[filterC0][lin][col] = temp_linearcomb;  // calculate activations and MaxPooling for temp_linearcomb_C0
+            output_C0[filterC0][lin][col] = maxpooling;  // calculate activations and MaxPooling for temp_linearcomb_C0
         }
       }
       Echo(itoa(GetTick()));
