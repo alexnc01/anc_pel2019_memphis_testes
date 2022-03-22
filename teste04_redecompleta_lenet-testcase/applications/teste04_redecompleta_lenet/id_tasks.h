@@ -1,0 +1,16 @@
+#define	fint_0_0_0	0
+#define	fint_0_0_1	1
+#define	fint_0_0_2	2
+#define	fint_0_0_3	3
+#define	fint_0_0_4	4
+#define	fint_0_0_5	5
+#define	fint_0_0_6	6
+#define	fint_0_0_7	7
+#define	fint_0_1_0	8
+#define	fint_0_1_1	9
+#define	fint_0_1_2	10
+#define	fint_0_1_3	11
+#define	fint_0_1_4	12
+#define	fint_0_1_5	13
+#define	fint_0_1_6	14
+#define	fint_0_1_7	15
