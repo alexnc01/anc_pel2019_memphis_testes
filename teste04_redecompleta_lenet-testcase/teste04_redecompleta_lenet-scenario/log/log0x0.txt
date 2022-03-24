@@ -4,94 +4,44 @@ Global manager initialized!
 
 Kernel Initialized
 
------> NEW_APP_REQ from app injector. Task number is 16. App mapped at cluster 0
+-----> NEW_APP_REQ from app injector. Task number is 6. App mapped at cluster 0
 
 Handled new app with cluster mapping static
 Application ID: 0
 Selected cluster: 0
-Descriptor size: 97
+Descriptor size: 37
 App ID 0
 Creating task: 0
-	code_size: 11597
-	initial_address: 388
+	code_size: 11688
+	initial_address: 148
 	allocated proc: : 4294967295
 Creating task: 1
-	code_size: 11597
-	initial_address: 46776
+	code_size: 11688
+	initial_address: 46900
 	allocated proc: : 4294967295
 Creating task: 2
-	code_size: 11597
-	initial_address: 93164
+	code_size: 11689
+	initial_address: 93652
 	allocated proc: : 4294967295
 Creating task: 3
-	code_size: 11597
-	initial_address: 139552
+	code_size: 11689
+	initial_address: 140408
 	allocated proc: : 4294967295
 Creating task: 4
-	code_size: 11597
-	initial_address: 185940
+	code_size: 11689
+	initial_address: 187164
 	allocated proc: : 4294967295
 Creating task: 5
-	code_size: 11597
-	initial_address: 232328
+	code_size: 11689
+	initial_address: 233920
 	allocated proc: : 4294967295
-Creating task: 6
-	code_size: 11597
-	initial_address: 278716
-	allocated proc: : 4294967295
-Creating task: 7
-	code_size: 11597
-	initial_address: 325104
-	allocated proc: : 4294967295
-Creating task: 8
-	code_size: 768
-	initial_address: 371492
-	allocated proc: : 4294967295
-Creating task: 9
-	code_size: 768
-	initial_address: 374564
-	allocated proc: : 4294967295
-Creating task: 10
-	code_size: 769
-	initial_address: 377636
-	allocated proc: : 4294967295
-Creating task: 11
-	code_size: 769
-	initial_address: 380712
-	allocated proc: : 4294967295
-Creating task: 12
-	code_size: 769
-	initial_address: 383788
-	allocated proc: : 4294967295
-Creating task: 13
-	code_size: 769
-	initial_address: 386864
-	allocated proc: : 4294967295
-Creating task: 14
-	code_size: 769
-	initial_address: 389940
-	allocated proc: : 4294967295
-Creating task: 15
-	code_size: 769
-	initial_address: 393016
-	allocated proc: : 4294967295
-Seleted initial PE at: 0x0000000c
-Task id 0 dynamically mapped at processor 0x0000000c
-Task id 1 dynamically mapped at processor 0x0000000b
-Task id 2 dynamically mapped at processor 0x0000010c
-Task id 3 dynamically mapped at processor 0x0000000a
-Task id 4 dynamically mapped at processor 0x0000010b
-Task id 5 dynamically mapped at processor 0x0000020c
-Task id 6 dynamically mapped at processor 0x00000009
-Task id 7 dynamically mapped at processor 0x0000010a
-Task id 8 dynamically mapped at processor 0x0000020b
-Task id 9 dynamically mapped at processor 0x0000030c
-Task id 10 dynamically mapped at processor 0x00000008
-Task id 11 dynamically mapped at processor 0x00000109
-Task id 12 dynamically mapped at processor 0x0000020a
-Task id 13 dynamically mapped at processor 0x0000030b
-Task id 14 dynamically mapped at processor 0x0000040c
-Task id 15 dynamically mapped at processor 0x00000007
+Seleted initial PE at: 0x00000002
+Task id 0 dynamically mapped at processor 0x00000002
+Task id 1 dynamically mapped at processor 0x00000001
+Task id 2 dynamically mapped at processor 0x00000102
+Task id 3 dynamically mapped at processor 0x00000101
+Task id 4 dynamically mapped at processor 0x00000202
+Task id 5 dynamically mapped at processor 0x00000100
 App have all its task mapped
 Send new APP REQUEST to master - id: 0
  app id: 0
@@ -102,29 +52,9 @@ Send new APP REQUEST to master - id: 0
 -> TASK ALLOCATED from task 3
 -> TASK ALLOCATED from task 4
 -> TASK ALLOCATED from task 5
--> TASK ALLOCATED from task 6
--> TASK ALLOCATED from task 7
--> TASK ALLOCATED from task 8
--> TASK ALLOCATED from task 9
--> TASK ALLOCATED from task 10
--> TASK ALLOCATED from task 11
--> TASK ALLOCATED from task 12
--> TASK ALLOCATED from task 13
--> TASK ALLOCATED from task 14
--> TASK ALLOCATED from task 15
 -> send TASK_RELEASE to task 0
 -> send TASK_RELEASE to task 1
 -> send TASK_RELEASE to task 2
 -> send TASK_RELEASE to task 3
 -> send TASK_RELEASE to task 4
 -> send TASK_RELEASE to task 5
--> send TASK_RELEASE to task 6
--> send TASK_RELEASE to task 7
--> send TASK_RELEASE to task 8
--> send TASK_RELEASE to task 9
--> send TASK_RELEASE to task 10
--> send TASK_RELEASE to task 11
--> send TASK_RELEASE to task 12
--> send TASK_RELEASE to task 13
--> send TASK_RELEASE to task 14
--> send TASK_RELEASE to task 15
