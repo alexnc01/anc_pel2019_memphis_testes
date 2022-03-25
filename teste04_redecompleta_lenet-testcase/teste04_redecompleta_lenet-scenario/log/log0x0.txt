@@ -4,36 +4,40 @@ Global manager initialized!
 
 Kernel Initialized
 
------> NEW_APP_REQ from app injector. Task number is 6. App mapped at cluster 0
+-----> NEW_APP_REQ from app injector. Task number is 7. App mapped at cluster 0
 
 Handled new app with cluster mapping static
 Application ID: 0
 Selected cluster: 0
-Descriptor size: 37
+Descriptor size: 43
 App ID 0
 Creating task: 0
-	code_size: 11688
-	initial_address: 148
+	code_size: 11697
+	initial_address: 172
 	allocated proc: : 4294967295
 Creating task: 1
-	code_size: 11688
-	initial_address: 46900
+	code_size: 11697
+	initial_address: 46960
 	allocated proc: : 4294967295
 Creating task: 2
-	code_size: 11689
-	initial_address: 93652
+	code_size: 11698
+	initial_address: 93748
 	allocated proc: : 4294967295
 Creating task: 3
-	code_size: 11689
-	initial_address: 140408
+	code_size: 11698
+	initial_address: 140540
 	allocated proc: : 4294967295
 Creating task: 4
-	code_size: 11689
-	initial_address: 187164
+	code_size: 11698
+	initial_address: 187332
 	allocated proc: : 4294967295
 Creating task: 5
-	code_size: 11689
-	initial_address: 233920
+	code_size: 11698
+	initial_address: 234124
+	allocated proc: : 4294967295
+Creating task: 6
+	code_size: 806
+	initial_address: 280916
 	allocated proc: : 4294967295
 Seleted initial PE at: 0x00000002
 Task id 0 dynamically mapped at processor 0x00000002
@@ -42,6 +46,7 @@ Task id 2 dynamically mapped at processor 0x00000102
 Task id 3 dynamically mapped at processor 0x00000101
 Task id 4 dynamically mapped at processor 0x00000202
 Task id 5 dynamically mapped at processor 0x00000100
+Task id 6 dynamically mapped at processor 0x00000201
 App have all its task mapped
 Send new APP REQUEST to master - id: 0
  app id: 0
@@ -52,9 +57,11 @@ Send new APP REQUEST to master - id: 0
 -> TASK ALLOCATED from task 3
 -> TASK ALLOCATED from task 4
 -> TASK ALLOCATED from task 5
+-> TASK ALLOCATED from task 6
 -> send TASK_RELEASE to task 0
 -> send TASK_RELEASE to task 1
 -> send TASK_RELEASE to task 2
 -> send TASK_RELEASE to task 3
 -> send TASK_RELEASE to task 4
 -> send TASK_RELEASE to task 5
+-> send TASK_RELEASE to task 6

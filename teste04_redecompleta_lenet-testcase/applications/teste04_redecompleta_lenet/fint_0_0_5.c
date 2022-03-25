@@ -26,7 +26,7 @@ unsigned int value_from_activation = 0;
 
 int kernels[DIM_SQUARE_KERNEL * DIM_SQUARE_KERNEL] = A_SERIALIZED_KERNEL;
 int conv_result[DIM_SQUARE_PADDED_IMAGE][DIM_SQUARE_PADDED_IMAGE];
-int pooling_result[DIM_SQUARE_PADDED_IMAGE - DIM_SQUARE_PADDED_IMAGE_PADDING * 2][DIM_SQUARE_PADDED_IMAGE - DIM_SQUARE_PADDED_IMAGE_PADDING * 2];
+int pooling_result[(DIM_SQUARE_PADDED_IMAGE - DIM_SQUARE_PADDED_IMAGE_PADDING * 2)/POOLING_STRIDE][(DIM_SQUARE_PADDED_IMAGE - DIM_SQUARE_PADDED_IMAGE_PADDING * 2)/POOLING_STRIDE];
 
 Message msgOutAtivPool;	          // will contain the activation + pooling result
 
@@ -42,7 +42,6 @@ int aSimpleReLu(int value) {
 
 
 int kernel() {
-
     for (lin = 0; lin < DIM_SQUARE_PADDED_IMAGE - DIM_SQUARE_KERNEL; lin++) {
         for (col = 0; col < DIM_SQUARE_PADDED_IMAGE - DIM_SQUARE_KERNEL; col++) {
 
@@ -66,7 +65,7 @@ int maxpooling() {
 			value_from_activation = 0;
 			for (j = 0; j < POOLING_STRIDE; j++) {
 				for (k = 0; k < POOLING_STRIDE; k++) {
-					if (conv_result[lin + j][col + k] > value_from_activation) value_from_activation = conv_result[lin + j][col + k];
+					if (conv_result[lin + j][col + k] > value_from_activation) value_from_activation = conv_result[lin + j][col + k];  // TODO: REVISAR! valores negativos podem impactar aqui!
 				}
 			}
 			pooling_result[lin - DIM_SQUARE_PADDED_IMAGE_PADDING][col - DIM_SQUARE_PADDED_IMAGE_PADDING] = value_from_activation;
@@ -84,8 +83,9 @@ int dispatchResultsToC1() {
 	msgOutAtivPool.msg[2] = IDENTIFIER_CONVLAYER_FILTER;  // Convolutional Layer Filter Identifier
 	msgOutAtivPool.msg[3] = MSGTYPE_ISDATA;  // because the first message will contain data
 
-	for (lin = 0; lin < DIM_SQUARE_PADDED_IMAGE - DIM_SQUARE_PADDED_IMAGE_PADDING * 2; lin++) {
-		for (col = 0; col < DIM_SQUARE_PADDED_IMAGE - DIM_SQUARE_PADDED_IMAGE_PADDING * 2; col++) {
+	for (lin = 0; lin < (DIM_SQUARE_PADDED_IMAGE - DIM_SQUARE_PADDED_IMAGE_PADDING * 2)/POOLING_STRIDE; lin++) {
+		msgOutAtivPool.msg[4] = lin;  // the fifth byte will bring the result line number
+		for (col = 0; col < (DIM_SQUARE_PADDED_IMAGE - DIM_SQUARE_PADDED_IMAGE_PADDING * 2)/POOLING_STRIDE; col++) {
 			msgOutAtivPool.msg[8 + col] = pooling_result[lin][col];
 			Echo(itoa(msgOutAtivPool.msg[8 + col]));  // TODO: remover; desenvolvimento apenas
 		}
@@ -93,7 +93,7 @@ int dispatchResultsToC1() {
 		// Echo(itoa(lin)); // TODO: desenvolvimento apenas; remover depois
 
 		// TODO: acertar depois de pronta a camada C1
-		// Send(&msgOutAtivPool, fint_0_1_0);  // send a line to the next stage
+		Send(&msgOutAtivPool, fint_0_1_0);  // send a line to the next stage
 		// Send(&msgOutAtivPool, fint_0_1_1);  // send a line to the next stage
 		// Send(&msgOutAtivPool, fint_0_1_2);  // send a line to the next stage
 		// Send(&msgOutAtivPool, fint_0_1_3);  // send a line to the next stage
@@ -111,7 +111,7 @@ int dispatchResultsToC1() {
 
 int main(void) {
 
-    msgOutAtivPool.length = (DIM_SQUARE_PADDED_IMAGE - DIM_SQUARE_KERNEL + 1) + 8;  // max pooling results, plus eight positions for addressing and control purposes.  "Plus 8" due message header. :: CANNOT BE GREATER THAN 128! (Memphis standard payload size)
+    msgOutAtivPool.length = ((DIM_SQUARE_PADDED_IMAGE - DIM_SQUARE_PADDED_IMAGE_PADDING * 2)/POOLING_STRIDE) + 8;  // max pooling results, plus eight positions for addressing and control purposes.  "Plus 8" due message header. :: CANNOT BE GREATER THAN 128! (Memphis standard payload size)
 
     // clues to the log parser.
     Echo("A C0 member.");
