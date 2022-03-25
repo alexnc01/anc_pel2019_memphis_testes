@@ -39,20 +39,6 @@ typedef struct{
 
 C0ChannelData input_from_c0[C0_NUMBER_OF_CHANNELS];
 
-// typedef struct {
-//     int line[C0_NUMBER_OF_CHANNELS][C0_RESULT_SIDE_SIZE];
-// } line;
-//
-// typedef struct {
-//     line *lines[DIM_SQUARE_KERNEL];
-// } trail;
-//
-// typedef struct {
-//     int kernel[C0_NUMBER_OF_CHANNELS][DIM_SQUARE_KERNEL * DIM_SQUARE_KERNEL];
-// } kernel;
-
-
-
 int kernel[C0_NUMBER_OF_CHANNELS][DIM_SQUARE_KERNEL * DIM_SQUARE_KERNEL];
 
 int conv_result[C0_NUMBER_OF_CHANNELS][DIM_SQUARE_PADDED_IMAGE][DIM_SQUARE_PADDED_IMAGE];
@@ -85,27 +71,21 @@ int acquireDataFromC0() {
   for (int lin = 0; lin < C0_RESULT_SIDE_SIZE; lin++) {
     Receive(&msgInConv0, fint_0_0_0);
     insertLine(0, &msgInConv0);
-    Echo("canal0");
 
     Receive(&msgInConv0, fint_0_0_1);
     insertLine(1, &msgInConv0);
-    Echo("canal1");
 
     Receive(&msgInConv0, fint_0_0_2);
     insertLine(2, &msgInConv0);
-    Echo("canal2");
 
     Receive(&msgInConv0, fint_0_0_3);
     insertLine(3, &msgInConv0);
-    Echo("canal3");
 
     Receive(&msgInConv0, fint_0_0_4);
     insertLine(4, &msgInConv0);
-    Echo("canal4");
 
     Receive(&msgInConv0, fint_0_0_5);
     insertLine(5, &msgInConv0);
-    Echo("canal5");
   }
   return 0;
 }
@@ -164,93 +144,6 @@ int dispatchResultsToC2() {
 }
 
 
-
-
-
-//
-//
-// // the set of lines the kernel will slide onto
-// trail filterTrail;
-//
-// // [number of filters on first layer][number of elements on kernel]  // TODO: TESTE! consertar isso; eh um filtro 3D, nem o nome está bom.
-// kernel theKernel;
-//
-// // the structure that will achieve the result of the "convolution" operation.
-// kernel theConvolutionResult;
-//
-// int index_image = 0, numExpectedMessages = 0;
-
-
-// rotate pointers to lines in trail.
-// void rotateLines(void){
-//     line *temp = filterTrail.lines[0];
-//     for (int i = 0; i < DIM_SQUARE_KERNEL - 1; i++) {
-//         filterTrail.lines[i] = filterTrail.lines[i+1];
-//     }
-//     filterTrail.lines[DIM_SQUARE_KERNEL - 1] = temp;
-// }
-
-// insert a new line on a trail, rotating the queue
-// void insertLine(int numberOfFilter, Message *aMessage){
-//     for (int i = 0; i < C0_RESULT_SIDE_SIZE; i++) {
-//         filterTrail.lines[DIM_SQUARE_KERNEL - 1] -> line[numberOfFilter][i] = aMessage -> msg[8 + i];  //copies the payload of the message to the trail's last line.
-//     }
-// }
-
-
-// operates a convolution over a slice of the input data, with kernel dimensions.
-// void doA3DConvolution(kernel *inputData){
-//     for (int f = 0; f < C0_NUMBER_OF_CHANNELS; f++) {
-//         for (int pos = 0; pos < DIM_SQUARE_KERNEL * DIM_SQUARE_KERNEL; pos++) {
-//             inputData -> kernel[f][pos] = inputData -> kernel[f][pos] * theKernel.kernel[f][pos];
-//         }
-//     }
-// }
-
-// applies activations and max pooling over a "convolution" result.
-// int atpl(kernel *inputData) {
-//     int value_after_activation = 0, result_of_pooling = 0;
-//     for (int f = 0; f < C0_NUMBER_OF_CHANNELS; f++) {
-//         for (int j = 0; j < DIM_SQUARE_KERNEL; j++) {
-//             for (int k = 0; k < DIM_SQUARE_KERNEL; k++) {
-//                 value_after_activation = aSimpleReLu(inputData->kernel[f][DIM_SQUARE_KERNEL * j + k]);
-//                 if (value_after_activation > result_of_pooling) {
-//                     result_of_pooling = value_after_activation;
-//                 }
-//             }
-//         }
-//     }
-//
-//     // Echo(itoa(result_of_pooling));  // TODO: PARA VALIDACAO APENAS! Remover depois
-//
-//     return result_of_pooling;
-//
-// }
-
-// makes the kernel scan a trail of lines.
-// void kernelOverTrail(void) {
-//
-//     msgOutConv1.msg[0] = IDENTIFIER_APP;  // App Identifier
-//     msgOutConv1.msg[1] = IDENTIFIER_CONVLAYER;  // Convolutional Layer Identifier
-//     msgOutConv1.msg[2] = IDENTIFIER_CONVLAYER_FILTER;  // Convolutional Layer Filter Identifier
-//     msgOutConv1.msg[3] = MSGTYPE_ISDATA;  // because the first message will contain data
-//
-//     // sliding the kernel through a trail.
-//     for (int col = 0; col <= C0_RESULT_SIDE_SIZE - DIM_SQUARE_KERNEL; col++) {  // the line's column the kernel is visiting
-//         for (int f = 0; f < C0_NUMBER_OF_CHANNELS; f++) {  // the number of the filter, which gives the third dimension of the data structure
-//             for (int j = 0; j < DIM_SQUARE_KERNEL; j++) {  // an auxiliary index to refer the 'lines' of the kernel
-//                 for (int k = 0; k < DIM_SQUARE_KERNEL; k++) {  // an auxiliary index to refer the 'columns' of the kernel
-//                     theConvolutionResult.kernel[f][DIM_SQUARE_KERNEL * j + k] =
-//                             theKernel.kernel[f][DIM_SQUARE_KERNEL * j + k] * filterTrail.lines[j] -> line[f][col + k];
-//                 }
-//             }
-//         }
-//         msgOutConv1.msg[8 + col] = atpl( &theConvolutionResult );  // Disposes activation/pooling results into the message payload.
-//     }
-// }
-
-
-
 int main(void) {
 
     // clues to the log parser.
@@ -262,16 +155,6 @@ int main(void) {
     msgInConv0.length = (DIM_SQUARE_PADDED_IMAGE - DIM_SQUARE_KERNEL + 1) + 8;  //  Data messages supplied from C0. "Plus 8" due message header.
     msgOutConv1.length = (C0_RESULT_SIDE_SIZE - DIM_SQUARE_KERNEL) + 8;  //  Data message containing the output. "Plus 8" due message header.
 
-    // Initializing Filter Trail.
-    // allocating memory ('malloc' method is not available)   // TODO: resolver com um script "construtor", de apoio.
-    // line linha0;
-    // line linha1;
-    // line linha2;
-    // filterTrail.lines[0] = &linha0;
-    // filterTrail.lines[1] = &linha1;
-    // filterTrail.lines[2] = &linha2;
-    // Echo("Trail initialized.");
-
     // Starting...
     Echo("SETTING-SAIL");
     Echo(itoa(GetTick()));
@@ -281,45 +164,8 @@ int main(void) {
     maxpooling();
     // dispatchResultsToC2();
 
-    // Echo("DATA-START");  // TODO: para uso com a testbench. Remover depois.
-
-    // TODO: resolver com um script "construtor", de apoio.
-    // for (int i = 0; i <= C0_RESULT_SIDE_SIZE; i++) {   // 98 linhas + 1 de fim de lote
-    //     Receive(&msgInConv0, fint_0_0_0);
-    //     insertLine(0, &msgInConv0);
-    //
-    //     Receive(&msgInConv0, fint_0_0_1);
-    //     insertLine(1, &msgInConv0);
-    //
-    //     Receive(&msgInConv0, fint_0_0_2);
-    //     insertLine(2, &msgInConv0);
-    //
-    //     Receive(&msgInConv0, fint_0_0_3);
-    //     insertLine(3, &msgInConv0);
-    //
-    //     Receive(&msgInConv0, fint_0_0_4);
-    //     insertLine(4, &msgInConv0);
-    //
-    //     Receive(&msgInConv0, fint_0_0_5);
-    //     insertLine(5, &msgInConv0);
-    //
-    //     // Receive(&msgInConv0, fint_0_0_6);
-    //     // insertLine(6, &msgInConv0);
-    //     //
-    //     // Receive(&msgInConv0, fint_0_0_7);
-    //     // insertLine(7, &msgInConv0);
-    //
-    //     if (i >= 2 && i < C0_RESULT_SIDE_SIZE) {  // execute kernel if three or more lines had arrived (but ignores the "last", "end of data" line)
-    //         kernelOverTrail();
-    //     };
-    //
-    //     // Send(&msgOutConv1, flatter);  // send a line of results to the Linearizador
-    //     rotateLines();
-    //
-    // }
 
     // Echo("DATA-END");  // TODO: para uso com a testbench; remover depois.
-
     Echo("FINISHING-HERE");
     Echo(itoa(GetTick()));
 

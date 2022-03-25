@@ -94,19 +94,24 @@ int dispatchResultsToC1() {
 
 		// TODO: acertar depois de pronta a camada C1
 		Send(&msgOutAtivPool, fint_0_1_0);  // send a line to the next stage
-		// Send(&msgOutAtivPool, fint_0_1_1);  // send a line to the next stage
-		// Send(&msgOutAtivPool, fint_0_1_2);  // send a line to the next stage
-		// Send(&msgOutAtivPool, fint_0_1_3);  // send a line to the next stage
-		// Send(&msgOutAtivPool, fint_0_1_4);  // send a line to the next stage
-		// Send(&msgOutAtivPool, fint_0_1_5);  // send a line to the next stage
-		// Send(&msgOutAtivPool, fint_0_1_6);  // send a line to the next stage
-		// Send(&msgOutAtivPool, fint_0_1_7);  // send a line to the next stage
-
+		Send(&msgOutAtivPool, fint_0_1_1);  // send a line to the next stage
+		Send(&msgOutAtivPool, fint_0_1_2);  // send a line to the next stage
+		Send(&msgOutAtivPool, fint_0_1_3);  // send a line to the next stage
+		Send(&msgOutAtivPool, fint_0_1_4);  // send a line to the next stage
+		Send(&msgOutAtivPool, fint_0_1_5);  // send a line to the next stage
+		Send(&msgOutAtivPool, fint_0_1_6);  // send a line to the next stage
+		Send(&msgOutAtivPool, fint_0_1_7);  // send a line to the next stage
+		Send(&msgOutAtivPool, fint_0_1_8);  // send a line to the next stage
+		Send(&msgOutAtivPool, fint_0_1_9);  // send a line to the next stage
+		Send(&msgOutAtivPool, fint_0_1_10);  // send a line to the next stage
+		Send(&msgOutAtivPool, fint_0_1_11);  // send a line to the next stage
+		Send(&msgOutAtivPool, fint_0_1_12);  // send a line to the next stage
+		Send(&msgOutAtivPool, fint_0_1_13);  // send a line to the next stage
+		Send(&msgOutAtivPool, fint_0_1_14);  // send a line to the next stage
+		Send(&msgOutAtivPool, fint_0_1_15);  // send a line to the next stage
 	}
 	return 0;
 }
-
-
 
 
 int main(void) {
@@ -125,7 +130,7 @@ int main(void) {
 		dispatchResultsToC1();
 
     // Say buffer this filter is done with data.
-    msgOutAtivPool.msg[3] = MSGTYPE_FINISHED;  // Will inform buffer that this filter is no longer transmiting data.
+    //msgOutAtivPool.msg[3] = MSGTYPE_FINISHED;  // Will inform buffer that this filter is no longer transmiting data.
 
 		// TODO: acertar depois de pronta a camada C1
     // Send(&msgOutAtivPool, fint_0_1_0);  // send a line to the next stage

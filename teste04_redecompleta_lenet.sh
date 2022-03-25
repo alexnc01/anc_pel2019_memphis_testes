@@ -84,7 +84,9 @@ for nta in $(seq 0 $((NUM_APPS-1))); do
 done
 
 # TODO: TESTE! Para desenvolvimento apenas, enquanto debugando C0 e C1
-cp "$MEMPHIS_HOME"/filtroIntegrado_camadaC1.c "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_0_1_0.c;
+for nfc in $(seq 0 $((${NUM_CHANNELS_PER_LAYER[1]}-1))); do
+  cp "$MEMPHIS_HOME"/filtroIntegrado_camadaC1.c "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_0_1_"$nfc".c;
+done
 
 sleep 2
 
