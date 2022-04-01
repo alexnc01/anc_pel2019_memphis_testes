@@ -13,6 +13,7 @@
 #define DIM_SQUARE_PADDED_IMAGE_PADDING 2
 #define DIM_SQUARE_KERNEL 5
 #define A_SERIALIZED_KERNEL {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1}
+#define DIM_SQUARE_POOLING 2
 #define POOLING_STRIDE 2
 
 const int IDENTIFIER_APP = 0;
