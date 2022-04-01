@@ -13,6 +13,7 @@
 #define DIM_SQUARE_PADDED_IMAGE_PADDING #dim_square_image_padding#
 #define DIM_SQUARE_KERNEL #dim_square_kernel#
 #define A_SERIALIZED_KERNEL #a_serialized_kernel#
+#define DIM_SQUARE_POOLING #dim_square_pooling#
 #define POOLING_STRIDE #pooling_stride#
 
 const int IDENTIFIER_APP = 0;
@@ -93,22 +94,22 @@ int dispatchResultsToC1() {
 		// Echo(itoa(lin)); // TODO: desenvolvimento apenas; remover depois
 
 		// TODO: acertar depois de pronta a camada C1
-		Send(&msgOutAtivPool, fint_0_1_0);  // send a line to the next stage
-		Send(&msgOutAtivPool, fint_0_1_1);  // send a line to the next stage
-		Send(&msgOutAtivPool, fint_0_1_2);  // send a line to the next stage
-		Send(&msgOutAtivPool, fint_0_1_3);  // send a line to the next stage
-		Send(&msgOutAtivPool, fint_0_1_4);  // send a line to the next stage
-		Send(&msgOutAtivPool, fint_0_1_5);  // send a line to the next stage
-		Send(&msgOutAtivPool, fint_0_1_6);  // send a line to the next stage
-		Send(&msgOutAtivPool, fint_0_1_7);  // send a line to the next stage
-		Send(&msgOutAtivPool, fint_0_1_8);  // send a line to the next stage
-		Send(&msgOutAtivPool, fint_0_1_9);  // send a line to the next stage
-		Send(&msgOutAtivPool, fint_0_1_10);  // send a line to the next stage
-		Send(&msgOutAtivPool, fint_0_1_11);  // send a line to the next stage
-		Send(&msgOutAtivPool, fint_0_1_12);  // send a line to the next stage
-		Send(&msgOutAtivPool, fint_0_1_13);  // send a line to the next stage
-		Send(&msgOutAtivPool, fint_0_1_14);  // send a line to the next stage
-		Send(&msgOutAtivPool, fint_0_1_15);  // send a line to the next stage
+		Send(&msgOutAtivPool, fint_1_0);  // send a line to the next stage
+		Send(&msgOutAtivPool, fint_1_1);  // send a line to the next stage
+		Send(&msgOutAtivPool, fint_1_2);  // send a line to the next stage
+		Send(&msgOutAtivPool, fint_1_3);  // send a line to the next stage
+		Send(&msgOutAtivPool, fint_1_4);  // send a line to the next stage
+		Send(&msgOutAtivPool, fint_1_5);  // send a line to the next stage
+		Send(&msgOutAtivPool, fint_1_6);  // send a line to the next stage
+		Send(&msgOutAtivPool, fint_1_7);  // send a line to the next stage
+		Send(&msgOutAtivPool, fint_1_8);  // send a line to the next stage
+		Send(&msgOutAtivPool, fint_1_9);  // send a line to the next stage
+		Send(&msgOutAtivPool, fint_1_10);  // send a line to the next stage
+		Send(&msgOutAtivPool, fint_1_11);  // send a line to the next stage
+		Send(&msgOutAtivPool, fint_1_12);  // send a line to the next stage
+		Send(&msgOutAtivPool, fint_1_13);  // send a line to the next stage
+		Send(&msgOutAtivPool, fint_1_14);  // send a line to the next stage
+		Send(&msgOutAtivPool, fint_1_15);  // send a line to the next stage
 	}
 	return 0;
 }
@@ -133,14 +134,22 @@ int main(void) {
     //msgOutAtivPool.msg[3] = MSGTYPE_FINISHED;  // Will inform buffer that this filter is no longer transmiting data.
 
 		// TODO: acertar depois de pronta a camada C1
-    // Send(&msgOutAtivPool, fint_0_1_0);  // send a line to the next stage
-    // Send(&msgOutAtivPool, fint_0_1_1);  // send a line to the next stage
-    // Send(&msgOutAtivPool, fint_0_1_2);  // send a line to the next stage
-    // Send(&msgOutAtivPool, fint_0_1_3);  // send a line to the next stage
-    // Send(&msgOutAtivPool, fint_0_1_4);  // send a line to the next stage
-    // Send(&msgOutAtivPool, fint_0_1_5);  // send a line to the next stage
-    // Send(&msgOutAtivPool, fint_0_1_6);  // send a line to the next stage
-    // Send(&msgOutAtivPool, fint_0_1_7);  // send a line to the next stage
+    // Send(&msgOutAtivPool, fint_1_0);  // send a line to the next stage
+    // Send(&msgOutAtivPool, fint_1_1);  // send a line to the next stage
+    // Send(&msgOutAtivPool, fint_1_2);  // send a line to the next stage
+    // Send(&msgOutAtivPool, fint_1_3);  // send a line to the next stage
+    // Send(&msgOutAtivPool, fint_1_4);  // send a line to the next stage
+    // Send(&msgOutAtivPool, fint_1_5);  // send a line to the next stage
+    // Send(&msgOutAtivPool, fint_1_6);  // send a line to the next stage
+    // Send(&msgOutAtivPool, fint_1_7);  // send a line to the next stage
+		// Send(&msgOutAtivPool, fint_1_8);  // send a line to the next stage
+		// Send(&msgOutAtivPool, fint_1_9);  // send a line to the next stage
+		// Send(&msgOutAtivPool, fint_1_10);  // send a line to the next stage
+		// Send(&msgOutAtivPool, fint_1_11);  // send a line to the next stage
+		// Send(&msgOutAtivPool, fint_1_12);  // send a line to the next stage
+		// Send(&msgOutAtivPool, fint_1_13);  // send a line to the next stage
+		// Send(&msgOutAtivPool, fint_1_14);  // send a line to the next stage
+		// Send(&msgOutAtivPool, fint_1_15);  // send a line to the next stage
 
     Echo("FINISHING-HERE");
     Echo(itoa(GetTick()));

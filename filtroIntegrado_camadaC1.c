@@ -9,8 +9,8 @@
 
 // TODO: acertar o script de montagem !
 // #define IDENTIFIER_CONVLAYER_FILTER #identifier_convlayer_filter#
-// #define DIM_SQUARE_PADDED_IMAGE #dim_square_image#
-// #define DIM_SQUARE_PADDED_IMAGE_PADDING #dim_square_image_padding#
+// #define dim_square_padded_image #dim_square_image#
+// #define dim_square_padded_image_PADDING #dim_square_image_padding#
 // #define DIM_SQUARE_KERNEL #dim_square_kernel#
 // #define A_SERIALIZED_KERNEL #a_serialized_kernel#   // TODO: desenvolvimento apenas! (1)
 // #define POOLING_STRIDE #pooling_stride#
@@ -19,8 +19,7 @@
 
 //TODO: desenvolvimento apenas! (1)
 #define IDENTIFIER_CONVLAYER_FILTER 1
-#define DIM_SQUARE_PADDED_IMAGE 10
-#define DIM_SQUARE_PADDED_IMAGE_PADDING 2
+#define DIM_INPUT_IMAGE_PADDING 2
 #define DIM_SQUARE_KERNEL 5
 #define A_SERIALIZED_KERNEL {{1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1}, {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1}, {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1}, {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1}, {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1}, {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1}}
 #define POOLING_STRIDE 2
@@ -32,17 +31,18 @@ const int IDENTIFIER_CONVLAYER = 1;
 const int MSGTYPE_FINISHED = 0;
 const int MSGTYPE_ISDATA  = 1;
 
+int dim_square_padded_image = C0_RESULT_SIDE_SIZE - DIM_INPUT_IMAGE_PADDING * 2;
 
+// TODO: checar se necessário.
 typedef struct{
   int data[C0_RESULT_SIDE_SIZE][C0_RESULT_SIDE_SIZE];
 } C0ChannelData;
-
 C0ChannelData input_from_c0[C0_NUMBER_OF_CHANNELS];
 
 int kernel[C0_NUMBER_OF_CHANNELS][DIM_SQUARE_KERNEL * DIM_SQUARE_KERNEL];
 
-int conv_result[C0_NUMBER_OF_CHANNELS][DIM_SQUARE_PADDED_IMAGE][DIM_SQUARE_PADDED_IMAGE];
-int pooling_result[DIM_SQUARE_PADDED_IMAGE - DIM_SQUARE_PADDED_IMAGE_PADDING * 2][DIM_SQUARE_PADDED_IMAGE - DIM_SQUARE_PADDED_IMAGE_PADDING * 2];
+int conv_result[C0_NUMBER_OF_CHANNELS][dim_square_padded_image][dim_square_padded_image];
+int pooling_result[dim_square_padded_image - DIM_INPUT_IMAGE_PADDING * 2 - 1][dim_square_padded_image - DIM_INPUT_IMAGE_PADDING * 2 - 1];
 
 // will receive the message from a filter on msgInConv0;
 Message msgInConv0;
@@ -69,22 +69,22 @@ int insertLine(int c0_channel, Message *content) {
 
 int acquireDataFromC0() {
   for (int lin = 0; lin < C0_RESULT_SIDE_SIZE; lin++) {
-    Receive(&msgInConv0, fint_0_0_0);
+    Receive(&msgInConv0, fint_0_0);
     insertLine(0, &msgInConv0);
 
-    Receive(&msgInConv0, fint_0_0_1);
+    Receive(&msgInConv0, fint_0_1);
     insertLine(1, &msgInConv0);
 
-    Receive(&msgInConv0, fint_0_0_2);
+    Receive(&msgInConv0, fint_0_2);
     insertLine(2, &msgInConv0);
 
-    Receive(&msgInConv0, fint_0_0_3);
+    Receive(&msgInConv0, fint_0_3);
     insertLine(3, &msgInConv0);
 
-    Receive(&msgInConv0, fint_0_0_4);
+    Receive(&msgInConv0, fint_0_4);
     insertLine(4, &msgInConv0);
 
-    Receive(&msgInConv0, fint_0_0_5);
+    Receive(&msgInConv0, fint_0_5);
     insertLine(5, &msgInConv0);
   }
   return 0;
@@ -92,8 +92,8 @@ int acquireDataFromC0() {
 
 
 int doConvolutions() {
-  for (int lin = 0; lin < DIM_SQUARE_PADDED_IMAGE - DIM_SQUARE_KERNEL; lin++) {  // line, on input
-    for (int col = 0; col < DIM_SQUARE_PADDED_IMAGE - DIM_SQUARE_KERNEL; col++) {  // column, on input
+  for (int lin = 0; lin < dim_square_padded_image - DIM_SQUARE_KERNEL; lin++) {  // line, on input
+    for (int col = 0; col < dim_square_padded_image - DIM_SQUARE_KERNEL; col++) {  // column, on input
       for (int j = 0; j < DIM_SQUARE_KERNEL; j++) {  // line, on kernel
         for (int k = 0; k < DIM_SQUARE_KERNEL; k++) {  // column, on kernel
           for (int c = 0; c < C0_NUMBER_OF_CHANNELS; c++) {  // number of channels on C0, which determines the depth of kernel and the convolution data
@@ -107,10 +107,10 @@ int doConvolutions() {
 }
 
 
-int maxpooling() {
+int maxpooling() {  // TODO: checar
   int value_from_activation = 0;
-  for (int lin = DIM_SQUARE_PADDED_IMAGE_PADDING; lin <= DIM_SQUARE_PADDED_IMAGE - DIM_SQUARE_PADDED_IMAGE_PADDING * 2; lin += POOLING_STRIDE){
-    for (int col = DIM_SQUARE_PADDED_IMAGE_PADDING; col <= DIM_SQUARE_PADDED_IMAGE - DIM_SQUARE_PADDED_IMAGE_PADDING * 2; col += POOLING_STRIDE) {
+  for (int lin = DIM_INPUT_IMAGE_PADDING; lin <= dim_square_padded_image - DIM_INPUT_IMAGE_PADDING * 2; lin += POOLING_STRIDE){
+    for (int col = DIM_INPUT_IMAGE_PADDING; col <= dim_square_padded_image - DIM_INPUT_IMAGE_PADDING * 2; col += POOLING_STRIDE) {
       value_from_activation = 0;
       for (int j = 0; j < POOLING_STRIDE; j++) {
         for (int k = 0; k < POOLING_STRIDE; k++) {
@@ -119,7 +119,7 @@ int maxpooling() {
           }
         }
       }
-      pooling_result[lin - DIM_SQUARE_PADDED_IMAGE_PADDING][col - DIM_SQUARE_PADDED_IMAGE_PADDING] = value_from_activation;
+      pooling_result[lin - DIM_INPUT_IMAGE_PADDING][col - DIM_INPUT_IMAGE_PADDING] = value_from_activation;
     }
   }
   return 0;
@@ -133,13 +133,16 @@ int dispatchResultsToC2() {
 	msgOutConv1.msg[2] = IDENTIFIER_CONVLAYER_FILTER;  // Convolutional Layer Filter Identifier
 	msgOutConv1.msg[3] = MSGTYPE_ISDATA;  // because the first message will contain data
 
-	for (int lin = 0; lin < DIM_SQUARE_PADDED_IMAGE - DIM_SQUARE_PADDED_IMAGE_PADDING * 2; lin++) {
+	for (int lin = 0; lin < dim_square_padded_image - DIM_INPUT_IMAGE_PADDING * 2; lin++) {
 		msgOutConv1.msg[4] = lin;  // the fifth byte will bring the result line number
-		for (int col = 0; col < DIM_SQUARE_PADDED_IMAGE - DIM_SQUARE_PADDED_IMAGE_PADDING * 2; col++) {
+		for (int col = 0; col < dim_square_padded_image - DIM_INPUT_IMAGE_PADDING * 2; col++) {
 			msgOutConv1.msg[8 + col] = pooling_result[lin][col];
 			Echo(itoa(msgOutConv1.msg[8 + col]));  // TODO: remover; desenvolvimento apenas
 		}
   }
+
+#sending_messages_to_c2#
+
   return 0;
 }
 
@@ -152,7 +155,7 @@ int main(void) {
     Echo(itoa(IDENTIFIER_CONVLAYER_FILTER));
 
     // TODO: REVISAR! (código legado)
-    msgInConv0.length = (DIM_SQUARE_PADDED_IMAGE - DIM_SQUARE_KERNEL + 1) + 8;  //  Data messages supplied from C0. "Plus 8" due message header.
+    msgInConv0.length = (dim_square_padded_image - DIM_SQUARE_KERNEL + 1) + 8;  //  Data messages supplied from C0. "Plus 8" due message header.
     msgOutConv1.length = (C0_RESULT_SIDE_SIZE - DIM_SQUARE_KERNEL) + 8;  //  Data message containing the output. "Plus 8" due message header.
 
     // Starting...

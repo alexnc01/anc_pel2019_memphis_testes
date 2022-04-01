@@ -20,7 +20,6 @@ DIM_SQUARE_PADDED_IMAGE=32
 DIM_SQUARE_PADDED_IMAGE_PADDING=2
 DIM_SQUARE_KERNEL=5
 DIM_SQUARE_POOLING=2
-NUM_CAMADAS_CONV=1  # TODO: revisar, testando a camada C0 !
 NUM_CHANNELS_PER_LAYER=(6 16 120)
 POOLING_STRIDE=2
 # SERIALIZED_KERNEL="{-3, -2, -1, 0, 1, 2, 3, 2, 1, 0, -1, -2, -3, -2, -1, 0, 1, 2, 3, 2, 1, 0, -1, -2, -3}"  # TODO: checar a codificacao de negativos! (todos signed?)
@@ -62,33 +61,71 @@ cp "$MEMPHIS_HOME"/extra/inputdata.c "$MEMPHIS_HOME"/$APP_NAME-testcase/applicat
 CONV0_RESULTING_SQUARE_MATRIX_FROM_POOLING_SIDE_SIZE=$((DIM_SQUARE_PADDED_IMAGE - 2))
 NUMBER_OF_EXPECTED_MESSAGES_PER_FILTER=$((CONV0_RESULTING_SQUARE_MATRIX_FROM_POOLING_SIDE_SIZE ** 2))
 
+# # copia e edita arquivos atinentes a kernels e "ativ-pools"
+# for nta in $(seq 0 $((NUM_APPS-1))); do
+#     for ncc in $(seq 0 $((NUM_CAMADAS_CONV-1))); do
+#         for nfc in $(seq 0 $((${NUM_CHANNELS_PER_LAYER[ncc]}-1))); do
+#             cp "$MEMPHIS_HOME"/filtroIntegrado_camadaC"$ncc".c "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_"$nta"\_"$ncc"\_"$nfc".c;
+#             sed -i "s/#identifier_convlayer#/$ncc/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_"$nta"\_"$ncc"\_"$nfc".c;
+#             sed -i "s/#identifier_convlayer_filter#/$nfc/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_"$nta"\_"$ncc"\_"$nfc".c;
+#             sed -i "s/#dim_square_image#/$DIM_SQUARE_PADDED_IMAGE/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_"$nta"\_"$ncc"\_"$nfc".c;
+#             sed -i "s/#dim_square_image_padding#/$DIM_SQUARE_PADDED_IMAGE_PADDING/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_"$nta"\_"$ncc"\_"$nfc".c;
+#             sed -i "s/#dim_square_kernel#/$DIM_SQUARE_KERNEL/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_"$nta"\_"$ncc"\_"$nfc".c;
+#             # sed -i "s/#dimensionOfConv0ResultSide#/$CONV0_RESULTING_SQUARE_MATRIX_FROM_POOLING_SIDE_SIZE/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_"$nta"\_"$ncc"\_"$nfc".c;
+#             # sed -i "s/#numberOfExpectedMessages#/$NUMBER_OF_EXPECTED_MESSAGES_PER_FILTER/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_"$nta"\_"$ncc"\_"$nfc".c;
+#             sed -i "s/#a_serialized_kernel#/$SERIALIZED_KERNEL/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_"$nta"\_"$ncc"\_"$nfc".c;
+#             sed -i "s/#pooling_stride#/$POOLING_STRIDE/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_"$nta"\_"$ncc"\_"$nfc".c;
+#             #sed -i "s/#numberOfFilters#/$NUM_FILTROS_CAMADA/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_"$nta"\_"$ncc"\_"$nfc".c;
+#         done
+#     done
+# done
 
-# copia e edita arquivos atinentes a kernels e "ativ-pools"
-for nta in $(seq 0 $((NUM_APPS-1))); do
-    for ncc in $(seq 0 $((NUM_CAMADAS_CONV-1))); do
-        for nfc in $(seq 0 $((${NUM_CHANNELS_PER_LAYER[ncc]}-1))); do
-            cp "$MEMPHIS_HOME"/filtroIntegrado_camadaC"$ncc".c "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_"$nta"\_"$ncc"\_"$nfc".c;
-            sed -i "s/#identifier_convlayer#/$ncc/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_"$nta"\_"$ncc"\_"$nfc".c;
-            sed -i "s/#identifier_convlayer_filter#/$nfc/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_"$nta"\_"$ncc"\_"$nfc".c;
-            sed -i "s/#dim_square_image#/$DIM_SQUARE_PADDED_IMAGE/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_"$nta"\_"$ncc"\_"$nfc".c;
-            sed -i "s/#dim_square_image_padding#/$DIM_SQUARE_PADDED_IMAGE_PADDING/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_"$nta"\_"$ncc"\_"$nfc".c;
-            sed -i "s/#dim_square_kernel#/$DIM_SQUARE_KERNEL/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_"$nta"\_"$ncc"\_"$nfc".c;
-            # sed -i "s/#dimensionOfConv0ResultSide#/$CONV0_RESULTING_SQUARE_MATRIX_FROM_POOLING_SIDE_SIZE/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_"$nta"\_"$ncc"\_"$nfc".c;
-            # sed -i "s/#numberOfExpectedMessages#/$NUMBER_OF_EXPECTED_MESSAGES_PER_FILTER/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_"$nta"\_"$ncc"\_"$nfc".c;
-            sed -i "s/#a_serialized_kernel#/$SERIALIZED_KERNEL/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_"$nta"\_"$ncc"\_"$nfc".c;
-            sed -i "s/#pooling_stride#/$POOLING_STRIDE/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_"$nta"\_"$ncc"\_"$nfc".c;
-            #sed -i "s/#numberOfFilters#/$NUM_FILTROS_CAMADA/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_"$nta"\_"$ncc"\_"$nfc".c;
+########################################################
 
-        done
-    done
+
+# Código para os canais de C0
+ncc=0
+for nfc in $(seq 0 $((${NUM_CHANNELS_PER_LAYER[$((ncc))]}-1))); do
+  cp "$MEMPHIS_HOME"/filtroIntegrado_camadaC"$ncc".c "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_0_"$nfc".c;
+  sed -i "s/#identifier_convlayer#/$ncc/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_0_"$nfc".c;
+  sed -i "s/#identifier_convlayer_filter#/$nfc/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_0_"$nfc".c;
+  sed -i "s/#dim_square_image#/$DIM_SQUARE_PADDED_IMAGE/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_0_"$nfc".c;
+  sed -i "s/#dim_square_image_padding#/$DIM_SQUARE_PADDED_IMAGE_PADDING/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_0_"$nfc".c;
+  sed -i "s/#dim_square_kernel#/$DIM_SQUARE_KERNEL/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_0_"$nfc".c;
+  sed -i "s/#a_serialized_kernel#/$SERIALIZED_KERNEL/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_0_"$nfc".c;
+  sed -i "s/#pooling_stride#/$POOLING_STRIDE/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_0_"$nfc".c;
+  sed -i "s/#dim_square_pooling#/$DIM_SQUARE_POOLING/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_0_"$nfc".c;
 done
 
-# TODO: TESTE! Para desenvolvimento apenas, enquanto debugando C0 e C1
-for nfc in $(seq 0 $((${NUM_CHANNELS_PER_LAYER[1]}-1))); do
-  cp "$MEMPHIS_HOME"/filtroIntegrado_camadaC1.c "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_0_1_"$nfc".c;
+# Código para os canais de C1
+ncc=1
+INSTRUCOES_SAIDA_C1=""  # constrói instruções de envio de mensagens para C2
+for nfc in $(seq 0 $((${NUM_CHANNELS_PER_LAYER[2]}-1))); do
+  INSTRUCOES_SAIDA_C1+="\ \ \/\/Send(\&msgOutConv1, fint_2_${nfc});\n";
 done
 
-sleep 2
+for nfc in $(seq 0 $((${NUM_CHANNELS_PER_LAYER[$((ncc))]}-1))); do
+  cp "$MEMPHIS_HOME"/filtroIntegrado_camadaC1.c "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_1_"$nfc".c;
+  sed -i "s/#identifier_convlayer#/$ncc/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_1_"$nfc".c;
+  sed -i "s/#identifier_convlayer_filter#/$nfc/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_1_"$nfc".c;
+  sed -i "s/#dim_square_image#/$DIM_SQUARE_PADDED_IMAGE/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_1_"$nfc".c;
+  sed -i "s/#dim_square_image_padding#/$DIM_SQUARE_PADDED_IMAGE_PADDING/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_1_"$nfc".c;
+  sed -i "s/#dim_square_kernel#/$DIM_SQUARE_KERNEL/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_1_"$nfc".c;
+  sed -i "s/#a_serialized_kernel#/$SERIALIZED_KERNEL/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_1_"$nfc".c;
+  sed -i "s/#pooling_stride#/$POOLING_STRIDE/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_1_"$nfc".c;
+  sed -i "s/#sending_messages_to_c2#/$INSTRUCOES_SAIDA_C1/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_1_"$nfc".c;
+done
+
+
+# Código para os canais de C2
+ncc=2
+
+
+
+########################################################
+
+
+# INICIANDO A MEMPHIS
 
 # constroi as aplicações
 echo APP  +++
