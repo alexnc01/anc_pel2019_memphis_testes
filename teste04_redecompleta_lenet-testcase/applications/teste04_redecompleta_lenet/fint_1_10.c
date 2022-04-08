@@ -31,7 +31,11 @@ const int IDENTIFIER_CONVLAYER = 1;
 const int MSGTYPE_FINISHED = 0;
 const int MSGTYPE_ISDATA  = 1;
 
-const int DIM_SQUARE_PADDED_IMAGE = C0_RESULT_SIDE_SIZE - DIM_INPUT_IMAGE_PADDING * 2;
+// TODO: checar; teste apenas
+// const int DIM_SQUARE_PADDED_IMAGE = C0_RESULT_SIDE_SIZE - DIM_INPUT_IMAGE_PADDING * 2;
+// const int DIM_SQUARE_POOLING_RESULT = DIM_SQUARE_PADDED_IMAGE - DIM_INPUT_IMAGE_PADDING * 2 - 1;
+#define DIM_SQUARE_PADDED_IMAGE 10
+#define DIM_SQUARE_POOLING_RESULT 5
 
 // TODO: checar se necessário.
 typedef struct{
@@ -49,7 +53,7 @@ typedef struct{
 } ConvResult;
 ConvResult conv_result[C0_NUMBER_OF_CHANNELS];
 
-int pooling_result[DIM_SQUARE_PADDED_IMAGE - DIM_INPUT_IMAGE_PADDING * 2 - 1][DIM_SQUARE_PADDED_IMAGE - DIM_INPUT_IMAGE_PADDING * 2 - 1];
+int pooling_result[DIM_SQUARE_POOLING_RESULT][DIM_SQUARE_POOLING_RESULT];
 
 // will receive the message from a filter on msgInConv0;
 Message msgInConv0;

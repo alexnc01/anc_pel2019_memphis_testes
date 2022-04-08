@@ -105,7 +105,7 @@ for nfc in $(seq 0 $((${NUM_CHANNELS_PER_LAYER[2]}-1))); do
 done
 
 for nfc in $(seq 0 $((${NUM_CHANNELS_PER_LAYER[$((ncc))]}-1))); do
-  cp "$MEMPHIS_HOME"/filtroIntegrado_camadaC1.c "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_"$ncc"_"$nfc".c;
+  cp "$MEMPHIS_HOME"/filtroIntegrado_camadaC"$ncc".c "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_"$ncc"_"$nfc".c;
   sed -i "s/#identifier_convlayer#/$ncc/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_"$ncc"_"$nfc".c;
   sed -i "s/#identifier_convlayer_filter#/$nfc/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_"$ncc"_"$nfc".c;
   sed -i "s/#dim_square_image#/$DIM_SQUARE_PADDED_IMAGE/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_"$ncc"_"$nfc".c;
@@ -122,7 +122,7 @@ ncc=2
 
 
 for nfc in $(seq 0 $((${NUM_CHANNELS_PER_LAYER[$((ncc))]}-1))); do
-  cp "$MEMPHIS_HOME"/filtroIntegrado_camadaC1.c "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_"$ncc"_"$nfc".c;
+  cp "$MEMPHIS_HOME"/filtroIntegrado_camadaC"$ncc".c "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_"$ncc"_"$nfc".c;
   sed -i "s/#identifier_convlayer#/$ncc/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_"$ncc"_"$nfc".c;
   sed -i "s/#identifier_convlayer_filter#/$nfc/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_"$ncc"_"$nfc".c;
   sed -i "s/#dim_square_image#/$DIM_SQUARE_PADDED_IMAGE/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_"$ncc"_"$nfc".c;

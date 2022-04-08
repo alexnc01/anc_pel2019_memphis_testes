@@ -150,8 +150,10 @@ int dispatchResultsToF6() {
 	for (int lin = 0; lin < DIM_SQUARE_PADDED_IMAGE - DIM_SQUARE_PADDED_IMAGE_PADDING * 2; lin++) {
 		msgOutConv2.msg[4] = lin;  // the fifth byte will bring the result line number
 		for (int col = 0; col < DIM_SQUARE_PADDED_IMAGE - DIM_SQUARE_PADDED_IMAGE_PADDING * 2; col++) {
-			msgOutConv2.msg[8 + col] = pooling_result[lin][col];
-			Echo(itoa(msgOutConv2.msg[8 + col]));  // TODO: remover; desenvolvimento apenas
+      for (int c = 0; c < C1_NUMBER_OF_CHANNELS; c++) {
+        msgOutConv2.msg[8 + col] = conv_result[c].data[DIM_SQUARE_PADDED_IMAGE * lin + col];  // TODO: checar!!!
+        Echo(itoa(msgOutConv2.msg[8 + col]));  // TODO: remover; desenvolvimento apenas
+      }
 		}
   }
 
