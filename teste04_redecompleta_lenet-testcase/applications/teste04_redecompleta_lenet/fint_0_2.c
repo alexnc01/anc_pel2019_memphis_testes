@@ -61,7 +61,10 @@ int kernel() {
 
 
 int maxpooling() {
+	int poolingresult_lin = 0;
+	int poolingresult_col = 0;
 	for (lin = DIM_SQUARE_PADDED_IMAGE_PADDING; lin <= DIM_SQUARE_PADDED_IMAGE - DIM_SQUARE_PADDED_IMAGE_PADDING * 2; lin += POOLING_STRIDE) {
+		poolingresult_col = 0;
 		for (col = DIM_SQUARE_PADDED_IMAGE_PADDING; col <= DIM_SQUARE_PADDED_IMAGE - DIM_SQUARE_PADDED_IMAGE_PADDING * 2; col += POOLING_STRIDE) {
 			value_from_activation = 0;
 			for (j = 0; j < POOLING_STRIDE; j++) {
@@ -69,9 +72,11 @@ int maxpooling() {
 					if (conv_result[lin + j][col + k] > value_from_activation) value_from_activation = conv_result[lin + j][col + k];  // TODO: REVISAR! valores negativos podem impactar aqui!
 				}
 			}
-			pooling_result[lin - DIM_SQUARE_PADDED_IMAGE_PADDING][col - DIM_SQUARE_PADDED_IMAGE_PADDING] = value_from_activation;
+			// pooling_result[lin - DIM_SQUARE_PADDED_IMAGE_PADDING][col - DIM_SQUARE_PADDED_IMAGE_PADDING] = value_from_activation;  // TODO: checar
+			pooling_result[poolingresult_lin][poolingresult_col] = value_from_activation;  // TODO: checar
+			poolingresult_col++;
 		}
-		// Echo(itoa(lin)); // TODO: desenvolvimento apenas; remover depois
+		poolingresult_lin++;
 	}
 	return 0;
 }
@@ -79,16 +84,21 @@ int maxpooling() {
 
 int dispatchResultsToC1() {
 
+	int poolingresult_lin = 0;
+	int poolingresult_col = 0;
+
 	msgOutAtivPool.msg[0] = IDENTIFIER_APP;  // App Identifier
 	msgOutAtivPool.msg[1] = IDENTIFIER_CONVLAYER;  // Convolutional Layer Identifier
 	msgOutAtivPool.msg[2] = IDENTIFIER_CONVLAYER_FILTER;  // Convolutional Layer Filter Identifier
 	msgOutAtivPool.msg[3] = MSGTYPE_ISDATA;  // because the first message will contain data
 
 	for (lin = 0; lin < (DIM_SQUARE_PADDED_IMAGE - DIM_SQUARE_PADDED_IMAGE_PADDING * 2)/POOLING_STRIDE; lin++) {
-		msgOutAtivPool.msg[4] = lin;  // the fifth byte will bring the result line number
+		msgOutAtivPool.msg[4] = poolingresult_lin;  // the fifth byte will bring the result line number
+		poolingresult_col = 0;
 		for (col = 0; col < (DIM_SQUARE_PADDED_IMAGE - DIM_SQUARE_PADDED_IMAGE_PADDING * 2)/POOLING_STRIDE; col++) {
-			msgOutAtivPool.msg[8 + col] = pooling_result[lin][col];
-			Echo(itoa(msgOutAtivPool.msg[8 + col]));  // TODO: remover; desenvolvimento apenas
+			msgOutAtivPool.msg[8 + poolingresult_col] = pooling_result[poolingresult_lin][poolingresult_col];
+			// Echo(itoa(msgOutAtivPool.msg[8 + poolingresult_col]));  // TODO: remover; desenvolvimento apenas
+			poolingresult_col++;
 		}
 
 		// Echo(itoa(lin)); // TODO: desenvolvimento apenas; remover depois
@@ -110,6 +120,9 @@ int dispatchResultsToC1() {
 		Send(&msgOutAtivPool, fint_1_13);  // send a line to the next stage
 		Send(&msgOutAtivPool, fint_1_14);  // send a line to the next stage
 		Send(&msgOutAtivPool, fint_1_15);  // send a line to the next stage
+
+		poolingresult_lin++;
+
 	}
 	return 0;
 }

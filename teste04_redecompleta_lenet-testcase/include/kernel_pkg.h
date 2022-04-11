@@ -2,8 +2,8 @@
 #define _KERNEL_PKG_
 
 #define MAX_LOCAL_TASKS             1  //max task allowed to execute into a single slave processor 
-#define PAGE_SIZE                   1048576//bytes
-#define MAX_TASKS_APP               32 //max number of tasks for the APPs described into testcase file
+#define PAGE_SIZE                   2097152//bytes
+#define MAX_TASKS_APP               169 //max number of tasks for the APPs described into testcase file
 
 //Only used by kernel master
 #define MAX_SLAVE_PROCESSORS        24    //total of slave processors for the whole mpsoc

@@ -6,7 +6,7 @@ time_slice          0x4               modules/task_scheduler.o
 cluster_master_address
                     0x4               kernel_slave.o
 scheduling          0x2c              modules/task_scheduler.o
-task_location       0x100             modules/task_location.o
+task_location       0x548             modules/task_location.o
 pipe                0x63c             modules/communication.o
 idle_tcb            0x9c              kernel_slave.o
 total_slack_time    0x4               kernel_slave.o
@@ -16,7 +16,7 @@ current             0x4               kernel_slave.o
 instant_overhead    0x4               modules/task_scheduler.o
 tcbs                0x9c              modules/task_control.o
 sh_slot2            0x38              modules/packet.o
-message_request     0x174             modules/communication.o
+message_request     0x7e0             modules/communication.o
 last_idle_time      0x4               kernel_slave.o
 schedule_after_syscall
                     0x4               kernel_slave.o
@@ -457,7 +457,7 @@ LOAD ../include/kernel_pkg.o
                 0x0000000000003c90                time_slice
                 0x0000000000003c94                instant_overhead
 
-.bss            0x0000000000003c98     0x10f4
+.bss            0x0000000000003c98     0x1ba8
  *(.dynbss)
  *(.bss .bss.* .gnu.linkonce.b.*)
  .bss           0x0000000000003c98        0x0 boot_slave.o
@@ -485,20 +485,20 @@ LOAD ../include/kernel_pkg.o
                 0x0000000000003fcc                sh_slot1
  COMMON         0x0000000000004004      0x410 modules/pending_service.o
                 0x0000000000004004                pending_services_FIFO
- COMMON         0x0000000000004414      0x7b0 modules/communication.o
+ COMMON         0x0000000000004414      0xe1c modules/communication.o
                 0x0000000000004414                pipe
                 0x0000000000004a50                message_request
- COMMON         0x0000000000004bc4       0x9c modules/task_control.o
-                0x0000000000004bc4                tcbs
- COMMON         0x0000000000004c60      0x100 modules/task_location.o
-                0x0000000000004c60                task_location
- COMMON         0x0000000000004d60       0x2c modules/task_scheduler.o
-                0x0000000000004d60                scheduling
-                0x0000000000004d8c                . = ALIGN ((. != 0x0)?0x4:0x1)
-                0x0000000000004d8c                . = ALIGN (0x4)
-                0x0000000000004d8c                . = ALIGN (0x4)
-                0x0000000000004d8c                _end = .
-                0x0000000000004d8c                PROVIDE (end, .)
+ COMMON         0x0000000000005230       0x9c modules/task_control.o
+                0x0000000000005230                tcbs
+ COMMON         0x00000000000052cc      0x548 modules/task_location.o
+                0x00000000000052cc                task_location
+ COMMON         0x0000000000005814       0x2c modules/task_scheduler.o
+                0x0000000000005814                scheduling
+                0x0000000000005840                . = ALIGN ((. != 0x0)?0x4:0x1)
+                0x0000000000005840                . = ALIGN (0x4)
+                0x0000000000005840                . = ALIGN (0x4)
+                0x0000000000005840                _end = .
+                0x0000000000005840                PROVIDE (end, .)
 
 .stab
  *(.stab)

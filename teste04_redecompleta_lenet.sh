@@ -20,7 +20,8 @@ DIM_SQUARE_PADDED_IMAGE=32
 DIM_SQUARE_PADDED_IMAGE_PADDING=2
 DIM_SQUARE_KERNEL=5
 DIM_SQUARE_POOLING=2
-NUM_CHANNELS_PER_LAYER=(6 16 120)
+#NUM_CHANNELS_PER_LAYER=(6 16 120)
+NUM_CHANNELS_PER_LAYER=(6 16 1)  # TODO: teste de C2 apenas! Voltar ao valor original, depois
 POOLING_STRIDE=2
 # SERIALIZED_KERNEL="{-3, -2, -1, 0, 1, 2, 3, 2, 1, 0, -1, -2, -3, -2, -1, 0, 1, 2, 3, 2, 1, 0, -1, -2, -3}"  # TODO: checar a codificacao de negativos! (todos signed?)
 SERIALIZED_KERNEL="{1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1}"  # TODO: checar a codificacao de negativos! (todos signed?)
@@ -101,7 +102,7 @@ done
 ncc=1
 INSTRUCOES_SAIDA_C1=""  # constrói instruções de envio de mensagens para C2
 for nfc in $(seq 0 $((${NUM_CHANNELS_PER_LAYER[2]}-1))); do
-  INSTRUCOES_SAIDA_C1+="\ \ \/\/Send(\&msgOutConv1, fint_2_${nfc});\n";
+  INSTRUCOES_SAIDA_C1+="\ \ Send(\&msgOutConv1, fint_2_${nfc});\n";
 done
 
 for nfc in $(seq 0 $((${NUM_CHANNELS_PER_LAYER[$((ncc))]}-1))); do

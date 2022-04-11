@@ -43,10 +43,10 @@ typedef struct{
 } C0ChannelData;
 C0ChannelData input_from_c0[C0_NUMBER_OF_CHANNELS];
 
-typedef struct{
-  int data[DIM_SQUARE_KERNEL * DIM_SQUARE_KERNEL];
-} KernelData;
-KernelData kernel[C0_NUMBER_OF_CHANNELS];
+// typedef struct{
+//   int data[DIM_SQUARE_KERNEL * DIM_SQUARE_KERNEL];
+// } KernelData;
+// KernelData kernel[C0_NUMBER_OF_CHANNELS];
 
 typedef struct{
   int data[DIM_SQUARE_PADDED_IMAGE * DIM_SQUARE_PADDED_IMAGE];
@@ -54,6 +54,8 @@ typedef struct{
 ConvResult conv_result[C0_NUMBER_OF_CHANNELS];
 
 int pooling_result[DIM_SQUARE_POOLING_RESULT][DIM_SQUARE_POOLING_RESULT];
+// int kernel_temp[C0_NUMBER_OF_CHANNELS][DIM_SQUARE_PADDED_IMAGE * DIM_SQUARE_PADDED_IMAGE] = A_KERNEL;
+int kernel[C0_NUMBER_OF_CHANNELS][DIM_SQUARE_PADDED_IMAGE * DIM_SQUARE_PADDED_IMAGE] = A_KERNEL;
 
 // will receive the message from a filter on msgInConv0;
 Message msgInConv0;
@@ -64,6 +66,8 @@ Message msgOutConv1;
 
 int aSimpleReLu(int value) {
 	// A simple ReLu
+  // Echo("aSimpleReLu input");  // TODO: remover; desenvolvimento apenas
+  // Echo(itoa(value));  // TODO: remover; desenvolvimento apenas
 	if (value >= 0) {
 		return value;
 	} else {
@@ -72,9 +76,19 @@ int aSimpleReLu(int value) {
 }
 
 int insertLine(int c0_channel, Message *content) {
+  // Echo("insertLine");  // TODO: remover; desenvolvimento apenas
+  // Echo("canalC0");  // TODO: remover; desenvolvimento apenas
+  // Echo(itoa(c0_channel));  // TODO: remover; desenvolvimento apenas
   for (int i = 0; i < C0_RESULT_SIDE_SIZE; i++) {
     input_from_c0[c0_channel].data[content -> msg[4]][i] = content -> msg[8 + i];  // copies the payload to input_from_c0. The line reference comes from msg[4].
+    // Echo("coluna");  // TODO: remover; desenvolvimento apenas
+    // Echo(itoa(i));  // TODO: remover; desenvolvimento apenas
+    // Echo("linha");  // TODO: remover; desenvolvimento apenas
+    // Echo(itoa(content -> msg[4]));  // TODO: remover; desenvolvimento apenas
+    // Echo("valor inserido");  // TODO: remover; desenvolvimento apenas
+    // Echo(itoa(content -> msg[8 + i]));  // TODO: remover; desenvolvimento apenas
   }
+  // Echo("insertLine DONE");  // TODO: remover; desenvolvimento apenas
   return 0;
 }
 
@@ -103,24 +117,36 @@ int acquireDataFromC0() {
 
 
 int doConvolutions() {
+  // Echo("doConvolutions");  // TODO: remover; desenvolvimento apenas
   for (int lin = 0; lin < DIM_SQUARE_PADDED_IMAGE - DIM_SQUARE_KERNEL; lin++) {  // line, on input
     for (int col = 0; col < DIM_SQUARE_PADDED_IMAGE - DIM_SQUARE_KERNEL; col++) {  // column, on input
       for (int j = 0; j < DIM_SQUARE_KERNEL; j++) {  // line, on kernel
         for (int k = 0; k < DIM_SQUARE_KERNEL; k++) {  // column, on kernel
           for (int c = 0; c < C0_NUMBER_OF_CHANNELS; c++) {  // number of channels on C0, which determines the depth of kernel and the convolution data
-            conv_result[c].data[DIM_SQUARE_PADDED_IMAGE * (lin + j) + col + k] = aSimpleReLu(input_from_c0[c].data[lin + j][col + k] * kernel[c].data[DIM_SQUARE_KERNEL * j + k]);
+            // Echo("dadoOperado");  // TODO: remover; desenvolvimento apenas
+            // Echo(itoa(input_from_c0[c].data[lin + j][col + k]));  // TODO: remover; desenvolvimento apenas.
+            // Echo("valorKernel");  // TODO: remover; desenvolvimento apenas
+            // Echo(itoa(kernel[c][DIM_SQUARE_KERNEL * j + k]));  // TODO: remover; desenvolvimento apenas.
+            // conv_result[c].data[DIM_SQUARE_PADDED_IMAGE * (lin + j) + col + k] = aSimpleReLu(input_from_c0[c].data[lin + j][col + k] * kernel[c].data[DIM_SQUARE_KERNEL * j + k]);
+            conv_result[c].data[DIM_SQUARE_PADDED_IMAGE * (lin + j) + col + k] = aSimpleReLu(input_from_c0[c].data[lin + j][col + k] * kernel[c][DIM_SQUARE_KERNEL * j + k]);
           }
         }
       }
     }
   }
+  // Echo("doConvolutions DONE");  // TODO: remover; desenvolvimento apenas
   return 0;
 }
 
 
 int maxpooling() {  // TODO: checar
+  // Echo("maxpooling");  // TODO: remover; desenvolvimento apenas
   int value_from_activation = 0;
+  int poolingresult_lin = 0;
+  int poolingresult_col = 0;
+
   for (int lin = DIM_INPUT_IMAGE_PADDING; lin <= DIM_SQUARE_PADDED_IMAGE - DIM_INPUT_IMAGE_PADDING * 2; lin += POOLING_STRIDE){
+    poolingresult_col = 0;
     for (int col = DIM_INPUT_IMAGE_PADDING; col <= DIM_SQUARE_PADDED_IMAGE - DIM_INPUT_IMAGE_PADDING * 2; col += POOLING_STRIDE) {
       value_from_activation = 0;
       for (int j = 0; j < POOLING_STRIDE; j++) {
@@ -130,30 +156,48 @@ int maxpooling() {  // TODO: checar
           }
         }
       }
-      pooling_result[lin - DIM_INPUT_IMAGE_PADDING][col - DIM_INPUT_IMAGE_PADDING] = value_from_activation;
+      pooling_result[poolingresult_lin][poolingresult_col] = value_from_activation;
+      poolingresult_col++;
+      // Echo("resultado maxpooling");  // TODO: remover; desenvolvimento apenas
+      // Echo(itoa(value_from_activation));  // TODO: desenvolvimento apenas; remover
     }
+    poolingresult_lin++;
   }
+  // Echo("maxpooling DONE");  // TODO: remover; desenvolvimento apenas
   return 0;
 }
 
 
 int dispatchResultsToC2() {
+  Echo("dispatchResultsToC2");  // TODO: remover; desenvolvimento apenas
+
+  int poolingresult_lin = 0;
+	int poolingresult_col = 0;
 
 	msgOutConv1.msg[0] = IDENTIFIER_APP;  // App Identifier
 	msgOutConv1.msg[1] = IDENTIFIER_CONVLAYER;  // Convolutional Layer Identifier
 	msgOutConv1.msg[2] = IDENTIFIER_CONVLAYER_FILTER;  // Convolutional Layer Filter Identifier
 	msgOutConv1.msg[3] = MSGTYPE_ISDATA;  // because the first message will contain data
 
-	for (int lin = 0; lin < DIM_SQUARE_PADDED_IMAGE - DIM_INPUT_IMAGE_PADDING * 2; lin++) {
-		msgOutConv1.msg[4] = lin;  // the fifth byte will bring the result line number
-		for (int col = 0; col < DIM_SQUARE_PADDED_IMAGE - DIM_INPUT_IMAGE_PADDING * 2; col++) {
-			msgOutConv1.msg[8 + col] = pooling_result[lin][col];
-			Echo(itoa(msgOutConv1.msg[8 + col]));  // TODO: remover; desenvolvimento apenas
+	for (int lin = 0; lin < DIM_SQUARE_PADDED_IMAGE - DIM_INPUT_IMAGE_PADDING * 2 - 1; lin++) {  // TODO: verificar!
+		msgOutConv1.msg[4] = poolingresult_lin;  // the fifth byte will bring the result line number
+    poolingresult_col = 0;
+    Echo("linha");  // TODO: remover; desenvolvimento apenas
+    Echo(itoa(lin));  // TODO: remover; desenvolvimento apenas
+    Echo("mensagem");  // TODO: remover; desenvolvimento apenas
+		for (int col = 0; col < DIM_SQUARE_PADDED_IMAGE - DIM_INPUT_IMAGE_PADDING * 2 - 1; col++) {  // TODO: verificar!
+			msgOutConv1.msg[8 + poolingresult_col] = pooling_result[poolingresult_lin][poolingresult_col];
+      Echo("adicionado a mensagem");  // TODO: remover; desenvolvimento apenas
+			Echo(itoa(msgOutConv1.msg[8 + poolingresult_col]));  // TODO: remover; desenvolvimento apenas
+      poolingresult_col++;
 		}
-  }
 
 #sending_messages_to_c2#
 
+    poolingresult_lin++;
+
+  }
+  Echo("dispatchResultsToC2 DONE");  // TODO: remover; desenvolvimento apenas
   return 0;
 }
 
@@ -165,9 +209,18 @@ int main(void) {
     Echo("Running filter #");
     Echo(itoa(IDENTIFIER_CONVLAYER_FILTER));
 
+    // populate kernel   // TODO: otimizar - seria mesmo necessario?
+    // for (int c = 0; c < C0_NUMBER_OF_CHANNELS; c++) {
+    //   for (int i = 0; i < DIM_SQUARE_KERNEL * DIM_SQUARE_KERNEL; i++) {
+    //     kernel[c].data[i] = kernel_temp[c][i];
+    //   }
+    // }
+
     // TODO: REVISAR! (código legado)
     msgInConv0.length = (DIM_SQUARE_PADDED_IMAGE - DIM_SQUARE_KERNEL + 1) + 8;  //  Data messages supplied from C0. "Plus 8" due message header.
     msgOutConv1.length = (C0_RESULT_SIDE_SIZE - DIM_SQUARE_KERNEL) + 8;  //  Data message containing the output. "Plus 8" due message header.
+
+    // TODO; Implementar a populacao do kernel!
 
     // Starting...
     Echo("SETTING-SAIL");
@@ -176,7 +229,7 @@ int main(void) {
     acquireDataFromC0();
     doConvolutions();
     maxpooling();
-    // dispatchResultsToC2();
+    dispatchResultsToC2();
 
 
     // Echo("DATA-END");  // TODO: para uso com a testbench; remover depois.
