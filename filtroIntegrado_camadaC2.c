@@ -69,13 +69,16 @@ int aSimpleReLu(int value) {
 
 int insertLine(int c1_channel, Message *content) {
   for (int i = 0; i < C1_RESULT_SIDE_SIZE; i++) {
+    // Echo("insertLine");  // TODO: remover; desenvolvimento apenas
     input_from_c1[c1_channel].data[content -> msg[4]][i] = content -> msg[8 + i];  // copies the payload to input_from_c1. The line reference comes from msg[4].
+    // Echo("dado inserido:");  // TODO: remover; desenvolvimento apenas
+    // Echo(itoa(content -> msg[8 + i]));  // TODO: remover; desenvolvimento apenas
   }
   return 0;
 }
 
 int acquireDataFromC1() {
-  Echo("acquireDataFromC1");  // TODO: remover; desenvolvimento apenas
+  // Echo("acquireDataFromC1");  // TODO: remover; desenvolvimento apenas
   for (int lin = 0; lin < C1_RESULT_SIDE_SIZE; lin++) {
     Receive(&msgInConv1, fint_1_0);
     insertLine(0, &msgInConv1);
@@ -125,29 +128,34 @@ int acquireDataFromC1() {
     Receive(&msgInConv1, fint_1_15);
     insertLine(15, &msgInConv1);
 
-    Echo(itoa(lin));  // TODO: remover; desenvolvimento apenas
+    // Echo(itoa(lin));  // TODO: remover; desenvolvimento apenas
 
   }
-  Echo("acquireDataFromC1 DONE");  // TODO: remover; desenvolvimento apenas
+  // Echo("acquireDataFromC1 DONE");  // TODO: remover; desenvolvimento apenas
   return 0;
 }
 
 
 int doConvolutions() {
-  Echo("doConvolutions");  // TODO: remover; desenvolvimento apenas
-  for (int lin = 0; lin < DIM_SQUARE_PADDED_IMAGE - DIM_SQUARE_KERNEL; lin++) {  // line, on input
-    for (int col = 0; col < DIM_SQUARE_PADDED_IMAGE - DIM_SQUARE_KERNEL; col++) {  // column, on input
+  // Echo("doConvolutions");  // TODO: remover; desenvolvimento apenas
+  for (int lin = 0; lin <= DIM_SQUARE_PADDED_IMAGE - DIM_SQUARE_KERNEL; lin++) {  // line, on input. In LeNet, the kernel will have the size of the input image.
+    for (int col = 0; col <= DIM_SQUARE_PADDED_IMAGE - DIM_SQUARE_KERNEL; col++) {  // column, on input. In LeNet, the kernel will have the size of the input image.
       for (int j = 0; j < DIM_SQUARE_KERNEL; j++) {  // line, on kernel
         for (int k = 0; k < DIM_SQUARE_KERNEL; k++) {  // column, on kernel
           for (int c = 0; c < C1_NUMBER_OF_CHANNELS; c++) {  // number of channels on C0, which determines the depth of kernel and the convolution data
             // conv_result[c].data[DIM_SQUARE_PADDED_IMAGE * (lin + j) + col + k] = aSimpleReLu(input_from_c1[c].data[lin + j][col + k] * kernel[c].data[DIM_SQUARE_KERNEL * j + k]);
             conv_result[c].data[DIM_SQUARE_PADDED_IMAGE * (lin + j) + col + k] = aSimpleReLu(input_from_c1[c].data[lin + j][col + k] * kernel[c][DIM_SQUARE_KERNEL * j + k]);
+            // Echo("kernel:");  // TODO: remover; desenvolvimento apenas
+            // Echo(itoa(kernel[c][DIM_SQUARE_KERNEL * j + k]));  // TODO: remover; desenvolvimento apenas
+            // Echo("input_from_c1:");  // TODO: remover; desenvolvimento apenas
+            // Echo(itoa(input_from_c1[c].data[lin + j][col + k]));  // TODO: remover; desenvolvimento apenas
+
           }
         }
       }
     }
   }
-  Echo("doConvolutions DONE");  // TODO: remover; desenvolvimento apenas
+  // Echo("doConvolutions DONE");  // TODO: remover; desenvolvimento apenas
   return 0;
 }
 
@@ -159,12 +167,12 @@ int dispatchResultsToF6() {
 	msgOutConv2.msg[2] = IDENTIFIER_CONVLAYER_FILTER;  // Convolutional Layer Filter Identifier
 	msgOutConv2.msg[3] = MSGTYPE_ISDATA;  // because the first message will contain data
 
-	for (int lin = 0; lin < DIM_SQUARE_PADDED_IMAGE - DIM_SQUARE_PADDED_IMAGE_PADDING * 2; lin++) {
+	for (int lin = 0; lin < DIM_SQUARE_KERNEL; lin++) {  // In LeNet, the convolution result has the size of the kernel, per channel
 		msgOutConv2.msg[4] = lin;  // the fifth byte will bring the result line number
     Echo("mensagem");  // TODO: remover; desenvolvimento apenas
-		for (int col = 0; col < DIM_SQUARE_PADDED_IMAGE - DIM_SQUARE_PADDED_IMAGE_PADDING * 2; col++) {
+		for (int col = 0; col < DIM_SQUARE_KERNEL; col++) {  // In LeNet, the convolution result has the size of the kernel, per channel
       for (int c = 0; c < C1_NUMBER_OF_CHANNELS; c++) {
-        msgOutConv2.msg[8 + col] = conv_result[c].data[DIM_SQUARE_PADDED_IMAGE * lin + col];  // TODO: checar!!!
+        msgOutConv2.msg[8 + col] = conv_result[c].data[DIM_SQUARE_KERNEL * lin + col];  // In LeNet, the convolution result has the size of the kernel, per channel
         Echo(itoa(msgOutConv2.msg[8 + col]));  // TODO: remover; desenvolvimento apenas
       }
 		}

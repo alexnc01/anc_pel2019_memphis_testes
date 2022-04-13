@@ -12,96 +12,96 @@ Selected cluster: 0
 Descriptor size: 139
 App ID 0
 Creating task: 0
-	code_size: 11844
+	code_size: 11791
 	initial_address: 556
 	allocated proc: : 4294967295
 Creating task: 1
-	code_size: 11844
-	initial_address: 47932
+	code_size: 11791
+	initial_address: 47720
 	allocated proc: : 4294967295
 Creating task: 2
-	code_size: 11845
-	initial_address: 95308
+	code_size: 11792
+	initial_address: 94884
 	allocated proc: : 4294967295
 Creating task: 3
-	code_size: 11845
-	initial_address: 142688
+	code_size: 11792
+	initial_address: 142052
 	allocated proc: : 4294967295
 Creating task: 4
-	code_size: 11845
-	initial_address: 190068
+	code_size: 11792
+	initial_address: 189220
 	allocated proc: : 4294967295
 Creating task: 5
-	code_size: 11845
-	initial_address: 237448
+	code_size: 11792
+	initial_address: 236388
 	allocated proc: : 4294967295
 Creating task: 6
-	code_size: 1433
-	initial_address: 284828
+	code_size: 1361
+	initial_address: 283556
 	allocated proc: : 4294967295
 Creating task: 7
-	code_size: 1433
-	initial_address: 290560
+	code_size: 1361
+	initial_address: 289000
 	allocated proc: : 4294967295
 Creating task: 8
-	code_size: 1434
-	initial_address: 296292
+	code_size: 1362
+	initial_address: 294444
 	allocated proc: : 4294967295
 Creating task: 9
-	code_size: 1434
-	initial_address: 302028
+	code_size: 1362
+	initial_address: 299892
 	allocated proc: : 4294967295
 Creating task: 10
-	code_size: 1434
-	initial_address: 307764
+	code_size: 1362
+	initial_address: 305340
 	allocated proc: : 4294967295
 Creating task: 11
-	code_size: 1434
-	initial_address: 313500
+	code_size: 1362
+	initial_address: 310788
 	allocated proc: : 4294967295
 Creating task: 12
-	code_size: 1434
-	initial_address: 319236
+	code_size: 1362
+	initial_address: 316236
 	allocated proc: : 4294967295
 Creating task: 13
-	code_size: 1434
-	initial_address: 324972
+	code_size: 1362
+	initial_address: 321684
 	allocated proc: : 4294967295
 Creating task: 14
-	code_size: 1434
-	initial_address: 330708
+	code_size: 1362
+	initial_address: 327132
 	allocated proc: : 4294967295
 Creating task: 15
-	code_size: 1434
-	initial_address: 336444
+	code_size: 1362
+	initial_address: 332580
 	allocated proc: : 4294967295
 Creating task: 16
-	code_size: 1434
-	initial_address: 342180
+	code_size: 1362
+	initial_address: 338028
 	allocated proc: : 4294967295
 Creating task: 17
-	code_size: 1434
-	initial_address: 347916
+	code_size: 1362
+	initial_address: 343476
 	allocated proc: : 4294967295
 Creating task: 18
-	code_size: 1434
-	initial_address: 353652
+	code_size: 1362
+	initial_address: 348924
 	allocated proc: : 4294967295
 Creating task: 19
-	code_size: 1434
-	initial_address: 359388
+	code_size: 1362
+	initial_address: 354372
 	allocated proc: : 4294967295
 Creating task: 20
-	code_size: 1434
-	initial_address: 365124
+	code_size: 1362
+	initial_address: 359820
 	allocated proc: : 4294967295
 Creating task: 21
-	code_size: 1434
-	initial_address: 370860
+	code_size: 1362
+	initial_address: 365268
 	allocated proc: : 4294967295
 Creating task: 22
-	code_size: 1187
-	initial_address: 376596
+	code_size: 1192
+	initial_address: 370716
 	allocated proc: : 4294967295
 Seleted initial PE at: 0x00000004
 Task id 0 dynamically mapped at processor 0x00000004

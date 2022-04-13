@@ -1,80 +1,13 @@
 Initializing PE: 0x00000100
 Slave initialized by cluster address: 0
-Task id: 14 allocated at 227657
-Code lenght: 1434
+Task id: 14 allocated at 226763
+Code lenght: 1362
 Master ID: 0
 $$$_1x0_0_14_A C1 member.
 $$$_1x0_0_14_Running filter #
 $$$_1x0_0_14_2
 $$$_1x0_0_14_SETTING-SAIL
-$$$_1x0_0_14_291984
-$$$_1x0_0_14_dispatchResultsToC2
-$$$_1x0_0_14_linha
-$$$_1x0_0_14_0
-$$$_1x0_0_14_mensagem
-$$$_1x0_0_14_adicionado a mensagem
-$$$_1x0_0_14_230
-$$$_1x0_0_14_adicionado a mensagem
-$$$_1x0_0_14_234
-$$$_1x0_0_14_adicionado a mensagem
-$$$_1x0_0_14_172
-$$$_1x0_0_14_adicionado a mensagem
-$$$_1x0_0_14_249
-$$$_1x0_0_14_adicionado a mensagem
-$$$_1x0_0_14_211
-$$$_1x0_0_14_linha
-$$$_1x0_0_14_1
-$$$_1x0_0_14_mensagem
-$$$_1x0_0_14_adicionado a mensagem
-$$$_1x0_0_14_241
-$$$_1x0_0_14_adicionado a mensagem
-$$$_1x0_0_14_179
-$$$_1x0_0_14_adicionado a mensagem
-$$$_1x0_0_14_162
-$$$_1x0_0_14_adicionado a mensagem
-$$$_1x0_0_14_166
-$$$_1x0_0_14_adicionado a mensagem
-$$$_1x0_0_14_214
-$$$_1x0_0_14_linha
-$$$_1x0_0_14_2
-$$$_1x0_0_14_mensagem
-$$$_1x0_0_14_adicionado a mensagem
-$$$_1x0_0_14_244
-$$$_1x0_0_14_adicionado a mensagem
-$$$_1x0_0_14_166
-$$$_1x0_0_14_adicionado a mensagem
-$$$_1x0_0_14_159
-$$$_1x0_0_14_adicionado a mensagem
-$$$_1x0_0_14_142
-$$$_1x0_0_14_adicionado a mensagem
-$$$_1x0_0_14_215
-$$$_1x0_0_14_linha
-$$$_1x0_0_14_3
-$$$_1x0_0_14_mensagem
-$$$_1x0_0_14_adicionado a mensagem
-$$$_1x0_0_14_242
-$$$_1x0_0_14_adicionado a mensagem
-$$$_1x0_0_14_147
-$$$_1x0_0_14_adicionado a mensagem
-$$$_1x0_0_14_154
-$$$_1x0_0_14_adicionado a mensagem
-$$$_1x0_0_14_120
-$$$_1x0_0_14_adicionado a mensagem
-$$$_1x0_0_14_167
-$$$_1x0_0_14_linha
-$$$_1x0_0_14_4
-$$$_1x0_0_14_mensagem
-$$$_1x0_0_14_adicionado a mensagem
-$$$_1x0_0_14_216
-$$$_1x0_0_14_adicionado a mensagem
-$$$_1x0_0_14_235
-$$$_1x0_0_14_adicionado a mensagem
-$$$_1x0_0_14_234
-$$$_1x0_0_14_adicionado a mensagem
-$$$_1x0_0_14_251
-$$$_1x0_0_14_adicionado a mensagem
-$$$_1x0_0_14_198
-$$$_1x0_0_14_dispatchResultsToC2 DONE
+$$$_1x0_0_14_290526
 $$$_1x0_0_14_FINISHING-HERE
-$$$_1x0_0_14_1776413
-Task id: 14 terminated at 1844680
+$$$_1x0_0_14_1457247
+Task id: 14 terminated at 1552764

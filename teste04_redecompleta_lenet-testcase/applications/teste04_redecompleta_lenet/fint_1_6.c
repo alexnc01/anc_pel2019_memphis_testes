@@ -169,31 +169,32 @@ int maxpooling() {  // TODO: checar
 
 
 int dispatchResultsToC2() {
-  Echo("dispatchResultsToC2");  // TODO: remover; desenvolvimento apenas
+  // Echo("dispatchResultsToC2");  // TODO: remover; desenvolvimento apenas
 
 	msgOutConv1.msg[0] = IDENTIFIER_APP;  // App Identifier
 	msgOutConv1.msg[1] = IDENTIFIER_CONVLAYER;  // Convolutional Layer Identifier
 	msgOutConv1.msg[2] = IDENTIFIER_CONVLAYER_FILTER;  // Convolutional Layer Filter Identifier
 	msgOutConv1.msg[3] = MSGTYPE_ISDATA;  // because the first message will contain data
 
+  // int tamanhoLadoPoolingResult = DIM_SQUARE_POOLING_RESULT;
   int tamanhoLadoPoolingResult = DIM_SQUARE_PADDED_IMAGE / POOLING_STRIDE;
 
 	for (int lin = 0; lin < tamanhoLadoPoolingResult; lin++) {  // TODO: verificar!
 		msgOutConv1.msg[4] = lin;  // the fifth byte will bring the result line number
-    Echo("linha");  // TODO: remover; desenvolvimento apenas
-    Echo(itoa(lin));  // TODO: remover; desenvolvimento apenas
-    Echo("mensagem");  // TODO: remover; desenvolvimento apenas
+    // Echo("linha");  // TODO: remover; desenvolvimento apenas
+    // Echo(itoa(lin));  // TODO: remover; desenvolvimento apenas
+    // Echo("mensagem");  // TODO: remover; desenvolvimento apenas
 		for (int col = 0; col < tamanhoLadoPoolingResult; col++) {  // TODO: verificar!
-			msgOutConv1.msg[8 + tamanhoLadoPoolingResult * lin + col] = pooling_result[lin][col];
-      Echo("adicionado a mensagem");  // TODO: remover; desenvolvimento apenas
-			Echo(itoa(msgOutConv1.msg[8 + tamanhoLadoPoolingResult * lin + col]));  // TODO: remover; desenvolvimento apenas
+			msgOutConv1.msg[8 + col] = pooling_result[lin][col];
+      // Echo("adicionado a mensagem");  // TODO: remover; desenvolvimento apenas
+			// Echo(itoa(msgOutConv1.msg[8 + col]));  // TODO: remover; desenvolvimento apenas
 		}
 
   Send(&msgOutConv1, fint_2_0);
 
 
   }
-  Echo("dispatchResultsToC2 DONE");  // TODO: remover; desenvolvimento apenas
+  // Echo("dispatchResultsToC2 DONE");  // TODO: remover; desenvolvimento apenas
   return 0;
 }
 

@@ -83,7 +83,7 @@ int maxpooling() {
 
 
 int dispatchResultsToC1() {
-	Echo("dispatchResultsToC1");  // TODO: remover; desenvolvimento apenas
+	// Echo("dispatchResultsToC1");  // TODO: remover; desenvolvimento apenas
 
 	int poolingresult_lin = 0;
 	int poolingresult_col = 0;
@@ -96,13 +96,13 @@ int dispatchResultsToC1() {
 	for (lin = 0; lin < (DIM_SQUARE_PADDED_IMAGE - DIM_SQUARE_PADDED_IMAGE_PADDING * 2)/POOLING_STRIDE; lin++) {
 		msgOutAtivPool.msg[4] = poolingresult_lin;  // the fifth byte will bring the result line number
 		poolingresult_col = 0;
-		Echo("linha");  // TODO: remover; desenvolvimento apenas
-		Echo(itoa(lin));  // TODO: remover; desenvolvimento apenas
-		Echo("mensagem");  // TODO: remover; desenvolvimento apenas
+		// Echo("linha");  // TODO: remover; desenvolvimento apenas
+		// Echo(itoa(lin));  // TODO: remover; desenvolvimento apenas
+		// Echo("mensagem");  // TODO: remover; desenvolvimento apenas
 		for (col = 0; col < (DIM_SQUARE_PADDED_IMAGE - DIM_SQUARE_PADDED_IMAGE_PADDING * 2)/POOLING_STRIDE; col++) {
 			msgOutAtivPool.msg[8 + poolingresult_col] = pooling_result[poolingresult_lin][poolingresult_col];
-			Echo("adicionado a mensagem");  // TODO: remover; desenvolvimento apenas
-			Echo(itoa(msgOutAtivPool.msg[8 + poolingresult_col]));  // TODO: remover; desenvolvimento apenas
+			// Echo("adicionado a mensagem");  // TODO: remover; desenvolvimento apenas
+			// Echo(itoa(msgOutAtivPool.msg[8 + poolingresult_col]));  // TODO: remover; desenvolvimento apenas
 			poolingresult_col++;
 		}
 

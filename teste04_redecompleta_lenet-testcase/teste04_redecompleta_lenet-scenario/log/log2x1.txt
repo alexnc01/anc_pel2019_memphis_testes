@@ -1,80 +1,13 @@
 Initializing PE: 0x00000201
 Slave initialized by cluster address: 0
-Task id: 15 allocated at 229954
-Code lenght: 1434
+Task id: 15 allocated at 228988
+Code lenght: 1362
 Master ID: 0
 $$$_2x1_0_15_A C1 member.
 $$$_2x1_0_15_Running filter #
 $$$_2x1_0_15_3
 $$$_2x1_0_15_SETTING-SAIL
-$$$_2x1_0_15_292622
-$$$_2x1_0_15_dispatchResultsToC2
-$$$_2x1_0_15_linha
-$$$_2x1_0_15_0
-$$$_2x1_0_15_mensagem
-$$$_2x1_0_15_adicionado a mensagem
-$$$_2x1_0_15_230
-$$$_2x1_0_15_adicionado a mensagem
-$$$_2x1_0_15_234
-$$$_2x1_0_15_adicionado a mensagem
-$$$_2x1_0_15_172
-$$$_2x1_0_15_adicionado a mensagem
-$$$_2x1_0_15_249
-$$$_2x1_0_15_adicionado a mensagem
-$$$_2x1_0_15_211
-$$$_2x1_0_15_linha
-$$$_2x1_0_15_1
-$$$_2x1_0_15_mensagem
-$$$_2x1_0_15_adicionado a mensagem
-$$$_2x1_0_15_241
-$$$_2x1_0_15_adicionado a mensagem
-$$$_2x1_0_15_179
-$$$_2x1_0_15_adicionado a mensagem
-$$$_2x1_0_15_162
-$$$_2x1_0_15_adicionado a mensagem
-$$$_2x1_0_15_166
-$$$_2x1_0_15_adicionado a mensagem
-$$$_2x1_0_15_214
-$$$_2x1_0_15_linha
-$$$_2x1_0_15_2
-$$$_2x1_0_15_mensagem
-$$$_2x1_0_15_adicionado a mensagem
-$$$_2x1_0_15_244
-$$$_2x1_0_15_adicionado a mensagem
-$$$_2x1_0_15_166
-$$$_2x1_0_15_adicionado a mensagem
-$$$_2x1_0_15_159
-$$$_2x1_0_15_adicionado a mensagem
-$$$_2x1_0_15_142
-$$$_2x1_0_15_adicionado a mensagem
-$$$_2x1_0_15_215
-$$$_2x1_0_15_linha
-$$$_2x1_0_15_3
-$$$_2x1_0_15_mensagem
-$$$_2x1_0_15_adicionado a mensagem
-$$$_2x1_0_15_242
-$$$_2x1_0_15_adicionado a mensagem
-$$$_2x1_0_15_147
-$$$_2x1_0_15_adicionado a mensagem
-$$$_2x1_0_15_154
-$$$_2x1_0_15_adicionado a mensagem
-$$$_2x1_0_15_120
-$$$_2x1_0_15_adicionado a mensagem
-$$$_2x1_0_15_167
-$$$_2x1_0_15_linha
-$$$_2x1_0_15_4
-$$$_2x1_0_15_mensagem
-$$$_2x1_0_15_adicionado a mensagem
-$$$_2x1_0_15_216
-$$$_2x1_0_15_adicionado a mensagem
-$$$_2x1_0_15_235
-$$$_2x1_0_15_adicionado a mensagem
-$$$_2x1_0_15_234
-$$$_2x1_0_15_adicionado a mensagem
-$$$_2x1_0_15_251
-$$$_2x1_0_15_adicionado a mensagem
-$$$_2x1_0_15_198
-$$$_2x1_0_15_dispatchResultsToC2 DONE
+$$$_2x1_0_15_291164
 $$$_2x1_0_15_FINISHING-HERE
-$$$_2x1_0_15_1780615
-Task id: 15 terminated at 1846582
+$$$_2x1_0_15_1460626
+Task id: 15 terminated at 1554312

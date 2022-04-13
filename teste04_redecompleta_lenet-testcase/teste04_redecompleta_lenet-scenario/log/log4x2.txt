@@ -1,80 +1,13 @@
 Initializing PE: 0x00000402
 Slave initialized by cluster address: 0
-Task id: 20 allocated at 241486
-Code lenght: 1434
+Task id: 20 allocated at 240160
+Code lenght: 1362
 Master ID: 0
 $$$_4x2_0_20_A C1 member.
 $$$_4x2_0_20_Running filter #
 $$$_4x2_0_20_8
 $$$_4x2_0_20_SETTING-SAIL
-$$$_4x2_0_20_294877
-$$$_4x2_0_20_dispatchResultsToC2
-$$$_4x2_0_20_linha
-$$$_4x2_0_20_0
-$$$_4x2_0_20_mensagem
-$$$_4x2_0_20_adicionado a mensagem
-$$$_4x2_0_20_230
-$$$_4x2_0_20_adicionado a mensagem
-$$$_4x2_0_20_234
-$$$_4x2_0_20_adicionado a mensagem
-$$$_4x2_0_20_172
-$$$_4x2_0_20_adicionado a mensagem
-$$$_4x2_0_20_249
-$$$_4x2_0_20_adicionado a mensagem
-$$$_4x2_0_20_211
-$$$_4x2_0_20_linha
-$$$_4x2_0_20_1
-$$$_4x2_0_20_mensagem
-$$$_4x2_0_20_adicionado a mensagem
-$$$_4x2_0_20_241
-$$$_4x2_0_20_adicionado a mensagem
-$$$_4x2_0_20_179
-$$$_4x2_0_20_adicionado a mensagem
-$$$_4x2_0_20_162
-$$$_4x2_0_20_adicionado a mensagem
-$$$_4x2_0_20_166
-$$$_4x2_0_20_adicionado a mensagem
-$$$_4x2_0_20_214
-$$$_4x2_0_20_linha
-$$$_4x2_0_20_2
-$$$_4x2_0_20_mensagem
-$$$_4x2_0_20_adicionado a mensagem
-$$$_4x2_0_20_244
-$$$_4x2_0_20_adicionado a mensagem
-$$$_4x2_0_20_166
-$$$_4x2_0_20_adicionado a mensagem
-$$$_4x2_0_20_159
-$$$_4x2_0_20_adicionado a mensagem
-$$$_4x2_0_20_142
-$$$_4x2_0_20_adicionado a mensagem
-$$$_4x2_0_20_215
-$$$_4x2_0_20_linha
-$$$_4x2_0_20_3
-$$$_4x2_0_20_mensagem
-$$$_4x2_0_20_adicionado a mensagem
-$$$_4x2_0_20_242
-$$$_4x2_0_20_adicionado a mensagem
-$$$_4x2_0_20_147
-$$$_4x2_0_20_adicionado a mensagem
-$$$_4x2_0_20_154
-$$$_4x2_0_20_adicionado a mensagem
-$$$_4x2_0_20_120
-$$$_4x2_0_20_adicionado a mensagem
-$$$_4x2_0_20_167
-$$$_4x2_0_20_linha
-$$$_4x2_0_20_4
-$$$_4x2_0_20_mensagem
-$$$_4x2_0_20_adicionado a mensagem
-$$$_4x2_0_20_216
-$$$_4x2_0_20_adicionado a mensagem
-$$$_4x2_0_20_235
-$$$_4x2_0_20_adicionado a mensagem
-$$$_4x2_0_20_234
-$$$_4x2_0_20_adicionado a mensagem
-$$$_4x2_0_20_251
-$$$_4x2_0_20_adicionado a mensagem
-$$$_4x2_0_20_198
-$$$_4x2_0_20_dispatchResultsToC2 DONE
+$$$_4x2_0_20_293419
 $$$_4x2_0_20_FINISHING-HERE
-$$$_4x2_0_20_1788662
-Task id: 20 terminated at 1855098
+$$$_4x2_0_20_1475298
+Task id: 20 terminated at 1562625
