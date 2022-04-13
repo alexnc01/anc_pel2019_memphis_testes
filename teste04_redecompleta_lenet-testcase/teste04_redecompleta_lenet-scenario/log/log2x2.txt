@@ -1,13 +1,13 @@
 Initializing PE: 0x00000202
 Slave initialized by cluster address: 0
-Task id: 11 allocated at 220402
-Code lenght: 1431
+Task id: 11 allocated at 220735
+Code lenght: 1434
 Master ID: 0
 $$$_2x2_0_11_A C1 member.
 $$$_2x2_0_11_Running filter #
 $$$_2x2_0_11_13
 $$$_2x2_0_11_SETTING-SAIL
-$$$_2x2_0_11_290511
+$$$_2x2_0_11_290871
 $$$_2x2_0_11_dispatchResultsToC2
 $$$_2x2_0_11_linha
 $$$_2x2_0_11_0
@@ -19,9 +19,9 @@ $$$_2x2_0_11_234
 $$$_2x2_0_11_adicionado a mensagem
 $$$_2x2_0_11_172
 $$$_2x2_0_11_adicionado a mensagem
-$$$_2x2_0_11_0
+$$$_2x2_0_11_249
 $$$_2x2_0_11_adicionado a mensagem
-$$$_2x2_0_11_0
+$$$_2x2_0_11_211
 $$$_2x2_0_11_linha
 $$$_2x2_0_11_1
 $$$_2x2_0_11_mensagem
@@ -32,9 +32,9 @@ $$$_2x2_0_11_179
 $$$_2x2_0_11_adicionado a mensagem
 $$$_2x2_0_11_162
 $$$_2x2_0_11_adicionado a mensagem
-$$$_2x2_0_11_0
+$$$_2x2_0_11_166
 $$$_2x2_0_11_adicionado a mensagem
-$$$_2x2_0_11_0
+$$$_2x2_0_11_214
 $$$_2x2_0_11_linha
 $$$_2x2_0_11_2
 $$$_2x2_0_11_mensagem
@@ -45,36 +45,36 @@ $$$_2x2_0_11_166
 $$$_2x2_0_11_adicionado a mensagem
 $$$_2x2_0_11_159
 $$$_2x2_0_11_adicionado a mensagem
-$$$_2x2_0_11_0
+$$$_2x2_0_11_142
 $$$_2x2_0_11_adicionado a mensagem
-$$$_2x2_0_11_0
+$$$_2x2_0_11_215
 $$$_2x2_0_11_linha
 $$$_2x2_0_11_3
 $$$_2x2_0_11_mensagem
 $$$_2x2_0_11_adicionado a mensagem
-$$$_2x2_0_11_0
+$$$_2x2_0_11_242
 $$$_2x2_0_11_adicionado a mensagem
-$$$_2x2_0_11_0
+$$$_2x2_0_11_147
 $$$_2x2_0_11_adicionado a mensagem
-$$$_2x2_0_11_0
+$$$_2x2_0_11_154
 $$$_2x2_0_11_adicionado a mensagem
-$$$_2x2_0_11_0
+$$$_2x2_0_11_120
 $$$_2x2_0_11_adicionado a mensagem
-$$$_2x2_0_11_0
+$$$_2x2_0_11_167
 $$$_2x2_0_11_linha
 $$$_2x2_0_11_4
 $$$_2x2_0_11_mensagem
 $$$_2x2_0_11_adicionado a mensagem
-$$$_2x2_0_11_0
+$$$_2x2_0_11_216
 $$$_2x2_0_11_adicionado a mensagem
-$$$_2x2_0_11_0
+$$$_2x2_0_11_235
 $$$_2x2_0_11_adicionado a mensagem
-$$$_2x2_0_11_0
+$$$_2x2_0_11_234
 $$$_2x2_0_11_adicionado a mensagem
-$$$_2x2_0_11_0
+$$$_2x2_0_11_251
 $$$_2x2_0_11_adicionado a mensagem
-$$$_2x2_0_11_0
+$$$_2x2_0_11_198
 $$$_2x2_0_11_dispatchResultsToC2 DONE
 $$$_2x2_0_11_FINISHING-HERE
-$$$_2x2_0_11_1477902
-Task id: 11 terminated at 1544356
+$$$_2x2_0_11_1796421
+Task id: 11 terminated at 1863076

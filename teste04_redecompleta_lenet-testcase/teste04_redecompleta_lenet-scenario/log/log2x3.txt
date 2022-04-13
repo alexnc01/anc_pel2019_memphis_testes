@@ -1,13 +1,13 @@
 Initializing PE: 0x00000203
 Slave initialized by cluster address: 0
-Task id: 8 allocated at 213543
-Code lenght: 1431
+Task id: 8 allocated at 213867
+Code lenght: 1434
 Master ID: 0
 $$$_2x3_0_8_A C1 member.
 $$$_2x3_0_8_Running filter #
 $$$_2x3_0_8_10
 $$$_2x3_0_8_SETTING-SAIL
-$$$_2x3_0_8_289096
+$$$_2x3_0_8_289456
 $$$_2x3_0_8_dispatchResultsToC2
 $$$_2x3_0_8_linha
 $$$_2x3_0_8_0
@@ -19,9 +19,9 @@ $$$_2x3_0_8_234
 $$$_2x3_0_8_adicionado a mensagem
 $$$_2x3_0_8_172
 $$$_2x3_0_8_adicionado a mensagem
-$$$_2x3_0_8_0
+$$$_2x3_0_8_249
 $$$_2x3_0_8_adicionado a mensagem
-$$$_2x3_0_8_0
+$$$_2x3_0_8_211
 $$$_2x3_0_8_linha
 $$$_2x3_0_8_1
 $$$_2x3_0_8_mensagem
@@ -32,9 +32,9 @@ $$$_2x3_0_8_179
 $$$_2x3_0_8_adicionado a mensagem
 $$$_2x3_0_8_162
 $$$_2x3_0_8_adicionado a mensagem
-$$$_2x3_0_8_0
+$$$_2x3_0_8_166
 $$$_2x3_0_8_adicionado a mensagem
-$$$_2x3_0_8_0
+$$$_2x3_0_8_214
 $$$_2x3_0_8_linha
 $$$_2x3_0_8_2
 $$$_2x3_0_8_mensagem
@@ -45,36 +45,36 @@ $$$_2x3_0_8_166
 $$$_2x3_0_8_adicionado a mensagem
 $$$_2x3_0_8_159
 $$$_2x3_0_8_adicionado a mensagem
-$$$_2x3_0_8_0
+$$$_2x3_0_8_142
 $$$_2x3_0_8_adicionado a mensagem
-$$$_2x3_0_8_0
+$$$_2x3_0_8_215
 $$$_2x3_0_8_linha
 $$$_2x3_0_8_3
 $$$_2x3_0_8_mensagem
 $$$_2x3_0_8_adicionado a mensagem
-$$$_2x3_0_8_0
+$$$_2x3_0_8_242
 $$$_2x3_0_8_adicionado a mensagem
-$$$_2x3_0_8_0
+$$$_2x3_0_8_147
 $$$_2x3_0_8_adicionado a mensagem
-$$$_2x3_0_8_0
+$$$_2x3_0_8_154
 $$$_2x3_0_8_adicionado a mensagem
-$$$_2x3_0_8_0
+$$$_2x3_0_8_120
 $$$_2x3_0_8_adicionado a mensagem
-$$$_2x3_0_8_0
+$$$_2x3_0_8_167
 $$$_2x3_0_8_linha
 $$$_2x3_0_8_4
 $$$_2x3_0_8_mensagem
 $$$_2x3_0_8_adicionado a mensagem
-$$$_2x3_0_8_0
+$$$_2x3_0_8_216
 $$$_2x3_0_8_adicionado a mensagem
-$$$_2x3_0_8_0
+$$$_2x3_0_8_235
 $$$_2x3_0_8_adicionado a mensagem
-$$$_2x3_0_8_0
+$$$_2x3_0_8_234
 $$$_2x3_0_8_adicionado a mensagem
-$$$_2x3_0_8_0
+$$$_2x3_0_8_251
 $$$_2x3_0_8_adicionado a mensagem
-$$$_2x3_0_8_0
+$$$_2x3_0_8_198
 $$$_2x3_0_8_dispatchResultsToC2 DONE
 $$$_2x3_0_8_FINISHING-HERE
-$$$_2x3_0_8_1470737
-Task id: 8 terminated at 1538991
+$$$_2x3_0_8_1789437
+Task id: 8 terminated at 1858361

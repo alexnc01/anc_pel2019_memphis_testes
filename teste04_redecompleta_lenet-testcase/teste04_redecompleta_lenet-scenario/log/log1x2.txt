@@ -1,13 +1,13 @@
 Initializing PE: 0x00000102
 Slave initialized by cluster address: 0
-Task id: 7 allocated at 211278
-Code lenght: 1430
+Task id: 7 allocated at 211599
+Code lenght: 1433
 Master ID: 0
 $$$_1x2_0_7_A C1 member.
 $$$_1x2_0_7_Running filter #
 $$$_1x2_0_7_1
 $$$_1x2_0_7_SETTING-SAIL
-$$$_1x2_0_7_288640
+$$$_1x2_0_7_289000
 $$$_1x2_0_7_dispatchResultsToC2
 $$$_1x2_0_7_linha
 $$$_1x2_0_7_0
@@ -19,9 +19,9 @@ $$$_1x2_0_7_234
 $$$_1x2_0_7_adicionado a mensagem
 $$$_1x2_0_7_172
 $$$_1x2_0_7_adicionado a mensagem
-$$$_1x2_0_7_0
+$$$_1x2_0_7_249
 $$$_1x2_0_7_adicionado a mensagem
-$$$_1x2_0_7_0
+$$$_1x2_0_7_211
 $$$_1x2_0_7_linha
 $$$_1x2_0_7_1
 $$$_1x2_0_7_mensagem
@@ -32,9 +32,9 @@ $$$_1x2_0_7_179
 $$$_1x2_0_7_adicionado a mensagem
 $$$_1x2_0_7_162
 $$$_1x2_0_7_adicionado a mensagem
-$$$_1x2_0_7_0
+$$$_1x2_0_7_166
 $$$_1x2_0_7_adicionado a mensagem
-$$$_1x2_0_7_0
+$$$_1x2_0_7_214
 $$$_1x2_0_7_linha
 $$$_1x2_0_7_2
 $$$_1x2_0_7_mensagem
@@ -45,36 +45,36 @@ $$$_1x2_0_7_166
 $$$_1x2_0_7_adicionado a mensagem
 $$$_1x2_0_7_159
 $$$_1x2_0_7_adicionado a mensagem
-$$$_1x2_0_7_0
+$$$_1x2_0_7_142
 $$$_1x2_0_7_adicionado a mensagem
-$$$_1x2_0_7_0
+$$$_1x2_0_7_215
 $$$_1x2_0_7_linha
 $$$_1x2_0_7_3
 $$$_1x2_0_7_mensagem
 $$$_1x2_0_7_adicionado a mensagem
-$$$_1x2_0_7_0
+$$$_1x2_0_7_242
 $$$_1x2_0_7_adicionado a mensagem
-$$$_1x2_0_7_0
+$$$_1x2_0_7_147
 $$$_1x2_0_7_adicionado a mensagem
-$$$_1x2_0_7_0
+$$$_1x2_0_7_154
 $$$_1x2_0_7_adicionado a mensagem
-$$$_1x2_0_7_0
+$$$_1x2_0_7_120
 $$$_1x2_0_7_adicionado a mensagem
-$$$_1x2_0_7_0
+$$$_1x2_0_7_167
 $$$_1x2_0_7_linha
 $$$_1x2_0_7_4
 $$$_1x2_0_7_mensagem
 $$$_1x2_0_7_adicionado a mensagem
-$$$_1x2_0_7_0
+$$$_1x2_0_7_216
 $$$_1x2_0_7_adicionado a mensagem
-$$$_1x2_0_7_0
+$$$_1x2_0_7_235
 $$$_1x2_0_7_adicionado a mensagem
-$$$_1x2_0_7_0
+$$$_1x2_0_7_234
 $$$_1x2_0_7_adicionado a mensagem
-$$$_1x2_0_7_0
+$$$_1x2_0_7_251
 $$$_1x2_0_7_adicionado a mensagem
-$$$_1x2_0_7_0
+$$$_1x2_0_7_198
 $$$_1x2_0_7_dispatchResultsToC2 DONE
 $$$_1x2_0_7_FINISHING-HERE
-$$$_1x2_0_7_1457455
-Task id: 7 terminated at 1524302
+$$$_1x2_0_7_1774266
+Task id: 7 terminated at 1842971

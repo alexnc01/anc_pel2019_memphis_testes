@@ -1,13 +1,13 @@
 Initializing PE: 0x00000403
 Slave initialized by cluster address: 0
-Task id: 17 allocated at 234225
-Code lenght: 1431
+Task id: 17 allocated at 234576
+Code lenght: 1434
 Master ID: 0
 $$$_4x3_0_17_A C1 member.
 $$$_4x3_0_17_Running filter #
 $$$_4x3_0_17_5
 $$$_4x3_0_17_SETTING-SAIL
-$$$_4x3_0_17_293178
+$$$_4x3_0_17_293538
 $$$_4x3_0_17_dispatchResultsToC2
 $$$_4x3_0_17_linha
 $$$_4x3_0_17_0
@@ -19,9 +19,9 @@ $$$_4x3_0_17_234
 $$$_4x3_0_17_adicionado a mensagem
 $$$_4x3_0_17_172
 $$$_4x3_0_17_adicionado a mensagem
-$$$_4x3_0_17_0
+$$$_4x3_0_17_249
 $$$_4x3_0_17_adicionado a mensagem
-$$$_4x3_0_17_0
+$$$_4x3_0_17_211
 $$$_4x3_0_17_linha
 $$$_4x3_0_17_1
 $$$_4x3_0_17_mensagem
@@ -32,9 +32,9 @@ $$$_4x3_0_17_179
 $$$_4x3_0_17_adicionado a mensagem
 $$$_4x3_0_17_162
 $$$_4x3_0_17_adicionado a mensagem
-$$$_4x3_0_17_0
+$$$_4x3_0_17_166
 $$$_4x3_0_17_adicionado a mensagem
-$$$_4x3_0_17_0
+$$$_4x3_0_17_214
 $$$_4x3_0_17_linha
 $$$_4x3_0_17_2
 $$$_4x3_0_17_mensagem
@@ -45,36 +45,36 @@ $$$_4x3_0_17_166
 $$$_4x3_0_17_adicionado a mensagem
 $$$_4x3_0_17_159
 $$$_4x3_0_17_adicionado a mensagem
-$$$_4x3_0_17_0
+$$$_4x3_0_17_142
 $$$_4x3_0_17_adicionado a mensagem
-$$$_4x3_0_17_0
+$$$_4x3_0_17_215
 $$$_4x3_0_17_linha
 $$$_4x3_0_17_3
 $$$_4x3_0_17_mensagem
 $$$_4x3_0_17_adicionado a mensagem
-$$$_4x3_0_17_0
+$$$_4x3_0_17_242
 $$$_4x3_0_17_adicionado a mensagem
-$$$_4x3_0_17_0
+$$$_4x3_0_17_147
 $$$_4x3_0_17_adicionado a mensagem
-$$$_4x3_0_17_0
+$$$_4x3_0_17_154
 $$$_4x3_0_17_adicionado a mensagem
-$$$_4x3_0_17_0
+$$$_4x3_0_17_120
 $$$_4x3_0_17_adicionado a mensagem
-$$$_4x3_0_17_0
+$$$_4x3_0_17_167
 $$$_4x3_0_17_linha
 $$$_4x3_0_17_4
 $$$_4x3_0_17_mensagem
 $$$_4x3_0_17_adicionado a mensagem
-$$$_4x3_0_17_0
+$$$_4x3_0_17_216
 $$$_4x3_0_17_adicionado a mensagem
-$$$_4x3_0_17_0
+$$$_4x3_0_17_235
 $$$_4x3_0_17_adicionado a mensagem
-$$$_4x3_0_17_0
+$$$_4x3_0_17_234
 $$$_4x3_0_17_adicionado a mensagem
-$$$_4x3_0_17_0
+$$$_4x3_0_17_251
 $$$_4x3_0_17_adicionado a mensagem
-$$$_4x3_0_17_0
+$$$_4x3_0_17_198
 $$$_4x3_0_17_dispatchResultsToC2 DONE
 $$$_4x3_0_17_FINISHING-HERE
-$$$_4x3_0_17_1466918
-Task id: 17 terminated at 1531027
+$$$_4x3_0_17_1783548
+Task id: 17 terminated at 1849984

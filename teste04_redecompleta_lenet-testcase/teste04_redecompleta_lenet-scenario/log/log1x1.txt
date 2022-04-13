@@ -1,13 +1,13 @@
 Initializing PE: 0x00000101
 Slave initialized by cluster address: 0
-Task id: 10 allocated at 218102
-Code lenght: 1431
+Task id: 10 allocated at 218432
+Code lenght: 1434
 Master ID: 0
 $$$_1x1_0_10_A C1 member.
 $$$_1x1_0_10_Running filter #
 $$$_1x1_0_10_12
 $$$_1x1_0_10_SETTING-SAIL
-$$$_1x1_0_10_290053
+$$$_1x1_0_10_290413
 $$$_1x1_0_10_dispatchResultsToC2
 $$$_1x1_0_10_linha
 $$$_1x1_0_10_0
@@ -19,9 +19,9 @@ $$$_1x1_0_10_234
 $$$_1x1_0_10_adicionado a mensagem
 $$$_1x1_0_10_172
 $$$_1x1_0_10_adicionado a mensagem
-$$$_1x1_0_10_0
+$$$_1x1_0_10_249
 $$$_1x1_0_10_adicionado a mensagem
-$$$_1x1_0_10_0
+$$$_1x1_0_10_211
 $$$_1x1_0_10_linha
 $$$_1x1_0_10_1
 $$$_1x1_0_10_mensagem
@@ -32,9 +32,9 @@ $$$_1x1_0_10_179
 $$$_1x1_0_10_adicionado a mensagem
 $$$_1x1_0_10_162
 $$$_1x1_0_10_adicionado a mensagem
-$$$_1x1_0_10_0
+$$$_1x1_0_10_166
 $$$_1x1_0_10_adicionado a mensagem
-$$$_1x1_0_10_0
+$$$_1x1_0_10_214
 $$$_1x1_0_10_linha
 $$$_1x1_0_10_2
 $$$_1x1_0_10_mensagem
@@ -45,36 +45,36 @@ $$$_1x1_0_10_166
 $$$_1x1_0_10_adicionado a mensagem
 $$$_1x1_0_10_159
 $$$_1x1_0_10_adicionado a mensagem
-$$$_1x1_0_10_0
+$$$_1x1_0_10_142
 $$$_1x1_0_10_adicionado a mensagem
-$$$_1x1_0_10_0
+$$$_1x1_0_10_215
 $$$_1x1_0_10_linha
 $$$_1x1_0_10_3
 $$$_1x1_0_10_mensagem
 $$$_1x1_0_10_adicionado a mensagem
-$$$_1x1_0_10_0
+$$$_1x1_0_10_242
 $$$_1x1_0_10_adicionado a mensagem
-$$$_1x1_0_10_0
+$$$_1x1_0_10_147
 $$$_1x1_0_10_adicionado a mensagem
-$$$_1x1_0_10_0
+$$$_1x1_0_10_154
 $$$_1x1_0_10_adicionado a mensagem
-$$$_1x1_0_10_0
+$$$_1x1_0_10_120
 $$$_1x1_0_10_adicionado a mensagem
-$$$_1x1_0_10_0
+$$$_1x1_0_10_167
 $$$_1x1_0_10_linha
 $$$_1x1_0_10_4
 $$$_1x1_0_10_mensagem
 $$$_1x1_0_10_adicionado a mensagem
-$$$_1x1_0_10_0
+$$$_1x1_0_10_216
 $$$_1x1_0_10_adicionado a mensagem
-$$$_1x1_0_10_0
+$$$_1x1_0_10_235
 $$$_1x1_0_10_adicionado a mensagem
-$$$_1x1_0_10_0
+$$$_1x1_0_10_234
 $$$_1x1_0_10_adicionado a mensagem
-$$$_1x1_0_10_0
+$$$_1x1_0_10_251
 $$$_1x1_0_10_adicionado a mensagem
-$$$_1x1_0_10_0
+$$$_1x1_0_10_198
 $$$_1x1_0_10_dispatchResultsToC2 DONE
 $$$_1x1_0_10_FINISHING-HERE
-$$$_1x1_0_10_1476587
-Task id: 10 terminated at 1542572
+$$$_1x1_0_10_1794489
+Task id: 10 terminated at 1861613
