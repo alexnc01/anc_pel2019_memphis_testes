@@ -3,8 +3,8 @@ Alocação de símbolos comuns
 Símbolo comum       tamanho           arquivo
 
 is_global_master    0x1               kernel_master.o
-processors          0x1e0             modules/processors.o
-applications        0x76ec0           modules/applications.o
+processors          0xb2c             modules/processors.o
+applications        0x2c4938          modules/applications.o
 pipe                0x63c             modules/communication.o
 terminated_task_master
                     0x2a4             kernel_master.o
@@ -380,7 +380,7 @@ LOAD ../include/kernel_pkg.o
                 0x0000000000044030                starting_x_cluster_size
                 0x0000000000044034                clusterID
 
-.bss            0x0000000000044038    0x78248
+.bss            0x0000000000044038   0x2c660c
  *(.dynbss)
  *(.bss .bss.* .gnu.linkonce.b.*)
  .bss           0x0000000000044038        0x0 boot_master.o
@@ -404,21 +404,21 @@ LOAD ../include/kernel_pkg.o
  COMMON         0x0000000000044338       0x70 modules/packet.o
                 0x0000000000044338                sh_slot2
                 0x0000000000044370                sh_slot1
- COMMON         0x00000000000443a8    0x76ec0 modules/applications.o
+ COMMON         0x00000000000443a8   0x2c4938 modules/applications.o
                 0x00000000000443a8                applications
- COMMON         0x00000000000bb268       0x1c modules/reclustering.o
-                0x00000000000bb268                reclustering
- COMMON         0x00000000000bb284      0xe1c modules/communication.o
-                0x00000000000bb284                pipe
-                0x00000000000bb8c0                message_request
- COMMON         0x00000000000bc0a0      0x1e0 modules/processors.o
-                0x00000000000bc0a0                processors
-                0x00000000000bc280                . = ALIGN ((. != 0x0)?0x4:0x1)
-                0x00000000000bc280                . = ALIGN (0x4)
-                0x00000000000bc280                . = ALIGN (0x4)
-                0x00000000000bc280                _end = .
-                0x00000000000bc280                PROVIDE (end, .)
-                0x00000000000bc280                . = DATA_SEGMENT_END (.)
+ COMMON         0x0000000000308ce0       0x1c modules/reclustering.o
+                0x0000000000308ce0                reclustering
+ COMMON         0x0000000000308cfc      0xe1c modules/communication.o
+                0x0000000000308cfc                pipe
+                0x0000000000309338                message_request
+ COMMON         0x0000000000309b18      0xb2c modules/processors.o
+                0x0000000000309b18                processors
+                0x000000000030a644                . = ALIGN ((. != 0x0)?0x4:0x1)
+                0x000000000030a644                . = ALIGN (0x4)
+                0x000000000030a644                . = ALIGN (0x4)
+                0x000000000030a644                _end = .
+                0x000000000030a644                PROVIDE (end, .)
+                0x000000000030a644                . = DATA_SEGMENT_END (.)
 
 .stab
  *(.stab)

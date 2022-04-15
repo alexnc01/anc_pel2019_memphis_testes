@@ -101,12 +101,12 @@ LOAD fint_2_0.o
 .plt
  *(.plt)
 
-.text           0x0000000000000024      0xbac
+.text           0x0000000000000024      0xaec
                 0x0000000000000024                _ftext = .
  *(.text .stub .text.* .gnu.linkonce.t.*)
  .text          0x0000000000000024       0x10 boot_task.o
                 0x0000000000000024                SystemCall
- .text          0x0000000000000034      0xb9c fint_2_0.o
+ .text          0x0000000000000034      0xadc fint_2_0.o
                 0x00000000000004d0                strcpy
                 0x0000000000000150                itoh
                 0x0000000000000034                itoa
@@ -117,8 +117,8 @@ LOAD fint_2_0.o
                 0x00000000000001f4                rand
                 0x0000000000000510                aSimpleReLu
                 0x0000000000000230                memset
-                0x0000000000000a90                main
-                0x00000000000007d0                acquireDataFromC1
+                0x00000000000009d0                main
+                0x0000000000000710                acquireDataFromC1
                 0x00000000000004f0                strlen
                 0x0000000000000528                insertLine
                 0x00000000000001dc                abs
@@ -130,19 +130,19 @@ LOAD fint_2_0.o
 
 .fini
  *(.fini)
-                0x0000000000000bd0                PROVIDE (__etext, .)
-                0x0000000000000bd0                PROVIDE (_etext, .)
-                0x0000000000000bd0                PROVIDE (etext, .)
+                0x0000000000000b10                PROVIDE (__etext, .)
+                0x0000000000000b10                PROVIDE (_etext, .)
+                0x0000000000000b10                PROVIDE (etext, .)
 
-.rodata         0x0000000000000bd0       0x90
+.rodata         0x0000000000000b10       0x54
  *(.rodata .rodata.* .gnu.linkonce.r.*)
  .rodata.str1.4
-                0x0000000000000bd0       0x80 fint_2_0.o
- .rodata        0x0000000000000c50       0x10 fint_2_0.o
-                0x0000000000000c54                IDENTIFIER_CONVLAYER
-                0x0000000000000c5c                MSGTYPE_ISDATA
-                0x0000000000000c50                IDENTIFIER_APP
-                0x0000000000000c58                MSGTYPE_FINISHED
+                0x0000000000000b10       0x44 fint_2_0.o
+ .rodata        0x0000000000000b54       0x10 fint_2_0.o
+                0x0000000000000b58                IDENTIFIER_CONVLAYER
+                0x0000000000000b60                MSGTYPE_ISDATA
+                0x0000000000000b54                IDENTIFIER_APP
+                0x0000000000000b5c                MSGTYPE_FINISHED
 
 .rodata1
  *(.rodata1)
@@ -161,7 +161,7 @@ LOAD fint_2_0.o
 
 .gcc_except_table
  *(.gcc_except_table .gcc_except_table.*)
-                0x0000000000000c60                . = (ALIGN (0x40000) - ((0x40000 - .) & 0x3ffff))
+                0x0000000000000b64                . = (ALIGN (0x40000) - ((0x40000 - .) & 0x3ffff))
                 0x0000000000041000                . = (0x40000 DATA_SEGMENT_ALIGN 0x1000)
 
 .eh_frame

@@ -1,0 +1,750 @@
+
+fint_2_18_debug.elf: formato do arquivo elf32-bigmips
+
+Disassembly of section .init:
+
+00000000 <_start>:
+   0:	3c1d001f 	lui	sp,0x1f
+   4:	37bdffff 	ori	sp,sp,0xffff
+   8:	0c000275 	jal	9d4 <main>
+   c:	00000000 	nop
+  10:	00002021 	move	a0,zero
+  14:	0000000c 	syscall
+  18:	00000000 	nop
+  1c:	08000007 	j	1c <_start+0x1c>
+  20:	00000000 	nop
+Disassembly of section .text:
+
+00000024 <SystemCall>:
+  24:	0000000c 	syscall
+  28:	00000000 	nop
+  2c:	03e00008 	jr	ra
+  30:	00000000 	nop
+
+00000034 <itoa>:
+  34:	14800009 	bnez	a0,5c <itoa+0x28>
+  38:	00802821 	move	a1,a0
+  3c:	3c020004 	lui	v0,0x4
+  40:	24441678 	addiu	a0,v0,5752
+  44:	00802821 	move	a1,a0
+  48:	24030030 	li	v1,48
+  4c:	a0431678 	sb	v1,5752(v0)
+  50:	00a01021 	move	v0,a1
+  54:	03e00008 	jr	ra
+  58:	a0800001 	sb	zero,1(a0)
+  5c:	3c03cccc 	lui	v1,0xcccc
+  60:	3463cccd 	ori	v1,v1,0xcccd
+  64:	00830019 	multu	a0,v1
+  68:	3c020004 	lui	v0,0x4
+  6c:	24461679 	addiu	a2,v0,5753
+  70:	3c080004 	lui	t0,0x4
+  74:	24070001 	li	a3,1
+  78:	00001810 	mfhi	v1
+  7c:	000318c2 	srl	v1,v1,0x3
+  80:	00031040 	sll	v0,v1,0x1
+  84:	000320c0 	sll	a0,v1,0x3
+  88:	00441021 	addu	v0,v0,a0
+  8c:	00a21023 	subu	v0,a1,v0
+  90:	24420030 	addiu	v0,v0,48
+  94:	00602821 	move	a1,v1
+  98:	10a00013 	beqz	a1,e8 <itoa+0xb4>
+  9c:	a1021678 	sb	v0,5752(t0)
+  a0:	3c03cccc 	lui	v1,0xcccc
+  a4:	3463cccd 	ori	v1,v1,0xcccd
+  a8:	00a30019 	multu	a1,v1
+  ac:	24e70001 	addiu	a3,a3,1
+  b0:	00001810 	mfhi	v1
+  b4:	000320c2 	srl	a0,v1,0x3
+  b8:	00041040 	sll	v0,a0,0x1
+  bc:	000418c0 	sll	v1,a0,0x3
+  c0:	00431021 	addu	v0,v0,v1
+  c4:	00a21023 	subu	v0,a1,v0
+  c8:	24420030 	addiu	v0,v0,48
+  cc:	a0c20000 	sb	v0,0(a2)
+  d0:	2402000b 	li	v0,11
+  d4:	10e2000d 	beq	a3,v0,10c <itoa+0xd8>
+  d8:	24c60001 	addiu	a2,a2,1
+  dc:	00802821 	move	a1,a0
+  e0:	14a0fff0 	bnez	a1,a4 <itoa+0x70>
+  e4:	3c03cccc 	lui	v1,0xcccc
+  e8:	3c040004 	lui	a0,0x4
+  ec:	2482166c 	addiu	v0,a0,5740
+  f0:	00e21021 	addu	v0,a3,v0
+  f4:	24e3ffff 	addiu	v1,a3,-1
+  f8:	04610008 	bgez	v1,11c <itoa+0xe8>
+  fc:	a0400000 	sb	zero,0(v0)
+ 100:	2485166c 	addiu	a1,a0,5740
+ 104:	03e00008 	jr	ra
+ 108:	00a01021 	move	v0,a1
+ 10c:	3c040004 	lui	a0,0x4
+ 110:	2482166c 	addiu	v0,a0,5740
+ 114:	2403000a 	li	v1,10
+ 118:	a040000b 	sb	zero,11(v0)
+ 11c:	2482166c 	addiu	v0,a0,5740
+ 120:	00621821 	addu	v1,v1,v0
+ 124:	3c020004 	lui	v0,0x4
+ 128:	25051678 	addiu	a1,t0,5752
+ 12c:	2446166b 	addiu	a2,v0,5739
+ 130:	90a20000 	lbu	v0,0(a1)
+ 134:	00000000 	nop
+ 138:	a0620000 	sb	v0,0(v1)
+ 13c:	2463ffff 	addiu	v1,v1,-1
+ 140:	1466fffb 	bne	v1,a2,130 <itoa+0xfc>
+ 144:	24a50001 	addiu	a1,a1,1
+ 148:	08000041 	j	104 <itoa+0xd0>
+ 14c:	2485166c 	addiu	a1,a0,5740
+
+00000150 <itoh>:
+ 150:	3c080004 	lui	t0,0x4
+ 154:	25031660 	addiu	v1,t0,5728
+ 158:	24050030 	li	a1,48
+ 15c:	24020078 	li	v0,120
+ 160:	a0620001 	sb	v0,1(v1)
+ 164:	a060000a 	sb	zero,10(v1)
+ 168:	1480000b 	bnez	a0,198 <itoh+0x48>
+ 16c:	a1051660 	sb	a1,5728(t0)
+ 170:	a0650009 	sb	a1,9(v1)
+ 174:	a0650002 	sb	a1,2(v1)
+ 178:	a0650003 	sb	a1,3(v1)
+ 17c:	a0650004 	sb	a1,4(v1)
+ 180:	a0650005 	sb	a1,5(v1)
+ 184:	a0650006 	sb	a1,6(v1)
+ 188:	a0650007 	sb	a1,7(v1)
+ 18c:	a0650008 	sb	a1,8(v1)
+ 190:	03e00008 	jr	ra
+ 194:	25021660 	addiu	v0,t0,5728
+ 198:	3c020004 	lui	v0,0x4
+ 19c:	3c030004 	lui	v1,0x4
+ 1a0:	24471669 	addiu	a3,v0,5737
+ 1a4:	0800006f 	j	1bc <itoh+0x6c>
+ 1a8:	24631661 	addiu	v1,v1,5729
+ 1ac:	a0e60000 	sb	a2,0(a3)
+ 1b0:	24e7ffff 	addiu	a3,a3,-1
+ 1b4:	10e3fff6 	beq	a3,v1,190 <itoh+0x40>
+ 1b8:	00042102 	srl	a0,a0,0x4
+ 1bc:	3082000f 	andi	v0,a0,0xf
+ 1c0:	24460030 	addiu	a2,v0,48
+ 1c4:	24450057 	addiu	a1,v0,87
+ 1c8:	2c42000a 	sltiu	v0,v0,10
+ 1cc:	1440fff7 	bnez	v0,1ac <itoh+0x5c>
+ 1d0:	00000000 	nop
+ 1d4:	0800006c 	j	1b0 <itoh+0x60>
+ 1d8:	a0e50000 	sb	a1,0(a3)
+
+000001dc <abs>:
+ 1dc:	04800003 	bltz	a0,1ec <abs+0x10>
+ 1e0:	00801021 	move	v0,a0
+ 1e4:	03e00008 	jr	ra
+ 1e8:	00000000 	nop
+ 1ec:	03e00008 	jr	ra
+ 1f0:	00041023 	negu	v0,a0
+
+000001f4 <rand>:
+ 1f4:	30820001 	andi	v0,a0,0x1
+ 1f8:	00021023 	negu	v0,v0
+ 1fc:	3042b400 	andi	v0,v0,0xb400
+ 200:	00042043 	sra	a0,a0,0x1
+ 204:	00822026 	xor	a0,a0,v0
+ 208:	14c00002 	bnez	a2,214 <rand+0x20>
+ 20c:	0086001a 	div	zero,a0,a2
+ 210:	0007000d 	break	0x7
+ 214:	00001010 	mfhi	v0
+ 218:	03e00008 	jr	ra
+ 21c:	00451021 	addu	v0,v0,a1
+
+00000220 <add>:
+ 220:	03e00008 	jr	ra
+ 224:	00851021 	addu	v0,a0,a1
+
+00000228 <sub>:
+ 228:	03e00008 	jr	ra
+ 22c:	00851023 	subu	v0,a0,a1
+
+00000230 <memset>:
+ 230:	18c00008 	blez	a2,254 <memset+0x24>
+ 234:	00801021 	move	v0,a0
+ 238:	30a500ff 	andi	a1,a1,0xff
+ 23c:	00c43021 	addu	a2,a2,a0
+ 240:	00801821 	move	v1,a0
+ 244:	a0650000 	sb	a1,0(v1)
+ 248:	24630001 	addiu	v1,v1,1
+ 24c:	1466fffd 	bne	v1,a2,244 <memset+0x14>
+ 250:	00000000 	nop
+ 254:	03e00008 	jr	ra
+ 258:	00000000 	nop
+
+0000025c <fixetoa>:
+ 25c:	0480004b 	bltz	a0,38c <fixetoa+0x130>
+ 260:	3c0b0004 	lui	t3,0x4
+ 264:	10800042 	beqz	a0,370 <fixetoa+0x114>
+ 268:	3c020004 	lui	v0,0x4
+ 26c:	3c0b0004 	lui	t3,0x4
+ 270:	00802821 	move	a1,a0
+ 274:	00003021 	move	a2,zero
+ 278:	080000a7 	j	29c <fixetoa+0x40>
+ 27c:	25671650 	addiu	a3,t3,5712
+ 280:	10400084 	beqz	v0,494 <fixetoa+0x238>
+ 284:	24020030 	li	v0,48
+ 288:	a0e20000 	sb	v0,0(a3)
+ 28c:	24c60001 	addiu	a2,a2,1
+ 290:	2402000c 	li	v0,12
+ 294:	10c20015 	beq	a2,v0,2ec <fixetoa+0x90>
+ 298:	24e70001 	addiu	a3,a3,1
+ 29c:	00051fc3 	sra	v1,a1,0x1f
+ 2a0:	10a0fff7 	beqz	a1,280 <fixetoa+0x24>
+ 2a4:	28c20005 	slti	v0,a2,5
+ 2a8:	3c026666 	lui	v0,0x6666
+ 2ac:	34426667 	ori	v0,v0,0x6667
+ 2b0:	00a20018 	mult	a1,v0
+ 2b4:	24c60001 	addiu	a2,a2,1
+ 2b8:	00001010 	mfhi	v0
+ 2bc:	00021083 	sra	v0,v0,0x2
+ 2c0:	00431023 	subu	v0,v0,v1
+ 2c4:	00021840 	sll	v1,v0,0x1
+ 2c8:	000220c0 	sll	a0,v0,0x3
+ 2cc:	00641821 	addu	v1,v1,a0
+ 2d0:	00a31823 	subu	v1,a1,v1
+ 2d4:	24630030 	addiu	v1,v1,48
+ 2d8:	00402821 	move	a1,v0
+ 2dc:	2402000c 	li	v0,12
+ 2e0:	a0e30000 	sb	v1,0(a3)
+ 2e4:	14c2ffed 	bne	a2,v0,29c <fixetoa+0x40>
+ 2e8:	24e70001 	addiu	a3,a3,1
+ 2ec:	3c090004 	lui	t1,0x4
+ 2f0:	25221640 	addiu	v0,t1,5696
+ 2f4:	2406000c 	li	a2,12
+ 2f8:	a040000d 	sb	zero,13(v0)
+ 2fc:	25671650 	addiu	a3,t3,5712
+ 300:	00002821 	move	a1,zero
+ 304:	25221640 	addiu	v0,t1,5696
+ 308:	90e40000 	lbu	a0,0(a3)
+ 30c:	00c21821 	addu	v1,a2,v0
+ 310:	24c6ffff 	addiu	a2,a2,-1
+ 314:	24a50001 	addiu	a1,a1,1
+ 318:	24e70001 	addiu	a3,a3,1
+ 31c:	00c24021 	addu	t0,a2,v0
+ 320:	04c00010 	bltz	a2,364 <fixetoa+0x108>
+ 324:	a0640000 	sb	a0,0(v1)
+ 328:	24020004 	li	v0,4
+ 32c:	14a2fff6 	bne	a1,v0,308 <fixetoa+0xac>
+ 330:	25221640 	addiu	v0,t1,5696
+ 334:	2402002e 	li	v0,46
+ 338:	a1020000 	sb	v0,0(t0)
+ 33c:	24c6ffff 	addiu	a2,a2,-1
+ 340:	25221640 	addiu	v0,t1,5696
+ 344:	90e40000 	lbu	a0,0(a3)
+ 348:	00c21821 	addu	v1,a2,v0
+ 34c:	24c6ffff 	addiu	a2,a2,-1
+ 350:	24a50001 	addiu	a1,a1,1
+ 354:	24e70001 	addiu	a3,a3,1
+ 358:	00c24021 	addu	t0,a2,v0
+ 35c:	04c1fff2 	bgez	a2,328 <fixetoa+0xcc>
+ 360:	a0640000 	sb	a0,0(v1)
+ 364:	25251640 	addiu	a1,t1,5696
+ 368:	03e00008 	jr	ra
+ 36c:	00a01021 	move	v0,a1
+ 370:	24441650 	addiu	a0,v0,5712
+ 374:	00802821 	move	a1,a0
+ 378:	24030030 	li	v1,48
+ 37c:	a0431650 	sb	v1,5712(v0)
+ 380:	00a01021 	move	v0,a1
+ 384:	03e00008 	jr	ra
+ 388:	a0800001 	sb	zero,1(a0)
+ 38c:	3c026666 	lui	v0,0x6666
+ 390:	00042823 	negu	a1,a0
+ 394:	344a6667 	ori	t2,v0,0x6667
+ 398:	00003021 	move	a2,zero
+ 39c:	25671650 	addiu	a3,t3,5712
+ 3a0:	24090030 	li	t1,48
+ 3a4:	080000f1 	j	3c4 <fixetoa+0x168>
+ 3a8:	2408000c 	li	t0,12
+ 3ac:	10400040 	beqz	v0,4b0 <fixetoa+0x254>
+ 3b0:	00000000 	nop
+ 3b4:	24c60001 	addiu	a2,a2,1
+ 3b8:	a0e90000 	sb	t1,0(a3)
+ 3bc:	10c80012 	beq	a2,t0,408 <fixetoa+0x1ac>
+ 3c0:	24e70001 	addiu	a3,a3,1
+ 3c4:	00051fc3 	sra	v1,a1,0x1f
+ 3c8:	10a0fff8 	beqz	a1,3ac <fixetoa+0x150>
+ 3cc:	28c20005 	slti	v0,a2,5
+ 3d0:	00aa0018 	mult	a1,t2
+ 3d4:	24c60001 	addiu	a2,a2,1
+ 3d8:	00001010 	mfhi	v0
+ 3dc:	00021083 	sra	v0,v0,0x2
+ 3e0:	00431023 	subu	v0,v0,v1
+ 3e4:	00021840 	sll	v1,v0,0x1
+ 3e8:	000220c0 	sll	a0,v0,0x3
+ 3ec:	00641821 	addu	v1,v1,a0
+ 3f0:	00a31823 	subu	v1,a1,v1
+ 3f4:	24630030 	addiu	v1,v1,48
+ 3f8:	a0e30000 	sb	v1,0(a3)
+ 3fc:	00402821 	move	a1,v0
+ 400:	14c8fff0 	bne	a2,t0,3c4 <fixetoa+0x168>
+ 404:	24e70001 	addiu	a3,a3,1
+ 408:	3c090004 	lui	t1,0x4
+ 40c:	25221640 	addiu	v0,t1,5696
+ 410:	a040000e 	sb	zero,14(v0)
+ 414:	2405000d 	li	a1,13
+ 418:	25671650 	addiu	a3,t3,5712
+ 41c:	00003021 	move	a2,zero
+ 420:	25221640 	addiu	v0,t1,5696
+ 424:	90e40000 	lbu	a0,0(a3)
+ 428:	00a21821 	addu	v1,a1,v0
+ 42c:	24a5ffff 	addiu	a1,a1,-1
+ 430:	24c60001 	addiu	a2,a2,1
+ 434:	24e70001 	addiu	a3,a3,1
+ 438:	00a24021 	addu	t0,a1,v0
+ 43c:	04a00010 	bltz	a1,480 <fixetoa+0x224>
+ 440:	a0640000 	sb	a0,0(v1)
+ 444:	24020004 	li	v0,4
+ 448:	14c2fff6 	bne	a2,v0,424 <fixetoa+0x1c8>
+ 44c:	25221640 	addiu	v0,t1,5696
+ 450:	2402002e 	li	v0,46
+ 454:	a1020000 	sb	v0,0(t0)
+ 458:	24a5ffff 	addiu	a1,a1,-1
+ 45c:	25221640 	addiu	v0,t1,5696
+ 460:	90e40000 	lbu	a0,0(a3)
+ 464:	00a21821 	addu	v1,a1,v0
+ 468:	24a5ffff 	addiu	a1,a1,-1
+ 46c:	24c60001 	addiu	a2,a2,1
+ 470:	24e70001 	addiu	a3,a3,1
+ 474:	00a24021 	addu	t0,a1,v0
+ 478:	04a1fff2 	bgez	a1,444 <fixetoa+0x1e8>
+ 47c:	a0640000 	sb	a0,0(v1)
+ 480:	25251640 	addiu	a1,t1,5696
+ 484:	2402002d 	li	v0,45
+ 488:	a1221640 	sb	v0,5696(t1)
+ 48c:	03e00008 	jr	ra
+ 490:	00a01021 	move	v0,a1
+ 494:	3c090004 	lui	t1,0x4
+ 498:	25221640 	addiu	v0,t1,5696
+ 49c:	00c21021 	addu	v0,a2,v0
+ 4a0:	04c1ff96 	bgez	a2,2fc <fixetoa+0xa0>
+ 4a4:	a0400001 	sb	zero,1(v0)
+ 4a8:	080000da 	j	368 <fixetoa+0x10c>
+ 4ac:	25251640 	addiu	a1,t1,5696
+ 4b0:	3c090004 	lui	t1,0x4
+ 4b4:	25221640 	addiu	v0,t1,5696
+ 4b8:	00c21021 	addu	v0,a2,v0
+ 4bc:	24c50001 	addiu	a1,a2,1
+ 4c0:	04a1ffd5 	bgez	a1,418 <fixetoa+0x1bc>
+ 4c4:	a0400002 	sb	zero,2(v0)
+ 4c8:	08000121 	j	484 <fixetoa+0x228>
+ 4cc:	25251640 	addiu	a1,t1,5696
+
+000004d0 <strcpy>:
+ 4d0:	00801821 	move	v1,a0
+ 4d4:	80a20000 	lb	v0,0(a1)
+ 4d8:	24a50001 	addiu	a1,a1,1
+ 4dc:	a0620000 	sb	v0,0(v1)
+ 4e0:	1440fffc 	bnez	v0,4d4 <strcpy+0x4>
+ 4e4:	24630001 	addiu	v1,v1,1
+ 4e8:	03e00008 	jr	ra
+ 4ec:	00801021 	move	v0,a0
+
+000004f0 <strlen>:
+ 4f0:	00801821 	move	v1,a0
+ 4f4:	80620000 	lb	v0,0(v1)
+ 4f8:	00000000 	nop
+ 4fc:	1440fffd 	bnez	v0,4f4 <strlen+0x4>
+ 500:	24630001 	addiu	v1,v1,1
+ 504:	00641023 	subu	v0,v1,a0
+ 508:	03e00008 	jr	ra
+ 50c:	2442ffff 	addiu	v0,v0,-1
+
+00000510 <aSimpleReLu>:
+ 510:	04800003 	bltz	a0,520 <aSimpleReLu+0x10>
+ 514:	00801021 	move	v0,a0
+ 518:	03e00008 	jr	ra
+ 51c:	00000000 	nop
+ 520:	03e00008 	jr	ra
+ 524:	00001021 	move	v0,zero
+
+00000528 <insertLine>:
+ 528:	00041100 	sll	v0,a0,0x4
+ 52c:	8ca30014 	lw	v1,20(a1)
+ 530:	00042080 	sll	a0,a0,0x2
+ 534:	00822021 	addu	a0,a0,v0
+ 538:	00041080 	sll	v0,a0,0x2
+ 53c:	00a03821 	move	a3,a1
+ 540:	00032900 	sll	a1,v1,0x4
+ 544:	00031880 	sll	v1,v1,0x2
+ 548:	00822021 	addu	a0,a0,v0
+ 54c:	00651821 	addu	v1,v1,a1
+ 550:	3c020004 	lui	v0,0x4
+ 554:	00641821 	addu	v1,v1,a0
+ 558:	24421888 	addiu	v0,v0,6280
+ 55c:	00622021 	addu	a0,v1,v0
+ 560:	00002821 	move	a1,zero
+ 564:	24060014 	li	a2,20
+ 568:	00e51021 	addu	v0,a3,a1
+ 56c:	8c430024 	lw	v1,36(v0)
+ 570:	24a50004 	addiu	a1,a1,4
+ 574:	ac830000 	sw	v1,0(a0)
+ 578:	14a6fffb 	bne	a1,a2,568 <insertLine+0x40>
+ 57c:	24840004 	addiu	a0,a0,4
+ 580:	03e00008 	jr	ra
+ 584:	00001021 	move	v0,zero
+
+00000588 <doConvolutions>:
+ 588:	27bdffc8 	addiu	sp,sp,-56
+ 58c:	afbe0030 	sw	s8,48(sp)
+ 590:	afb7002c 	sw	s7,44(sp)
+ 594:	afb60028 	sw	s6,40(sp)
+ 598:	afbf0034 	sw	ra,52(sp)
+ 59c:	afb50024 	sw	s5,36(sp)
+ 5a0:	afb40020 	sw	s4,32(sp)
+ 5a4:	afb3001c 	sw	s3,28(sp)
+ 5a8:	afb20018 	sw	s2,24(sp)
+ 5ac:	afb10014 	sw	s1,20(sp)
+ 5b0:	afb00010 	sw	s0,16(sp)
+ 5b4:	0000b021 	move	s6,zero
+ 5b8:	0000b821 	move	s7,zero
+ 5bc:	3c1e0004 	lui	s8,0x4
+ 5c0:	0000a021 	move	s4,zero
+ 5c4:	0016a880 	sll	s5,s6,0x2
+ 5c8:	02b61021 	addu	v0,s5,s6
+ 5cc:	3c040004 	lui	a0,0x4
+ 5d0:	00541021 	addu	v0,v0,s4
+ 5d4:	02f41821 	addu	v1,s7,s4
+ 5d8:	3c070004 	lui	a3,0x4
+ 5dc:	00031880 	sll	v1,v1,0x2
+ 5e0:	24851888 	addiu	a1,a0,6280
+ 5e4:	00021080 	sll	v0,v0,0x2
+ 5e8:	27c61000 	addiu	a2,s8,4096
+ 5ec:	24e420cc 	addiu	a0,a3,8396
+ 5f0:	00459821 	addu	s3,v0,a1
+ 5f4:	00649021 	addu	s2,v1,a0
+ 5f8:	00668821 	addu	s1,v1,a2
+ 5fc:	00008021 	move	s0,zero
+ 600:	8e620000 	lw	v0,0(s3)
+ 604:	8e240000 	lw	a0,0(s1)
+ 608:	26100001 	addiu	s0,s0,1
+ 60c:	00440018 	mult	v0,a0
+ 610:	26730064 	addiu	s3,s3,100
+ 614:	00002012 	mflo	a0
+ 618:	0c000144 	jal	510 <aSimpleReLu>
+ 61c:	26310064 	addiu	s1,s1,100
+ 620:	ae420000 	sw	v0,0(s2)
+ 624:	24020010 	li	v0,16
+ 628:	1602fff5 	bne	s0,v0,600 <doConvolutions+0x78>
+ 62c:	26520064 	addiu	s2,s2,100
+ 630:	26940001 	addiu	s4,s4,1
+ 634:	24020005 	li	v0,5
+ 638:	1682ffe4 	bne	s4,v0,5cc <doConvolutions+0x44>
+ 63c:	02b61021 	addu	v0,s5,s6
+ 640:	26d60001 	addiu	s6,s6,1
+ 644:	16d4ffde 	bne	s6,s4,5c0 <doConvolutions+0x38>
+ 648:	26f70005 	addiu	s7,s7,5
+ 64c:	8fbf0034 	lw	ra,52(sp)
+ 650:	8fbe0030 	lw	s8,48(sp)
+ 654:	8fb7002c 	lw	s7,44(sp)
+ 658:	8fb60028 	lw	s6,40(sp)
+ 65c:	8fb50024 	lw	s5,36(sp)
+ 660:	8fb40020 	lw	s4,32(sp)
+ 664:	8fb3001c 	lw	s3,28(sp)
+ 668:	8fb20018 	lw	s2,24(sp)
+ 66c:	8fb10014 	lw	s1,20(sp)
+ 670:	8fb00010 	lw	s0,16(sp)
+ 674:	00001021 	move	v0,zero
+ 678:	03e00008 	jr	ra
+ 67c:	27bd0038 	addiu	sp,sp,56
+
+00000680 <dispatchResultsToF6>:
+ 680:	3c020004 	lui	v0,0x4
+ 684:	24421684 	addiu	v0,v0,5764
+ 688:	24040001 	li	a0,1
+ 68c:	24030012 	li	v1,18
+ 690:	ac43000c 	sw	v1,12(v0)
+ 694:	ac440010 	sw	a0,16(v0)
+ 698:	ac400004 	sw	zero,4(v0)
+ 69c:	ac440008 	sw	a0,8(v0)
+ 6a0:	00407021 	move	t6,v0
+ 6a4:	3c030004 	lui	v1,0x4
+ 6a8:	3c020004 	lui	v0,0x4
+ 6ac:	246316bc 	addiu	v1,v1,5820
+ 6b0:	244b20cc 	addiu	t3,v0,8396
+ 6b4:	00004821 	move	t1,zero
+ 6b8:	00005021 	move	t2,zero
+ 6bc:	3c0d0004 	lui	t5,0x4
+ 6c0:	24080010 	li	t0,16
+ 6c4:	240c0005 	li	t4,5
+ 6c8:	01403021 	move	a2,t2
+ 6cc:	25a716a8 	addiu	a3,t5,5800
+ 6d0:	adc90014 	sw	t1,20(t6)
+ 6d4:	00061080 	sll	v0,a2,0x2
+ 6d8:	004b1021 	addu	v0,v0,t3
+ 6dc:	00002021 	move	a0,zero
+ 6e0:	24840001 	addiu	a0,a0,1
+ 6e4:	8c450000 	lw	a1,0(v0)
+ 6e8:	1488fffd 	bne	a0,t0,6e0 <dispatchResultsToF6+0x60>
+ 6ec:	24420064 	addiu	v0,v0,100
+ 6f0:	ace50000 	sw	a1,0(a3)
+ 6f4:	24e70004 	addiu	a3,a3,4
+ 6f8:	14e3fff6 	bne	a3,v1,6d4 <dispatchResultsToF6+0x54>
+ 6fc:	24c60001 	addiu	a2,a2,1
+ 700:	25290001 	addiu	t1,t1,1
+ 704:	152cfff0 	bne	t1,t4,6c8 <dispatchResultsToF6+0x48>
+ 708:	254a0005 	addiu	t2,t2,5
+ 70c:	03e00008 	jr	ra
+ 710:	00001021 	move	v0,zero
+
+00000714 <acquireDataFromC1>:
+ 714:	27bdffe0 	addiu	sp,sp,-32
+ 718:	3c020004 	lui	v0,0x4
+ 71c:	afb10014 	sw	s1,20(sp)
+ 720:	afb00010 	sw	s0,16(sp)
+ 724:	afbf0018 	sw	ra,24(sp)
+ 728:	24501ec8 	addiu	s0,v0,7880
+ 72c:	00008821 	move	s1,zero
+ 730:	24040002 	li	a0,2
+ 734:	02002821 	move	a1,s0
+ 738:	24060006 	li	a2,6
+ 73c:	0c000009 	jal	24 <SystemCall>
+ 740:	00003821 	move	a3,zero
+ 744:	1040fffb 	beqz	v0,734 <acquireDataFromC1+0x20>
+ 748:	24040002 	li	a0,2
+ 74c:	00002021 	move	a0,zero
+ 750:	0c00014a 	jal	528 <insertLine>
+ 754:	02002821 	move	a1,s0
+ 758:	24040002 	li	a0,2
+ 75c:	02002821 	move	a1,s0
+ 760:	24060007 	li	a2,7
+ 764:	0c000009 	jal	24 <SystemCall>
+ 768:	00003821 	move	a3,zero
+ 76c:	1040fffb 	beqz	v0,75c <acquireDataFromC1+0x48>
+ 770:	24040002 	li	a0,2
+ 774:	24040001 	li	a0,1
+ 778:	0c00014a 	jal	528 <insertLine>
+ 77c:	02002821 	move	a1,s0
+ 780:	24040002 	li	a0,2
+ 784:	02002821 	move	a1,s0
+ 788:	2406000e 	li	a2,14
+ 78c:	0c000009 	jal	24 <SystemCall>
+ 790:	00003821 	move	a3,zero
+ 794:	1040fffb 	beqz	v0,784 <acquireDataFromC1+0x70>
+ 798:	24040002 	li	a0,2
+ 79c:	0c00014a 	jal	528 <insertLine>
+ 7a0:	02002821 	move	a1,s0
+ 7a4:	24040002 	li	a0,2
+ 7a8:	02002821 	move	a1,s0
+ 7ac:	2406000f 	li	a2,15
+ 7b0:	0c000009 	jal	24 <SystemCall>
+ 7b4:	00003821 	move	a3,zero
+ 7b8:	1040fffb 	beqz	v0,7a8 <acquireDataFromC1+0x94>
+ 7bc:	24040002 	li	a0,2
+ 7c0:	24040003 	li	a0,3
+ 7c4:	0c00014a 	jal	528 <insertLine>
+ 7c8:	02002821 	move	a1,s0
+ 7cc:	24040002 	li	a0,2
+ 7d0:	02002821 	move	a1,s0
+ 7d4:	24060010 	li	a2,16
+ 7d8:	0c000009 	jal	24 <SystemCall>
+ 7dc:	00003821 	move	a3,zero
+ 7e0:	1040fffb 	beqz	v0,7d0 <acquireDataFromC1+0xbc>
+ 7e4:	24040002 	li	a0,2
+ 7e8:	24040004 	li	a0,4
+ 7ec:	0c00014a 	jal	528 <insertLine>
+ 7f0:	02002821 	move	a1,s0
+ 7f4:	24040002 	li	a0,2
+ 7f8:	02002821 	move	a1,s0
+ 7fc:	24060011 	li	a2,17
+ 800:	0c000009 	jal	24 <SystemCall>
+ 804:	00003821 	move	a3,zero
+ 808:	1040fffb 	beqz	v0,7f8 <acquireDataFromC1+0xe4>
+ 80c:	24040002 	li	a0,2
+ 810:	24040005 	li	a0,5
+ 814:	0c00014a 	jal	528 <insertLine>
+ 818:	02002821 	move	a1,s0
+ 81c:	24040002 	li	a0,2
+ 820:	02002821 	move	a1,s0
+ 824:	24060012 	li	a2,18
+ 828:	0c000009 	jal	24 <SystemCall>
+ 82c:	00003821 	move	a3,zero
+ 830:	1040fffb 	beqz	v0,820 <acquireDataFromC1+0x10c>
+ 834:	24040002 	li	a0,2
+ 838:	24040006 	li	a0,6
+ 83c:	0c00014a 	jal	528 <insertLine>
+ 840:	02002821 	move	a1,s0
+ 844:	24040002 	li	a0,2
+ 848:	02002821 	move	a1,s0
+ 84c:	24060013 	li	a2,19
+ 850:	0c000009 	jal	24 <SystemCall>
+ 854:	00003821 	move	a3,zero
+ 858:	1040fffb 	beqz	v0,848 <acquireDataFromC1+0x134>
+ 85c:	24040002 	li	a0,2
+ 860:	24040007 	li	a0,7
+ 864:	0c00014a 	jal	528 <insertLine>
+ 868:	02002821 	move	a1,s0
+ 86c:	24040002 	li	a0,2
+ 870:	02002821 	move	a1,s0
+ 874:	24060014 	li	a2,20
+ 878:	0c000009 	jal	24 <SystemCall>
+ 87c:	00003821 	move	a3,zero
+ 880:	1040fffb 	beqz	v0,870 <acquireDataFromC1+0x15c>
+ 884:	24040002 	li	a0,2
+ 888:	24040008 	li	a0,8
+ 88c:	0c00014a 	jal	528 <insertLine>
+ 890:	02002821 	move	a1,s0
+ 894:	24040002 	li	a0,2
+ 898:	02002821 	move	a1,s0
+ 89c:	24060015 	li	a2,21
+ 8a0:	0c000009 	jal	24 <SystemCall>
+ 8a4:	00003821 	move	a3,zero
+ 8a8:	1040fffb 	beqz	v0,898 <acquireDataFromC1+0x184>
+ 8ac:	24040002 	li	a0,2
+ 8b0:	24040009 	li	a0,9
+ 8b4:	0c00014a 	jal	528 <insertLine>
+ 8b8:	02002821 	move	a1,s0
+ 8bc:	24040002 	li	a0,2
+ 8c0:	02002821 	move	a1,s0
+ 8c4:	24060008 	li	a2,8
+ 8c8:	0c000009 	jal	24 <SystemCall>
+ 8cc:	00003821 	move	a3,zero
+ 8d0:	1040fffb 	beqz	v0,8c0 <acquireDataFromC1+0x1ac>
+ 8d4:	24040002 	li	a0,2
+ 8d8:	2404000a 	li	a0,10
+ 8dc:	0c00014a 	jal	528 <insertLine>
+ 8e0:	02002821 	move	a1,s0
+ 8e4:	24040002 	li	a0,2
+ 8e8:	02002821 	move	a1,s0
+ 8ec:	24060009 	li	a2,9
+ 8f0:	0c000009 	jal	24 <SystemCall>
+ 8f4:	00003821 	move	a3,zero
+ 8f8:	1040fffb 	beqz	v0,8e8 <acquireDataFromC1+0x1d4>
+ 8fc:	24040002 	li	a0,2
+ 900:	2404000b 	li	a0,11
+ 904:	0c00014a 	jal	528 <insertLine>
+ 908:	02002821 	move	a1,s0
+ 90c:	24040002 	li	a0,2
+ 910:	02002821 	move	a1,s0
+ 914:	2406000a 	li	a2,10
+ 918:	0c000009 	jal	24 <SystemCall>
+ 91c:	00003821 	move	a3,zero
+ 920:	1040fffb 	beqz	v0,910 <acquireDataFromC1+0x1fc>
+ 924:	24040002 	li	a0,2
+ 928:	2404000c 	li	a0,12
+ 92c:	0c00014a 	jal	528 <insertLine>
+ 930:	02002821 	move	a1,s0
+ 934:	24040002 	li	a0,2
+ 938:	02002821 	move	a1,s0
+ 93c:	2406000b 	li	a2,11
+ 940:	0c000009 	jal	24 <SystemCall>
+ 944:	00003821 	move	a3,zero
+ 948:	1040fffb 	beqz	v0,938 <acquireDataFromC1+0x224>
+ 94c:	24040002 	li	a0,2
+ 950:	2404000d 	li	a0,13
+ 954:	0c00014a 	jal	528 <insertLine>
+ 958:	02002821 	move	a1,s0
+ 95c:	24040002 	li	a0,2
+ 960:	02002821 	move	a1,s0
+ 964:	2406000c 	li	a2,12
+ 968:	0c000009 	jal	24 <SystemCall>
+ 96c:	00003821 	move	a3,zero
+ 970:	1040fffb 	beqz	v0,960 <acquireDataFromC1+0x24c>
+ 974:	24040002 	li	a0,2
+ 978:	2404000e 	li	a0,14
+ 97c:	0c00014a 	jal	528 <insertLine>
+ 980:	02002821 	move	a1,s0
+ 984:	24040002 	li	a0,2
+ 988:	02002821 	move	a1,s0
+ 98c:	2406000d 	li	a2,13
+ 990:	0c000009 	jal	24 <SystemCall>
+ 994:	00003821 	move	a3,zero
+ 998:	1040fffb 	beqz	v0,988 <acquireDataFromC1+0x274>
+ 99c:	24040002 	li	a0,2
+ 9a0:	26310001 	addiu	s1,s1,1
+ 9a4:	2404000f 	li	a0,15
+ 9a8:	0c00014a 	jal	528 <insertLine>
+ 9ac:	02002821 	move	a1,s0
+ 9b0:	2a230005 	slti	v1,s1,5
+ 9b4:	1460ff5f 	bnez	v1,734 <acquireDataFromC1+0x20>
+ 9b8:	24040002 	li	a0,2
+ 9bc:	8fbf0018 	lw	ra,24(sp)
+ 9c0:	8fb10014 	lw	s1,20(sp)
+ 9c4:	8fb00010 	lw	s0,16(sp)
+ 9c8:	00001021 	move	v0,zero
+ 9cc:	03e00008 	jr	ra
+ 9d0:	27bd0020 	addiu	sp,sp,32
+
+000009d4 <main>:
+ 9d4:	3c050000 	lui	a1,0x0
+ 9d8:	27bdffe8 	addiu	sp,sp,-24
+ 9dc:	24a50b14 	addiu	a1,a1,2836
+ 9e0:	24040004 	li	a0,4
+ 9e4:	00003021 	move	a2,zero
+ 9e8:	afbf0010 	sw	ra,16(sp)
+ 9ec:	0c000009 	jal	24 <SystemCall>
+ 9f0:	00003821 	move	a3,zero
+ 9f4:	3c050000 	lui	a1,0x0
+ 9f8:	24a50b24 	addiu	a1,a1,2852
+ 9fc:	00003021 	move	a2,zero
+ a00:	00003821 	move	a3,zero
+ a04:	0c000009 	jal	24 <SystemCall>
+ a08:	24040004 	li	a0,4
+ a0c:	0c00000d 	jal	34 <itoa>
+ a10:	24040012 	li	a0,18
+ a14:	00402821 	move	a1,v0
+ a18:	24040004 	li	a0,4
+ a1c:	00003021 	move	a2,zero
+ a20:	0c000009 	jal	24 <SystemCall>
+ a24:	00003821 	move	a3,zero
+ a28:	24030009 	li	v1,9
+ a2c:	3c020004 	lui	v0,0x4
+ a30:	3c050000 	lui	a1,0x0
+ a34:	ac431ec8 	sw	v1,7880(v0)
+ a38:	24080008 	li	t0,8
+ a3c:	24a50b38 	addiu	a1,a1,2872
+ a40:	24040004 	li	a0,4
+ a44:	00003021 	move	a2,zero
+ a48:	00003821 	move	a3,zero
+ a4c:	3c020004 	lui	v0,0x4
+ a50:	0c000009 	jal	24 <SystemCall>
+ a54:	ac481684 	sw	t0,5764(v0)
+ a58:	00002821 	move	a1,zero
+ a5c:	00003021 	move	a2,zero
+ a60:	00003821 	move	a3,zero
+ a64:	0c000009 	jal	24 <SystemCall>
+ a68:	24040003 	li	a0,3
+ a6c:	0c00000d 	jal	34 <itoa>
+ a70:	00402021 	move	a0,v0
+ a74:	00402821 	move	a1,v0
+ a78:	24040004 	li	a0,4
+ a7c:	00003021 	move	a2,zero
+ a80:	0c000009 	jal	24 <SystemCall>
+ a84:	00003821 	move	a3,zero
+ a88:	0c0001c5 	jal	714 <acquireDataFromC1>
+ a8c:	00000000 	nop
+ a90:	0c000162 	jal	588 <doConvolutions>
+ a94:	00000000 	nop
+ a98:	0c0001a0 	jal	680 <dispatchResultsToF6>
+ a9c:	00000000 	nop
+ aa0:	3c050000 	lui	a1,0x0
+ aa4:	24a50b48 	addiu	a1,a1,2888
+ aa8:	24040004 	li	a0,4
+ aac:	00003021 	move	a2,zero
+ ab0:	0c000009 	jal	24 <SystemCall>
+ ab4:	00003821 	move	a3,zero
+ ab8:	00002821 	move	a1,zero
+ abc:	00003021 	move	a2,zero
+ ac0:	00003821 	move	a3,zero
+ ac4:	0c000009 	jal	24 <SystemCall>
+ ac8:	24040003 	li	a0,3
+ acc:	0c00000d 	jal	34 <itoa>
+ ad0:	00402021 	move	a0,v0
+ ad4:	00402821 	move	a1,v0
+ ad8:	24040004 	li	a0,4
+ adc:	00003021 	move	a2,zero
+ ae0:	0c000009 	jal	24 <SystemCall>
+ ae4:	00003821 	move	a3,zero
+ ae8:	00002021 	move	a0,zero
+ aec:	00002821 	move	a1,zero
+ af0:	00003021 	move	a2,zero
+ af4:	0c000009 	jal	24 <SystemCall>
+ af8:	00003821 	move	a3,zero
+ afc:	1040fffb 	beqz	v0,aec <main+0x118>
+ b00:	00002021 	move	a0,zero
+ b04:	8fbf0010 	lw	ra,16(sp)
+ b08:	00001021 	move	v0,zero
+ b0c:	03e00008 	jr	ra
+ b10:	27bd0018 	addiu	sp,sp,24

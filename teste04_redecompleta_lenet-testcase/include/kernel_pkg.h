@@ -6,13 +6,13 @@
 #define MAX_TASKS_APP               169 //max number of tasks for the APPs described into testcase file
 
 //Only used by kernel master
-#define MAX_SLAVE_PROCESSORS        24    //total of slave processors for the whole mpsoc
-#define MAX_CLUSTER_SLAVES          24    //total of slave processors for each cluster
-#define MAX_CLUSTER_APP             24    //max of app running simultaneously into each cluster
-#define XDIMENSION                  5     //mpsoc  x dimension
-#define YDIMENSION                  5     //mpsoc  y dimension
-#define XCLUSTER                    5     //cluster x dimension
-#define YCLUSTER                    5     //cluster y dimension
+#define MAX_SLAVE_PROCESSORS        143    //total of slave processors for the whole mpsoc
+#define MAX_CLUSTER_SLAVES          143    //total of slave processors for each cluster
+#define MAX_CLUSTER_APP             143    //max of app running simultaneously into each cluster
+#define XDIMENSION                  12     //mpsoc  x dimension
+#define YDIMENSION                  12     //mpsoc  y dimension
+#define XCLUSTER                    12     //cluster x dimension
+#define YCLUSTER                    12     //cluster y dimension
 #define CLUSTER_NUMBER              1     //total number of cluster
 //Peripherals
 #define PERIPHERALS_NUMBER          1      //max number of peripherals

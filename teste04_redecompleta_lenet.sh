@@ -21,7 +21,7 @@ DIM_SQUARE_PADDED_IMAGE_PADDING=2
 DIM_SQUARE_KERNEL=5
 DIM_SQUARE_POOLING=2
 #NUM_CHANNELS_PER_LAYER=(6 16 120)
-NUM_CHANNELS_PER_LAYER=(6 16 1)  # TODO: teste de C2 apenas! Voltar ao valor original, depois
+NUM_CHANNELS_PER_LAYER=(6 16 120)  # TODO: teste de C2 apenas! Voltar ao valor original, depois
 POOLING_STRIDE=2
 # SERIALIZED_KERNEL="{-3, -2, -1, 0, 1, 2, 3, 2, 1, 0, -1, -2, -3, -2, -1, 0, 1, 2, 3, 2, 1, 0, -1, -2, -3}"  # TODO: checar a codificacao de negativos! (todos signed?)
 SERIALIZED_KERNEL="{1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1}"  # TODO: checar a codificacao de negativos! (todos signed?)
@@ -146,7 +146,7 @@ sleep 2
 
 # finalmente, executa o cenário
 echo RUN  +++
-memphis-run $APP_NAME-testcase.yaml $APP_NAME-scenario.yaml 2000
+memphis-run $APP_NAME-testcase.yaml $APP_NAME-scenario.yaml 200
 
 printf '\n\n** Experimento em curso. **\n\n'
 sleep 5
