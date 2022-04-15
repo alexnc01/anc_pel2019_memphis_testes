@@ -144,7 +144,7 @@ echo APP  +++
 memphis-app $APP_NAME-testcase.yaml -all $APP_NAME-scenario.yaml
 sleep 2
 
-# finalmente, executa o cenário
+# finalmente, executa o cenário. Tempo limite: 200ms
 echo RUN  +++
 memphis-run $APP_NAME-testcase.yaml $APP_NAME-scenario.yaml 200
 
