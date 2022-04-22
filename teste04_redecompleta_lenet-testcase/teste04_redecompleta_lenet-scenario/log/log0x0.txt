@@ -2,3 +2,6 @@ This kernel is global master
 Initializing cluster address 0x0
 Global manager initialized!
 
+Kernel Initialized
+
+-----> NEW_APP_REQ from app injector. Task number is 158. App mapped at cluster 0
