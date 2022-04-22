@@ -21,10 +21,13 @@ DIM_SQUARE_PADDED_IMAGE_PADDING=2
 DIM_SQUARE_KERNEL=5
 DIM_SQUARE_POOLING=2
 #NUM_CHANNELS_PER_LAYER=(6 16 120)
-NUM_CHANNELS_PER_LAYER=(6 16 120)  # TODO: teste de C2 apenas! Voltar ao valor original, depois
+NUM_CHANNELS_PER_LAYER=(6 16 120 84 10)  # TODO: teste de C2 apenas! Voltar ao valor original, depois
 POOLING_STRIDE=2
 # SERIALIZED_KERNEL="{-3, -2, -1, 0, 1, 2, 3, 2, 1, 0, -1, -2, -3, -2, -1, 0, 1, 2, 3, 2, 1, 0, -1, -2, -3}"  # TODO: checar a codificacao de negativos! (todos signed?)
 SERIALIZED_KERNEL="{1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1}"  # TODO: checar a codificacao de negativos! (todos signed?)
+F6_NUMBER_OF_PERCEPTRONS_PER_TASK=14
+OUTPUT_NUMBER_OF_PERCEPTRONS_PER_TASK=10
+
 
 ########################################################
 
@@ -120,19 +123,53 @@ done
 
 # Código para os canais de C2
 ncc=2
-
+INSTRUCOES_SAIDA_C2=""  # constrói instruções de recebimento de mensagens para C2
+for nfc in $(seq 0 $((${NUM_CHANNELS_PER_LAYER[3]/${F6_NUMBER_OF_PERCEPTRONS_PER_TASK}-1))); do
+  INSTRUCOES_SAIDA_C2+="\ \ Send(\&msgOutConv2, f6_${nfc});\n";
+done
 
 for nfc in $(seq 0 $((${NUM_CHANNELS_PER_LAYER[$((ncc))]}-1))); do
   cp "$MEMPHIS_HOME"/filtroIntegrado_camadaC"$ncc".c "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_"$ncc"_"$nfc".c;
-  sed -i "s/#identifier_convlayer#/$ncc/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_"$ncc"_"$nfc".c;
+  # sed -i "s/#identifier_convlayer#/$ncc/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_"$ncc"_"$nfc".c;
   sed -i "s/#identifier_convlayer_filter#/$nfc/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_"$ncc"_"$nfc".c;
-  sed -i "s/#dim_square_image#/$DIM_SQUARE_PADDED_IMAGE/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_"$ncc"_"$nfc".c;
-  sed -i "s/#dim_square_image_padding#/$DIM_SQUARE_PADDED_IMAGE_PADDING/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_"$ncc"_"$nfc".c;
-  sed -i "s/#dim_square_kernel#/$DIM_SQUARE_KERNEL/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_"$ncc"_"$nfc".c;
-  sed -i "s/#a_serialized_kernel#/$SERIALIZED_KERNEL/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_"$ncc"_"$nfc".c;
-  # sed -i "s/#sending_messages_to_f6#/$INSTRUCOES_SAIDA_C2/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_"$ncc"_"$nfc".c;
+  # sed -i "s/#dim_square_image#/$DIM_SQUARE_PADDED_IMAGE/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_"$ncc"_"$nfc".c;
+  # sed -i "s/#dim_square_image_padding#/$DIM_SQUARE_PADDED_IMAGE_PADDING/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_"$ncc"_"$nfc".c;
+  # sed -i "s/#dim_square_kernel#/$DIM_SQUARE_KERNEL/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_"$ncc"_"$nfc".c;
+  # sed -i "s/#a_serialized_kernel#/$SERIALIZED_KERNEL/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_"$ncc"_"$nfc".c;
+  sed -i "s/#sending_messages_to_f6#/$INSTRUCOES_SAIDA_C2/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_"$ncc"_"$nfc".c;
 done
 
+
+# Código para os canais de F6
+ncc=3
+
+INSTRUCOES_ENTRADA_F6=""  # constrói instruções de envio de mensagens para C2
+for nfc in $(seq 0 $((${NUM_CHANNELS_PER_LAYER[2]}-1))); do
+  INSTRUCOES_ENTRADA_F6+="\ \ Receive(\&msgInC5, fint_2_${nfc});\n\ \ insertValue(${nfc}, \&msgInC5);\n\n";
+done
+
+for nfc in $(seq 0 $((${NUM_CHANNELS_PER_LAYER[$((ncc))]}/${F6_NUMBER_OF_PERCEPTRONS_PER_TASK}-1))); do
+  cp "$MEMPHIS_HOME"/fc_camadaF6.c "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/f6_"$nfc".c;
+  # sed -i "s/#identifier_convlayer#/$ncc/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/f6_"$nfc".c;
+  sed -i "s/#identifier_layer_task#/$nfc/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/f6_"$nfc".c;
+  # sed -i "s/#dim_square_image#/$DIM_SQUARE_PADDED_IMAGE/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/f6_"$nfc".c;
+  # sed -i "s/#dim_square_image_padding#/$DIM_SQUARE_PADDED_IMAGE_PADDING/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/f6_"$nfc".c;
+  # sed -i "s/#dim_square_kernel#/$DIM_SQUARE_KERNEL/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/f6_"$nfc".c;
+  # sed -i "s/#a_serialized_kernel#/$SERIALIZED_KERNEL/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/f6_"$nfc".c;
+  sed -i "s/#acquire_data_from_c5#/$INSTRUCOES_ENTRADA_F6/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/f6_"$nfc".c;
+done
+
+# Código para os canais de OUTPUT
+ncc=4
+INSTRUCOES_ENTRADA_OUTPUT=""  # constrói instruções de envio de mensagens para C2
+for nfc in $(seq 0 $((${NUM_CHANNELS_PER_LAYER[3]}/${F6_NUMBER_OF_PERCEPTRONS_PER_TASK}-1))); do
+  INSTRUCOES_ENTRADA_OUTPUT+="\ \ Receive(\&msgInF6, f6_${nfc});\n\ \ insertValue(${nfc}, \&msgInF6);\n\n";
+done
+
+for nfc in $(seq 0 $((${NUM_CHANNELS_PER_LAYER[$((ncc))]}-1))); do
+  cp "$MEMPHIS_HOME"/fc_output.c "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/out_"$nfc".c;
+  sed -i "s/#acquire_data_from_f6#/$INSTRUCOES_ENTRADA_OUTPUT/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/out_"$nfc".c;
+done
 
 ########################################################
 

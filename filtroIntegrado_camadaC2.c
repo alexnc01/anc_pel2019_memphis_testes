@@ -26,6 +26,7 @@
 #define C1_NUMBER_OF_CHANNELS 16
 #define C1_RESULT_SIDE_SIZE 5
 #define C2_RESULT_SIZE 1
+#define C5_NUMBER_OF_CHANNELS_PER_TASK 1
 
 const int IDENTIFIER_APP = 0;
 const int IDENTIFIER_CONVLAYER = 1;
@@ -156,9 +157,9 @@ int dispatchResultsToF6() {
 	msgOutConv2.msg[1] = IDENTIFIER_CONVLAYER;  // Convolutional Layer Identifier
 	msgOutConv2.msg[2] = IDENTIFIER_CONVLAYER_FILTER;  // Convolutional Layer Filter Identifier
 	msgOutConv2.msg[3] = MSGTYPE_ISDATA;  // because the first message will contain data
-  msgOutConv2.msg[9] = conv_result;  // because the first message will contain data
+  msgOutConv2.msg[8] = conv_result;  // because the first message will contain data
 
-//#sending_messages_to_f6#
+#sending_messages_to_f6#
 
   return 0;
 }
