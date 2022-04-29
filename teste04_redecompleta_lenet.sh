@@ -181,9 +181,9 @@ echo APP  +++
 memphis-app $APP_NAME-testcase.yaml -all $APP_NAME-scenario.yaml
 sleep 2
 
-# finalmente, executa o cenário. Tempo limite: 200ms
+# finalmente, executa o cenário. Tempo limite: 2000ms
 echo RUN  +++
-memphis-run $APP_NAME-testcase.yaml $APP_NAME-scenario.yaml 200
+memphis-run $APP_NAME-testcase.yaml $APP_NAME-scenario.yaml 2000
 
 printf '\n\n** Experimento em curso. **\n\n'
 sleep 5
