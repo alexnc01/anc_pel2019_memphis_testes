@@ -124,7 +124,7 @@ done
 # Código para os canais de C2
 ncc=2
 INSTRUCOES_SAIDA_C2=""  # constrói instruções de recebimento de mensagens para C2
-for nfc in $(seq 0 $((${NUM_CHANNELS_PER_LAYER[3]/${F6_NUMBER_OF_PERCEPTRONS_PER_TASK}-1))); do
+for nfc in $(seq 0 $((${NUM_CHANNELS_PER_LAYER[3]} / ${F6_NUMBER_OF_PERCEPTRONS_PER_TASK} - 1))); do
   INSTRUCOES_SAIDA_C2+="\ \ Send(\&msgOutConv2, f6_${nfc});\n";
 done
 

@@ -159,6 +159,12 @@ int dispatchResultsToF6() {
 	msgOutConv2.msg[3] = MSGTYPE_ISDATA;  // because the first message will contain data
   msgOutConv2.msg[8] = conv_result;  // because the first message will contain data
 
+  Send(&msgOutConv2, f6_0);
+  Send(&msgOutConv2, f6_1);
+  Send(&msgOutConv2, f6_2);
+  Send(&msgOutConv2, f6_3);
+  Send(&msgOutConv2, f6_4);
+  Send(&msgOutConv2, f6_5);
 
 
   return 0;
