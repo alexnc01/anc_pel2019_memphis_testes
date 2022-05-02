@@ -54,7 +54,7 @@
 
  int acquireDataFromF6() {
 
-   Receive(&msgInF6, f6_0);
+  Receive(&msgInF6, f6_0);
   insertValue(0, &msgInF6);
 
   Receive(&msgInF6, f6_1);
@@ -100,7 +100,10 @@ int doComputations() {
      Echo("SETTING-SAIL");
      Echo(itoa(GetTick()));
 
+     Echo("Adquirindo dados de F6...");  // TODO: remover; desenvolvimento apenas
      acquireDataFromF6();
+
+     Echo("Computando...");  // TODO: remover; desenvolvimento apenas
      doComputations();
 
 

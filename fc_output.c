@@ -54,7 +54,7 @@
 
  int acquireDataFromF6() {
 
- #acquire_data_from_f6#
+#acquire_data_from_f6#
 
   return 0;
 
@@ -82,7 +82,10 @@ int doComputations() {
      Echo("SETTING-SAIL");
      Echo(itoa(GetTick()));
 
+     Echo("Adquirindo dados de F6...");  // TODO: remover; desenvolvimento apenas
      acquireDataFromF6();
+
+     Echo("Computando...");  // TODO: remover; desenvolvimento apenas
      doComputations();
 
 

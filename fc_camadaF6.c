@@ -61,6 +61,7 @@ int acquireDataFromC5() {
 
 #acquire_data_from_c5#
 
+	Echo("Dados adquiridos de C5.");  // TODO: remover; desenvolvimento apenas
   return 0;
 
 }
@@ -74,7 +75,7 @@ int dispatchResultsToOUTPUT() {
 
   for (int perceptron_number = 0; perceptron_number < F6_NUMBER_OF_PERCEPTRONS_PER_TASK; perceptron_number++) {
     msgOutOUTPUT.msg[8 + perceptron_number] = output_from_f6[perceptron_number];
-  }
+  }  //TODO: se o resultado fosse depositado diretamente no payload da mensagem, esse loop seria desnecessario
 
   Send(&msgOutOUTPUT, out_0);  // send a line to the next stage
   Send(&msgOutOUTPUT, out_1);  // send a line to the next stage
@@ -87,6 +88,7 @@ int dispatchResultsToOUTPUT() {
   Send(&msgOutOUTPUT, out_8);  // send a line to the next stage
   Send(&msgOutOUTPUT, out_9);  // send a line to the next stage
 
+	Echo("Dados despachados para OUTPUT.");  // TODO: remover; desenvolvimento apenas
   return 0;
 
 }
@@ -107,8 +109,13 @@ int main(void) {
   Echo("SETTING-SAIL");
   Echo(itoa(GetTick()));
 
+	Echo("Adquirindo dados de C5...");  // TODO: remover; desenvolvimento apenas
   acquireDataFromC5();
+
+	Echo("Computando...");  // TODO: remover; desenvolvimento apenas
   doComputations();
+	
+	Echo("Despachando dados para OUTPUT...");  // TODO: remover; desenvolvimento apenas
   dispatchResultsToOUTPUT();
 
   // Finishing...
