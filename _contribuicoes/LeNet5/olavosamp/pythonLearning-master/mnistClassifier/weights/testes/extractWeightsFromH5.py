@@ -16,7 +16,6 @@ class NumpyArrayEncoder(JSONEncoder):
             return obj.tolist()
         return JSONEncoder.default(self, obj)
 
-
 def create_model():
     inputShape = (28, 28, 1)
     model = Sequential()
