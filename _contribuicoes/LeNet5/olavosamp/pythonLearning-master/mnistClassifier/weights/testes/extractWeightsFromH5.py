@@ -1,6 +1,71 @@
 
+import json
+from json import JSONEncoder
 import numpy as np
-from keras.models import load_model
+from traceback import print_exc
 
-saved_model = load_model('leNet5-01')
-np.savetxt('leNet05-01.csv', saved_model.get_weights() , fmt='%s', delimiter=','))
+from keras import utils
+from keras.models import Sequential, load_model
+from keras.layers import Dense, Activation, Conv2D, ZeroPadding2D, MaxPooling2D
+
+files = ['leNet5-01', 'leNet5-02', 'leNet5-10', 'leNet5-11', 'test']
+
+class NumpyArrayEncoder(JSONEncoder):
+    def default(self, obj):
+        if isinstance(obj, np.ndarray):
+            return obj.tolist()
+        return JSONEncoder.default(self, obj)
+
+
+def create_model():
+    inputShape = (28, 28, 1)
+    model = Sequential()
+
+    #Input
+    model.add(ZeroPadding2D(padding=(2,2), input_shape=inputShape))
+
+    # C1
+    model.add(Conv2D(filters=6, kernel_size=5))
+    model.add(Activation('relu'))
+
+    # S2
+    model.add(MaxPooling2D(pool_size=2, strides=2))
+
+    # C3
+    model.add(Conv2D(filters=16, kernel_size=5))
+    model.add(Activation('relu'))
+
+    # S4
+    model.add(MaxPooling2D(pool_size=2, strides=2))
+
+    # C5
+    model.add(Conv2D(filters=120, kernel_size=5))
+    model.add(Activation('relu'))
+
+    # F6
+    model.add(Dense(units=84))
+    model.add(Activation('relu'))
+
+    # Output
+    model.add(Dense(units=10))
+    model.add(Activation('softmax'))
+
+    return model
+
+
+for f in files:
+    model = create_model()
+    print(f)
+    try:
+        model.load_weights(f'../{f}')
+        print('caregado.')
+        weights = model.get_weights()
+
+        jsonPesos = {'pesos': weights}
+        with open(f'{f}.json', "w") as write_file:
+            write_file.truncate()
+            json.dump(jsonPesos, write_file, cls=NumpyArrayEncoder)
+
+    except:
+        print_exc()
+        pass
