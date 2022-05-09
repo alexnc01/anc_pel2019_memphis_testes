@@ -4,6 +4,7 @@ Símbolo comum       tamanho           arquivo
 
 msgOutConv2         0x204             fint_2_51.o
 input_from_c1       0x640             fint_2_51.o
+testeCompilacao     0x4               fint_2_51.o
 msgInConv1          0x204             fint_2_51.o
 
 Seções de entrada descartadas
@@ -302,27 +303,29 @@ LOAD fint_2_51.o
                 0x00000000000011f4                __bss_start = .
                 0x00000000000011f4                _fbss = .
 
-.sbss
+.sbss           0x00000000000011f4        0x4
  *(.dynsbss)
  *(.sbss .sbss.* .gnu.linkonce.sb.*)
  *(.scommon)
+ .scommon       0x00000000000011f4        0x4 fint_2_51.o
+                0x00000000000011f4                testeCompilacao
 
-.bss            0x00000000000011f4      0xa90
+.bss            0x00000000000011f8      0xa90
  *(.dynbss)
  *(.bss .bss.* .gnu.linkonce.b.*)
- .bss           0x00000000000011f4        0x0 boot_task.o
- .bss           0x00000000000011f4       0x48 fint_2_51.o
-                0x00000000000011f4                conv_result
+ .bss           0x00000000000011f8        0x0 boot_task.o
+ .bss           0x00000000000011f8       0x48 fint_2_51.o
+                0x00000000000011f8                conv_result
  *(COMMON)
- COMMON         0x000000000000123c      0xa48 fint_2_51.o
-                0x000000000000123c                msgOutConv2
-                0x0000000000001440                input_from_c1
-                0x0000000000001a80                msgInConv1
-                0x0000000000001c84                . = ALIGN ((. != 0x0)?0x4:0x1)
-                0x0000000000001c84                . = ALIGN (0x4)
-                0x0000000000001c84                . = ALIGN (0x4)
-                0x0000000000001c84                _end = .
-                0x0000000000001c84                PROVIDE (end, .)
+ COMMON         0x0000000000001240      0xa48 fint_2_51.o
+                0x0000000000001240                msgOutConv2
+                0x0000000000001444                input_from_c1
+                0x0000000000001a84                msgInConv1
+                0x0000000000001c88                . = ALIGN ((. != 0x0)?0x4:0x1)
+                0x0000000000001c88                . = ALIGN (0x4)
+                0x0000000000001c88                . = ALIGN (0x4)
+                0x0000000000001c88                _end = .
+                0x0000000000001c88                PROVIDE (end, .)
 
 .stab
  *(.stab)

@@ -35,7 +35,7 @@
  int insertValue(int f6_channel, Message *content) {
    for (int i = 0; i < F6_NUMBER_OF_PERCEPTRONS_PER_TASK; i++) {
      input_from_f6[f6_channel * F6_NUMBER_OF_PERCEPTRONS_PER_TASK + i] = content -> msg[8 + i];
-     Echo(itoa(input_from_f6[f6_channel * F6_NUMBER_OF_PERCEPTRONS_PER_TASK + i]));  // TODO: remover; desenvolvimento apenas
+     // Echo(itoa(input_from_f6[f6_channel * F6_NUMBER_OF_PERCEPTRONS_PER_TASK + i]));  // TODO: remover; desenvolvimento apenas
    }
    return 0;
  }
