@@ -40,7 +40,7 @@ const int MSGTYPE_ISDATA  = 1;
 
 // TODO: checar se necessário.
 typedef struct{
-  int data[C0_RESULT_SIDE_SIZE][C0_RESULT_SIDE_SIZE];
+  float data[C0_RESULT_SIDE_SIZE][C0_RESULT_SIDE_SIZE];
 } C0ChannelData;
 C0ChannelData input_from_c0[C0_NUMBER_OF_CHANNELS];
 
@@ -64,7 +64,7 @@ Message msgInConv0;
 Message msgOutConv1;
 
 
-int aSimpleReLu(float value) {
+float aSimpleReLu(float value) {
 	// A simple ReLu
 	if (value >= 0) {
 		return value;

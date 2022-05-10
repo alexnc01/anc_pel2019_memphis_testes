@@ -33,7 +33,7 @@ float pooling_result[(DIM_SQUARE_PADDED_IMAGE - DIM_SQUARE_PADDED_IMAGE_PADDING 
 Message msgOutAtivPool;	          // will contain the activation + pooling result
 
 
-int aSimpleReLu(float value) {
+float aSimpleReLu(float value) {
 	// A simple ReLu
 	if (value >= 0) {
 		return value;

@@ -22,22 +22,21 @@
 #define DIM_SQUARE_PADDED_IMAGE 5
 #define DIM_SQUARE_PADDED_IMAGE_PADDING 0
 #define DIM_SQUARE_KERNEL 5
-#define A_KERNEL {{3, 1, 2, 0, -1, 0, 5, 2, 3, 4, 6, 2, 1, 7, 9, 5, 1, 3, 7, 2, -1, -1, 0, 3, 4},{1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},{1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},{1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},{1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},{1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},{1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},{1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},{1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},{1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},{1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},{1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},{1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},{1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},{1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},{1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1}}
+#define A_KERNEL {{0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5},{0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5},{0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5},{0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5},{0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5},{0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5},{0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5},{0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5},{0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5},{0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5},{0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5},{0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5},{0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5},{0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5},{0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5},{0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5}}
 #define C1_NUMBER_OF_CHANNELS 16
 #define C1_RESULT_SIDE_SIZE 5
 #define C2_RESULT_SIZE 1
 #define C5_NUMBER_OF_CHANNELS_PER_TASK 1
+#define FLOAT_MULTIPLIER 100000
 
 const int IDENTIFIER_APP = 0;
 const int IDENTIFIER_CONVLAYER = 1;
 const int MSGTYPE_FINISHED = 0;
 const int MSGTYPE_ISDATA  = 1;
 
-float testeCompilacao;
-
 // TODO: checar se necessário.
 typedef struct{
-  int data[C1_RESULT_SIDE_SIZE][C1_RESULT_SIDE_SIZE];
+  float data[C1_RESULT_SIDE_SIZE][C1_RESULT_SIDE_SIZE];
 } C1ChannelData;
 C1ChannelData input_from_c1[C1_NUMBER_OF_CHANNELS];
 
@@ -51,7 +50,7 @@ C1ChannelData input_from_c1[C1_NUMBER_OF_CHANNELS];
 //   int data[DIM_SQUARE_PADDED_IMAGE * DIM_SQUARE_PADDED_IMAGE];
 // } ConvResult;
 // ConvResult conv_result[C1_NUMBER_OF_CHANNELS];
-int conv_result = 0;
+float conv_result = 0.0;
 
 // will receive the message from a filter on msgInConv1;
 Message msgInConv1;
@@ -60,10 +59,10 @@ Message msgInConv1;
 Message msgOutConv2;
 
 // int kernel_temp[C1_NUMBER_OF_CHANNELS][DIM_SQUARE_PADDED_IMAGE * DIM_SQUARE_PADDED_IMAGE] = A_KERNEL;
-int kernel[C1_NUMBER_OF_CHANNELS][DIM_SQUARE_KERNEL * DIM_SQUARE_KERNEL] = A_KERNEL;
+float kernel[C1_NUMBER_OF_CHANNELS][DIM_SQUARE_KERNEL * DIM_SQUARE_KERNEL] = A_KERNEL;
 
 
-int aSimpleReLu(int value) {
+float aSimpleReLu(float value) {
 	// A simple ReLu
 	if (value >= 0) {
 		return value;
@@ -73,17 +72,15 @@ int aSimpleReLu(int value) {
 }
 
 int insertLine(int c1_channel, Message *content) {
+  float tempInput;
   for (int i = 0; i < C1_RESULT_SIDE_SIZE; i++) {
-    // Echo("insertLine");  // TODO: remover; desenvolvimento apenas
-    input_from_c1[c1_channel].data[content -> msg[4]][i] = content -> msg[8 + i];  // copies the payload to input_from_c1. The line reference comes from msg[4].
-    // Echo("dado inserido:");  // TODO: remover; desenvolvimento apenas
-    // Echo(itoa(content -> msg[8 + i]));  // TODO: remover; desenvolvimento apenas
+    tempInput = (float) content -> msg[8 + i];
+    input_from_c1[c1_channel].data[content -> msg[4]][i] = tempInput / FLOAT_MULTIPLIER;  // copies the payload to input_from_c1. The line reference comes from msg[4].
   }
   return 0;
 }
 
 int acquireDataFromC1() {
-  // Echo("acquireDataFromC1");  // TODO: remover; desenvolvimento apenas
   for (int lin = 0; lin < C1_RESULT_SIDE_SIZE; lin++) {
     Receive(&msgInConv1, fint_1_0);
     insertLine(0, &msgInConv1);
@@ -134,7 +131,6 @@ int acquireDataFromC1() {
     insertLine(15, &msgInConv1);
 
   }
-  // Echo("acquireDataFromC1 DONE");  // TODO: remover; desenvolvimento apenas
   return 0;
 }
 
@@ -159,7 +155,7 @@ int dispatchResultsToF6() {
 	msgOutConv2.msg[1] = IDENTIFIER_CONVLAYER;  // Convolutional Layer Identifier
 	msgOutConv2.msg[2] = IDENTIFIER_CONVLAYER_FILTER;  // Convolutional Layer Filter Identifier
 	msgOutConv2.msg[3] = MSGTYPE_ISDATA;  // because the first message will contain data
-  msgOutConv2.msg[8] = conv_result;  // because the first message will contain data
+  msgOutConv2.msg[8] = (int) (conv_result * FLOAT_MULTIPLIER);  // because the first message will contain data
 
 #sending_messages_to_f6#
 
