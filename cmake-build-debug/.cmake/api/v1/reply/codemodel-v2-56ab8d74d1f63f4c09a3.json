@@ -1,0 +1,60 @@
+{
+	"configurations" : 
+	[
+		{
+			"directories" : 
+			[
+				{
+					"build" : ".",
+					"jsonFile" : "directory-.-Debug-f5ebdc15457944623624.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.20"
+					},
+					"projectIndex" : 0,
+					"source" : ".",
+					"targetIndexes" : 
+					[
+						0
+					]
+				}
+			],
+			"name" : "Debug",
+			"projects" : 
+			[
+				{
+					"directoryIndexes" : 
+					[
+						0
+					],
+					"name" : "memphis_testes",
+					"targetIndexes" : 
+					[
+						0
+					]
+				}
+			],
+			"targets" : 
+			[
+				{
+					"directoryIndex" : 0,
+					"id" : "memphis_testes::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-memphis_testes-Debug-a533b921989a3e2850a5.json",
+					"name" : "memphis_testes",
+					"projectIndex" : 0
+				}
+			]
+		}
+	],
+	"kind" : "codemodel",
+	"paths" : 
+	{
+		"build" : "/home/alexnc/Insync/AlexandreNCardoso_GmailCom/_estudos/UERJ/PEL/_PROJETO/_code/anc_pel2019_memphis_testes/cmake-build-debug",
+		"source" : "/home/alexnc/Insync/AlexandreNCardoso_GmailCom/_estudos/UERJ/PEL/_PROJETO/_code/anc_pel2019_memphis_testes"
+	},
+	"version" : 
+	{
+		"major" : 2,
+		"minor" : 3
+	}
+}

@@ -24,7 +24,7 @@ DIM_SQUARE_POOLING=2
 NUM_CHANNELS_PER_LAYER=(6 16 120 84 10)  # TODO: teste de C2 apenas! Voltar ao valor original, depois
 POOLING_STRIDE=2
 # SERIALIZED_KERNEL="{-3, -2, -1, 0, 1, 2, 3, 2, 1, 0, -1, -2, -3, -2, -1, 0, 1, 2, 3, 2, 1, 0, -1, -2, -3}"  # TODO: checar a codificacao de negativos! (todos signed?)
-SERIALIZED_KERNEL="{1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1}"  # TODO: checar a codificacao de negativos! (todos signed?)
+SERIALIZED_KERNEL="{0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5}"  # TODO: checar a codificacao de negativos! (todos signed?)
 F6_NUMBER_OF_PERCEPTRONS_PER_TASK=14
 OUTPUT_NUMBER_OF_PERCEPTRONS_PER_TASK=10
 

@@ -1,4 +1,10 @@
-/home/alexnc/.local/share/JetBrains/Toolbox/apps/CLion/ch-0/212.5457.51/bin/cmake/linux/bin/cmake -DCMAKE_BUILD_TYPE=Debug -DCMAKE_DEPENDS_USE_COMPILER=FALSE -G "CodeBlocks - Unix Makefiles" /home/alexnc/Insync/AlexandreNCardoso_GmailCom/_estudos/UERJ/PEL/_PROJETO/_code/memphis_testes
+/home/alexnc/.local/share/JetBrains/Toolbox/apps/CLion/ch-0/221.5080.224/bin/cmake/linux/bin/cmake -DCMAKE_BUILD_TYPE=Debug -DCMAKE_MAKE_PROGRAM=/home/alexnc/.local/share/JetBrains/Toolbox/apps/CLion/ch-0/221.5080.224/bin/ninja/linux/ninja -G Ninja -S /home/alexnc/Insync/AlexandreNCardoso_GmailCom/_estudos/UERJ/PEL/_PROJETO/_code/anc_pel2019_memphis_testes -B /home/alexnc/Insync/AlexandreNCardoso_GmailCom/_estudos/UERJ/PEL/_PROJETO/_code/anc_pel2019_memphis_testes/cmake-build-debug
+-- The C compiler identification is GNU 9.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
 -- Configuring done
 -- Generating done
--- Build files have been written to: /home/alexnc/Insync/AlexandreNCardoso_GmailCom/_estudos/UERJ/PEL/_PROJETO/_code/memphis_testes/cmake-build-debug
+-- Build files have been written to: /home/alexnc/Insync/AlexandreNCardoso_GmailCom/_estudos/UERJ/PEL/_PROJETO/_code/anc_pel2019_memphis_testes/cmake-build-debug

@@ -12,9 +12,10 @@
 #define DIM_SQUARE_PADDED_IMAGE 32
 #define DIM_SQUARE_PADDED_IMAGE_PADDING 2
 #define DIM_SQUARE_KERNEL 5
-#define A_SERIALIZED_KERNEL {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1}
+#define A_SERIALIZED_KERNEL {0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5}
 #define DIM_SQUARE_POOLING 2
 #define POOLING_STRIDE 2
+#define FLOAT_MULTIPLIER 100000
 
 const int IDENTIFIER_APP = 0;
 const int IDENTIFIER_CONVLAYER = 0;
@@ -23,16 +24,16 @@ const int MSGTYPE_ISDATA  = 1;
 
 int j = 0, k = 0, index_image = 0, lin = 0, col = 0;  // TODO: melhorar, nao precisam ser globais
 int numExpectedMessages = 0;
-unsigned int value_from_activation = 0;
+float value_from_activation = 0;
 
-int kernels[DIM_SQUARE_KERNEL * DIM_SQUARE_KERNEL] = A_SERIALIZED_KERNEL;
-int conv_result[DIM_SQUARE_PADDED_IMAGE][DIM_SQUARE_PADDED_IMAGE];
-int pooling_result[(DIM_SQUARE_PADDED_IMAGE - DIM_SQUARE_PADDED_IMAGE_PADDING * 2)/POOLING_STRIDE][(DIM_SQUARE_PADDED_IMAGE - DIM_SQUARE_PADDED_IMAGE_PADDING * 2)/POOLING_STRIDE];
+float kernels[DIM_SQUARE_KERNEL * DIM_SQUARE_KERNEL] = A_SERIALIZED_KERNEL;
+float conv_result[DIM_SQUARE_PADDED_IMAGE][DIM_SQUARE_PADDED_IMAGE];
+float pooling_result[(DIM_SQUARE_PADDED_IMAGE - DIM_SQUARE_PADDED_IMAGE_PADDING * 2)/POOLING_STRIDE][(DIM_SQUARE_PADDED_IMAGE - DIM_SQUARE_PADDED_IMAGE_PADDING * 2)/POOLING_STRIDE];
 
 Message msgOutAtivPool;	          // will contain the activation + pooling result
 
 
-int aSimpleReLu(int value) {
+int aSimpleReLu(float value) {
 	// A simple ReLu
 	if (value >= 0) {
 		return value;
@@ -50,11 +51,9 @@ int kernel() {
                 for (k = 0; k < DIM_SQUARE_KERNEL; k++) {
                     index_image = (DIM_SQUARE_PADDED_IMAGE * (lin + j)) + (col + k);
 										conv_result[lin + j][col + k] = aSimpleReLu(serialized_input_data[index_image] * kernels[DIM_SQUARE_KERNEL * j + k]);
-										// Echo(itoa(conv_result[lin + j][col + k]));
                 }
             }
         }
-				// Echo(itoa(lin)); // TODO: desenvolvimento apenas; remover depois
     }
     return 0;
 }
@@ -83,7 +82,6 @@ int maxpooling() {
 
 
 int dispatchResultsToC1() {
-	// Echo("dispatchResultsToC1");  // TODO: remover; desenvolvimento apenas
 
 	int poolingresult_lin = 0;
 	int poolingresult_col = 0;
@@ -96,17 +94,11 @@ int dispatchResultsToC1() {
 	for (lin = 0; lin < (DIM_SQUARE_PADDED_IMAGE - DIM_SQUARE_PADDED_IMAGE_PADDING * 2)/POOLING_STRIDE; lin++) {
 		msgOutAtivPool.msg[4] = poolingresult_lin;  // the fifth byte will bring the result line number
 		poolingresult_col = 0;
-		// Echo("linha");  // TODO: remover; desenvolvimento apenas
-		// Echo(itoa(lin));  // TODO: remover; desenvolvimento apenas
-		// Echo("mensagem");  // TODO: remover; desenvolvimento apenas
+
 		for (col = 0; col < (DIM_SQUARE_PADDED_IMAGE - DIM_SQUARE_PADDED_IMAGE_PADDING * 2)/POOLING_STRIDE; col++) {
-			msgOutAtivPool.msg[8 + poolingresult_col] = pooling_result[poolingresult_lin][poolingresult_col];
-			// Echo("adicionado a mensagem");  // TODO: remover; desenvolvimento apenas
-			// Echo(itoa(msgOutAtivPool.msg[8 + poolingresult_col]));  // TODO: remover; desenvolvimento apenas
+			msgOutAtivPool.msg[8 + poolingresult_col] = (int) pooling_result[poolingresult_lin][poolingresult_col] * FLOAT_MULTIPLIER;
 			poolingresult_col++;
 		}
-
-		// Echo(itoa(lin)); // TODO: desenvolvimento apenas; remover depois
 
 		// TODO: acertar depois de pronta a camada C1
 		Send(&msgOutAtivPool, fint_1_0);  // send a line to the next stage

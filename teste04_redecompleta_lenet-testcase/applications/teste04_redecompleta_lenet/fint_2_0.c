@@ -33,6 +33,7 @@ const int IDENTIFIER_CONVLAYER = 1;
 const int MSGTYPE_FINISHED = 0;
 const int MSGTYPE_ISDATA  = 1;
 
+float testeCompilacao;
 
 // TODO: checar se necessário.
 typedef struct{
