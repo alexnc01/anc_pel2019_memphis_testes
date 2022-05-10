@@ -74,7 +74,7 @@ float aSimpleReLu(float value) {
 int insertLine(int c1_channel, Message *content) {
   float tempInput;
   for (int i = 0; i < C1_RESULT_SIDE_SIZE; i++) {
-    tempInput = (float) content -> msg[8 + i];
+    tempInput = (float) (content -> msg[8 + i]);
     input_from_c1[c1_channel].data[content -> msg[4]][i] = tempInput / FLOAT_MULTIPLIER;  // copies the payload to input_from_c1. The line reference comes from msg[4].
   }
   return 0;

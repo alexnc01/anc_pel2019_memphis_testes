@@ -76,7 +76,7 @@ float aSimpleReLu(float value) {
 int insertLine(int c0_channel, Message *content) {  // TODO: estimar perda de precisao
   float tempInput;
   for (int i = 0; i < C0_RESULT_SIDE_SIZE; i++) {
-    tempInput = (float) content -> msg[8 + i];
+    tempInput = (float) (content -> msg[8 + i]);
     input_from_c0[c0_channel].data[content -> msg[4]][i] = tempInput / FLOAT_MULTIPLIER;  // copies the payload to input_from_c0. The line reference comes from msg[4].
   }
   return 0;

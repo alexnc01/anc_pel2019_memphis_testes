@@ -74,17 +74,13 @@ float aSimpleReLu(float value) {
 int insertLine(int c1_channel, Message *content) {
   float tempInput;
   for (int i = 0; i < C1_RESULT_SIDE_SIZE; i++) {
-    // Echo("insertLine");  // TODO: remover; desenvolvimento apenas
-    tempInput = (float) content -> msg[8 + i];
+    tempInput = (float) (content -> msg[8 + i]);
     input_from_c1[c1_channel].data[content -> msg[4]][i] = tempInput / FLOAT_MULTIPLIER;  // copies the payload to input_from_c1. The line reference comes from msg[4].
-    // Echo("dado inserido:");  // TODO: remover; desenvolvimento apenas
-    // Echo(itoa(content -> msg[8 + i]));  // TODO: remover; desenvolvimento apenas
   }
   return 0;
 }
 
 int acquireDataFromC1() {
-  // Echo("acquireDataFromC1");  // TODO: remover; desenvolvimento apenas
   for (int lin = 0; lin < C1_RESULT_SIDE_SIZE; lin++) {
     Receive(&msgInConv1, fint_1_0);
     insertLine(0, &msgInConv1);
@@ -135,7 +131,6 @@ int acquireDataFromC1() {
     insertLine(15, &msgInConv1);
 
   }
-  // Echo("acquireDataFromC1 DONE");  // TODO: remover; desenvolvimento apenas
   return 0;
 }
 
