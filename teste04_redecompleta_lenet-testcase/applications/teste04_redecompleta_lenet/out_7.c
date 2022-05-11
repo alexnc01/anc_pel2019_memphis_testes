@@ -34,57 +34,45 @@
  }
 
  int insertValue(int f6_channel, Message *content) {
+   Echo("insertValue() start");
    float tempInput;
    for (int i = 0; i < F6_NUMBER_OF_PERCEPTRONS_PER_TASK; i++) {
      tempInput = (float) (content -> msg[8 + i]);
      input_from_f6[f6_channel * F6_NUMBER_OF_PERCEPTRONS_PER_TASK + i] = tempInput / FLOAT_MULTIPLIER;
      // Echo(itoa(input_from_f6[f6_channel * F6_NUMBER_OF_PERCEPTRONS_PER_TASK + i]));  // TODO: remover; desenvolvimento apenas
    }
+   Echo("insertValue() end");
    return 0;
  }
 
 
  int aPerceptron(int perceptron_number) {
+   Echo("aPerceptron() start");
    float result = 0.0;
    for (int i=0; i < F6_OUTPUT_SIZE; i++) {
      result += aSimpleReLu(weights[perceptron_number][i] * input_from_f6[i]);
    }
    output_from_OUTPUT[perceptron_number] = result;
    Echo(itoa((int) (output_from_OUTPUT[perceptron_number] * FLOAT_MULTIPLIER)));  // TODO: remover; desenvolvimento apenas
+   Echo("aPerceptron() end");
    return 0;
  }
 
 
  int acquireDataFromF6() {
+   Echo("acquireDataFromF6() start");
 
-  Receive(&msgInF6, f6_0);
-  insertValue(0, &msgInF6);
-
-  Receive(&msgInF6, f6_1);
-  insertValue(1, &msgInF6);
-
-  Receive(&msgInF6, f6_2);
-  insertValue(2, &msgInF6);
-
-  Receive(&msgInF6, f6_3);
-  insertValue(3, &msgInF6);
-
-  Receive(&msgInF6, f6_4);
-  insertValue(4, &msgInF6);
-
-  Receive(&msgInF6, f6_5);
-  insertValue(5, &msgInF6);
-
-
-
+  Echo("acquireDataFromF6() end");
   return 0;
 
  }
 
 int doComputations() {
+  Echo("doComputations() start");
   for (int perceptron_number = 0; perceptron_number < OUTPUT_NUMBER_OF_PERCEPTRONS_PER_TASK; perceptron_number++) {
     aPerceptron(perceptron_number);
   }
+  Echo("doComputations() end");
   return 0;
 }
 

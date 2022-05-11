@@ -1,2 +1,14 @@
 Initializing PE: 0x00000504
 Slave initialized by cluster address: 0
+Task id: 24 allocated at 367825
+Code lenght: 1487
+Master ID: 0
+$$$_5x4_0_24_An OUTPUT member.
+$$$_5x4_0_24_SETTING-SAIL
+$$$_5x4_0_24_452604
+$$$_5x4_0_24_Adquirindo dados de F6...
+$$$_5x4_0_24_acquireDataFromF6() start
+$$$_5x4_0_24_acquireDataFromF6() end
+$$$_5x4_0_24_Computando...
+$$$_5x4_0_24_doComputations() start
+$$$_5x4_0_24_aPerceptron() start

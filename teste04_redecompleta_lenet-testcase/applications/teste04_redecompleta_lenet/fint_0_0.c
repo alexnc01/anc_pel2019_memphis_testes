@@ -6,6 +6,7 @@
 #include <api.h>
 #include <stdlib.h>
 #include <stdbool.h>
+#include <math.h>
 #include "./extra/inputdata.c"
 
 #define IDENTIFIER_CONVLAYER_FILTER 0
@@ -44,22 +45,28 @@ float aSimpleReLu(float value) {
 
 
 int kernel() {
+	Echo("kernel() start");
+	float tempInput;
     for (lin = 0; lin < DIM_SQUARE_PADDED_IMAGE - DIM_SQUARE_KERNEL; lin++) {
         for (col = 0; col < DIM_SQUARE_PADDED_IMAGE - DIM_SQUARE_KERNEL; col++) {
 
             for (j = 0; j < DIM_SQUARE_KERNEL; j++) {
                 for (k = 0; k < DIM_SQUARE_KERNEL; k++) {
                     index_image = (DIM_SQUARE_PADDED_IMAGE * (lin + j)) + (col + k);
-										conv_result[lin + j][col + k] = aSimpleReLu(serialized_input_data[index_image] * kernels[DIM_SQUARE_KERNEL * j + k]);
+										tempInput = (float) serialized_input_data[index_image];
+										Echo(itoa((int) tempInput));  // TODO: remover; desenvolvimento apenas
+										conv_result[lin + j][col + k] = aSimpleReLu(tempInput * kernels[DIM_SQUARE_KERNEL * j + k]);
                 }
             }
         }
     }
+		Echo("kernel() end");
     return 0;
 }
 
 
 int maxpooling() {
+	Echo("maxpooling() start");
 	int poolingresult_lin = 0;
 	int poolingresult_col = 0;
 	for (lin = DIM_SQUARE_PADDED_IMAGE_PADDING; lin <= DIM_SQUARE_PADDED_IMAGE - DIM_SQUARE_PADDED_IMAGE_PADDING * 2; lin += POOLING_STRIDE) {
@@ -77,12 +84,13 @@ int maxpooling() {
 		}
 		poolingresult_lin++;
 	}
+	Echo("maxpooling() end");
 	return 0;
 }
 
 
 int dispatchResultsToC1() {
-
+	Echo("dispatchResultsToC1() start");
 	int poolingresult_lin = 0;
 	int poolingresult_col = 0;
 
@@ -121,6 +129,7 @@ int dispatchResultsToC1() {
 		poolingresult_lin++;
 
 	}
+	Echo("dispatchResultsToC1() end");
 	return 0;
 }
 
@@ -139,27 +148,6 @@ int main(void) {
     kernel();
 		maxpooling();
 		dispatchResultsToC1();
-
-    // Say buffer this filter is done with data.
-    //msgOutAtivPool.msg[3] = MSGTYPE_FINISHED;  // Will inform buffer that this filter is no longer transmiting data.
-
-		// TODO: acertar depois de pronta a camada C1
-    // Send(&msgOutAtivPool, fint_1_0);  // send a line to the next stage
-    // Send(&msgOutAtivPool, fint_1_1);  // send a line to the next stage
-    // Send(&msgOutAtivPool, fint_1_2);  // send a line to the next stage
-    // Send(&msgOutAtivPool, fint_1_3);  // send a line to the next stage
-    // Send(&msgOutAtivPool, fint_1_4);  // send a line to the next stage
-    // Send(&msgOutAtivPool, fint_1_5);  // send a line to the next stage
-    // Send(&msgOutAtivPool, fint_1_6);  // send a line to the next stage
-    // Send(&msgOutAtivPool, fint_1_7);  // send a line to the next stage
-		// Send(&msgOutAtivPool, fint_1_8);  // send a line to the next stage
-		// Send(&msgOutAtivPool, fint_1_9);  // send a line to the next stage
-		// Send(&msgOutAtivPool, fint_1_10);  // send a line to the next stage
-		// Send(&msgOutAtivPool, fint_1_11);  // send a line to the next stage
-		// Send(&msgOutAtivPool, fint_1_12);  // send a line to the next stage
-		// Send(&msgOutAtivPool, fint_1_13);  // send a line to the next stage
-		// Send(&msgOutAtivPool, fint_1_14);  // send a line to the next stage
-		// Send(&msgOutAtivPool, fint_1_15);  // send a line to the next stage
 
     Echo("FINISHING-HERE");
     Echo(itoa(GetTick()));

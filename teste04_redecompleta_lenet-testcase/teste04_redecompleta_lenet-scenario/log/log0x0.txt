@@ -2,3 +2,248 @@ This kernel is global master
 Initializing cluster address 0x0
 Global manager initialized!
 
+Kernel Initialized
+
+-----> NEW_APP_REQ from app injector. Task number is 33. App mapped at cluster 0
+
+Handled new app with cluster mapping static
+Application ID: 0
+Selected cluster: 0
+Descriptor size: 199
+App ID 0
+Creating task: 0
+	code_size: 11911
+	initial_address: 796
+	allocated proc: : 4294967295
+Creating task: 1
+	code_size: 11911
+	initial_address: 48440
+	allocated proc: : 4294967295
+Creating task: 2
+	code_size: 11912
+	initial_address: 96084
+	allocated proc: : 4294967295
+Creating task: 3
+	code_size: 11912
+	initial_address: 143732
+	allocated proc: : 4294967295
+Creating task: 4
+	code_size: 11912
+	initial_address: 191380
+	allocated proc: : 4294967295
+Creating task: 5
+	code_size: 11912
+	initial_address: 239028
+	allocated proc: : 4294967295
+Creating task: 6
+	code_size: 1493
+	initial_address: 286676
+	allocated proc: : 4294967295
+Creating task: 7
+	code_size: 1493
+	initial_address: 292648
+	allocated proc: : 4294967295
+Creating task: 8
+	code_size: 1494
+	initial_address: 298620
+	allocated proc: : 4294967295
+Creating task: 9
+	code_size: 1494
+	initial_address: 304596
+	allocated proc: : 4294967295
+Creating task: 10
+	code_size: 1494
+	initial_address: 310572
+	allocated proc: : 4294967295
+Creating task: 11
+	code_size: 1494
+	initial_address: 316548
+	allocated proc: : 4294967295
+Creating task: 12
+	code_size: 1494
+	initial_address: 322524
+	allocated proc: : 4294967295
+Creating task: 13
+	code_size: 1494
+	initial_address: 328500
+	allocated proc: : 4294967295
+Creating task: 14
+	code_size: 1494
+	initial_address: 334476
+	allocated proc: : 4294967295
+Creating task: 15
+	code_size: 1494
+	initial_address: 340452
+	allocated proc: : 4294967295
+Creating task: 16
+	code_size: 1494
+	initial_address: 346428
+	allocated proc: : 4294967295
+Creating task: 17
+	code_size: 1494
+	initial_address: 352404
+	allocated proc: : 4294967295
+Creating task: 18
+	code_size: 1494
+	initial_address: 358380
+	allocated proc: : 4294967295
+Creating task: 19
+	code_size: 1494
+	initial_address: 364356
+	allocated proc: : 4294967295
+Creating task: 20
+	code_size: 1494
+	initial_address: 370332
+	allocated proc: : 4294967295
+Creating task: 21
+	code_size: 1494
+	initial_address: 376308
+	allocated proc: : 4294967295
+Creating task: 22
+	code_size: 1209
+	initial_address: 382284
+	allocated proc: : 4294967295
+Creating task: 23
+	code_size: 1487
+	initial_address: 387120
+	allocated proc: : 4294967295
+Creating task: 24
+	code_size: 1487
+	initial_address: 393068
+	allocated proc: : 4294967295
+Creating task: 25
+	code_size: 1487
+	initial_address: 399016
+	allocated proc: : 4294967295
+Creating task: 26
+	code_size: 1487
+	initial_address: 404964
+	allocated proc: : 4294967295
+Creating task: 27
+	code_size: 1487
+	initial_address: 410912
+	allocated proc: : 4294967295
+Creating task: 28
+	code_size: 1487
+	initial_address: 416860
+	allocated proc: : 4294967295
+Creating task: 29
+	code_size: 1487
+	initial_address: 422808
+	allocated proc: : 4294967295
+Creating task: 30
+	code_size: 1487
+	initial_address: 428756
+	allocated proc: : 4294967295
+Creating task: 31
+	code_size: 1487
+	initial_address: 434704
+	allocated proc: : 4294967295
+Creating task: 32
+	code_size: 1487
+	initial_address: 440652
+	allocated proc: : 4294967295
+Seleted initial PE at: 0x00000005
+Task id 0 dynamically mapped at processor 0x00000005
+Task id 1 dynamically mapped at processor 0x00000004
+Task id 2 dynamically mapped at processor 0x00000105
+Task id 3 dynamically mapped at processor 0x00000003
+Task id 4 dynamically mapped at processor 0x00000104
+Task id 5 dynamically mapped at processor 0x00000205
+Task id 6 dynamically mapped at processor 0x00000002
+Task id 7 dynamically mapped at processor 0x00000103
+Task id 8 dynamically mapped at processor 0x00000204
+Task id 9 dynamically mapped at processor 0x00000305
+Task id 10 dynamically mapped at processor 0x00000001
+Task id 11 dynamically mapped at processor 0x00000102
+Task id 12 dynamically mapped at processor 0x00000203
+Task id 13 dynamically mapped at processor 0x00000304
+Task id 14 dynamically mapped at processor 0x00000405
+Task id 15 dynamically mapped at processor 0x00000101
+Task id 16 dynamically mapped at processor 0x00000202
+Task id 17 dynamically mapped at processor 0x00000303
+Task id 18 dynamically mapped at processor 0x00000404
+Task id 19 dynamically mapped at processor 0x00000505
+Task id 20 dynamically mapped at processor 0x00000100
+Task id 21 dynamically mapped at processor 0x00000201
+Task id 22 dynamically mapped at processor 0x00000302
+Task id 23 dynamically mapped at processor 0x00000403
+Task id 24 dynamically mapped at processor 0x00000504
+Task id 25 dynamically mapped at processor 0x00000200
+Task id 26 dynamically mapped at processor 0x00000301
+Task id 27 dynamically mapped at processor 0x00000402
+Task id 28 dynamically mapped at processor 0x00000503
+Task id 29 dynamically mapped at processor 0x00000300
+Task id 30 dynamically mapped at processor 0x00000401
+Task id 31 dynamically mapped at processor 0x00000502
+Task id 32 dynamically mapped at processor 0x00000400
+App have all its task mapped
+Send new APP REQUEST to master - id: 0
+ app id: 0
+ manager ID: 0
+-> TASK ALLOCATED from task 0
+-> TASK ALLOCATED from task 1
+-> TASK ALLOCATED from task 2
+-> TASK ALLOCATED from task 3
+-> TASK ALLOCATED from task 4
+-> TASK ALLOCATED from task 5
+-> TASK ALLOCATED from task 6
+-> TASK ALLOCATED from task 7
+-> TASK ALLOCATED from task 8
+-> TASK ALLOCATED from task 9
+-> TASK ALLOCATED from task 10
+-> TASK ALLOCATED from task 11
+-> TASK ALLOCATED from task 12
+-> TASK ALLOCATED from task 13
+-> TASK ALLOCATED from task 14
+-> TASK ALLOCATED from task 15
+-> TASK ALLOCATED from task 16
+-> TASK ALLOCATED from task 17
+-> TASK ALLOCATED from task 18
+-> TASK ALLOCATED from task 19
+-> TASK ALLOCATED from task 20
+-> TASK ALLOCATED from task 21
+-> TASK ALLOCATED from task 22
+-> TASK ALLOCATED from task 23
+-> TASK ALLOCATED from task 24
+-> TASK ALLOCATED from task 25
+-> TASK ALLOCATED from task 26
+-> TASK ALLOCATED from task 27
+-> TASK ALLOCATED from task 28
+-> TASK ALLOCATED from task 29
+-> TASK ALLOCATED from task 30
+-> TASK ALLOCATED from task 31
+-> TASK ALLOCATED from task 32
+-> send TASK_RELEASE to task 0
+-> send TASK_RELEASE to task 1
+-> send TASK_RELEASE to task 2
+-> send TASK_RELEASE to task 3
+-> send TASK_RELEASE to task 4
+-> send TASK_RELEASE to task 5
+-> send TASK_RELEASE to task 6
+-> send TASK_RELEASE to task 7
+-> send TASK_RELEASE to task 8
+-> send TASK_RELEASE to task 9
+-> send TASK_RELEASE to task 10
+-> send TASK_RELEASE to task 11
+-> send TASK_RELEASE to task 12
+-> send TASK_RELEASE to task 13
+-> send TASK_RELEASE to task 14
+-> send TASK_RELEASE to task 15
+-> send TASK_RELEASE to task 16
+-> send TASK_RELEASE to task 17
+-> send TASK_RELEASE to task 18
+-> send TASK_RELEASE to task 19
+-> send TASK_RELEASE to task 20
+-> send TASK_RELEASE to task 21
+-> send TASK_RELEASE to task 22
+-> send TASK_RELEASE to task 23
+-> send TASK_RELEASE to task 24
+-> send TASK_RELEASE to task 25
+-> send TASK_RELEASE to task 26
+-> send TASK_RELEASE to task 27
+-> send TASK_RELEASE to task 28
+-> send TASK_RELEASE to task 29
+-> send TASK_RELEASE to task 30
+-> send TASK_RELEASE to task 31
+-> send TASK_RELEASE to task 32

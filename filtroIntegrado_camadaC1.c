@@ -25,7 +25,7 @@
 #define POOLING_STRIDE 2
 #define C0_NUMBER_OF_CHANNELS 6
 #define C0_RESULT_SIDE_SIZE 14
-#define FLOAT_MULTIPLIER 100000
+#define FLOAT_MULTIPLIER #float_multiplier#
 
 const int IDENTIFIER_APP = 0;
 const int IDENTIFIER_CONVLAYER = 1;
@@ -74,15 +74,18 @@ float aSimpleReLu(float value) {
 }
 
 int insertLine(int c0_channel, Message *content) {  // TODO: estimar perda de precisao
+  Echo("insertLine() start");
   float tempInput;
   for (int i = 0; i < C0_RESULT_SIDE_SIZE; i++) {
     tempInput = (float) (content -> msg[8 + i]);
     input_from_c0[c0_channel].data[content -> msg[4]][i] = tempInput / FLOAT_MULTIPLIER;  // copies the payload to input_from_c0. The line reference comes from msg[4].
   }
+  Echo("insertLine() end");
   return 0;
 }
 
 int acquireDataFromC0() {
+  Echo("acquireDataFromC0() start");
   for (int lin = 0; lin < C0_RESULT_SIDE_SIZE; lin++) {
     Receive(&msgInConv0, fint_0_0);
     insertLine(0, &msgInConv0);
@@ -102,11 +105,13 @@ int acquireDataFromC0() {
     Receive(&msgInConv0, fint_0_5);
     insertLine(5, &msgInConv0);
   }
+  Echo("acquireDataFromC0() end");
   return 0;
 }
 
 
 int doConvolutions() {
+  Echo("doConvolutions() start");
   for (int lin = 0; lin < DIM_SQUARE_PADDED_IMAGE - DIM_SQUARE_KERNEL; lin++) {  // line, on input
     for (int col = 0; col < DIM_SQUARE_PADDED_IMAGE - DIM_SQUARE_KERNEL; col++) {  // column, on input
       for (int j = 0; j < DIM_SQUARE_KERNEL; j++) {  // line, on kernel
@@ -119,11 +124,13 @@ int doConvolutions() {
       }
     }
   }
+  Echo("doConvolutions() end");
   return 0;
 }
 
 
 int maxpooling() {  // TODO: checar
+  Echo("maxpooling() start");
   float value_from_activation = 0;
   int poolingresult_lin = 0;
   int poolingresult_col = 0;
@@ -144,12 +151,13 @@ int maxpooling() {  // TODO: checar
     }
     poolingresult_lin++;
   }
+  Echo("maxpooling() end");
   return 0;
 }
 
 
 int dispatchResultsToC2() {
-
+  Echo("dispatchResultsToC2() start");
 	msgOutConv1.msg[0] = IDENTIFIER_APP;  // App Identifier
 	msgOutConv1.msg[1] = IDENTIFIER_CONVLAYER;  // Convolutional Layer Identifier
 	msgOutConv1.msg[2] = IDENTIFIER_CONVLAYER_FILTER;  // Convolutional Layer Filter Identifier
@@ -167,6 +175,7 @@ int dispatchResultsToC2() {
 #sending_messages_to_c2#
 
   }
+  Echo("dispatchResultsToC2() end");
   return 0;
 }
 

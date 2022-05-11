@@ -72,15 +72,18 @@ float aSimpleReLu(float value) {
 }
 
 int insertLine(int c1_channel, Message *content) {
+  Echo("insertLine() start");
   float tempInput;
   for (int i = 0; i < C1_RESULT_SIDE_SIZE; i++) {
     tempInput = (float) (content -> msg[8 + i]);
     input_from_c1[c1_channel].data[content -> msg[4]][i] = tempInput / FLOAT_MULTIPLIER;  // copies the payload to input_from_c1. The line reference comes from msg[4].
   }
+  Echo("insertLine() end");
   return 0;
 }
 
 int acquireDataFromC1() {
+  Echo("acquireDataFromC1() start");
   for (int lin = 0; lin < C1_RESULT_SIDE_SIZE; lin++) {
     Receive(&msgInConv1, fint_1_0);
     insertLine(0, &msgInConv1);
@@ -131,11 +134,13 @@ int acquireDataFromC1() {
     insertLine(15, &msgInConv1);
 
   }
+  Echo("acquireDataFromC1() end");
   return 0;
 }
 
 
 int doConvolutions() {
+  Echo("doConvolutions() start");
   for (int lin = 0; lin <= DIM_SQUARE_PADDED_IMAGE - DIM_SQUARE_KERNEL; lin++) {  // line, on input. In LeNet, the kernel will have the size of the input image.
     for (int col = 0; col <= DIM_SQUARE_PADDED_IMAGE - DIM_SQUARE_KERNEL; col++) {  // column, on input. In LeNet, the kernel will have the size of the input image.
       for (int j = 0; j < DIM_SQUARE_KERNEL; j++) {  // line, on kernel
@@ -147,6 +152,7 @@ int doConvolutions() {
       }
     }
   }
+  Echo("doConvolutions() end");
   return 0;
 }
 
@@ -157,12 +163,6 @@ int dispatchResultsToF6() {
 	msgOutConv2.msg[3] = MSGTYPE_ISDATA;  // because the first message will contain data
   msgOutConv2.msg[8] = (int) (conv_result * FLOAT_MULTIPLIER);  // because the first message will contain data
 
-  Send(&msgOutConv2, f6_0);
-  Send(&msgOutConv2, f6_1);
-  Send(&msgOutConv2, f6_2);
-  Send(&msgOutConv2, f6_3);
-  Send(&msgOutConv2, f6_4);
-  Send(&msgOutConv2, f6_5);
 
 
   return 0;

@@ -3,8 +3,8 @@ hw:
  tasks_per_PE: 1
  model_description: sc
  noc_buffer_size: 8
- mpsoc_dimension: [13,13]
- cluster_dimension: [13,13]
+ mpsoc_dimension: [6,6]
+ cluster_dimension: [6,6]
  Peripherals:  # TODO: adequar
  - name: APP_INJECTOR
    pe: 0,1
