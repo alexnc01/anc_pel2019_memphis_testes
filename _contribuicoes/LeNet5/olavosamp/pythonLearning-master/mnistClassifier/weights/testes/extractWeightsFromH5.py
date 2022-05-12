@@ -9,6 +9,7 @@ from keras.models import Sequential, load_model
 from keras.layers import Dense, Activation, Conv2D, ZeroPadding2D, MaxPooling2D
 
 files = ['leNet5-01', 'leNet5-02', 'leNet5-10', 'leNet5-11', 'test']
+multiplier = 100000
 
 class NumpyArrayEncoder(JSONEncoder):
     def default(self, obj):
@@ -57,13 +58,20 @@ for f in files:
     print(f)
     try:
         model.load_weights(f'../{f}')
-        print('caregado.')
+        print('carregado.')
         weights = model.get_weights()
+        weights_InvertedAndMultiplied = (np.power(np.array(weights), -1) * multiplier).tolist()
 
         jsonPesos = {'pesos': weights}
+        jsonPesosInvertedAndMultiplied = {'pesos': weights_InvertedAndMultiplied}
+
         with open(f'{f}.json', "w") as write_file:
             write_file.truncate()
             json.dump(jsonPesos, write_file, cls=NumpyArrayEncoder)
+
+        with open(f'{f}_invertedAndMultiplied.json', "w") as write_file_invertedAndMultiplied:
+            write_file_invertedAndMultiplied.truncate()
+            json.dump(jsonPesosInvertedAndMultiplied, write_file_invertedAndMultiplied, cls=NumpyArrayEncoder)
 
     except:
         print_exc()
