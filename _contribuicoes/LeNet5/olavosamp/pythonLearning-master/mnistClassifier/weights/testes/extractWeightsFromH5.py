@@ -11,11 +11,28 @@ from keras.layers import Dense, Activation, Conv2D, ZeroPadding2D, MaxPooling2D
 files = ['leNet5-01', 'leNet5-02', 'leNet5-10', 'leNet5-11', 'test']
 multiplier = 100000
 
+# TODO: seguimos escrevendo código em dois idiomas. :-D
+
 class NumpyArrayEncoder(JSONEncoder):
     def default(self, obj):
         if isinstance(obj, np.ndarray):
             return obj.tolist()
         return JSONEncoder.default(self, obj)
+
+
+def valuesFromList(m):
+  for v in m:
+    if isinstance(v, np.ndarray):
+      yield from valuesFromList(v)
+    else:
+      yield v
+
+def roundList(l):
+    if isinstance(l, float):
+      return round(l)
+    else:
+      return [roundList(i) for i in l]
+
 
 def create_model():
     inputShape = (28, 28, 1)
@@ -63,15 +80,21 @@ for f in files:
         weights_InvertedAndMultiplied = (np.power(np.array(weights), -1) * multiplier).tolist()
 
         jsonPesos = {'pesos': weights}
-        jsonPesosInvertedAndMultiplied = {'pesos': weights_InvertedAndMultiplied}
+        listPesos = list(valuesFromList(weights))
+        jsonPesosInvertidosEMultiplicados = {'pesos': roundList(weights_InvertedAndMultiplied)}
 
         with open(f'{f}.json', "w") as write_file:
             write_file.truncate()
             json.dump(jsonPesos, write_file, cls=NumpyArrayEncoder)
 
+        with open(f'{f}.csv', "w") as write_file_csv:
+            write_file_csv.truncate()
+            for l in listPesos:
+                write_file_csv.writelines(str(l) + '\n')
+
         with open(f'{f}_invertedAndMultiplied.json', "w") as write_file_invertedAndMultiplied:
             write_file_invertedAndMultiplied.truncate()
-            json.dump(jsonPesosInvertedAndMultiplied, write_file_invertedAndMultiplied, cls=NumpyArrayEncoder)
+            json.dump(jsonPesosInvertidosEMultiplicados, write_file_invertedAndMultiplied, cls=NumpyArrayEncoder)
 
     except:
         print_exc()
