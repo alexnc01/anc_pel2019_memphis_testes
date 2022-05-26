@@ -7,6 +7,7 @@
 #include <stdlib.h>
 #include <stdbool.h>
 #include "./extra/inputdata.c"
+#include "./extra/functions.c"
 
 #define IDENTIFIER_CONVLAYER_FILTER #identifier_convlayer_filter#
 #define DIM_SQUARE_PADDED_IMAGE #dim_square_image#
@@ -30,16 +31,6 @@ int conv_result[DIM_SQUARE_PADDED_IMAGE][DIM_SQUARE_PADDED_IMAGE];
 int pooling_result[(DIM_SQUARE_PADDED_IMAGE - DIM_SQUARE_PADDED_IMAGE_PADDING * 2)/POOLING_STRIDE][(DIM_SQUARE_PADDED_IMAGE - DIM_SQUARE_PADDED_IMAGE_PADDING * 2)/POOLING_STRIDE];
 
 Message msgOutAtivPool;	          // will contain the activation + pooling result
-
-
-int aSimpleReLu(int value) {
-	// A simple ReLu
-	if (value >= 0) {
-		return value;
-	} else {
-		return 0;
-	}
-}
 
 
 int kernel() {

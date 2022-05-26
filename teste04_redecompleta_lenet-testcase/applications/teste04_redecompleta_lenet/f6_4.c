@@ -6,6 +6,7 @@
 #include <api.h>
 #include <stdlib.h>
 #include <stdbool.h>
+#include "./extra/functions.c"
 
 #define F6_NUMBER_OF_PERCEPTRONS_PER_TASK 14
 #define C5_NUMBER_OF_CHANNELS_PER_TASK 1
@@ -26,14 +27,6 @@ Message msgInC5;
 // will port the message for sending to a next stage of the net; will keep a single line of results.
 Message msgOutOUTPUT;
 
-int aSimpleReLu(int value) {
-	// A simple ReLu
-	if (value >= 0) {
-		return value;
-	} else {
-		return 0;
-	}
-}
 
 int insertValue(int c5_channel, Message *content) {
   input_from_c5[c5_channel] = content -> msg[8];

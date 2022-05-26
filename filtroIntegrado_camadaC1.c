@@ -6,6 +6,7 @@
 #include <api.h>
 #include <stdlib.h>
 #include <stdbool.h>
+#include "./extra/functions.c"
 
 // TODO: acertar o script de montagem !
 #define IDENTIFIER_CONVLAYER_FILTER #identifier_convlayer_filter#
@@ -63,17 +64,6 @@ Message msgInConv0;
 // will port the message for sending to a next stage of the net; will keep a single line of results.
 Message msgOutConv1;
 
-
-int aSimpleReLu(int value) {
-	// A simple ReLu
-  // Echo("aSimpleReLu input");  // TODO: remover; desenvolvimento apenas
-  // Echo(itoa(value));  // TODO: remover; desenvolvimento apenas
-	if (value >= 0) {
-		return value;
-	} else {
-		return 0;
-	}
-}
 
 int insertLine(int c0_channel, Message *content) {
   // Echo("insertLine");  // TODO: remover; desenvolvimento apenas

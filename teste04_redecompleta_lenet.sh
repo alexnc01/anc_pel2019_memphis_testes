@@ -60,6 +60,7 @@ mkdir "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME
 # copia e configura arquivos extras atinentes às aplicações
 mkdir "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/extra
 cp "$MEMPHIS_HOME"/extra/inputdata.c "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/extra/inputdata.c;
+cp "$MEMPHIS_HOME"/extra/functions.c "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/extra/functions.c;
 
 # edita o arquivo bfic_extra.c
 CONV0_RESULTING_SQUARE_MATRIX_FROM_POOLING_SIDE_SIZE=$((DIM_SQUARE_PADDED_IMAGE - 2))

@@ -7,6 +7,7 @@
 #include <api.h>
 #include <stdlib.h>
 #include <stdbool.h>
+#include "./extra/functions.c"
 
 // TODO: acertar o script de montagem !
 #define IDENTIFIER_CONVLAYER_FILTER 67
@@ -62,15 +63,6 @@ Message msgOutConv2;
 // int kernel_temp[C1_NUMBER_OF_CHANNELS][DIM_SQUARE_PADDED_IMAGE * DIM_SQUARE_PADDED_IMAGE] = A_KERNEL;
 int kernel[C1_NUMBER_OF_CHANNELS][DIM_SQUARE_KERNEL * DIM_SQUARE_KERNEL] = A_KERNEL;
 
-
-int aSimpleReLu(int value) {
-	// A simple ReLu
-	if (value >= 0) {
-		return value;
-	} else {
-		return 0;
-	}
-}
 
 int insertLine(int c1_channel, Message *content) {
   for (int i = 0; i < C1_RESULT_SIDE_SIZE; i++) {

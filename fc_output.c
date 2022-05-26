@@ -7,6 +7,7 @@
 #include <api.h>
 #include <stdlib.h>
 #include <stdbool.h>
+#include "./extra/functions.c"
 
 #define OUTPUT_NUMBER_OF_PERCEPTRONS_PER_TASK 10
 #define F6_OUTPUT_SIZE 84
@@ -23,14 +24,6 @@
  // will port the message for sending to a next stage of the net; will keep a single line of results.
  Message msgOutOUTPUT;
 
- int aSimpleReLu(int value) {
- 	// A simple ReLu
- 	if (value >= 0) {
- 		return value;
- 	} else {
- 		return 0;
- 	}
- }
 
  int insertValue(int f6_channel, Message *content) {
    for (int i = 0; i < F6_NUMBER_OF_PERCEPTRONS_PER_TASK; i++) {
