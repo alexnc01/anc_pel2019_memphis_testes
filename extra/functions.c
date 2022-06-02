@@ -13,3 +13,10 @@ int aSimpleReLu(int value) {
 		return 0;
 	}
 }
+
+int aSimpleIntegerDivision(int numerator, int denominator, int numeratorMultiplier, int denominatorMultiplier) {
+    // A simple integer division
+
+    return (numerator * numeratorMultiplier) / (denominator * denominatorMultiplier);
+}
+

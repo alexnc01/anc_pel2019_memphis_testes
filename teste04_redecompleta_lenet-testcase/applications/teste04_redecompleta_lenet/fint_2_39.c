@@ -17,6 +17,8 @@
 // #define A_KERNEL #a_serialized_kernel#   // TODO: desenvolvimento apenas! (1)
 // #define C1_NUMBER_OF_CHANNELS #numberOfFilters#
 // #define C1_RESULT_SIDE_SIZE #dimensionOfConv0ResultSide#
+#define MUL_NUMERATOR 1
+#define MUL_DENOMINATOR 1
 
 //TODO: desenvolvimento apenas! (1)
 // #define IDENTIFIER_CONVLAYER_FILTER 1
@@ -137,7 +139,7 @@ int doConvolutions() {
       for (int j = 0; j < DIM_SQUARE_KERNEL; j++) {  // line, on kernel
         for (int k = 0; k < DIM_SQUARE_KERNEL; k++) {  // column, on kernel
           for (int c = 0; c < C1_NUMBER_OF_CHANNELS; c++) {  // number of channels on C0, which determines the depth of kernel and the convolution data
-            conv_result += aSimpleReLu(input_from_c1[c].data[lin + j][col + k] * kernel[c][DIM_SQUARE_KERNEL * j + k]);
+            conv_result += aSimpleReLu(aSimpleIntegerDivision(input_from_c1[c].data[lin + j][col + k], kernel[c][DIM_SQUARE_KERNEL * j + k], MUL_NUMERATOR, MUL_DENOMINATOR));
           }
         }
       }

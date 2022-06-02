@@ -101,28 +101,29 @@ LOAD fint_2_53.o
 .plt
  *(.plt)
 
-.text           0x0000000000000024      0xb3c
+.text           0x0000000000000024      0xb7c
                 0x0000000000000024                _ftext = .
  *(.text .stub .text.* .gnu.linkonce.t.*)
  .text          0x0000000000000024       0x10 boot_task.o
                 0x0000000000000024                SystemCall
- .text          0x0000000000000034      0xb2c fint_2_53.o
+ .text          0x0000000000000034      0xb6c fint_2_53.o
                 0x00000000000004d0                strcpy
                 0x0000000000000150                itoh
                 0x0000000000000034                itoa
-                0x0000000000000680                dispatchResultsToF6
+                0x00000000000006c0                dispatchResultsToF6
                 0x0000000000000220                add
-                0x0000000000000588                doConvolutions
+                0x00000000000005c0                doConvolutions
                 0x000000000000025c                fixetoa
                 0x00000000000001f4                rand
                 0x0000000000000510                aSimpleReLu
                 0x0000000000000230                memset
-                0x0000000000000a24                main
-                0x0000000000000764                acquireDataFromC1
+                0x0000000000000a64                main
+                0x00000000000007a4                acquireDataFromC1
                 0x00000000000004f0                strlen
-                0x0000000000000528                insertLine
+                0x0000000000000560                insertLine
                 0x00000000000001dc                abs
                 0x0000000000000228                sub
+                0x0000000000000528                aSimpleIntegerDivision
  *(.text.*personality*)
  *(.gnu.warning)
  *(.mips16.fn.*)
@@ -130,19 +131,19 @@ LOAD fint_2_53.o
 
 .fini
  *(.fini)
-                0x0000000000000b60                PROVIDE (__etext, .)
-                0x0000000000000b60                PROVIDE (_etext, .)
-                0x0000000000000b60                PROVIDE (etext, .)
+                0x0000000000000ba0                PROVIDE (__etext, .)
+                0x0000000000000ba0                PROVIDE (_etext, .)
+                0x0000000000000ba0                PROVIDE (etext, .)
 
-.rodata         0x0000000000000b60       0x54
+.rodata         0x0000000000000ba0       0x54
  *(.rodata .rodata.* .gnu.linkonce.r.*)
  .rodata.str1.4
-                0x0000000000000b60       0x44 fint_2_53.o
- .rodata        0x0000000000000ba4       0x10 fint_2_53.o
-                0x0000000000000ba8                IDENTIFIER_CONVLAYER
-                0x0000000000000bb0                MSGTYPE_ISDATA
-                0x0000000000000ba4                IDENTIFIER_APP
-                0x0000000000000bac                MSGTYPE_FINISHED
+                0x0000000000000ba0       0x44 fint_2_53.o
+ .rodata        0x0000000000000be4       0x10 fint_2_53.o
+                0x0000000000000be8                IDENTIFIER_CONVLAYER
+                0x0000000000000bf0                MSGTYPE_ISDATA
+                0x0000000000000be4                IDENTIFIER_APP
+                0x0000000000000bec                MSGTYPE_FINISHED
 
 .rodata1
  *(.rodata1)
@@ -161,8 +162,8 @@ LOAD fint_2_53.o
 
 .gcc_except_table
  *(.gcc_except_table .gcc_except_table.*)
-                0x0000000000000bb4                . = (ALIGN (0x40000) - ((0x40000 - .) & 0x3ffff))
-                0x0000000000040bb4                . = (0x40000 DATA_SEGMENT_ALIGN 0x1000)
+                0x0000000000000bf4                . = (ALIGN (0x40000) - ((0x40000 - .) & 0x3ffff))
+                0x0000000000040bf4                . = (0x40000 DATA_SEGMENT_ALIGN 0x1000)
 
 .eh_frame
  *(.eh_frame)
@@ -177,22 +178,22 @@ LOAD fint_2_53.o
  *(.tbss .tbss.* .gnu.linkonce.tb.*)
  *(.tcommon)
 
-.preinit_array  0x0000000000040bb4        0x0
-                0x0000000000040bb4                PROVIDE (__preinit_array_start, .)
+.preinit_array  0x0000000000040bf4        0x0
+                0x0000000000040bf4                PROVIDE (__preinit_array_start, .)
  *(.preinit_array)
-                0x0000000000040bb4                PROVIDE (__preinit_array_end, .)
+                0x0000000000040bf4                PROVIDE (__preinit_array_end, .)
 
-.init_array     0x0000000000040bb4        0x0
-                0x0000000000040bb4                PROVIDE (__init_array_start, .)
+.init_array     0x0000000000040bf4        0x0
+                0x0000000000040bf4                PROVIDE (__init_array_start, .)
  *(SORT(.init_array.*))
  *(.init_array)
-                0x0000000000040bb4                PROVIDE (__init_array_end, .)
+                0x0000000000040bf4                PROVIDE (__init_array_end, .)
 
-.fini_array     0x0000000000040bb4        0x0
-                0x0000000000040bb4                PROVIDE (__fini_array_start, .)
+.fini_array     0x0000000000040bf4        0x0
+                0x0000000000040bf4                PROVIDE (__fini_array_start, .)
  *(.fini_array)
  *(SORT(.fini_array.*))
-                0x0000000000040bb4                PROVIDE (__fini_array_end, .)
+                0x0000000000040bf4                PROVIDE (__fini_array_end, .)
 
 .ctors
  *crtbegin*.o(.ctors)
@@ -212,20 +213,20 @@ LOAD fint_2_53.o
 .data.rel.ro
  *(.data.rel.ro.local* .gnu.linkonce.d.rel.ro.local.*)
  *(.data.rel.ro* .gnu.linkonce.d.rel.ro.*)
-                0x0000000000040bb4                . = (. DATA_SEGMENT_RELRO_END 0x0)
+                0x0000000000040bf4                . = (. DATA_SEGMENT_RELRO_END 0x0)
 
-.data           0x0000000000040bb4      0x640
-                0x0000000000040bb4                _fdata = .
+.data           0x0000000000040bf4      0x640
+                0x0000000000040bf4                _fdata = .
  *(.data .data.* .gnu.linkonce.d.*)
- .data          0x0000000000040bb4        0x0 boot_task.o
- .data          0x0000000000040bb4      0x640 fint_2_53.o
-                0x0000000000040bb4                kernel
+ .data          0x0000000000040bf4        0x0 boot_task.o
+ .data          0x0000000000040bf4      0x640 fint_2_53.o
+                0x0000000000040bf4                kernel
  *(.gnu.linkonce.d.*personality*)
 
 .data1
  *(.data1)
-                0x00000000000411f4                . = .
-                0x00000000000491f0                _gp = (ALIGN (0x10) + 0x7ff0)
+                0x0000000000041234                . = .
+                0x0000000000049230                _gp = (ALIGN (0x10) + 0x7ff0)
 
 .got
  *(.got.plt)
@@ -239,35 +240,35 @@ LOAD fint_2_53.o
 
 .lit4
  *(.lit4)
-                0x00000000000411f4                _edata = .
-                0x00000000000411f4                PROVIDE (edata, .)
-                0x00000000000411f4                __bss_start = .
-                0x00000000000411f4                _fbss = .
+                0x0000000000041234                _edata = .
+                0x0000000000041234                PROVIDE (edata, .)
+                0x0000000000041234                __bss_start = .
+                0x0000000000041234                _fbss = .
 
-.sbss           0x00000000000411f4        0x4
+.sbss           0x0000000000041234        0x4
  *(.dynsbss)
  *(.sbss .sbss.* .gnu.linkonce.sb.*)
  *(.scommon)
- .scommon       0x00000000000411f4        0x4 fint_2_53.o
-                0x00000000000411f4                testeCompilacao
+ .scommon       0x0000000000041234        0x4 fint_2_53.o
+                0x0000000000041234                testeCompilacao
 
-.bss            0x00000000000411f8      0xa90
+.bss            0x0000000000041238      0xa90
  *(.dynbss)
  *(.bss .bss.* .gnu.linkonce.b.*)
- .bss           0x00000000000411f8        0x0 boot_task.o
- .bss           0x00000000000411f8       0x48 fint_2_53.o
-                0x00000000000411f8                conv_result
+ .bss           0x0000000000041238        0x0 boot_task.o
+ .bss           0x0000000000041238       0x48 fint_2_53.o
+                0x0000000000041238                conv_result
  *(COMMON)
- COMMON         0x0000000000041240      0xa48 fint_2_53.o
-                0x0000000000041240                msgOutConv2
-                0x0000000000041444                input_from_c1
-                0x0000000000041a84                msgInConv1
-                0x0000000000041c88                . = ALIGN ((. != 0x0)?0x4:0x1)
-                0x0000000000041c88                . = ALIGN (0x4)
-                0x0000000000041c88                . = ALIGN (0x4)
-                0x0000000000041c88                _end = .
-                0x0000000000041c88                PROVIDE (end, .)
-                0x0000000000041c88                . = DATA_SEGMENT_END (.)
+ COMMON         0x0000000000041280      0xa48 fint_2_53.o
+                0x0000000000041280                msgOutConv2
+                0x0000000000041484                input_from_c1
+                0x0000000000041ac4                msgInConv1
+                0x0000000000041cc8                . = ALIGN ((. != 0x0)?0x4:0x1)
+                0x0000000000041cc8                . = ALIGN (0x4)
+                0x0000000000041cc8                . = ALIGN (0x4)
+                0x0000000000041cc8                _end = .
+                0x0000000000041cc8                PROVIDE (end, .)
+                0x0000000000041cc8                . = DATA_SEGMENT_END (.)
 
 .stab
  *(.stab)
@@ -379,6 +380,6 @@ LOAD fint_2_53.o
  *(.note.GNU-stack)
 OUTPUT(fint_2_53_debug.elf elf32-bigmips)
 
-.pdr            0x0000000000000000      0x240
+.pdr            0x0000000000000000      0x260
  .pdr           0x0000000000000000       0x40 boot_task.o
- .pdr           0x0000000000000040      0x200 fint_2_53.o
+ .pdr           0x0000000000000040      0x220 fint_2_53.o

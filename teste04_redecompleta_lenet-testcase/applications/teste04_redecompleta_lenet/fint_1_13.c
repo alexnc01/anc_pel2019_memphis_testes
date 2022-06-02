@@ -17,6 +17,8 @@
 // #define POOLING_STRIDE 2
 // #define C0_NUMBER_OF_CHANNELS #numberOfFilters#
 // #define C0_RESULT_SIDE_SIZE #dimensionOfConv0ResultSide#
+#define MUL_NUMERATOR 1
+#define MUL_DENOMINATOR 1
 
 //TODO: desenvolvimento apenas! (1)
 // #define IDENTIFIER_CONVLAYER_FILTER 1
@@ -117,8 +119,7 @@ int doConvolutions() {
             // Echo(itoa(input_from_c0[c].data[lin + j][col + k]));  // TODO: remover; desenvolvimento apenas.
             // Echo("valorKernel");  // TODO: remover; desenvolvimento apenas
             // Echo(itoa(kernel[c][DIM_SQUARE_KERNEL * j + k]));  // TODO: remover; desenvolvimento apenas.
-            // conv_result[c].data[DIM_SQUARE_PADDED_IMAGE * (lin + j) + col + k] = aSimpleReLu(input_from_c0[c].data[lin + j][col + k] * kernel[c].data[DIM_SQUARE_KERNEL * j + k]);
-            conv_result[c].data[DIM_SQUARE_PADDED_IMAGE * (lin + j) + col + k] = aSimpleReLu(input_from_c0[c].data[lin + j][col + k] * kernel[c][DIM_SQUARE_KERNEL * j + k]);
+            conv_result[c].data[DIM_SQUARE_PADDED_IMAGE * (lin + j) + col + k] = aSimpleReLu(aSimpleIntegerDivision(input_from_c0[c].data[lin + j][col + k], kernel[c][DIM_SQUARE_KERNEL * j + k], MUL_NUMERATOR, MUL_DENOMINATOR));
           }
         }
       }

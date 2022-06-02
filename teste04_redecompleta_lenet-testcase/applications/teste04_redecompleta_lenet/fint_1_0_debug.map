@@ -102,29 +102,30 @@ LOAD fint_1_0.o
 .plt
  *(.plt)
 
-.text           0x0000000000000024     0x168c
+.text           0x0000000000000024     0x16d8
                 0x0000000000000024                _ftext = .
  *(.text .stub .text.* .gnu.linkonce.t.*)
  .text          0x0000000000000024       0x10 boot_task.o
                 0x0000000000000024                SystemCall
- .text          0x0000000000000034     0x167c fint_1_0.o
+ .text          0x0000000000000034     0x16c8 fint_1_0.o
                 0x00000000000004d0                strcpy
                 0x0000000000000150                itoh
                 0x0000000000000034                itoa
                 0x0000000000000220                add
-                0x0000000000000588                doConvolutions
+                0x00000000000005c0                doConvolutions
                 0x000000000000025c                fixetoa
                 0x00000000000001f4                rand
-                0x00000000000006fc                maxpooling
+                0x0000000000000748                maxpooling
                 0x0000000000000510                aSimpleReLu
                 0x0000000000000230                memset
-                0x0000000000001568                main
-                0x0000000000001438                acquireDataFromC0
-                0x0000000000000824                dispatchResultsToC2
+                0x00000000000015b4                main
+                0x0000000000001484                acquireDataFromC0
+                0x0000000000000870                dispatchResultsToC2
                 0x00000000000004f0                strlen
-                0x0000000000000528                insertLine
+                0x0000000000000560                insertLine
                 0x00000000000001dc                abs
                 0x0000000000000228                sub
+                0x0000000000000528                aSimpleIntegerDivision
  *(.text.*personality*)
  *(.gnu.warning)
  *(.mips16.fn.*)
@@ -132,19 +133,19 @@ LOAD fint_1_0.o
 
 .fini
  *(.fini)
-                0x00000000000016b0                PROVIDE (__etext, .)
-                0x00000000000016b0                PROVIDE (_etext, .)
-                0x00000000000016b0                PROVIDE (etext, .)
+                0x00000000000016fc                PROVIDE (__etext, .)
+                0x00000000000016fc                PROVIDE (_etext, .)
+                0x00000000000016fc                PROVIDE (etext, .)
 
-.rodata         0x00000000000016b0       0x54
+.rodata         0x00000000000016fc       0x54
  *(.rodata .rodata.* .gnu.linkonce.r.*)
  .rodata.str1.4
-                0x00000000000016b0       0x44 fint_1_0.o
- .rodata        0x00000000000016f4       0x10 fint_1_0.o
-                0x00000000000016f8                IDENTIFIER_CONVLAYER
-                0x0000000000001700                MSGTYPE_ISDATA
-                0x00000000000016f4                IDENTIFIER_APP
-                0x00000000000016fc                MSGTYPE_FINISHED
+                0x00000000000016fc       0x44 fint_1_0.o
+ .rodata        0x0000000000001740       0x10 fint_1_0.o
+                0x0000000000001744                IDENTIFIER_CONVLAYER
+                0x000000000000174c                MSGTYPE_ISDATA
+                0x0000000000001740                IDENTIFIER_APP
+                0x0000000000001748                MSGTYPE_FINISHED
 
 .rodata1
  *(.rodata1)
@@ -163,7 +164,7 @@ LOAD fint_1_0.o
 
 .gcc_except_table
  *(.gcc_except_table .gcc_except_table.*)
-                0x0000000000001704                . = (ALIGN (0x40000) - ((0x40000 - .) & 0x3ffff))
+                0x0000000000001750                . = (ALIGN (0x40000) - ((0x40000 - .) & 0x3ffff))
                 0x0000000000042000                . = (0x40000 DATA_SEGMENT_ALIGN 0x1000)
 
 .eh_frame
@@ -380,6 +381,6 @@ LOAD fint_1_0.o
  *(.note.GNU-stack)
 OUTPUT(fint_1_0_debug.elf elf32-bigmips)
 
-.pdr            0x0000000000000000      0x260
+.pdr            0x0000000000000000      0x280
  .pdr           0x0000000000000000       0x40 boot_task.o
- .pdr           0x0000000000000040      0x220 fint_1_0.o
+ .pdr           0x0000000000000040      0x240 fint_1_0.o
