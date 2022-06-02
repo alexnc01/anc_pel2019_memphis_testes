@@ -19,6 +19,11 @@ class NumpyArrayEncoder(JSONEncoder):
             return obj.tolist()
         return JSONEncoder.default(self, obj)
 
+def weights_structure(w):
+    if isinstance(w, list) or isinstance(w, np.ndarray):
+      return len(w), [weights_structure(j) for j in w]
+    else:
+      pass
 
 def valuesFromList(m):
   for v in m:
@@ -78,14 +83,20 @@ for f in files:
         print('carregado.')
         weights = model.get_weights()
         weights_InvertedAndMultiplied = (np.power(np.array(weights), -1) * multiplier).tolist()
+        weights_Structure = weights_structure(weights)
 
         jsonPesos = {'pesos': weights}
+        jsonStructure = {'estrutura': weights_Structure}
         listPesos = list(valuesFromList(weights))
         jsonPesosInvertidosEMultiplicados = {'pesos': roundList(weights_InvertedAndMultiplied)}
 
         with open(f'{f}.json', "w") as write_file:
             write_file.truncate()
             json.dump(jsonPesos, write_file, cls=NumpyArrayEncoder)
+
+        with open(f'{f}_structure.json', "w") as write_file:
+            write_file.truncate()
+            json.dump(jsonStructure, write_file, cls=NumpyArrayEncoder)
 
         with open(f'{f}.csv', "w") as write_file_csv:
             write_file_csv.truncate()
