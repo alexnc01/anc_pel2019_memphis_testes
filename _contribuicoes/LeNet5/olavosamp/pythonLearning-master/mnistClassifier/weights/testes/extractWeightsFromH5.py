@@ -21,7 +21,7 @@ class NumpyArrayEncoder(JSONEncoder):
 
 def weights_structure(w):
     if isinstance(w, list) or isinstance(w, np.ndarray):
-      return len(w), [weights_structure(j) for j in w]
+      return {'tamanho': len(w), 'conteudo': [weights_structure(j) for j in w]}
     else:
       pass
 
