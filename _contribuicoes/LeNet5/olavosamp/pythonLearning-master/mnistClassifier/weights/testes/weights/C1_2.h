@@ -5,5 +5,5 @@
 
 
 #define BIAS -151125
-#define WEIGHTS {}
+#define WEIGHTS }
 

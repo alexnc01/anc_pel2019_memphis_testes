@@ -48,6 +48,7 @@ def formatWeights(input=[]):
     output = "{"
     for value in input:
         output += f"{value}, "
+    output = output[:-2]  # to remove that last comma
     output += "}"
     return output
 
