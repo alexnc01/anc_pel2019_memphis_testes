@@ -44,16 +44,24 @@ def parseFC(weights=None, group=0, inputs=120, filters=84):
         parsedWeights[str(filter)]['bias'] = weights[group + 1][filter]    
     return parsedWeights
 
-def formatWeights(input=[]):
+def formatWeights(input=[], groupsOf=0):
     output = "{"
-    for value in input:
+    for count, value in enumerate(input):
+        if groupsOf > 0 and count % groupsOf == 0:
+            if count == 0:
+                output += "{"  # grouped output, opening first group
+            else:
+                output = output[:-2]  # to remove that last comma
+                output += "}, {"  # groupe output, intemediary closing
         output += f"{value}, "
     output = output[:-2]  # to remove that last comma
+    if groupsOf > 0:
+        output += "}"  #final group closing
     output += "}"
     return output
 
 
-def dumpToFile(content=None, prefix='ANY'):
+def dumpToFile(content=None, prefix='ANY', groupsOf=0):
     if content is None:
         return False
     for id in content.keys():
@@ -61,7 +69,7 @@ def dumpToFile(content=None, prefix='ANY'):
             f.truncate
             f.write(f"\n\n\n/* {prefix}_{id}.h */ \n\n\n")
             f.write(f"#define BIAS {content[id]['bias']}\n")
-            f.write(f"#define WEIGHTS {formatWeights(content[id]['weights'])}\n\n")
+            f.write(f"#define WEIGHTS {formatWeights(content[id]['weights'], groupsOf=groupsOf)}\n\n")
         f.close
 
 
@@ -71,19 +79,19 @@ def dumpToFile(content=None, prefix='ANY'):
 if __name__ == "__main__":
     weights = parseFile()
     print("C1")
-    dumpToFile(content=parseConv(weights=weights, group=0, lines=5, columns=5, depth=0, filters=6), prefix="C1")   #C1
+    dumpToFile(content=parseConv(weights=weights, group=0, lines=5, columns=5, depth=1, filters=6), prefix="C1", groupsOf=0)   #C1
 
     print("C3")
-    dumpToFile(content=parseConv(weights=weights, group=2, lines=5, columns=5, depth=6, filters=16), prefix="C3")  #C3 
+    dumpToFile(content=parseConv(weights=weights, group=2, lines=5, columns=5, depth=6, filters=16), prefix="C3", groupsOf=6)  #C3 
 
     print("C5")
-    dumpToFile(content=parseConv(weights=weights, group=4, lines=5, columns=5, depth=16, filters=120), prefix="C5") #C5
+    dumpToFile(content=parseConv(weights=weights, group=4, lines=5, columns=5, depth=16, filters=120), prefix="C5", groupsOf=16) #C5
 
     print("F6")
-    dumpToFile(content=parseFC(weights=weights, group=6, inputs=120, filters=84), prefix="F6") #F6
+    dumpToFile(content=parseFC(weights=weights, group=6, inputs=120, filters=84), prefix="F6", groupsOf=0) #F6
     
     print("OUTPUT")
-    dumpToFile(content=parseFC(weights=weights, group=8, inputs=84, filters=10), prefix="OUTPUT")  #OUTPUT
+    dumpToFile(content=parseFC(weights=weights, group=8, inputs=84, filters=10), prefix="OUTPUT", groupsOf=0)  #OUTPUT
 
             
 
