@@ -1,7 +1,8 @@
 
 
 
-/* OUTPUT_0.h */ 
+/* OUTPUT_0.h 
+   Weights extracted from leNet5-01_invertedAndMultiplied.json */ 
 
 
 #define BIAS -10944664

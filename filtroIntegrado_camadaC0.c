@@ -8,12 +8,12 @@
 #include <stdbool.h>
 #include "./extra/inputdata.c"
 #include "./extra/functions.c"
+#include "./extra/weights/#weights_file#"
 
 #define IDENTIFIER_CONVLAYER_FILTER #identifier_convlayer_filter#
 #define DIM_SQUARE_PADDED_IMAGE #dim_square_image#
 #define DIM_SQUARE_PADDED_IMAGE_PADDING #dim_square_image_padding#
 #define DIM_SQUARE_KERNEL #dim_square_kernel#
-#define A_SERIALIZED_KERNEL #a_serialized_kernel#
 #define DIM_SQUARE_POOLING #dim_square_pooling#
 #define POOLING_STRIDE #pooling_stride#
 #define MUL_NUMERATOR 1
@@ -28,7 +28,7 @@ int j = 0, k = 0, index_image = 0, lin = 0, col = 0;  // TODO: melhorar, nao pre
 int numExpectedMessages = 0;
 unsigned int value_from_activation = 0;
 
-int kernels[DIM_SQUARE_KERNEL * DIM_SQUARE_KERNEL] = A_SERIALIZED_KERNEL;
+int kernels[DIM_SQUARE_KERNEL * DIM_SQUARE_KERNEL] = WEIGHTS;
 int conv_result[DIM_SQUARE_PADDED_IMAGE][DIM_SQUARE_PADDED_IMAGE];
 int pooling_result[(DIM_SQUARE_PADDED_IMAGE - DIM_SQUARE_PADDED_IMAGE_PADDING * 2)/POOLING_STRIDE][(DIM_SQUARE_PADDED_IMAGE - DIM_SQUARE_PADDED_IMAGE_PADDING * 2)/POOLING_STRIDE];
 

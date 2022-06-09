@@ -1,7 +1,8 @@
 
 
 
-/* C1_4.h */ 
+/* C1_4.h 
+   Weights extracted from leNet5-01_invertedAndMultiplied.json */ 
 
 
 #define BIAS 352680
