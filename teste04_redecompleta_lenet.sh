@@ -21,7 +21,7 @@ DIM_SQUARE_PADDED_IMAGE_PADDING=2
 DIM_SQUARE_KERNEL=5
 DIM_SQUARE_POOLING=2
 #NUM_CHANNELS_PER_LAYER=(6 16 120)
-NUM_CHANNELS_PER_LAYER=(6 16 120 84 10)  # TODO: teste de C2 apenas! Voltar ao valor original, depois
+NUM_CHANNELS_PER_LAYER=(6 16 120 84 1)  # TODO: teste de C2 apenas! Voltar ao valor original, depois
 POOLING_STRIDE=2
 # SERIALIZED_KERNEL="{-3, -2, -1, 0, 1, 2, 3, 2, 1, 0, -1, -2, -3, -2, -1, 0, 1, 2, 3, 2, 1, 0, -1, -2, -3}"  # TODO: checar a codificacao de negativos! (todos signed?)
 SERIALIZED_KERNEL="{1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1}"  # TODO: checar a codificacao de negativos! (todos signed?)
@@ -61,6 +61,7 @@ mkdir "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME
 mkdir "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/extra
 cp "$MEMPHIS_HOME"/extra/inputdata.c "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/extra/inputdata.c;
 cp "$MEMPHIS_HOME"/extra/functions.c "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/extra/functions.c;
+cp -r "$MEMPHIS_HOME"/extra/weights "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/extra/weights;
 
 # edita o arquivo bfic_extra.c
 CONV0_RESULTING_SQUARE_MATRIX_FROM_POOLING_SIDE_SIZE=$((DIM_SQUARE_PADDED_IMAGE - 2))
@@ -100,6 +101,7 @@ for nfc in $(seq 0 $((${NUM_CHANNELS_PER_LAYER[$((ncc))]}-1))); do
   sed -i "s/#a_serialized_kernel#/$SERIALIZED_KERNEL/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_"$ncc"_"$nfc".c;
   sed -i "s/#pooling_stride#/$POOLING_STRIDE/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_"$ncc"_"$nfc".c;
   sed -i "s/#dim_square_pooling#/$DIM_SQUARE_POOLING/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_"$ncc"_"$nfc".c;
+  sed -i "s/#weights_file#/C1_$nfc.h/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_"$ncc"_"$nfc".c;
 done
 
 # Código para os canais de C1
@@ -119,6 +121,7 @@ for nfc in $(seq 0 $((${NUM_CHANNELS_PER_LAYER[$((ncc))]}-1))); do
   sed -i "s/#a_serialized_kernel#/$SERIALIZED_KERNEL/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_"$ncc"_"$nfc".c;
   sed -i "s/#pooling_stride#/$POOLING_STRIDE/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_"$ncc"_"$nfc".c;
   sed -i "s/#sending_messages_to_c2#/$INSTRUCOES_SAIDA_C1/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_"$ncc"_"$nfc".c;
+  sed -i "s/#weights_file#/C3_$nfc.h/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_"$ncc"_"$nfc".c;
 done
 
 
@@ -138,6 +141,7 @@ for nfc in $(seq 0 $((${NUM_CHANNELS_PER_LAYER[$((ncc))]}-1))); do
   # sed -i "s/#dim_square_kernel#/$DIM_SQUARE_KERNEL/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_"$ncc"_"$nfc".c;
   # sed -i "s/#a_serialized_kernel#/$SERIALIZED_KERNEL/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_"$ncc"_"$nfc".c;
   sed -i "s/#sending_messages_to_f6#/$INSTRUCOES_SAIDA_C2/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_"$ncc"_"$nfc".c;
+  sed -i "s/#weights_file#/C5_$nfc.h/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_"$ncc"_"$nfc".c;
 done
 
 
@@ -158,6 +162,7 @@ for nfc in $(seq 0 $((${NUM_CHANNELS_PER_LAYER[$((ncc))]}/${F6_NUMBER_OF_PERCEPT
   # sed -i "s/#dim_square_kernel#/$DIM_SQUARE_KERNEL/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/f6_"$nfc".c;
   # sed -i "s/#a_serialized_kernel#/$SERIALIZED_KERNEL/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/f6_"$nfc".c;
   sed -i "s/#acquire_data_from_c5#/$INSTRUCOES_ENTRADA_F6/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/f6_"$nfc".c;
+  sed -i "s/#weights_file#/F6_$nfc.h/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/f6_"$nfc".c;
 done
 
 # Código para os canais de OUTPUT
@@ -170,6 +175,7 @@ done
 for nfc in $(seq 0 $((${NUM_CHANNELS_PER_LAYER[$((ncc))]}-1))); do
   cp "$MEMPHIS_HOME"/fc_output.c "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/out_"$nfc".c;
   sed -i "s/#acquire_data_from_f6#/$INSTRUCOES_ENTRADA_OUTPUT/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/out_"$nfc".c;
+  sed -i "s/#weights_file#/OUTPUT_$nfc.h/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/out_"$nfc".c;
 done
 
 ########################################################

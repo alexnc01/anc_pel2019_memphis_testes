@@ -13,10 +13,12 @@ from warnings import filters
 inputFile = sys.argv[1]
 outputFolder = sys.argv[2]
 
+
 def parseFile(inputPath=inputFile):
     with open(inputPath, 'r') as file:
         content = json.load(file)
         return content["pesos"]
+
 
 def parseConv(weights=None, group=0, lines=5, columns=5, depth=1, filters=6):
     if weights == None:
@@ -32,6 +34,7 @@ def parseConv(weights=None, group=0, lines=5, columns=5, depth=1, filters=6):
         parsedWeights[str(filter)]['bias'] = weights[group + 1][filter]    
     return parsedWeights
 
+
 def parseFC(weights=None, group=0, inputs=120, filters=84):
     if weights == None:
         weights = parseFile()
@@ -43,6 +46,7 @@ def parseFC(weights=None, group=0, inputs=120, filters=84):
             parsedWeights[str(filter)]['weights'].append(weights[group][input][filter])
         parsedWeights[str(filter)]['bias'] = weights[group + 1][filter]    
     return parsedWeights
+
 
 def formatWeights(input=[], groupsOf=0):
     output = "{"
@@ -60,6 +64,7 @@ def formatWeights(input=[], groupsOf=0):
     output += "}"
     return output
 
+
 def dumpToFile(content=None, prefix='ANY', groupsOf=0):
     if content is None:
         return False
@@ -72,7 +77,8 @@ def dumpToFile(content=None, prefix='ANY', groupsOf=0):
             f.write(f"#define WEIGHTS {formatWeights(content[id]['weights'], groupsOf=groupsOf)}\n\n")
         f.close
 
-def dumpToF6File(content=None, prefix='F6', perceptronsPerTask=14):
+
+def dumpToFCFile(content=None, prefix='F6', perceptronsPerTask=14, numberOfInputs=120):
     if content is None:
         return False
 
@@ -81,7 +87,7 @@ def dumpToF6File(content=None, prefix='F6', perceptronsPerTask=14):
     output = "{"
     bias = "{"
     for id in content.keys():
-        output += formatWeights(content[id]['weights'], groupsOf=120)[1:-1]  # because each Perceptron receives 120 inputs
+        output += formatWeights(content[id]['weights'], groupsOf=numberOfInputs)[1:-1]  # because each Perceptron receives 120 inputs
         bias += str(content[id]['bias'])
         perceptronCounter -= 1
         if perceptronCounter != 0:
@@ -104,8 +110,6 @@ def dumpToF6File(content=None, prefix='F6', perceptronsPerTask=14):
             bias = "{"
 
 
-
-
 if __name__ == "__main__":
     weights = parseFile()
     print("C1")
@@ -118,10 +122,10 @@ if __name__ == "__main__":
     dumpToFile(content=parseConv(weights=weights, group=4, lines=5, columns=5, depth=16, filters=120), prefix="C5", groupsOf=25) #C5
 
     print("F6")
-    dumpToF6File(content=parseFC(weights=weights, group=6, inputs=120, filters=84), prefix="F6", perceptronsPerTask=14) #F6
+    dumpToFCFile(content=parseFC(weights=weights, group=6, inputs=120, filters=84), prefix="F6", perceptronsPerTask=14, numberOfInputs=120) #F6
     
     print("OUTPUT")
-    dumpToFile(content=parseFC(weights=weights, group=8, inputs=84, filters=10), prefix="OUTPUT", groupsOf=0)  #OUTPUT
+    dumpToFCFile(content=parseFC(weights=weights, group=8, inputs=84, filters=10), prefix="OUTPUT", perceptronsPerTask=10, numberOfInputs=84)  #OUTPUT
 
             
 

@@ -7,13 +7,14 @@
 #include <stdlib.h>
 #include <stdbool.h>
 #include "./extra/functions.c"
+#include "./extra/weights/C3_15.h"
 
 // TODO: acertar o script de montagem !
 #define IDENTIFIER_CONVLAYER_FILTER 15
 // #define DIM_SQUARE_PADDED_IMAGE 32
 // #define DIM_SQUARE_PADDED_IMAGE_PADDING 2
 // #define DIM_SQUARE_KERNEL 5
-// #define A_KERNEL {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1}   // TODO: desenvolvimento apenas! (1)
+// #define WEIGHTS {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1}   // TODO: desenvolvimento apenas! (1)
 // #define POOLING_STRIDE 2
 // #define C0_NUMBER_OF_CHANNELS #numberOfFilters#
 // #define C0_RESULT_SIDE_SIZE #dimensionOfConv0ResultSide#
@@ -24,7 +25,6 @@
 // #define IDENTIFIER_CONVLAYER_FILTER 1
 #define DIM_INPUT_IMAGE_PADDING 2
 #define DIM_SQUARE_KERNEL 5
-#define A_KERNEL {{1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1}, {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1}, {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1}, {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1}, {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1}, {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1}}
 #define POOLING_STRIDE 2
 #define C0_NUMBER_OF_CHANNELS 6
 #define C0_RESULT_SIDE_SIZE 14
@@ -57,8 +57,8 @@ typedef struct{
 ConvResult conv_result[C0_NUMBER_OF_CHANNELS];
 
 int pooling_result[DIM_SQUARE_POOLING_RESULT][DIM_SQUARE_POOLING_RESULT];
-// int kernel_temp[C0_NUMBER_OF_CHANNELS][DIM_SQUARE_PADDED_IMAGE * DIM_SQUARE_PADDED_IMAGE] = A_KERNEL;
-int kernel[C0_NUMBER_OF_CHANNELS][DIM_SQUARE_PADDED_IMAGE * DIM_SQUARE_PADDED_IMAGE] = A_KERNEL;
+// int kernel_temp[C0_NUMBER_OF_CHANNELS][DIM_SQUARE_PADDED_IMAGE * DIM_SQUARE_PADDED_IMAGE] = WEIGHTS;
+int kernel[C0_NUMBER_OF_CHANNELS][DIM_SQUARE_PADDED_IMAGE * DIM_SQUARE_PADDED_IMAGE] = WEIGHTS;
 
 // will receive the message from a filter on msgInConv0;
 Message msgInConv0;

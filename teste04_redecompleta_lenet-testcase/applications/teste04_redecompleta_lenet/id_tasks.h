@@ -147,12 +147,3 @@
 #define	fint_2_98	146
 #define	fint_2_99	147
 #define	out_0	148
-#define	out_1	149
-#define	out_2	150
-#define	out_3	151
-#define	out_4	152
-#define	out_5	153
-#define	out_6	154
-#define	out_7	155
-#define	out_8	156
-#define	out_9	157

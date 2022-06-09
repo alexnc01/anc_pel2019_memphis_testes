@@ -74,15 +74,15 @@ int dispatchResultsToOUTPUT() {
   }  //TODO: se o resultado fosse depositado diretamente no payload da mensagem, esse loop seria desnecessario
 
   Send(&msgOutOUTPUT, out_0);  // send a line to the next stage
-  Send(&msgOutOUTPUT, out_1);  // send a line to the next stage
-  Send(&msgOutOUTPUT, out_2);  // send a line to the next stage
-  Send(&msgOutOUTPUT, out_3);  // send a line to the next stage
-  Send(&msgOutOUTPUT, out_4);  // send a line to the next stage
-  Send(&msgOutOUTPUT, out_5);  // send a line to the next stage
-  Send(&msgOutOUTPUT, out_6);  // send a line to the next stage
-  Send(&msgOutOUTPUT, out_7);  // send a line to the next stage
-  Send(&msgOutOUTPUT, out_8);  // send a line to the next stage
-  Send(&msgOutOUTPUT, out_9);  // send a line to the next stage
+  // Send(&msgOutOUTPUT, out_1);  // send a line to the next stage
+  // Send(&msgOutOUTPUT, out_2);  // send a line to the next stage
+  // Send(&msgOutOUTPUT, out_3);  // send a line to the next stage
+  // Send(&msgOutOUTPUT, out_4);  // send a line to the next stage
+  // Send(&msgOutOUTPUT, out_5);  // send a line to the next stage
+  // Send(&msgOutOUTPUT, out_6);  // send a line to the next stage
+  // Send(&msgOutOUTPUT, out_7);  // send a line to the next stage
+  // Send(&msgOutOUTPUT, out_8);  // send a line to the next stage
+  // Send(&msgOutOUTPUT, out_9);  // send a line to the next stage
 
 	Echo("Dados despachados para OUTPUT.");  // TODO: remover; desenvolvimento apenas
   return 0;
