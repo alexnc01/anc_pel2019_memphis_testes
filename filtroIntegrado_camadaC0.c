@@ -29,6 +29,7 @@ int numExpectedMessages = 0;
 unsigned int value_from_activation = 0;
 
 int kernels[DIM_SQUARE_KERNEL * DIM_SQUARE_KERNEL] = WEIGHTS;
+int bias = BIAS;
 int conv_result[DIM_SQUARE_PADDED_IMAGE][DIM_SQUARE_PADDED_IMAGE];
 int pooling_result[(DIM_SQUARE_PADDED_IMAGE - DIM_SQUARE_PADDED_IMAGE_PADDING * 2)/POOLING_STRIDE][(DIM_SQUARE_PADDED_IMAGE - DIM_SQUARE_PADDED_IMAGE_PADDING * 2)/POOLING_STRIDE];
 
@@ -42,7 +43,7 @@ int kernel() {
             for (j = 0; j < DIM_SQUARE_KERNEL; j++) {
                 for (k = 0; k < DIM_SQUARE_KERNEL; k++) {
                     index_image = (DIM_SQUARE_PADDED_IMAGE * (lin + j)) + (col + k);
-										conv_result[lin + j][col + k] = aSimpleReLu(aSimpleIntegerDivision(serialized_input_data[index_image], kernels[DIM_SQUARE_KERNEL * j + k], MUL_NUMERATOR, MUL_DENOMINATOR));
+										conv_result[lin + j][col + k] = aSimpleReLu(aSimpleIntegerDivision(serialized_input_data[index_image], kernels[DIM_SQUARE_KERNEL * j + k], MUL_NUMERATOR, MUL_DENOMINATOR) - bias);
 										// Echo(itoa(conv_result[lin + j][col + k]));
                 }
             }

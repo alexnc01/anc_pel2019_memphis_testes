@@ -21,6 +21,7 @@
  int input_from_f6[F6_OUTPUT_SIZE];
  int output_from_OUTPUT[OUTPUT_NUMBER_OF_PERCEPTRONS_PER_TASK];
  int weights[OUTPUT_NUMBER_OF_PERCEPTRONS_PER_TASK][F6_OUTPUT_SIZE] = WEIGHTS;
+ int bias[OUTPUT_NUMBER_OF_PERCEPTRONS_PER_TASK] = BIAS;
 
  // will receive the message from a filter on msgInConv1;
  Message msgInF6;
@@ -41,7 +42,7 @@
  int aPerceptron(int perceptron_number) {
    int result = 0;
    for (int i=0; i < F6_OUTPUT_SIZE; i++) {
-     result += aSimpleReLu(aSimpleIntegerDivision(input_from_f6[i], weights[perceptron_number][i], MUL_NUMERATOR, MUL_DENOMINATOR));
+     result += aSimpleReLu(aSimpleIntegerDivision(input_from_f6[i], weights[perceptron_number][i], MUL_NUMERATOR, MUL_DENOMINATOR) - bias[perceptron_number]);
    }
    output_from_OUTPUT[perceptron_number] = result;
    Echo(itoa(output_from_OUTPUT[perceptron_number]));  // TODO: remover; desenvolvimento apenas

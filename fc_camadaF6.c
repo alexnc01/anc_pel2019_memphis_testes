@@ -23,6 +23,7 @@
 int input_from_c5[C5_OUTPUT_SIZE];
 int output_from_f6[F6_NUMBER_OF_PERCEPTRONS_PER_TASK];
 int weights[F6_NUMBER_OF_PERCEPTRONS_PER_TASK][C5_OUTPUT_SIZE] = WEIGHTS;
+int bias[F6_NUMBER_OF_PERCEPTRONS_PER_TASK] = BIAS;
 
 // will receive the message from a filter on msgInConv2;
 Message msgInC5;
@@ -39,7 +40,7 @@ int insertValue(int c5_channel, Message *content) {
 int aPerceptron(int perceptron_number) {
   int result = 0;
   for (int i=0; i < C5_OUTPUT_SIZE; i++) {
-    result += aSimpleReLu(aSimpleIntegerDivision(input_from_c5[i], weights[perceptron_number][i], MUL_NUMERATOR, MUL_DENOMINATOR));
+    result += aSimpleReLu(aSimpleIntegerDivision(input_from_c5[i], weights[perceptron_number][i], MUL_NUMERATOR, MUL_DENOMINATOR) - bias[perceptron_number]);
   }
   output_from_f6[perceptron_number] = result;
   return 0;
