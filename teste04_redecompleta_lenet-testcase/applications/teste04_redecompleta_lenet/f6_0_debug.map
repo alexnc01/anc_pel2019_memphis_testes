@@ -101,26 +101,26 @@ LOAD f6_0.o
 .plt
  *(.plt)
 
-.text           0x0000000000000024     0x1b40
+.text           0x0000000000000024     0x1b54
                 0x0000000000000024                _ftext = .
  *(.text .stub .text.* .gnu.linkonce.t.*)
  .text          0x0000000000000024       0x10 boot_task.o
                 0x0000000000000024                SystemCall
- .text          0x0000000000000034     0x1b30 f6_0.o
+ .text          0x0000000000000034     0x1b44 f6_0.o
                 0x00000000000004d0                strcpy
                 0x0000000000000150                itoh
                 0x0000000000000034                itoa
-                0x0000000000000714                acquireDataFromC5
+                0x0000000000000728                acquireDataFromC5
                 0x0000000000000220                add
                 0x000000000000025c                fixetoa
                 0x0000000000000580                aPerceptron
                 0x00000000000001f4                rand
-                0x0000000000000630                doComputations
+                0x0000000000000644                doComputations
                 0x0000000000000560                insertValue
                 0x0000000000000510                aSimpleReLu
                 0x0000000000000230                memset
-                0x0000000000001a10                main
-                0x0000000000000674                dispatchResultsToOUTPUT
+                0x0000000000001a24                main
+                0x0000000000000688                dispatchResultsToOUTPUT
                 0x00000000000004f0                strlen
                 0x00000000000001dc                abs
                 0x0000000000000228                sub
@@ -132,14 +132,14 @@ LOAD f6_0.o
 
 .fini
  *(.fini)
-                0x0000000000001b64                PROVIDE (__etext, .)
-                0x0000000000001b64                PROVIDE (_etext, .)
-                0x0000000000001b64                PROVIDE (etext, .)
+                0x0000000000001b78                PROVIDE (__etext, .)
+                0x0000000000001b78                PROVIDE (_etext, .)
+                0x0000000000001b78                PROVIDE (etext, .)
 
-.rodata         0x0000000000001b64       0xb8
+.rodata         0x0000000000001b78       0xb8
  *(.rodata .rodata.* .gnu.linkonce.r.*)
  .rodata.str1.4
-                0x0000000000001b64       0xb8 f6_0.o
+                0x0000000000001b78       0xb8 f6_0.o
 
 .rodata1
  *(.rodata1)
@@ -158,8 +158,8 @@ LOAD f6_0.o
 
 .gcc_except_table
  *(.gcc_except_table .gcc_except_table.*)
-                0x0000000000001c1c                . = (ALIGN (0x40000) - ((0x40000 - .) & 0x3ffff))
-                0x0000000000041c1c                . = (0x40000 DATA_SEGMENT_ALIGN 0x1000)
+                0x0000000000001c30                . = (ALIGN (0x40000) - ((0x40000 - .) & 0x3ffff))
+                0x0000000000041c30                . = (0x40000 DATA_SEGMENT_ALIGN 0x1000)
 
 .eh_frame
  *(.eh_frame)
@@ -174,22 +174,22 @@ LOAD f6_0.o
  *(.tbss .tbss.* .gnu.linkonce.tb.*)
  *(.tcommon)
 
-.preinit_array  0x0000000000041c1c        0x0
-                0x0000000000041c1c                PROVIDE (__preinit_array_start, .)
+.preinit_array  0x0000000000041c30        0x0
+                0x0000000000041c30                PROVIDE (__preinit_array_start, .)
  *(.preinit_array)
-                0x0000000000041c1c                PROVIDE (__preinit_array_end, .)
+                0x0000000000041c30                PROVIDE (__preinit_array_end, .)
 
-.init_array     0x0000000000041c1c        0x0
-                0x0000000000041c1c                PROVIDE (__init_array_start, .)
+.init_array     0x0000000000041c30        0x0
+                0x0000000000041c30                PROVIDE (__init_array_start, .)
  *(SORT(.init_array.*))
  *(.init_array)
-                0x0000000000041c1c                PROVIDE (__init_array_end, .)
+                0x0000000000041c30                PROVIDE (__init_array_end, .)
 
-.fini_array     0x0000000000041c1c        0x0
-                0x0000000000041c1c                PROVIDE (__fini_array_start, .)
+.fini_array     0x0000000000041c30        0x0
+                0x0000000000041c30                PROVIDE (__fini_array_start, .)
  *(.fini_array)
  *(SORT(.fini_array.*))
-                0x0000000000041c1c                PROVIDE (__fini_array_end, .)
+                0x0000000000041c30                PROVIDE (__fini_array_end, .)
 
 .ctors
  *crtbegin*.o(.ctors)
@@ -209,20 +209,21 @@ LOAD f6_0.o
 .data.rel.ro
  *(.data.rel.ro.local* .gnu.linkonce.d.rel.ro.local.*)
  *(.data.rel.ro* .gnu.linkonce.d.rel.ro.*)
-                0x0000000000041c1c                . = (. DATA_SEGMENT_RELRO_END 0x0)
+                0x0000000000041c30                . = (. DATA_SEGMENT_RELRO_END 0x0)
 
-.data           0x0000000000041c1c     0x1a40
-                0x0000000000041c1c                _fdata = .
+.data           0x0000000000041c30     0x1a78
+                0x0000000000041c30                _fdata = .
  *(.data .data.* .gnu.linkonce.d.*)
- .data          0x0000000000041c1c        0x0 boot_task.o
- .data          0x0000000000041c1c     0x1a40 f6_0.o
-                0x0000000000041c1c                weights
+ .data          0x0000000000041c30        0x0 boot_task.o
+ .data          0x0000000000041c30     0x1a78 f6_0.o
+                0x0000000000043670                bias
+                0x0000000000041c30                weights
  *(.gnu.linkonce.d.*personality*)
 
 .data1
  *(.data1)
-                0x000000000004365c                . = .
-                0x000000000004b650                _gp = (ALIGN (0x10) + 0x7ff0)
+                0x00000000000436a8                . = .
+                0x000000000004b6a0                _gp = (ALIGN (0x10) + 0x7ff0)
 
 .got
  *(.got.plt)
@@ -236,33 +237,33 @@ LOAD f6_0.o
 
 .lit4
  *(.lit4)
-                0x000000000004365c                _edata = .
-                0x000000000004365c                PROVIDE (edata, .)
-                0x000000000004365c                __bss_start = .
-                0x000000000004365c                _fbss = .
+                0x00000000000436a8                _edata = .
+                0x00000000000436a8                PROVIDE (edata, .)
+                0x00000000000436a8                __bss_start = .
+                0x00000000000436a8                _fbss = .
 
 .sbss
  *(.dynsbss)
  *(.sbss .sbss.* .gnu.linkonce.sb.*)
  *(.scommon)
 
-.bss            0x000000000004365c      0x664
+.bss            0x00000000000436a8      0x664
  *(.dynbss)
  *(.bss .bss.* .gnu.linkonce.b.*)
- .bss           0x000000000004365c        0x0 boot_task.o
- .bss           0x000000000004365c       0x44 f6_0.o
+ .bss           0x00000000000436a8        0x0 boot_task.o
+ .bss           0x00000000000436a8       0x44 f6_0.o
  *(COMMON)
- COMMON         0x00000000000436a0      0x620 f6_0.o
-                0x00000000000436a0                output_from_f6
-                0x00000000000436d8                msgInC5
-                0x00000000000438dc                msgOutOUTPUT
-                0x0000000000043ae0                input_from_c5
-                0x0000000000043cc0                . = ALIGN ((. != 0x0)?0x4:0x1)
-                0x0000000000043cc0                . = ALIGN (0x4)
-                0x0000000000043cc0                . = ALIGN (0x4)
-                0x0000000000043cc0                _end = .
-                0x0000000000043cc0                PROVIDE (end, .)
-                0x0000000000043cc0                . = DATA_SEGMENT_END (.)
+ COMMON         0x00000000000436ec      0x620 f6_0.o
+                0x00000000000436ec                output_from_f6
+                0x0000000000043724                msgInC5
+                0x0000000000043928                msgOutOUTPUT
+                0x0000000000043b2c                input_from_c5
+                0x0000000000043d0c                . = ALIGN ((. != 0x0)?0x4:0x1)
+                0x0000000000043d0c                . = ALIGN (0x4)
+                0x0000000000043d0c                . = ALIGN (0x4)
+                0x0000000000043d0c                _end = .
+                0x0000000000043d0c                PROVIDE (end, .)
+                0x0000000000043d0c                . = DATA_SEGMENT_END (.)
 
 .stab
  *(.stab)

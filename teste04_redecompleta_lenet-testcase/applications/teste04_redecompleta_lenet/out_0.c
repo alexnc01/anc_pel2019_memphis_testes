@@ -21,6 +21,7 @@
  int input_from_f6[F6_OUTPUT_SIZE];
  int output_from_OUTPUT[OUTPUT_NUMBER_OF_PERCEPTRONS_PER_TASK];
  int weights[OUTPUT_NUMBER_OF_PERCEPTRONS_PER_TASK][F6_OUTPUT_SIZE] = WEIGHTS;
+ int bias[OUTPUT_NUMBER_OF_PERCEPTRONS_PER_TASK] = BIAS;
 
  // will receive the message from a filter on msgInConv1;
  Message msgInF6;
@@ -41,11 +42,11 @@
  int aPerceptron(int perceptron_number) {
    int result = 0;
    for (int i=0; i < F6_OUTPUT_SIZE; i++) {
-     result += aSimpleReLu(aSimpleIntegerDivision(input_from_f6[i], weights[perceptron_number][i], MUL_NUMERATOR, MUL_DENOMINATOR));
+     result += aSimpleReLu(aSimpleIntegerDivision(input_from_f6[i], weights[perceptron_number][i], MUL_NUMERATOR, MUL_DENOMINATOR) - bias[perceptron_number]);
    }
    output_from_OUTPUT[perceptron_number] = result;
    Echo(itoa(output_from_OUTPUT[perceptron_number]));  // TODO: remover; desenvolvimento apenas
-   return 0;
+   return result;
  }
 
 
@@ -76,10 +77,15 @@
  }
 
 int doComputations() {
+  int greatestResult = -2147483648;
+  int result = -2147483648;
   for (int perceptron_number = 0; perceptron_number < OUTPUT_NUMBER_OF_PERCEPTRONS_PER_TASK; perceptron_number++) {
-    aPerceptron(perceptron_number);
+    result = aPerceptron(perceptron_number);
+    if (result > greatestResult) {
+      greatestResult = result;
+    }
   }
-  return 0;
+  return greatestResult;
 }
 
 
@@ -89,6 +95,8 @@ int doComputations() {
      Echo("An OUTPUT member.");
      // Echo("Running filter #");
      // Echo(itoa(IDENTIFIER_CONVLAYER_FILTER));
+
+    int result = 0;
 
      msgInF6.length = F6_OUTPUT_SIZE/F6_NUMBER_OF_PERCEPTRONS_PER_TASK + 8;  //  Data messages supplied from C0. "Plus 8" due message header.
      msgOutOUTPUT.length = OUTPUT_NUMBER_OF_PERCEPTRONS_PER_TASK + 8;  // TODO: talvez nem seja usado.
@@ -101,8 +109,9 @@ int doComputations() {
      acquireDataFromF6();
 
      Echo("Computando...");  // TODO: remover; desenvolvimento apenas
-     doComputations();
-
+     result = doComputations();
+     Echo("Classe:");
+     Echo(itoa(result));
 
      // Finishing...
      Echo("FINISHING-HERE");

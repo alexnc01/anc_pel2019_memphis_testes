@@ -59,6 +59,7 @@ ConvResult conv_result[C0_NUMBER_OF_CHANNELS];
 int pooling_result[DIM_SQUARE_POOLING_RESULT][DIM_SQUARE_POOLING_RESULT];
 // int kernel_temp[C0_NUMBER_OF_CHANNELS][DIM_SQUARE_PADDED_IMAGE * DIM_SQUARE_PADDED_IMAGE] = WEIGHTS;
 int kernel[C0_NUMBER_OF_CHANNELS][DIM_SQUARE_PADDED_IMAGE * DIM_SQUARE_PADDED_IMAGE] = WEIGHTS;
+int bias = BIAS;
 
 // will receive the message from a filter on msgInConv0;
 Message msgInConv0;
@@ -119,7 +120,7 @@ int doConvolutions() {
             // Echo(itoa(input_from_c0[c].data[lin + j][col + k]));  // TODO: remover; desenvolvimento apenas.
             // Echo("valorKernel");  // TODO: remover; desenvolvimento apenas
             // Echo(itoa(kernel[c][DIM_SQUARE_KERNEL * j + k]));  // TODO: remover; desenvolvimento apenas.
-            conv_result[c].data[DIM_SQUARE_PADDED_IMAGE * (lin + j) + col + k] = aSimpleReLu(aSimpleIntegerDivision(input_from_c0[c].data[lin + j][col + k], kernel[c][DIM_SQUARE_KERNEL * j + k], MUL_NUMERATOR, MUL_DENOMINATOR));
+            conv_result[c].data[DIM_SQUARE_PADDED_IMAGE * (lin + j) + col + k] = aSimpleReLu(aSimpleIntegerDivision(input_from_c0[c].data[lin + j][col + k], kernel[c][DIM_SQUARE_KERNEL * j + k], MUL_NUMERATOR, MUL_DENOMINATOR) - bias);
           }
         }
       }

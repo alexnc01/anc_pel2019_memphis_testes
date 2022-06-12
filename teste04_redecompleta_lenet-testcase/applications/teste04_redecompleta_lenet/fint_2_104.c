@@ -65,6 +65,7 @@ Message msgOutConv2;
 
 // int kernel_temp[C1_NUMBER_OF_CHANNELS][DIM_SQUARE_PADDED_IMAGE * DIM_SQUARE_PADDED_IMAGE] = WEIGHTS;
 int kernel[C1_NUMBER_OF_CHANNELS][DIM_SQUARE_KERNEL * DIM_SQUARE_KERNEL] = WEIGHTS;
+int bias = BIAS;
 
 
 int insertLine(int c1_channel, Message *content) {
@@ -140,7 +141,7 @@ int doConvolutions() {
       for (int j = 0; j < DIM_SQUARE_KERNEL; j++) {  // line, on kernel
         for (int k = 0; k < DIM_SQUARE_KERNEL; k++) {  // column, on kernel
           for (int c = 0; c < C1_NUMBER_OF_CHANNELS; c++) {  // number of channels on C0, which determines the depth of kernel and the convolution data
-            conv_result += aSimpleReLu(aSimpleIntegerDivision(input_from_c1[c].data[lin + j][col + k], kernel[c][DIM_SQUARE_KERNEL * j + k], MUL_NUMERATOR, MUL_DENOMINATOR));
+            conv_result += aSimpleReLu(aSimpleIntegerDivision(input_from_c1[c].data[lin + j][col + k], kernel[c][DIM_SQUARE_KERNEL * j + k], MUL_NUMERATOR, MUL_DENOMINATOR) - bias);
           }
         }
       }

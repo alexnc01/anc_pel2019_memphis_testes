@@ -46,7 +46,7 @@
    }
    output_from_OUTPUT[perceptron_number] = result;
    Echo(itoa(output_from_OUTPUT[perceptron_number]));  // TODO: remover; desenvolvimento apenas
-   return 0;
+   return result;
  }
 
 
@@ -59,10 +59,17 @@
  }
 
 int doComputations() {
+  int greatestResult = -2147483648;
+  int result = -2147483648;
+  int perceptronThatHasTheBestResult = 0;
   for (int perceptron_number = 0; perceptron_number < OUTPUT_NUMBER_OF_PERCEPTRONS_PER_TASK; perceptron_number++) {
-    aPerceptron(perceptron_number);
+    result = aPerceptron(perceptron_number);
+    if (result > greatestResult) {
+      greatestResult = result;
+      perceptronThatHasTheBestResult = perceptron_number;
+    }
   }
-  return 0;
+  return perceptronThatHasTheBestResult;
 }
 
 
@@ -72,6 +79,8 @@ int doComputations() {
      Echo("An OUTPUT member.");
      // Echo("Running filter #");
      // Echo(itoa(IDENTIFIER_CONVLAYER_FILTER));
+
+    int result = 0;
 
      msgInF6.length = F6_OUTPUT_SIZE/F6_NUMBER_OF_PERCEPTRONS_PER_TASK + 8;  //  Data messages supplied from C0. "Plus 8" due message header.
      msgOutOUTPUT.length = OUTPUT_NUMBER_OF_PERCEPTRONS_PER_TASK + 8;  // TODO: talvez nem seja usado.
@@ -84,8 +93,9 @@ int doComputations() {
      acquireDataFromF6();
 
      Echo("Computando...");  // TODO: remover; desenvolvimento apenas
-     doComputations();
-
+     result = doComputations();
+     Echo("Classe:");
+     Echo(itoa(result));
 
      // Finishing...
      Echo("FINISHING-HERE");
