@@ -162,26 +162,26 @@ LOAD f6_2.o
 .plt
  *(.plt)
 
-.text           0x0000000000000024     0x1b58
+.text           0x0000000000000024     0x1b74
                 0x0000000000000024                _ftext = .
  *(.text .stub .text.* .gnu.linkonce.t.*)
  .text          0x0000000000000024       0x10 boot_task.o
                 0x0000000000000024                SystemCall
- .text          0x0000000000000034     0x1b48 f6_2.o
+ .text          0x0000000000000034     0x1b64 f6_2.o
                 0x00000000000004d0                strcpy
                 0x0000000000000150                itoh
                 0x0000000000000034                itoa
-                0x000000000000072c                acquireDataFromC5
+                0x0000000000000624                acquireDataFromC5
                 0x0000000000000220                add
                 0x000000000000025c                fixetoa
-                0x0000000000000580                aPerceptron
+                0x0000000000001920                aPerceptron
                 0x00000000000001f4                rand
-                0x0000000000000644                doComputations
+                0x0000000000001a00                doComputations
                 0x0000000000000560                insertValue
                 0x0000000000000510                aSimpleReLu
                 0x0000000000000230                memset
-                0x0000000000001a28                main
-                0x0000000000000688                dispatchResultsToOUTPUT
+                0x0000000000001a44                main
+                0x0000000000000580                dispatchResultsToOUTPUT
                 0x00000000000004f0                strlen
                 0x00000000000001dc                abs
                 0x0000000000000228                sub
@@ -193,14 +193,14 @@ LOAD f6_2.o
 
 .fini
  *(.fini)
-                0x0000000000001b7c                PROVIDE (__etext, .)
-                0x0000000000001b7c                PROVIDE (_etext, .)
-                0x0000000000001b7c                PROVIDE (etext, .)
+                0x0000000000001b98                PROVIDE (__etext, .)
+                0x0000000000001b98                PROVIDE (_etext, .)
+                0x0000000000001b98                PROVIDE (etext, .)
 
-.rodata         0x0000000000001b7c       0xb8
+.rodata         0x0000000000001b98       0xb8
  *(.rodata .rodata.* .gnu.linkonce.r.*)
  .rodata.str1.4
-                0x0000000000001b7c       0xb8 f6_2.o
+                0x0000000000001b98       0xb8 f6_2.o
 
 .rodata1
  *(.rodata1)
@@ -219,7 +219,7 @@ LOAD f6_2.o
 
 .gcc_except_table
  *(.gcc_except_table .gcc_except_table.*)
-                0x0000000000001c34                . = .
+                0x0000000000001c50                . = .
 
 .eh_frame
  *(.eh_frame)
@@ -234,22 +234,22 @@ LOAD f6_2.o
  *(.tbss .tbss.* .gnu.linkonce.tb.*)
  *(.tcommon)
 
-.preinit_array  0x0000000000001c34        0x0
-                0x0000000000001c34                PROVIDE (__preinit_array_start, .)
+.preinit_array  0x0000000000001c50        0x0
+                0x0000000000001c50                PROVIDE (__preinit_array_start, .)
  *(.preinit_array)
-                0x0000000000001c34                PROVIDE (__preinit_array_end, .)
+                0x0000000000001c50                PROVIDE (__preinit_array_end, .)
 
-.init_array     0x0000000000001c34        0x0
-                0x0000000000001c34                PROVIDE (__init_array_start, .)
+.init_array     0x0000000000001c50        0x0
+                0x0000000000001c50                PROVIDE (__init_array_start, .)
  *(SORT(.init_array.*))
  *(.init_array)
-                0x0000000000001c34                PROVIDE (__init_array_end, .)
+                0x0000000000001c50                PROVIDE (__init_array_end, .)
 
-.fini_array     0x0000000000001c34        0x0
-                0x0000000000001c34                PROVIDE (__fini_array_start, .)
+.fini_array     0x0000000000001c50        0x0
+                0x0000000000001c50                PROVIDE (__fini_array_start, .)
  *(.fini_array)
  *(SORT(.fini_array.*))
-                0x0000000000001c34                PROVIDE (__fini_array_end, .)
+                0x0000000000001c50                PROVIDE (__fini_array_end, .)
 
 .ctors
  *crtbegin*.o(.ctors)
@@ -270,19 +270,19 @@ LOAD f6_2.o
  *(.data.rel.ro.local* .gnu.linkonce.d.rel.ro.local.*)
  *(.data.rel.ro* .gnu.linkonce.d.rel.ro.*)
 
-.data           0x0000000000001c34     0x1a78
-                0x0000000000001c34                _fdata = .
+.data           0x0000000000001c50     0x1a78
+                0x0000000000001c50                _fdata = .
  *(.data .data.* .gnu.linkonce.d.*)
- .data          0x0000000000001c34        0x0 boot_task.o
- .data          0x0000000000001c34     0x1a78 f6_2.o
-                0x0000000000003674                bias
-                0x0000000000001c34                weights
+ .data          0x0000000000001c50        0x0 boot_task.o
+ .data          0x0000000000001c50     0x1a78 f6_2.o
+                0x0000000000003690                bias
+                0x0000000000001c50                weights
  *(.gnu.linkonce.d.*personality*)
 
 .data1
  *(.data1)
-                0x00000000000036ac                . = .
-                0x000000000000b6a0                _gp = (ALIGN (0x10) + 0x7ff0)
+                0x00000000000036c8                . = .
+                0x000000000000b6c0                _gp = (ALIGN (0x10) + 0x7ff0)
 
 .got
  *(.got.plt)
@@ -296,32 +296,32 @@ LOAD f6_2.o
 
 .lit4
  *(.lit4)
-                0x00000000000036ac                _edata = .
-                0x00000000000036ac                PROVIDE (edata, .)
-                0x00000000000036ac                __bss_start = .
-                0x00000000000036ac                _fbss = .
+                0x00000000000036c8                _edata = .
+                0x00000000000036c8                PROVIDE (edata, .)
+                0x00000000000036c8                __bss_start = .
+                0x00000000000036c8                _fbss = .
 
 .sbss
  *(.dynsbss)
  *(.sbss .sbss.* .gnu.linkonce.sb.*)
  *(.scommon)
 
-.bss            0x00000000000036ac      0x664
+.bss            0x00000000000036c8      0x664
  *(.dynbss)
  *(.bss .bss.* .gnu.linkonce.b.*)
- .bss           0x00000000000036ac        0x0 boot_task.o
- .bss           0x00000000000036ac       0x44 f6_2.o
+ .bss           0x00000000000036c8        0x0 boot_task.o
+ .bss           0x00000000000036c8       0x44 f6_2.o
  *(COMMON)
- COMMON         0x00000000000036f0      0x620 f6_2.o
-                0x00000000000036f0                output_from_f6
-                0x0000000000003728                msgInC5
-                0x000000000000392c                msgOutOUTPUT
-                0x0000000000003b30                input_from_c5
-                0x0000000000003d10                . = ALIGN ((. != 0x0)?0x4:0x1)
-                0x0000000000003d10                . = ALIGN (0x4)
-                0x0000000000003d10                . = ALIGN (0x4)
-                0x0000000000003d10                _end = .
-                0x0000000000003d10                PROVIDE (end, .)
+ COMMON         0x000000000000370c      0x620 f6_2.o
+                0x000000000000370c                output_from_f6
+                0x0000000000003744                msgInC5
+                0x0000000000003948                msgOutOUTPUT
+                0x0000000000003b4c                input_from_c5
+                0x0000000000003d2c                . = ALIGN ((. != 0x0)?0x4:0x1)
+                0x0000000000003d2c                . = ALIGN (0x4)
+                0x0000000000003d2c                . = ALIGN (0x4)
+                0x0000000000003d2c                _end = .
+                0x0000000000003d2c                PROVIDE (end, .)
 
 .stab
  *(.stab)

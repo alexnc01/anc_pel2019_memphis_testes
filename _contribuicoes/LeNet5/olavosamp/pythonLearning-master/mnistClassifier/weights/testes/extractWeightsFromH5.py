@@ -9,7 +9,7 @@ from keras.models import Sequential, load_model
 from keras.layers import Dense, Activation, Conv2D, ZeroPadding2D, MaxPooling2D
 
 files = ['leNet5-01', 'leNet5-02', 'leNet5-10', 'leNet5-11', 'test']
-multiplier = 100000  # 10^(5+3) / 10^(3)
+multiplier = 1000
 
 # TODO: seguimos escrevendo código em dois idiomas. :-D
 
@@ -32,11 +32,17 @@ def valuesFromList(m):
     else:
       yield v
 
+#def roundList(l):
+    #if isinstance(l, float):
+      #return round(l)
+    #else:
+      #return [roundList(i) for i in l]
+
 def roundList(l):
-    if isinstance(l, float):
-      return round(l)
-    else:
+    if isinstance(l, list) or isinstance(l, np.ndarray):
       return [roundList(i) for i in l]
+    else:
+      return round(l)
 
 
 def create_model():

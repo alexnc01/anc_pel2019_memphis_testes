@@ -31,6 +31,7 @@ def parseConv(weights=None, group=0, lines=5, columns=5, depth=1, filters=6):
             for line in range(lines):
                 for column in range(columns):
                     parsedWeights[str(filter)]['weights'].append(weights[group][line][column][d][filter])
+                    # parsedWeights[str(filter)]['weights'].append(weights[group][column][line][d][filter])
         parsedWeights[str(filter)]['bias'] = weights[group + 1][filter]    
     return parsedWeights
 

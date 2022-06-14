@@ -98,7 +98,7 @@ for nfc in $(seq 0 $((${NUM_CHANNELS_PER_LAYER[$((ncc))]}-1))); do
   sed -i "s/#dim_square_image#/$DIM_SQUARE_PADDED_IMAGE/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_"$ncc"_"$nfc".c;
   sed -i "s/#dim_square_image_padding#/$DIM_SQUARE_PADDED_IMAGE_PADDING/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_"$ncc"_"$nfc".c;
   sed -i "s/#dim_square_kernel#/$DIM_SQUARE_KERNEL/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_"$ncc"_"$nfc".c;
-  sed -i "s/#a_serialized_kernel#/$SERIALIZED_KERNEL/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_"$ncc"_"$nfc".c;
+  # sed -i "s/#a_serialized_kernel#/$SERIALIZED_KERNEL/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_"$ncc"_"$nfc".c;
   sed -i "s/#pooling_stride#/$POOLING_STRIDE/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_"$ncc"_"$nfc".c;
   sed -i "s/#dim_square_pooling#/$DIM_SQUARE_POOLING/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_"$ncc"_"$nfc".c;
   sed -i "s/#weights_file#/C1_$nfc.h/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_"$ncc"_"$nfc".c;
@@ -118,7 +118,7 @@ for nfc in $(seq 0 $((${NUM_CHANNELS_PER_LAYER[$((ncc))]}-1))); do
   sed -i "s/#dim_square_image#/$DIM_SQUARE_PADDED_IMAGE/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_"$ncc"_"$nfc".c;
   sed -i "s/#dim_square_image_padding#/$DIM_SQUARE_PADDED_IMAGE_PADDING/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_"$ncc"_"$nfc".c;
   sed -i "s/#dim_square_kernel#/$DIM_SQUARE_KERNEL/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_"$ncc"_"$nfc".c;
-  sed -i "s/#a_serialized_kernel#/$SERIALIZED_KERNEL/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_"$ncc"_"$nfc".c;
+  # sed -i "s/#a_serialized_kernel#/$SERIALIZED_KERNEL/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_"$ncc"_"$nfc".c;
   sed -i "s/#pooling_stride#/$POOLING_STRIDE/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_"$ncc"_"$nfc".c;
   sed -i "s/#sending_messages_to_c2#/$INSTRUCOES_SAIDA_C1/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_"$ncc"_"$nfc".c;
   sed -i "s/#weights_file#/C3_$nfc.h/g" "$MEMPHIS_HOME"/$APP_NAME-testcase/applications/$APP_NAME/fint_"$ncc"_"$nfc".c;

@@ -16,7 +16,7 @@
 #define DIM_SQUARE_KERNEL 5
 #define DIM_SQUARE_POOLING 2
 #define POOLING_STRIDE 2
-#define MUL_NUMERATOR 1
+#define MUL_NUMERATOR 10000
 #define MUL_DENOMINATOR 1
 
 const int IDENTIFIER_APP = 0;
@@ -44,7 +44,7 @@ int kernel() {
                 for (k = 0; k < DIM_SQUARE_KERNEL; k++) {
                     index_image = (DIM_SQUARE_PADDED_IMAGE * (lin + j)) + (col + k);
 										conv_result[lin + j][col + k] = aSimpleReLu(aSimpleIntegerDivision(serialized_input_data[index_image], kernels[DIM_SQUARE_KERNEL * j + k], MUL_NUMERATOR, MUL_DENOMINATOR) - bias);
-										// Echo(itoa(conv_result[lin + j][col + k]));
+										Echo(itoa(conv_result[lin + j][col + k]));  // TODO: desenvolvimento apenas; remover depois
                 }
             }
         }
