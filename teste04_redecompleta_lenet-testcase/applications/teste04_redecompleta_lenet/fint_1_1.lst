@@ -1303,7 +1303,7 @@ Disassembly of section .text:
     13bc:	00008021 	move	s0,zero
     13c0:	8e450000 	lw	a1,0(s2)
     13c4:	8e640000 	lw	a0,0(s3)
-    13c8:	24062710 	li	a2,10000
+    13c8:	24060001 	li	a2,1
     13cc:	0c00014a 	jal	528 <aSimpleIntegerDivision>
     13d0:	24070001 	li	a3,1
     13d4:	8ec42960 	lw	a0,10592(s6)

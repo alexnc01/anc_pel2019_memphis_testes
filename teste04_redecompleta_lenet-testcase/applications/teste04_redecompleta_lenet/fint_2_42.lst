@@ -493,7 +493,7 @@ Disassembly of section .text:
  71c:	00008021 	move	s0,zero
  720:	8e440000 	lw	a0,0(s2)
  724:	8e250000 	lw	a1,0(s1)
- 728:	24062710 	li	a2,10000
+ 728:	240603e8 	li	a2,1000
  72c:	0c00014a 	jal	528 <aSimpleIntegerDivision>
  730:	24070001 	li	a3,1
  734:	0c000144 	jal	510 <aSimpleReLu>

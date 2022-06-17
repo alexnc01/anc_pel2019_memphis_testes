@@ -18,7 +18,7 @@
 // #define POOLING_STRIDE 2
 // #define C0_NUMBER_OF_CHANNELS #numberOfFilters#
 // #define C0_RESULT_SIDE_SIZE #dimensionOfConv0ResultSide#
-#define MUL_NUMERATOR 10000
+#define MUL_NUMERATOR 1
 #define MUL_DENOMINATOR 1
 
 //TODO: desenvolvimento apenas! (1)

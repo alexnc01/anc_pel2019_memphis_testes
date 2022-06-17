@@ -1671,7 +1671,7 @@ Disassembly of section .text:
     197c:	00009021 	move	s2,zero
     1980:	8e240000 	lw	a0,0(s1)
     1984:	8e050000 	lw	a1,0(s0)
-    1988:	24062710 	li	a2,10000
+    1988:	24060001 	li	a2,1
     198c:	0c00014a 	jal	528 <aSimpleIntegerDivision>
     1990:	24070001 	li	a3,1
     1994:	0c000144 	jal	510 <aSimpleReLu>

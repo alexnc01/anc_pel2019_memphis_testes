@@ -18,7 +18,7 @@
 // #define WEIGHTS #a_serialized_kernel#   // TODO: desenvolvimento apenas! (1)
 // #define C1_NUMBER_OF_CHANNELS #numberOfFilters#
 // #define C1_RESULT_SIDE_SIZE #dimensionOfConv0ResultSide#
-#define MUL_NUMERATOR 10000
+#define MUL_NUMERATOR 1000
 #define MUL_DENOMINATOR 1
 
 //TODO: desenvolvimento apenas! (1)
