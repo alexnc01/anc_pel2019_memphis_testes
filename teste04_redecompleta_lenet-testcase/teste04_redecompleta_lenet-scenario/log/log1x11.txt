@@ -1,9 +1,30 @@
 Initializing PE: 0x0000010b
 Slave initialized by cluster address: 0
-Task id: 4 allocated at 7865609
-Code lenght: 3506
+Task id: 4 allocated at 7865621
+Code lenght: 3509
 Master ID: 0
 $$$_1x11_0_4_A F6 member.
 $$$_1x11_0_4_SETTING-SAIL
-$$$_1x11_0_4_8634137
+$$$_1x11_0_4_8634155
 $$$_1x11_0_4_Adquirindo dados de C5...
+$$$_1x11_0_4_Dados adquiridos de C5.
+$$$_1x11_0_4_Computando...
+$$$_1x11_0_4_19634188
+$$$_1x11_0_4_20805726
+$$$_1x11_0_4_24435889
+$$$_1x11_0_4_24960196
+$$$_1x11_0_4_22219710
+$$$_1x11_0_4_25773438
+$$$_1x11_0_4_25683069
+$$$_1x11_0_4_23913286
+$$$_1x11_0_4_28382650
+$$$_1x11_0_4_24662459
+$$$_1x11_0_4_27195497
+$$$_1x11_0_4_25077376
+$$$_1x11_0_4_21276773
+$$$_1x11_0_4_13533123
+$$$_1x11_0_4_Despachando dados para OUTPUT...
+$$$_1x11_0_4_Dados despachados para OUTPUT.
+$$$_1x11_0_4_FINISHING-HERE
+$$$_1x11_0_4_12516248
+Task id: 4 terminated at 12517594

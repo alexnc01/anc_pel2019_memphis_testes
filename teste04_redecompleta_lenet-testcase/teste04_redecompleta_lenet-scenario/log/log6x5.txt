@@ -1,10 +1,14 @@
 Initializing PE: 0x00000605
 Slave initialized by cluster address: 0
-Task id: 95 allocated at 8080961
-Code lenght: 1175
+Task id: 95 allocated at 8080828
+Code lenght: 1181
 Master ID: 0
 $$$_6x5_0_95_A C2 member.
 $$$_6x5_0_95_Running filter #
 $$$_6x5_0_95_51
 $$$_6x5_0_95_SETTING-SAIL
-$$$_6x5_0_95_8678879
+$$$_6x5_0_95_8679247
+$$$_6x5_0_95_7700155
+$$$_6x5_0_95_FINISHING-HERE
+$$$_6x5_0_95_12192818
+Task id: 95 terminated at 12194202

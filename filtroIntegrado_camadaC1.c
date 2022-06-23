@@ -18,7 +18,7 @@
 // #define POOLING_STRIDE #pooling_stride#
 // #define C0_NUMBER_OF_CHANNELS #numberOfFilters#
 // #define C0_RESULT_SIDE_SIZE #dimensionOfConv0ResultSide#
-#define MUL_NUMERATOR 1
+#define MUL_NUMERATOR 100
 #define MUL_DENOMINATOR 1
 
 //TODO: desenvolvimento apenas! (1)
@@ -34,9 +34,6 @@ const int IDENTIFIER_CONVLAYER = 1;
 const int MSGTYPE_FINISHED = 0;
 const int MSGTYPE_ISDATA  = 1;
 
-// TODO: checar; teste apenas
-// const int DIM_SQUARE_PADDED_IMAGE = C0_RESULT_SIDE_SIZE - DIM_INPUT_IMAGE_PADDING * 2;
-// const int DIM_SQUARE_POOLING_RESULT = DIM_SQUARE_PADDED_IMAGE - DIM_INPUT_IMAGE_PADDING * 2 - 1;
 #define DIM_SQUARE_PADDED_IMAGE 10
 #define DIM_SQUARE_POOLING_RESULT 5
 
@@ -46,15 +43,10 @@ typedef struct{
 } C0ChannelData;
 C0ChannelData input_from_c0[C0_NUMBER_OF_CHANNELS];
 
-// typedef struct{
-//   int data[DIM_SQUARE_KERNEL * DIM_SQUARE_KERNEL];
-// } KernelData;
-// KernelData kernel[C0_NUMBER_OF_CHANNELS];
-
 typedef struct{
   int data[DIM_SQUARE_PADDED_IMAGE * DIM_SQUARE_PADDED_IMAGE];
 } ConvResult;
-ConvResult conv_result[C0_NUMBER_OF_CHANNELS];
+ConvResult conv_result;
 
 int pooling_result[DIM_SQUARE_POOLING_RESULT][DIM_SQUARE_POOLING_RESULT];
 // int kernel_temp[C0_NUMBER_OF_CHANNELS][DIM_SQUARE_PADDED_IMAGE * DIM_SQUARE_PADDED_IMAGE] = WEIGHTS;
@@ -69,19 +61,9 @@ Message msgOutConv1;
 
 
 int insertLine(int c0_channel, Message *content) {
-  // Echo("insertLine");  // TODO: remover; desenvolvimento apenas
-  // Echo("canalC0");  // TODO: remover; desenvolvimento apenas
-  // Echo(itoa(c0_channel));  // TODO: remover; desenvolvimento apenas
   for (int i = 0; i < C0_RESULT_SIDE_SIZE; i++) {
     input_from_c0[c0_channel].data[content -> msg[4]][i] = content -> msg[8 + i];  // copies the payload to input_from_c0. The line reference comes from msg[4].
-    // Echo("coluna");  // TODO: remover; desenvolvimento apenas
-    // Echo(itoa(i));  // TODO: remover; desenvolvimento apenas
-    // Echo("linha");  // TODO: remover; desenvolvimento apenas
-    // Echo(itoa(content -> msg[4]));  // TODO: remover; desenvolvimento apenas
-    // Echo("valor inserido");  // TODO: remover; desenvolvimento apenas
-    // Echo(itoa(content -> msg[8 + i]));  // TODO: remover; desenvolvimento apenas
   }
-  // Echo("insertLine DONE");  // TODO: remover; desenvolvimento apenas
   return 0;
 }
 
@@ -110,21 +92,19 @@ int acquireDataFromC0() {
 
 
 int doConvolutions() {
+  int result = 0;
   // Echo("doConvolutions");  // TODO: remover; desenvolvimento apenas
   for (int lin = 0; lin < DIM_SQUARE_PADDED_IMAGE - DIM_SQUARE_KERNEL; lin++) {  // line, on input
     for (int col = 0; col < DIM_SQUARE_PADDED_IMAGE - DIM_SQUARE_KERNEL; col++) {  // column, on input
       for (int j = 0; j < DIM_SQUARE_KERNEL; j++) {  // line, on kernel
         for (int k = 0; k < DIM_SQUARE_KERNEL; k++) {  // column, on kernel
           for (int c = 0; c < C0_NUMBER_OF_CHANNELS; c++) {  // number of channels on C0, which determines the depth of kernel and the convolution data
-            // Echo("dadoOperado");  // TODO: remover; desenvolvimento apenas
-            // Echo(itoa(input_from_c0[c].data[lin + j][col + k]));  // TODO: remover; desenvolvimento apenas.
-            // Echo("valorKernel");  // TODO: remover; desenvolvimento apenas
-            // Echo(itoa(kernel[c][DIM_SQUARE_KERNEL * j + k]));  // TODO: remover; desenvolvimento apenas.
-            conv_result[c].data[DIM_SQUARE_PADDED_IMAGE * (lin + j) + col + k] = aSimpleReLu(aSimpleIntegerDivision(input_from_c0[c].data[lin + j][col + k], kernel[c][DIM_SQUARE_KERNEL * j + k], MUL_NUMERATOR, MUL_DENOMINATOR) - bias);
-            Echo(itoa(conv_result[c].data[DIM_SQUARE_PADDED_IMAGE * (lin + j) + col + k]));  // TODO: desenvolvimento apenas; remover depois
+            result += aSimpleIntegerDivision(input_from_c0[c].data[lin + j][col + k], kernel[c][DIM_SQUARE_KERNEL * j + k], MUL_NUMERATOR, MUL_DENOMINATOR);
           }
         }
       }
+      conv_result.data[DIM_SQUARE_PADDED_IMAGE * lin + col] = aSimpleReLu(result + aSimpleIntegerDivision(1, bias, MUL_NUMERATOR, MUL_DENOMINATOR));
+      Echo(itoa(conv_result.data[DIM_SQUARE_PADDED_IMAGE * lin + col]));  // TODO: desenvolvimento apenas; remover depois
     }
   }
   // Echo("doConvolutions DONE");  // TODO: remover; desenvolvimento apenas
@@ -144,9 +124,7 @@ int maxpooling() {  // TODO: checar
       value_from_activation = 0;
       for (int j = 0; j < POOLING_STRIDE; j++) {
         for (int k = 0; k < POOLING_STRIDE; k++) {
-          for (int c = 0; c < C0_NUMBER_OF_CHANNELS; c++) {
-            if (conv_result[c].data[DIM_SQUARE_PADDED_IMAGE * (lin + j) + col + k] > value_from_activation) value_from_activation = conv_result[c].data[DIM_SQUARE_PADDED_IMAGE * (lin + j) + col + k];  // TODO: REVISAR! valores negativos podem impactar aqui!
-          }
+            if (conv_result.data[DIM_SQUARE_PADDED_IMAGE * (lin + j) + col + k] > value_from_activation) value_from_activation = conv_result.data[DIM_SQUARE_PADDED_IMAGE * (lin + j) + col + k];  // TODO: REVISAR! valores negativos podem impactar aqui!
         }
       }
       pooling_result[poolingresult_lin][poolingresult_col] = value_from_activation;

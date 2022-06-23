@@ -1,10 +1,14 @@
 Initializing PE: 0x00000b06
 Slave initialized by cluster address: 0
-Task id: 138 allocated at 8173426
-Code lenght: 1175
+Task id: 138 allocated at 8173478
+Code lenght: 1181
 Master ID: 0
 $$$_11x6_0_138_A C2 member.
 $$$_11x6_0_138_Running filter #
 $$$_11x6_0_138_90
 $$$_11x6_0_138_SETTING-SAIL
-$$$_11x6_0_138_8700326
+$$$_11x6_0_138_8700664
+$$$_11x6_0_138_4237877
+$$$_11x6_0_138_FINISHING-HERE
+$$$_11x6_0_138_12333603
+Task id: 138 terminated at 12335101

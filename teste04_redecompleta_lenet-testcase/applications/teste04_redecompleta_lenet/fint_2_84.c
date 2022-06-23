@@ -13,22 +13,21 @@
 // TODO: acertar o script de montagem !
 #define IDENTIFIER_CONVLAYER_FILTER 84
 // #define DIM_SQUARE_PADDED_IMAGE #dim_square_image#
+#define DIM_SQUARE_PADDED_IMAGE 5
 // #define DIM_SQUARE_PADDED_IMAGE_PADDING #dim_square_image_padding#
+#define DIM_SQUARE_PADDED_IMAGE_PADDING 0
 // #define DIM_SQUARE_KERNEL #dim_square_kernel#
+#define DIM_SQUARE_KERNEL 5
 // #define WEIGHTS #a_serialized_kernel#   // TODO: desenvolvimento apenas! (1)
 // #define C1_NUMBER_OF_CHANNELS #numberOfFilters#
+#define C1_NUMBER_OF_CHANNELS 16
 // #define C1_RESULT_SIDE_SIZE #dimensionOfConv0ResultSide#
-#define MUL_NUMERATOR 1000
+#define C1_RESULT_SIDE_SIZE 5
+#define MUL_NUMERATOR 100
 #define MUL_DENOMINATOR 1
 
 //TODO: desenvolvimento apenas! (1)
 // #define IDENTIFIER_CONVLAYER_FILTER 1
-#define DIM_SQUARE_PADDED_IMAGE 5
-#define DIM_SQUARE_PADDED_IMAGE_PADDING 0
-#define DIM_SQUARE_KERNEL 5
-// #define WEIGHTS {{3, 1, 2, 0, -1, 0, 5, 2, 3, 4, 6, 2, 1, 7, 9, 5, 1, 3, 7, 2, -1, -1, 0, 3, 4},{1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},{1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},{1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},{1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},{1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},{1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},{1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},{1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},{1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},{1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},{1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},{1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},{1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},{1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},{1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1}}
-#define C1_NUMBER_OF_CHANNELS 16
-#define C1_RESULT_SIDE_SIZE 5
 #define C2_RESULT_SIZE 1
 #define C5_NUMBER_OF_CHANNELS_PER_TASK 1
 
@@ -37,24 +36,12 @@ const int IDENTIFIER_CONVLAYER = 1;
 const int MSGTYPE_FINISHED = 0;
 const int MSGTYPE_ISDATA  = 1;
 
-float testeCompilacao;
-
 // TODO: checar se necessário.
 typedef struct{
   int data[C1_RESULT_SIDE_SIZE][C1_RESULT_SIDE_SIZE];
 } C1ChannelData;
 C1ChannelData input_from_c1[C1_NUMBER_OF_CHANNELS];
 
-// typedef struct{
-//   int data[DIM_SQUARE_KERNEL * DIM_SQUARE_KERNEL];
-// } KernelData;
-// KernelData kernel[C1_NUMBER_OF_CHANNELS];
-
-
-// typedef struct{
-//   int data[DIM_SQUARE_PADDED_IMAGE * DIM_SQUARE_PADDED_IMAGE];
-// } ConvResult;
-// ConvResult conv_result[C1_NUMBER_OF_CHANNELS];
 int conv_result = 0;
 
 // will receive the message from a filter on msgInConv1;
@@ -70,10 +57,7 @@ int bias = BIAS;
 
 int insertLine(int c1_channel, Message *content) {
   for (int i = 0; i < C1_RESULT_SIDE_SIZE; i++) {
-    // Echo("insertLine");  // TODO: remover; desenvolvimento apenas
     input_from_c1[c1_channel].data[content -> msg[4]][i] = content -> msg[8 + i];  // copies the payload to input_from_c1. The line reference comes from msg[4].
-    // Echo("dado inserido:");  // TODO: remover; desenvolvimento apenas
-    // Echo(itoa(content -> msg[8 + i]));  // TODO: remover; desenvolvimento apenas
   }
   return 0;
 }
@@ -141,10 +125,11 @@ int doConvolutions() {
       for (int j = 0; j < DIM_SQUARE_KERNEL; j++) {  // line, on kernel
         for (int k = 0; k < DIM_SQUARE_KERNEL; k++) {  // column, on kernel
           for (int c = 0; c < C1_NUMBER_OF_CHANNELS; c++) {  // number of channels on C0, which determines the depth of kernel and the convolution data
-            conv_result += aSimpleReLu(aSimpleIntegerDivision(input_from_c1[c].data[lin + j][col + k], kernel[c][DIM_SQUARE_KERNEL * j + k], MUL_NUMERATOR, MUL_DENOMINATOR) - bias);
+            conv_result += aSimpleReLu(aSimpleIntegerDivision(input_from_c1[c].data[lin + j][col + k], kernel[c][DIM_SQUARE_KERNEL * j + k], MUL_NUMERATOR, MUL_DENOMINATOR));
           }
         }
       }
+      conv_result = aSimpleReLu(conv_result + aSimpleIntegerDivision(1, bias, MUL_NUMERATOR, MUL_DENOMINATOR));
     }
   }
   Echo(itoa(conv_result)); // TODO: desenvolvimento apenas; remover depois

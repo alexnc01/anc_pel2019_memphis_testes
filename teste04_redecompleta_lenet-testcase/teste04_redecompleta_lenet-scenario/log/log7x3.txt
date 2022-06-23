@@ -1,10 +1,14 @@
 Initializing PE: 0x00000703
 Slave initialized by cluster address: 0
-Task id: 126 allocated at 8147551
-Code lenght: 1175
+Task id: 126 allocated at 8147604
+Code lenght: 1181
 Master ID: 0
 $$$_7x3_0_126_A C2 member.
 $$$_7x3_0_126_Running filter #
 $$$_7x3_0_126_8
 $$$_7x3_0_126_SETTING-SAIL
-$$$_7x3_0_126_8694211
+$$$_7x3_0_126_8694549
+$$$_7x3_0_126_1821746
+$$$_7x3_0_126_FINISHING-HERE
+$$$_7x3_0_126_12058436
+Task id: 126 terminated at 12060292

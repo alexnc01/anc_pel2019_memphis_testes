@@ -1,10 +1,14 @@
 Initializing PE: 0x00000702
 Slave initialized by cluster address: 0
-Task id: 134 allocated at 8164783
-Code lenght: 1175
+Task id: 134 allocated at 8164884
+Code lenght: 1181
 Master ID: 0
 $$$_7x2_0_134_A C2 member.
 $$$_7x2_0_134_Running filter #
 $$$_7x2_0_134_87
 $$$_7x2_0_134_SETTING-SAIL
-$$$_7x2_0_134_8698185
+$$$_7x2_0_134_8698523
+$$$_7x2_0_134_8875544
+$$$_7x2_0_134_FINISHING-HERE
+$$$_7x2_0_134_12322081
+Task id: 134 terminated at 12323541

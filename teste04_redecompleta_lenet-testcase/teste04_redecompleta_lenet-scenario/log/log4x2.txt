@@ -1,10 +1,14 @@
 Initializing PE: 0x00000402
 Slave initialized by cluster address: 0
-Task id: 104 allocated at 8100210
-Code lenght: 1175
+Task id: 104 allocated at 8100131
+Code lenght: 1181
 Master ID: 0
 $$$_4x2_0_104_A C2 member.
 $$$_4x2_0_104_Running filter #
 $$$_4x2_0_104_6
 $$$_4x2_0_104_SETTING-SAIL
-$$$_4x2_0_104_8683374
+$$$_4x2_0_104_8683742
+$$$_4x2_0_104_3719443
+$$$_4x2_0_104_FINISHING-HERE
+$$$_4x2_0_104_12051579
+Task id: 104 terminated at 12053435

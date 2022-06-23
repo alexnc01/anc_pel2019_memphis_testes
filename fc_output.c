@@ -13,7 +13,7 @@
 #define OUTPUT_NUMBER_OF_PERCEPTRONS_PER_TASK 10
 #define F6_OUTPUT_SIZE 84
 #define F6_NUMBER_OF_PERCEPTRONS_PER_TASK 14
-#define MUL_NUMERATOR 1000
+#define MUL_NUMERATOR 100
 #define MUL_DENOMINATOR 1
 
 
@@ -43,7 +43,7 @@
    for (int i=0; i < F6_OUTPUT_SIZE; i++) {
      result += aSimpleIntegerDivision(input_from_f6[i], weights[perceptron_number][i], MUL_NUMERATOR, MUL_DENOMINATOR);
    }
-   result = aSimpleReLu(result - aSimpleIntegerDivision(1, bias[perceptron_number], MUL_NUMERATOR, MUL_DENOMINATOR));
+   result = aSimpleReLu(result + aSimpleIntegerDivision(1, bias[perceptron_number], MUL_NUMERATOR, MUL_DENOMINATOR));
    output_from_OUTPUT[perceptron_number] = result;
    Echo(itoa(output_from_OUTPUT[perceptron_number]));  // TODO: remover; desenvolvimento apenas
    return result;

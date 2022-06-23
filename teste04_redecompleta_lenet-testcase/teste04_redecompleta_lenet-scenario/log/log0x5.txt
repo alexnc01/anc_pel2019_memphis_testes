@@ -1,10 +1,14 @@
 Initializing PE: 0x00000005
 Slave initialized by cluster address: 0
-Task id: 28 allocated at 7939506
-Code lenght: 1174
+Task id: 28 allocated at 7938982
+Code lenght: 1180
 Master ID: 0
 $$$_0x5_0_28_A C2 member.
 $$$_0x5_0_28_Running filter #
 $$$_0x5_0_28_0
 $$$_0x5_0_28_SETTING-SAIL
-$$$_0x5_0_28_8649352
+$$$_0x5_0_28_8649331
+$$$_0x5_0_28_4070908
+$$$_0x5_0_28_FINISHING-HERE
+$$$_0x5_0_28_12027502
+Task id: 28 terminated at 12028841

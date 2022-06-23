@@ -1,10 +1,14 @@
 Initializing PE: 0x00000203
 Slave initialized by cluster address: 0
-Task id: 68 allocated at 8023904
-Code lenght: 1175
+Task id: 68 allocated at 8023612
+Code lenght: 1181
 Master ID: 0
 $$$_2x3_0_68_A C2 member.
 $$$_2x3_0_68_Running filter #
 $$$_2x3_0_68_27
 $$$_2x3_0_68_SETTING-SAIL
-$$$_2x3_0_68_8665993
+$$$_2x3_0_68_8666541
+$$$_2x3_0_68_6604309
+$$$_2x3_0_68_FINISHING-HERE
+$$$_2x3_0_68_12115730
+Task id: 68 terminated at 12117114

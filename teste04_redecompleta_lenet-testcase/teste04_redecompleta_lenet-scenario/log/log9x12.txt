@@ -1,10 +1,14 @@
 Initializing PE: 0x0000090c
 Slave initialized by cluster address: 0
-Task id: 54 allocated at 7994460
-Code lenght: 1175
+Task id: 54 allocated at 7994082
+Code lenght: 1181
 Master ID: 0
 $$$_9x12_0_54_A C2 member.
 $$$_9x12_0_54_Running filter #
 $$$_9x12_0_54_14
 $$$_9x12_0_54_SETTING-SAIL
-$$$_9x12_0_54_8659661
+$$$_9x12_0_54_8659887
+$$$_9x12_0_54_6142391
+$$$_9x12_0_54_FINISHING-HERE
+$$$_9x12_0_54_12076555
+Task id: 54 terminated at 12077977

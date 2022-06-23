@@ -1,10 +1,14 @@
 Initializing PE: 0x00000c08
 Slave initialized by cluster address: 0
-Task id: 131 allocated at 8158396
-Code lenght: 1175
+Task id: 131 allocated at 8158479
+Code lenght: 1181
 Master ID: 0
 $$$_12x8_0_131_A C2 member.
 $$$_12x8_0_131_Running filter #
 $$$_12x8_0_131_84
 $$$_12x8_0_131_SETTING-SAIL
-$$$_12x8_0_131_8696909
+$$$_12x8_0_131_8697247
+$$$_12x8_0_131_3527665
+$$$_12x8_0_131_FINISHING-HERE
+$$$_12x8_0_131_12312209
+Task id: 131 terminated at 12313707
