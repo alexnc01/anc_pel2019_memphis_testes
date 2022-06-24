@@ -19,6 +19,15 @@ def parseFile(inputPath=inputFile):
         content = json.load(file)
         return content["pesos"]
 
+def checkLimits(value=0, value_limits=[-2147483647, 2147483647]):
+    if value < value_limits[0]:
+        print(f'Underflow: {value}. Reset to {value_limits[0]}')
+        return value_limits[0]
+    elif value > value_limits[1]:
+        print(f'Overflow: {value}. Reset to {value_limits[1]}')
+        return value_limits[1]
+    else:
+        return value
 
 def parseConv(weights=None, group=0, lines=5, columns=5, depth=1, filters=6):
     if weights == None:
@@ -30,9 +39,8 @@ def parseConv(weights=None, group=0, lines=5, columns=5, depth=1, filters=6):
         for d in range(depth):
             for line in range(lines):
                 for column in range(columns):
-                    parsedWeights[str(filter)]['weights'].append(weights[group][line][column][d][filter])
-                    # parsedWeights[str(filter)]['weights'].append(weights[group][column][line][d][filter])
-        parsedWeights[str(filter)]['bias'] = weights[group + 1][filter]    
+                    parsedWeights[str(filter)]['weights'].append(checkLimits(value=weights[group][line][column][d][filter]))
+        parsedWeights[str(filter)]['bias'] = checkLimits(value=weights[group + 1][filter])
     return parsedWeights
 
 
@@ -44,8 +52,8 @@ def parseFC(weights=None, group=0, inputs=120, filters=84):
         parsedWeights[str(filter)] = {}
         parsedWeights[str(filter)]['weights'] = []
         for input in range(inputs):
-            parsedWeights[str(filter)]['weights'].append(weights[group][input][filter])
-        parsedWeights[str(filter)]['bias'] = weights[group + 1][filter]    
+            parsedWeights[str(filter)]['weights'].append(checkLimits(value=weights[group][input][filter]))
+        parsedWeights[str(filter)]['bias'] = checkLimits(value=weights[group + 1][filter])
     return parsedWeights
 
 

@@ -32,7 +32,7 @@
  int insertValue(int f6_channel, Message *content) {
    for (int i = 0; i < F6_NUMBER_OF_PERCEPTRONS_PER_TASK; i++) {
      input_from_f6[f6_channel * F6_NUMBER_OF_PERCEPTRONS_PER_TASK + i] = content -> msg[8 + i];
-     // Echo(itoa(input_from_f6[f6_channel * F6_NUMBER_OF_PERCEPTRONS_PER_TASK + i]));  // TODO: remover; desenvolvimento apenas
+     Echo(itoa(input_from_f6[f6_channel * F6_NUMBER_OF_PERCEPTRONS_PER_TASK + i]));  // TODO: remover; desenvolvimento apenas
    }
    return 0;
  }
@@ -59,10 +59,16 @@
  }
 
 int doComputations() {
-  int greatestResult = -2147483648;
-  int result = -2147483648;
+  int greatestResult;
+  int result;
   int perceptronThatHasTheBestResult = 0;
-  for (int perceptron_number = 0; perceptron_number < OUTPUT_NUMBER_OF_PERCEPTRONS_PER_TASK; perceptron_number++) {
+  
+  // initialize 'result' with the value from the first Perceptron.
+  
+  result = aPerceptron(0);
+  greatestResult = result;
+  
+  for (int perceptron_number = 1; perceptron_number < OUTPUT_NUMBER_OF_PERCEPTRONS_PER_TASK; perceptron_number++) {
     result = aPerceptron(perceptron_number);
     if (result > greatestResult) {
       greatestResult = result;
@@ -82,7 +88,7 @@ int doComputations() {
 
     int result = 0;
 
-     msgInF6.length = F6_OUTPUT_SIZE/F6_NUMBER_OF_PERCEPTRONS_PER_TASK + 8;  //  Data messages supplied from C0. "Plus 8" due message header.
+     msgInF6.length = F6_OUTPUT_SIZE/F6_NUMBER_OF_PERCEPTRONS_PER_TASK + 8;  //  Data messages supplied from F6. "Plus 8" due message header.
      msgOutOUTPUT.length = OUTPUT_NUMBER_OF_PERCEPTRONS_PER_TASK + 8;  // TODO: talvez nem seja usado.
 
      // Starting...
