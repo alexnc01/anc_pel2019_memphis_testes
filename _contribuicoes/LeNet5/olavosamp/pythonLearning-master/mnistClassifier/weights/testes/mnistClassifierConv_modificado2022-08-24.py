@@ -13,8 +13,6 @@ from keras.callbacks 	import EarlyStopping
 from keras.datasets 	import mnist
 from keras.preprocessing.image        import load_img, img_to_array
 
-import dataset
-import LossHistory
 
 #weightsPath = ".\\weights\\" + "test"
 
@@ -98,7 +96,7 @@ model = Sequential()
 #maxEpochs = 10
 #batchSize = 1024
 
-image = load_img('anotherNumber4.jpg', color_mode='grayscale')
+image = load_img('3a.png', color_mode='grayscale')
 input_arr = img_to_array(image)
 input_arr = np.array([input_arr])  # Convert single image to a batch.
 
@@ -132,7 +130,8 @@ model.add(Activation('relu'))
 
 # Output
 model.add(Dense(units=10))
-model.add(Activation('softmax'))
+# model.add(Activation('softmax'))
+model.add(Activation('relu'))
 
 # Configure optimizer
 # sgd = SGD(lr=learningRate, nesterov=False)
