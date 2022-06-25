@@ -9,7 +9,7 @@ from keras.models import Sequential, load_model
 from keras.layers import Dense, Activation, Conv2D, ZeroPadding2D, MaxPooling2D
 
 files = ['leNet5-01', 'leNet5-02', 'leNet5-10', 'leNet5-11', 'test']
-multiplier = 100
+multiplier = 1000
 
 # TODO: seguimos escrevendo código em dois idiomas. :-D
 

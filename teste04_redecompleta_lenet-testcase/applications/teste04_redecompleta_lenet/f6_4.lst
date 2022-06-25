@@ -1666,7 +1666,7 @@ Disassembly of section .text:
     1968:	00009021 	move	s2,zero
     196c:	8e240000 	lw	a0,0(s1)
     1970:	8e050000 	lw	a1,0(s0)
-    1974:	24060064 	li	a2,100
+    1974:	240603e8 	li	a2,1000
     1978:	0c00014a 	jal	528 <aSimpleIntegerDivision>
     197c:	24070001 	li	a3,1
     1980:	26310004 	addiu	s1,s1,4
@@ -1678,7 +1678,7 @@ Disassembly of section .text:
     1998:	2442369c 	addiu	v0,v0,13980
     199c:	02021021 	addu	v0,s0,v0
     19a0:	8c450000 	lw	a1,0(v0)
-    19a4:	24060064 	li	a2,100
+    19a4:	240603e8 	li	a2,1000
     19a8:	24070001 	li	a3,1
     19ac:	0c00014a 	jal	528 <aSimpleIntegerDivision>
     19b0:	24040001 	li	a0,1

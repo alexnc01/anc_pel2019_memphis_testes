@@ -490,7 +490,7 @@ Disassembly of section .text:
  710:	00008021 	move	s0,zero
  714:	8e250000 	lw	a1,0(s1)
  718:	8e440000 	lw	a0,0(s2)
- 71c:	24060064 	li	a2,100
+ 71c:	240603e8 	li	a2,1000
  720:	0c00014a 	jal	528 <aSimpleIntegerDivision>
  724:	24070001 	li	a3,1
  728:	0c000144 	jal	510 <aSimpleReLu>
@@ -510,7 +510,7 @@ Disassembly of section .text:
  760:	26f70005 	addiu	s7,s7,5
  764:	3c020004 	lui	v0,0x4
  768:	8c45126c 	lw	a1,4716(v0)
- 76c:	24060064 	li	a2,100
+ 76c:	240603e8 	li	a2,1000
  770:	24070001 	li	a3,1
  774:	0c00014a 	jal	528 <aSimpleIntegerDivision>
  778:	24040001 	li	a0,1

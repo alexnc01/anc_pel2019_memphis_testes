@@ -1262,7 +1262,7 @@ Disassembly of section .text:
     1318:	00008021 	move	s0,zero
     131c:	8e440000 	lw	a0,0(s2)
     1320:	8e250000 	lw	a1,0(s1)
-    1324:	24060064 	li	a2,100
+    1324:	240603e8 	li	a2,1000
     1328:	24070001 	li	a3,1
     132c:	0c00014a 	jal	528 <aSimpleIntegerDivision>
     1330:	afa80020 	sw	t0,32(sp)
@@ -1283,7 +1283,7 @@ Disassembly of section .text:
     136c:	25080001 	addiu	t0,t0,1
     1370:	3c020004 	lui	v0,0x4
     1374:	8c452044 	lw	a1,8260(v0)
-    1378:	24060064 	li	a2,100
+    1378:	240603e8 	li	a2,1000
     137c:	24070001 	li	a3,1
     1380:	0c00014a 	jal	528 <aSimpleIntegerDivision>
     1384:	24040001 	li	a0,1
