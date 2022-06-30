@@ -98,7 +98,6 @@ int acquireDataFromC0() {
 int doConvolutions() {
   Echo("doConvolutions()");  // TODO: remover; desenvolvimento apenas
   int result = 0;
-  // Echo("doConvolutions");  // TODO: remover; desenvolvimento apenas
   for (int lin = 0; lin < DIM_SQUARE_PADDED_IMAGE - DIM_SQUARE_KERNEL; lin++) {  // line, on input
     for (int col = 0; col < DIM_SQUARE_PADDED_IMAGE - DIM_SQUARE_KERNEL; col++) {  // column, on input
       for (int j = 0; j < DIM_SQUARE_KERNEL; j++) {  // line, on kernel
