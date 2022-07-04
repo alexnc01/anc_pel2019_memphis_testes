@@ -6,7 +6,7 @@
 #include <api.h>
 #include <stdlib.h>
 #include <stdbool.h>
-#include "./extra/inputdata.c"
+#include "./extra/inputdata.h"
 #include "./extra/functions.c"
 #include "./extra/weights/#weights_file#"
 
@@ -48,7 +48,7 @@ int kernel() {
 					// conv_result[lin + j][col + k] = aSimpleReLu(aSimpleIntegerDivision(serialized_input_data[index_image], kernels[DIM_SQUARE_KERNEL * j + k], MUL_NUMERATOR, MUL_DENOMINATOR) - bias);
                 }
             }
-			conv_result[lin][col] = aSimpleReLu(result + aSimpleIntegerDivision(1, bias, MUL_NUMERATOR, MUL_DENOMINATOR));
+			conv_result[lin][col] = aSimpleReLu(result + aSimpleIntegerDivision(1, bias, MUL_NUMERATOR, MUL_DENOMINATOR));  // TODO: checar; neutraliza bias muito pequenos
 			Echo(itoa(conv_result[lin][col]));  // TODO: desenvolvimento apenas; remover depois
         }
 				// Echo(itoa(lin)); // TODO: desenvolvimento apenas; remover depois

@@ -129,7 +129,7 @@ int doConvolutions() {
           }
         }
       }
-      conv_result = aSimpleReLu(conv_result + aSimpleIntegerDivision(1, bias, MUL_NUMERATOR, MUL_DENOMINATOR));
+      conv_result = aSimpleReLu(conv_result + aSimpleIntegerDivision(1, bias, MUL_NUMERATOR, MUL_DENOMINATOR));  // TODO: checar; neutraliza bias muito pequenos
     }
   }
   Echo(itoa(conv_result)); // TODO: desenvolvimento apenas; remover depois

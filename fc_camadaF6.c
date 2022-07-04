@@ -41,7 +41,7 @@ int aPerceptron(int perceptron_number) {
   for (int i=0; i < C5_OUTPUT_SIZE; i++) {
     result += aSimpleIntegerDivision(input_from_c5[i], weights[perceptron_number][i], MUL_NUMERATOR, MUL_DENOMINATOR);
   }
-  result = aSimpleReLu(result + aSimpleIntegerDivision(1, bias[perceptron_number], MUL_NUMERATOR, MUL_DENOMINATOR));
+  result = aSimpleReLu(result + aSimpleIntegerDivision(1, bias[perceptron_number], MUL_NUMERATOR, MUL_DENOMINATOR));  // TODO: checar; neutraliza bias muito pequenos
   output_from_f6[perceptron_number] = result;
   Echo(itoa(output_from_f6[perceptron_number]));  // TODO: remover; desenvolvimento apenas
   return 0;

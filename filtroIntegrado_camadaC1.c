@@ -112,7 +112,7 @@ int doConvolutions() {
         }
       }
       Echo("conv_result:");  // TODO: remover; desenvolvimento apenas
-      conv_result.data[DIM_SQUARE_PADDED_IMAGE * lin + col] = aSimpleReLu(result + aSimpleIntegerDivision(1, bias, MUL_NUMERATOR, MUL_DENOMINATOR));
+      conv_result.data[DIM_SQUARE_PADDED_IMAGE * lin + col] = aSimpleReLu(result + aSimpleIntegerDivision(1, bias, MUL_NUMERATOR, MUL_DENOMINATOR));  // TODO: checar; neutraliza bias muito pequenos
       Echo(itoa(conv_result.data[DIM_SQUARE_PADDED_IMAGE * lin + col]));  // TODO: desenvolvimento apenas; remover depois
     }
   }

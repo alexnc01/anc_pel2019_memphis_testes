@@ -1,4 +1,31 @@
  apps:
- - name: teste04_redecompleta_lenet
+ - name: teste04_redecompleta_lenet-0
    cluster: 0
    start_time: 0
+ - name: teste04_redecompleta_lenet-1
+   cluster: 0
+   start_time: 300
+ - name: teste04_redecompleta_lenet-2
+   cluster: 0
+   start_time: 600
+ - name: teste04_redecompleta_lenet-3
+   cluster: 0
+   start_time: 900
+ - name: teste04_redecompleta_lenet-4
+   cluster: 0
+   start_time: 1200
+ - name: teste04_redecompleta_lenet-5
+   cluster: 0
+   start_time: 1500
+ - name: teste04_redecompleta_lenet-6
+   cluster: 0
+   start_time: 1800
+ - name: teste04_redecompleta_lenet-7
+   cluster: 0
+   start_time: 2100
+ - name: teste04_redecompleta_lenet-8
+   cluster: 0
+   start_time: 2400
+ - name: teste04_redecompleta_lenet-9
+   cluster: 0
+   start_time: 2700
