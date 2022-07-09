@@ -1,0 +1,2117 @@
+This kernel is global master
+Initializing cluster address 0x0
+Global manager initialized!
+
+Kernel Initialized
+
+-----> NEW_APP_REQ from app injector. Task number is 149. App mapped at cluster 0
+
+Handled new app with cluster mapping static
+Application ID: 0
+Selected cluster: 0
+Descriptor size: 895
+App ID 0
+Creating task: 0
+	code_size: 3508
+	initial_address: 3580
+	allocated proc: : 4294967295
+Creating task: 1
+	code_size: 3508
+	initial_address: 17612
+	allocated proc: : 4294967295
+Creating task: 2
+	code_size: 3509
+	initial_address: 31644
+	allocated proc: : 4294967295
+Creating task: 3
+	code_size: 3509
+	initial_address: 45680
+	allocated proc: : 4294967295
+Creating task: 4
+	code_size: 3509
+	initial_address: 59716
+	allocated proc: : 4294967295
+Creating task: 5
+	code_size: 3509
+	initial_address: 73752
+	allocated proc: : 4294967295
+Creating task: 6
+	code_size: 1829
+	initial_address: 87788
+	allocated proc: : 4294967295
+Creating task: 7
+	code_size: 1829
+	initial_address: 95104
+	allocated proc: : 4294967295
+Creating task: 8
+	code_size: 1830
+	initial_address: 102420
+	allocated proc: : 4294967295
+Creating task: 9
+	code_size: 1830
+	initial_address: 109740
+	allocated proc: : 4294967295
+Creating task: 10
+	code_size: 1830
+	initial_address: 117060
+	allocated proc: : 4294967295
+Creating task: 11
+	code_size: 1830
+	initial_address: 124380
+	allocated proc: : 4294967295
+Creating task: 12
+	code_size: 2293
+	initial_address: 131700
+	allocated proc: : 4294967295
+Creating task: 13
+	code_size: 2293
+	initial_address: 140872
+	allocated proc: : 4294967295
+Creating task: 14
+	code_size: 2294
+	initial_address: 150044
+	allocated proc: : 4294967295
+Creating task: 15
+	code_size: 2294
+	initial_address: 159220
+	allocated proc: : 4294967295
+Creating task: 16
+	code_size: 2294
+	initial_address: 168396
+	allocated proc: : 4294967295
+Creating task: 17
+	code_size: 2294
+	initial_address: 177572
+	allocated proc: : 4294967295
+Creating task: 18
+	code_size: 2294
+	initial_address: 186748
+	allocated proc: : 4294967295
+Creating task: 19
+	code_size: 2294
+	initial_address: 195924
+	allocated proc: : 4294967295
+Creating task: 20
+	code_size: 2294
+	initial_address: 205100
+	allocated proc: : 4294967295
+Creating task: 21
+	code_size: 2294
+	initial_address: 214276
+	allocated proc: : 4294967295
+Creating task: 22
+	code_size: 2294
+	initial_address: 223452
+	allocated proc: : 4294967295
+Creating task: 23
+	code_size: 2294
+	initial_address: 232628
+	allocated proc: : 4294967295
+Creating task: 24
+	code_size: 2294
+	initial_address: 241804
+	allocated proc: : 4294967295
+Creating task: 25
+	code_size: 2294
+	initial_address: 250980
+	allocated proc: : 4294967295
+Creating task: 26
+	code_size: 2294
+	initial_address: 260156
+	allocated proc: : 4294967295
+Creating task: 27
+	code_size: 2294
+	initial_address: 269332
+	allocated proc: : 4294967295
+Creating task: 28
+	code_size: 1180
+	initial_address: 278508
+	allocated proc: : 4294967295
+Creating task: 29
+	code_size: 1180
+	initial_address: 283228
+	allocated proc: : 4294967295
+Creating task: 30
+	code_size: 1181
+	initial_address: 287948
+	allocated proc: : 4294967295
+Creating task: 31
+	code_size: 1181
+	initial_address: 292672
+	allocated proc: : 4294967295
+Creating task: 32
+	code_size: 1181
+	initial_address: 297396
+	allocated proc: : 4294967295
+Creating task: 33
+	code_size: 1181
+	initial_address: 302120
+	allocated proc: : 4294967295
+Creating task: 34
+	code_size: 1181
+	initial_address: 306844
+	allocated proc: : 4294967295
+Creating task: 35
+	code_size: 1181
+	initial_address: 311568
+	allocated proc: : 4294967295
+Creating task: 36
+	code_size: 1181
+	initial_address: 316292
+	allocated proc: : 4294967295
+Creating task: 37
+	code_size: 1181
+	initial_address: 321016
+	allocated proc: : 4294967295
+Creating task: 38
+	code_size: 1181
+	initial_address: 325740
+	allocated proc: : 4294967295
+Creating task: 39
+	code_size: 1181
+	initial_address: 330464
+	allocated proc: : 4294967295
+Creating task: 40
+	code_size: 1181
+	initial_address: 335188
+	allocated proc: : 4294967295
+Creating task: 41
+	code_size: 1181
+	initial_address: 339912
+	allocated proc: : 4294967295
+Creating task: 42
+	code_size: 1181
+	initial_address: 344636
+	allocated proc: : 4294967295
+Creating task: 43
+	code_size: 1181
+	initial_address: 349360
+	allocated proc: : 4294967295
+Creating task: 44
+	code_size: 1181
+	initial_address: 354084
+	allocated proc: : 4294967295
+Creating task: 45
+	code_size: 1181
+	initial_address: 358808
+	allocated proc: : 4294967295
+Creating task: 46
+	code_size: 1181
+	initial_address: 363532
+	allocated proc: : 4294967295
+Creating task: 47
+	code_size: 1181
+	initial_address: 368256
+	allocated proc: : 4294967295
+Creating task: 48
+	code_size: 1181
+	initial_address: 372980
+	allocated proc: : 4294967295
+Creating task: 49
+	code_size: 1181
+	initial_address: 377704
+	allocated proc: : 4294967295
+Creating task: 50
+	code_size: 1181
+	initial_address: 382428
+	allocated proc: : 4294967295
+Creating task: 51
+	code_size: 1181
+	initial_address: 387152
+	allocated proc: : 4294967295
+Creating task: 52
+	code_size: 1181
+	initial_address: 391876
+	allocated proc: : 4294967295
+Creating task: 53
+	code_size: 1181
+	initial_address: 396600
+	allocated proc: : 4294967295
+Creating task: 54
+	code_size: 1181
+	initial_address: 401324
+	allocated proc: : 4294967295
+Creating task: 55
+	code_size: 1181
+	initial_address: 406048
+	allocated proc: : 4294967295
+Creating task: 56
+	code_size: 1181
+	initial_address: 410772
+	allocated proc: : 4294967295
+Creating task: 57
+	code_size: 1181
+	initial_address: 415496
+	allocated proc: : 4294967295
+Creating task: 58
+	code_size: 1181
+	initial_address: 420220
+	allocated proc: : 4294967295
+Creating task: 59
+	code_size: 1181
+	initial_address: 424944
+	allocated proc: : 4294967295
+Creating task: 60
+	code_size: 1181
+	initial_address: 429668
+	allocated proc: : 4294967295
+Creating task: 61
+	code_size: 1181
+	initial_address: 434392
+	allocated proc: : 4294967295
+Creating task: 62
+	code_size: 1181
+	initial_address: 439116
+	allocated proc: : 4294967295
+Creating task: 63
+	code_size: 1181
+	initial_address: 443840
+	allocated proc: : 4294967295
+Creating task: 64
+	code_size: 1181
+	initial_address: 448564
+	allocated proc: : 4294967295
+Creating task: 65
+	code_size: 1181
+	initial_address: 453288
+	allocated proc: : 4294967295
+Creating task: 66
+	code_size: 1181
+	initial_address: 458012
+	allocated proc: : 4294967295
+Creating task: 67
+	code_size: 1181
+	initial_address: 462736
+	allocated proc: : 4294967295
+Creating task: 68
+	code_size: 1181
+	initial_address: 467460
+	allocated proc: : 4294967295
+Creating task: 69
+	code_size: 1181
+	initial_address: 472184
+	allocated proc: : 4294967295
+Creating task: 70
+	code_size: 1181
+	initial_address: 476908
+	allocated proc: : 4294967295
+Creating task: 71
+	code_size: 1181
+	initial_address: 481632
+	allocated proc: : 4294967295
+Creating task: 72
+	code_size: 1181
+	initial_address: 486356
+	allocated proc: : 4294967295
+Creating task: 73
+	code_size: 1181
+	initial_address: 491080
+	allocated proc: : 4294967295
+Creating task: 74
+	code_size: 1181
+	initial_address: 495804
+	allocated proc: : 4294967295
+Creating task: 75
+	code_size: 1181
+	initial_address: 500528
+	allocated proc: : 4294967295
+Creating task: 76
+	code_size: 1181
+	initial_address: 505252
+	allocated proc: : 4294967295
+Creating task: 77
+	code_size: 1181
+	initial_address: 509976
+	allocated proc: : 4294967295
+Creating task: 78
+	code_size: 1181
+	initial_address: 514700
+	allocated proc: : 4294967295
+Creating task: 79
+	code_size: 1181
+	initial_address: 519424
+	allocated proc: : 4294967295
+Creating task: 80
+	code_size: 1181
+	initial_address: 524148
+	allocated proc: : 4294967295
+Creating task: 81
+	code_size: 1181
+	initial_address: 528872
+	allocated proc: : 4294967295
+Creating task: 82
+	code_size: 1181
+	initial_address: 533596
+	allocated proc: : 4294967295
+Creating task: 83
+	code_size: 1181
+	initial_address: 538320
+	allocated proc: : 4294967295
+Creating task: 84
+	code_size: 1181
+	initial_address: 543044
+	allocated proc: : 4294967295
+Creating task: 85
+	code_size: 1181
+	initial_address: 547768
+	allocated proc: : 4294967295
+Creating task: 86
+	code_size: 1181
+	initial_address: 552492
+	allocated proc: : 4294967295
+Creating task: 87
+	code_size: 1181
+	initial_address: 557216
+	allocated proc: : 4294967295
+Creating task: 88
+	code_size: 1181
+	initial_address: 561940
+	allocated proc: : 4294967295
+Creating task: 89
+	code_size: 1181
+	initial_address: 566664
+	allocated proc: : 4294967295
+Creating task: 90
+	code_size: 1181
+	initial_address: 571388
+	allocated proc: : 4294967295
+Creating task: 91
+	code_size: 1181
+	initial_address: 576112
+	allocated proc: : 4294967295
+Creating task: 92
+	code_size: 1181
+	initial_address: 580836
+	allocated proc: : 4294967295
+Creating task: 93
+	code_size: 1181
+	initial_address: 585560
+	allocated proc: : 4294967295
+Creating task: 94
+	code_size: 1181
+	initial_address: 590284
+	allocated proc: : 4294967295
+Creating task: 95
+	code_size: 1181
+	initial_address: 595008
+	allocated proc: : 4294967295
+Creating task: 96
+	code_size: 1181
+	initial_address: 599732
+	allocated proc: : 4294967295
+Creating task: 97
+	code_size: 1181
+	initial_address: 604456
+	allocated proc: : 4294967295
+Creating task: 98
+	code_size: 1181
+	initial_address: 609180
+	allocated proc: : 4294967295
+Creating task: 99
+	code_size: 1181
+	initial_address: 613904
+	allocated proc: : 4294967295
+Creating task: 100
+	code_size: 1181
+	initial_address: 618628
+	allocated proc: : 4294967295
+Creating task: 101
+	code_size: 1181
+	initial_address: 623352
+	allocated proc: : 4294967295
+Creating task: 102
+	code_size: 1181
+	initial_address: 628076
+	allocated proc: : 4294967295
+Creating task: 103
+	code_size: 1181
+	initial_address: 632800
+	allocated proc: : 4294967295
+Creating task: 104
+	code_size: 1181
+	initial_address: 637524
+	allocated proc: : 4294967295
+Creating task: 105
+	code_size: 1181
+	initial_address: 642248
+	allocated proc: : 4294967295
+Creating task: 106
+	code_size: 1181
+	initial_address: 646972
+	allocated proc: : 4294967295
+Creating task: 107
+	code_size: 1181
+	initial_address: 651696
+	allocated proc: : 4294967295
+Creating task: 108
+	code_size: 1181
+	initial_address: 656420
+	allocated proc: : 4294967295
+Creating task: 109
+	code_size: 1181
+	initial_address: 661144
+	allocated proc: : 4294967295
+Creating task: 110
+	code_size: 1181
+	initial_address: 665868
+	allocated proc: : 4294967295
+Creating task: 111
+	code_size: 1181
+	initial_address: 670592
+	allocated proc: : 4294967295
+Creating task: 112
+	code_size: 1181
+	initial_address: 675316
+	allocated proc: : 4294967295
+Creating task: 113
+	code_size: 1181
+	initial_address: 680040
+	allocated proc: : 4294967295
+Creating task: 114
+	code_size: 1181
+	initial_address: 684764
+	allocated proc: : 4294967295
+Creating task: 115
+	code_size: 1181
+	initial_address: 689488
+	allocated proc: : 4294967295
+Creating task: 116
+	code_size: 1181
+	initial_address: 694212
+	allocated proc: : 4294967295
+Creating task: 117
+	code_size: 1181
+	initial_address: 698936
+	allocated proc: : 4294967295
+Creating task: 118
+	code_size: 1181
+	initial_address: 703660
+	allocated proc: : 4294967295
+Creating task: 119
+	code_size: 1181
+	initial_address: 708384
+	allocated proc: : 4294967295
+Creating task: 120
+	code_size: 1181
+	initial_address: 713108
+	allocated proc: : 4294967295
+Creating task: 121
+	code_size: 1181
+	initial_address: 717832
+	allocated proc: : 4294967295
+Creating task: 122
+	code_size: 1181
+	initial_address: 722556
+	allocated proc: : 4294967295
+Creating task: 123
+	code_size: 1181
+	initial_address: 727280
+	allocated proc: : 4294967295
+Creating task: 124
+	code_size: 1181
+	initial_address: 732004
+	allocated proc: : 4294967295
+Creating task: 125
+	code_size: 1181
+	initial_address: 736728
+	allocated proc: : 4294967295
+Creating task: 126
+	code_size: 1181
+	initial_address: 741452
+	allocated proc: : 4294967295
+Creating task: 127
+	code_size: 1181
+	initial_address: 746176
+	allocated proc: : 4294967295
+Creating task: 128
+	code_size: 1181
+	initial_address: 750900
+	allocated proc: : 4294967295
+Creating task: 129
+	code_size: 1181
+	initial_address: 755624
+	allocated proc: : 4294967295
+Creating task: 130
+	code_size: 1181
+	initial_address: 760348
+	allocated proc: : 4294967295
+Creating task: 131
+	code_size: 1181
+	initial_address: 765072
+	allocated proc: : 4294967295
+Creating task: 132
+	code_size: 1181
+	initial_address: 769796
+	allocated proc: : 4294967295
+Creating task: 133
+	code_size: 1181
+	initial_address: 774520
+	allocated proc: : 4294967295
+Creating task: 134
+	code_size: 1181
+	initial_address: 779244
+	allocated proc: : 4294967295
+Creating task: 135
+	code_size: 1181
+	initial_address: 783968
+	allocated proc: : 4294967295
+Creating task: 136
+	code_size: 1181
+	initial_address: 788692
+	allocated proc: : 4294967295
+Creating task: 137
+	code_size: 1181
+	initial_address: 793416
+	allocated proc: : 4294967295
+Creating task: 138
+	code_size: 1181
+	initial_address: 798140
+	allocated proc: : 4294967295
+Creating task: 139
+	code_size: 1181
+	initial_address: 802864
+	allocated proc: : 4294967295
+Creating task: 140
+	code_size: 1181
+	initial_address: 807588
+	allocated proc: : 4294967295
+Creating task: 141
+	code_size: 1181
+	initial_address: 812312
+	allocated proc: : 4294967295
+Creating task: 142
+	code_size: 1181
+	initial_address: 817036
+	allocated proc: : 4294967295
+Creating task: 143
+	code_size: 1181
+	initial_address: 821760
+	allocated proc: : 4294967295
+Creating task: 144
+	code_size: 1181
+	initial_address: 826484
+	allocated proc: : 4294967295
+Creating task: 145
+	code_size: 1181
+	initial_address: 831208
+	allocated proc: : 4294967295
+Creating task: 146
+	code_size: 1181
+	initial_address: 835932
+	allocated proc: : 4294967295
+Creating task: 147
+	code_size: 1181
+	initial_address: 840656
+	allocated proc: : 4294967295
+Creating task: 148
+	code_size: 1510
+	initial_address: 845380
+	allocated proc: : 4294967295
+Seleted initial PE at: 0x0000000c
+Task id 0 dynamically mapped at processor 0x0000000c
+Task id 1 dynamically mapped at processor 0x0000000b
+Task id 2 dynamically mapped at processor 0x0000010c
+Task id 3 dynamically mapped at processor 0x0000000a
+Task id 4 dynamically mapped at processor 0x0000010b
+Task id 5 dynamically mapped at processor 0x0000020c
+Task id 6 dynamically mapped at processor 0x00000009
+Task id 7 dynamically mapped at processor 0x0000010a
+Task id 8 dynamically mapped at processor 0x0000020b
+Task id 9 dynamically mapped at processor 0x0000030c
+Task id 10 dynamically mapped at processor 0x00000008
+Task id 11 dynamically mapped at processor 0x00000109
+Task id 12 dynamically mapped at processor 0x0000020a
+Task id 13 dynamically mapped at processor 0x0000030b
+Task id 14 dynamically mapped at processor 0x0000040c
+Task id 15 dynamically mapped at processor 0x00000007
+Task id 16 dynamically mapped at processor 0x00000108
+Task id 17 dynamically mapped at processor 0x00000209
+Task id 18 dynamically mapped at processor 0x0000030a
+Task id 19 dynamically mapped at processor 0x0000040b
+Task id 20 dynamically mapped at processor 0x0000050c
+Task id 21 dynamically mapped at processor 0x00000006
+Task id 22 dynamically mapped at processor 0x00000107
+Task id 23 dynamically mapped at processor 0x00000208
+Task id 24 dynamically mapped at processor 0x00000309
+Task id 25 dynamically mapped at processor 0x0000040a
+Task id 26 dynamically mapped at processor 0x0000050b
+Task id 27 dynamically mapped at processor 0x0000060c
+Task id 28 dynamically mapped at processor 0x00000005
+Task id 29 dynamically mapped at processor 0x00000106
+Task id 30 dynamically mapped at processor 0x00000207
+Task id 31 dynamically mapped at processor 0x00000308
+Task id 32 dynamically mapped at processor 0x00000409
+Task id 33 dynamically mapped at processor 0x0000050a
+Task id 34 dynamically mapped at processor 0x0000060b
+Task id 35 dynamically mapped at processor 0x0000070c
+Task id 36 dynamically mapped at processor 0x00000004
+Task id 37 dynamically mapped at processor 0x00000105
+Task id 38 dynamically mapped at processor 0x00000206
+Task id 39 dynamically mapped at processor 0x00000307
+Task id 40 dynamically mapped at processor 0x00000408
+Task id 41 dynamically mapped at processor 0x00000509
+Task id 42 dynamically mapped at processor 0x0000060a
+Task id 43 dynamically mapped at processor 0x0000070b
+Task id 44 dynamically mapped at processor 0x0000080c
+Task id 45 dynamically mapped at processor 0x00000003
+Task id 46 dynamically mapped at processor 0x00000104
+Task id 47 dynamically mapped at processor 0x00000205
+Task id 48 dynamically mapped at processor 0x00000306
+Task id 49 dynamically mapped at processor 0x00000407
+Task id 50 dynamically mapped at processor 0x00000508
+Task id 51 dynamically mapped at processor 0x00000609
+Task id 52 dynamically mapped at processor 0x0000070a
+Task id 53 dynamically mapped at processor 0x0000080b
+Task id 54 dynamically mapped at processor 0x0000090c
+Task id 55 dynamically mapped at processor 0x00000002
+Task id 56 dynamically mapped at processor 0x00000103
+Task id 57 dynamically mapped at processor 0x00000204
+Task id 58 dynamically mapped at processor 0x00000305
+Task id 59 dynamically mapped at processor 0x00000406
+Task id 60 dynamically mapped at processor 0x00000507
+Task id 61 dynamically mapped at processor 0x00000608
+Task id 62 dynamically mapped at processor 0x00000709
+Task id 63 dynamically mapped at processor 0x0000080a
+Task id 64 dynamically mapped at processor 0x0000090b
+Task id 65 dynamically mapped at processor 0x00000a0c
+Task id 66 dynamically mapped at processor 0x00000001
+Task id 67 dynamically mapped at processor 0x00000102
+Task id 68 dynamically mapped at processor 0x00000203
+Task id 69 dynamically mapped at processor 0x00000304
+Task id 70 dynamically mapped at processor 0x00000405
+Task id 71 dynamically mapped at processor 0x00000506
+Task id 72 dynamically mapped at processor 0x00000607
+Task id 73 dynamically mapped at processor 0x00000708
+Task id 74 dynamically mapped at processor 0x00000809
+Task id 75 dynamically mapped at processor 0x0000090a
+Task id 76 dynamically mapped at processor 0x00000a0b
+Task id 77 dynamically mapped at processor 0x00000b0c
+Task id 78 dynamically mapped at processor 0x00000101
+Task id 79 dynamically mapped at processor 0x00000202
+Task id 80 dynamically mapped at processor 0x00000303
+Task id 81 dynamically mapped at processor 0x00000404
+Task id 82 dynamically mapped at processor 0x00000505
+Task id 83 dynamically mapped at processor 0x00000606
+Task id 84 dynamically mapped at processor 0x00000707
+Task id 85 dynamically mapped at processor 0x00000808
+Task id 86 dynamically mapped at processor 0x00000909
+Task id 87 dynamically mapped at processor 0x00000a0a
+Task id 88 dynamically mapped at processor 0x00000b0b
+Task id 89 dynamically mapped at processor 0x00000c0c
+Task id 90 dynamically mapped at processor 0x00000100
+Task id 91 dynamically mapped at processor 0x00000201
+Task id 92 dynamically mapped at processor 0x00000302
+Task id 93 dynamically mapped at processor 0x00000403
+Task id 94 dynamically mapped at processor 0x00000504
+Task id 95 dynamically mapped at processor 0x00000605
+Task id 96 dynamically mapped at processor 0x00000706
+Task id 97 dynamically mapped at processor 0x00000807
+Task id 98 dynamically mapped at processor 0x00000908
+Task id 99 dynamically mapped at processor 0x00000a09
+Task id 100 dynamically mapped at processor 0x00000b0a
+Task id 101 dynamically mapped at processor 0x00000c0b
+Task id 102 dynamically mapped at processor 0x00000200
+Task id 103 dynamically mapped at processor 0x00000301
+Task id 104 dynamically mapped at processor 0x00000402
+Task id 105 dynamically mapped at processor 0x00000503
+Task id 106 dynamically mapped at processor 0x00000604
+Task id 107 dynamically mapped at processor 0x00000705
+Task id 108 dynamically mapped at processor 0x00000806
+Task id 109 dynamically mapped at processor 0x00000907
+Task id 110 dynamically mapped at processor 0x00000a08
+Task id 111 dynamically mapped at processor 0x00000b09
+Task id 112 dynamically mapped at processor 0x00000c0a
+Task id 113 dynamically mapped at processor 0x00000300
+Task id 114 dynamically mapped at processor 0x00000401
+Task id 115 dynamically mapped at processor 0x00000502
+Task id 116 dynamically mapped at processor 0x00000603
+Task id 117 dynamically mapped at processor 0x00000704
+Task id 118 dynamically mapped at processor 0x00000805
+Task id 119 dynamically mapped at processor 0x00000906
+Task id 120 dynamically mapped at processor 0x00000a07
+Task id 121 dynamically mapped at processor 0x00000b08
+Task id 122 dynamically mapped at processor 0x00000c09
+Task id 123 dynamically mapped at processor 0x00000400
+Task id 124 dynamically mapped at processor 0x00000501
+Task id 125 dynamically mapped at processor 0x00000602
+Task id 126 dynamically mapped at processor 0x00000703
+Task id 127 dynamically mapped at processor 0x00000804
+Task id 128 dynamically mapped at processor 0x00000905
+Task id 129 dynamically mapped at processor 0x00000a06
+Task id 130 dynamically mapped at processor 0x00000b07
+Task id 131 dynamically mapped at processor 0x00000c08
+Task id 132 dynamically mapped at processor 0x00000500
+Task id 133 dynamically mapped at processor 0x00000601
+Task id 134 dynamically mapped at processor 0x00000702
+Task id 135 dynamically mapped at processor 0x00000803
+Task id 136 dynamically mapped at processor 0x00000904
+Task id 137 dynamically mapped at processor 0x00000a05
+Task id 138 dynamically mapped at processor 0x00000b06
+Task id 139 dynamically mapped at processor 0x00000c07
+Task id 140 dynamically mapped at processor 0x00000600
+Task id 141 dynamically mapped at processor 0x00000701
+Task id 142 dynamically mapped at processor 0x00000802
+Task id 143 dynamically mapped at processor 0x00000903
+Task id 144 dynamically mapped at processor 0x00000a04
+Task id 145 dynamically mapped at processor 0x00000b05
+Task id 146 dynamically mapped at processor 0x00000c06
+Task id 147 dynamically mapped at processor 0x00000700
+Task id 148 dynamically mapped at processor 0x00000801
+App have all its task mapped
+Send new APP REQUEST to master - id: 0
+ app id: 0
+ manager ID: 0
+-> TASK ALLOCATED from task 0
+-> TASK ALLOCATED from task 1
+-> TASK ALLOCATED from task 2
+-> TASK ALLOCATED from task 3
+-> TASK ALLOCATED from task 4
+-> TASK ALLOCATED from task 5
+-> TASK ALLOCATED from task 6
+-> TASK ALLOCATED from task 7
+-> TASK ALLOCATED from task 8
+-> TASK ALLOCATED from task 9
+-> TASK ALLOCATED from task 10
+-> TASK ALLOCATED from task 11
+-> TASK ALLOCATED from task 12
+-> TASK ALLOCATED from task 13
+-> TASK ALLOCATED from task 14
+-> TASK ALLOCATED from task 15
+-> TASK ALLOCATED from task 16
+-> TASK ALLOCATED from task 17
+-> TASK ALLOCATED from task 18
+-> TASK ALLOCATED from task 19
+-> TASK ALLOCATED from task 20
+-> TASK ALLOCATED from task 21
+-> TASK ALLOCATED from task 22
+-> TASK ALLOCATED from task 23
+-> TASK ALLOCATED from task 24
+-> TASK ALLOCATED from task 25
+-> TASK ALLOCATED from task 26
+-> TASK ALLOCATED from task 27
+-> TASK ALLOCATED from task 28
+-> TASK ALLOCATED from task 29
+-> TASK ALLOCATED from task 30
+-> TASK ALLOCATED from task 31
+-> TASK ALLOCATED from task 32
+-> TASK ALLOCATED from task 33
+-> TASK ALLOCATED from task 34
+-> TASK ALLOCATED from task 35
+-> TASK ALLOCATED from task 36
+-> TASK ALLOCATED from task 37
+-> TASK ALLOCATED from task 38
+-> TASK ALLOCATED from task 39
+-> TASK ALLOCATED from task 40
+-> TASK ALLOCATED from task 41
+-> TASK ALLOCATED from task 45
+-> TASK ALLOCATED from task 46
+-> TASK ALLOCATED from task 42
+-> TASK ALLOCATED from task 47
+-> TASK ALLOCATED from task 48
+-> TASK ALLOCATED from task 55
+-> TASK ALLOCATED from task 43
+-> TASK ALLOCATED from task 56
+-> TASK ALLOCATED from task 49
+-> TASK ALLOCATED from task 57
+-> TASK ALLOCATED from task 58
+-> TASK ALLOCATED from task 50
+-> TASK ALLOCATED from task 59
+-> TASK ALLOCATED from task 66
+-> TASK ALLOCATED from task 67
+-> TASK ALLOCATED from task 60
+-> TASK ALLOCATED from task 68
+-> TASK ALLOCATED from task 69
+-> TASK ALLOCATED from task 44
+-> TASK ALLOCATED from task 70
+-> TASK ALLOCATED from task 71
+-> TASK ALLOCATED from task 78
+-> TASK ALLOCATED from task 79
+-> TASK ALLOCATED from task 61
+-> TASK ALLOCATED from task 80
+-> TASK ALLOCATED from task 81
+-> TASK ALLOCATED from task 72
+-> TASK ALLOCATED from task 82
+-> TASK ALLOCATED from task 90
+-> TASK ALLOCATED from task 83
+-> TASK ALLOCATED from task 91
+-> TASK ALLOCATED from task 92
+-> TASK ALLOCATED from task 51
+-> TASK ALLOCATED from task 93
+-> TASK ALLOCATED from task 94
+-> TASK ALLOCATED from task 84
+-> TASK ALLOCATED from task 102
+-> TASK ALLOCATED from task 95
+-> TASK ALLOCATED from task 103
+-> TASK ALLOCATED from task 104
+-> TASK ALLOCATED from task 96
+-> TASK ALLOCATED from task 105
+-> TASK ALLOCATED from task 106
+-> TASK ALLOCATED from task 73
+-> TASK ALLOCATED from task 113
+-> TASK ALLOCATED from task 114
+-> TASK ALLOCATED from task 107
+-> TASK ALLOCATED from task 115
+-> TASK ALLOCATED from task 116
+-> TASK ALLOCATED from task 108
+-> TASK ALLOCATED from task 123
+-> TASK ALLOCATED from task 117
+-> TASK ALLOCATED from task 124
+-> TASK ALLOCATED from task 125
+-> TASK ALLOCATED from task 118
+-> TASK ALLOCATED from task 126
+-> TASK ALLOCATED from task 132
+-> TASK ALLOCATED from task 127
+-> TASK ALLOCATED from task 133
+-> TASK ALLOCATED from task 134
+-> TASK ALLOCATED from task 97
+-> TASK ALLOCATED from task 140
+-> TASK ALLOCATED from task 135
+-> TASK ALLOCATED from task 141
+-> TASK ALLOCATED from task 142
+-> TASK ALLOCATED from task 136
+-> TASK ALLOCATED from task 147
+-> TASK ALLOCATED from task 143
+-> TASK ALLOCATED from task 148
+-> TASK ALLOCATED from task 128
+-> TASK ALLOCATED from task 144
+-> TASK ALLOCATED from task 119
+-> TASK ALLOCATED from task 137
+-> TASK ALLOCATED from task 52
+-> TASK ALLOCATED from task 145
+-> TASK ALLOCATED from task 129
+-> TASK ALLOCATED from task 109
+-> TASK ALLOCATED from task 138
+-> TASK ALLOCATED from task 85
+-> TASK ALLOCATED from task 146
+-> TASK ALLOCATED from task 120
+-> TASK ALLOCATED from task 62
+-> TASK ALLOCATED from task 130
+-> TASK ALLOCATED from task 98
+-> TASK ALLOCATED from task 139
+-> TASK ALLOCATED from task 53
+-> TASK ALLOCATED from task 110
+-> TASK ALLOCATED from task 74
+-> TASK ALLOCATED from task 121
+-> TASK ALLOCATED from task 63
+-> TASK ALLOCATED from task 131
+-> TASK ALLOCATED from task 86
+-> TASK ALLOCATED from task 54
+-> TASK ALLOCATED from task 99
+-> TASK ALLOCATED from task 75
+-> TASK ALLOCATED from task 111
+-> TASK ALLOCATED from task 64
+-> TASK ALLOCATED from task 122
+-> TASK ALLOCATED from task 87
+-> TASK ALLOCATED from task 65
+-> TASK ALLOCATED from task 100
+-> TASK ALLOCATED from task 76
+-> TASK ALLOCATED from task 112
+-> TASK ALLOCATED from task 77
+-> TASK ALLOCATED from task 88
+-> TASK ALLOCATED from task 89
+-> TASK ALLOCATED from task 101
+-> send TASK_RELEASE to task 0
+-> send TASK_RELEASE to task 1
+-> send TASK_RELEASE to task 2
+-> send TASK_RELEASE to task 3
+-> send TASK_RELEASE to task 4
+-> send TASK_RELEASE to task 5
+-> send TASK_RELEASE to task 6
+-> send TASK_RELEASE to task 7
+-> send TASK_RELEASE to task 8
+-> send TASK_RELEASE to task 9
+-> send TASK_RELEASE to task 10
+-> send TASK_RELEASE to task 11
+-> send TASK_RELEASE to task 12
+-> send TASK_RELEASE to task 13
+-> send TASK_RELEASE to task 14
+-> send TASK_RELEASE to task 15
+-> send TASK_RELEASE to task 16
+-> send TASK_RELEASE to task 17
+-> send TASK_RELEASE to task 18
+-> send TASK_RELEASE to task 19
+-> send TASK_RELEASE to task 20
+-> send TASK_RELEASE to task 21
+-> send TASK_RELEASE to task 22
+-> send TASK_RELEASE to task 23
+-> send TASK_RELEASE to task 24
+-> send TASK_RELEASE to task 25
+-> send TASK_RELEASE to task 26
+-> send TASK_RELEASE to task 27
+-> send TASK_RELEASE to task 28
+-> send TASK_RELEASE to task 29
+-> send TASK_RELEASE to task 30
+-> send TASK_RELEASE to task 31
+-> send TASK_RELEASE to task 32
+-> send TASK_RELEASE to task 33
+-> send TASK_RELEASE to task 34
+-> send TASK_RELEASE to task 35
+-> send TASK_RELEASE to task 36
+-> send TASK_RELEASE to task 37
+-> send TASK_RELEASE to task 38
+-> send TASK_RELEASE to task 39
+-> send TASK_RELEASE to task 40
+-> send TASK_RELEASE to task 41
+-> send TASK_RELEASE to task 42
+-> send TASK_RELEASE to task 43
+-> send TASK_RELEASE to task 44
+-> send TASK_RELEASE to task 45
+-> send TASK_RELEASE to task 46
+-> send TASK_RELEASE to task 47
+-> send TASK_RELEASE to task 48
+-> send TASK_RELEASE to task 49
+-> send TASK_RELEASE to task 50
+-> send TASK_RELEASE to task 51
+-> send TASK_RELEASE to task 52
+-> send TASK_RELEASE to task 53
+-> send TASK_RELEASE to task 54
+-> send TASK_RELEASE to task 55
+-> send TASK_RELEASE to task 56
+-> send TASK_RELEASE to task 57
+-> send TASK_RELEASE to task 58
+-> send TASK_RELEASE to task 59
+-> send TASK_RELEASE to task 60
+-> send TASK_RELEASE to task 61
+-> send TASK_RELEASE to task 62
+-> send TASK_RELEASE to task 63
+-> send TASK_RELEASE to task 64
+-> send TASK_RELEASE to task 65
+-> send TASK_RELEASE to task 66
+-> send TASK_RELEASE to task 67
+-> send TASK_RELEASE to task 68
+-> send TASK_RELEASE to task 69
+-> send TASK_RELEASE to task 70
+-> send TASK_RELEASE to task 71
+-> send TASK_RELEASE to task 72
+-> send TASK_RELEASE to task 73
+-> send TASK_RELEASE to task 74
+-> send TASK_RELEASE to task 75
+-> send TASK_RELEASE to task 76
+-> send TASK_RELEASE to task 77
+-> send TASK_RELEASE to task 78
+-> send TASK_RELEASE to task 79
+-> send TASK_RELEASE to task 80
+-> send TASK_RELEASE to task 81
+-> send TASK_RELEASE to task 82
+-> send TASK_RELEASE to task 83
+-> send TASK_RELEASE to task 84
+-> send TASK_RELEASE to task 85
+-> send TASK_RELEASE to task 86
+-> send TASK_RELEASE to task 87
+-> send TASK_RELEASE to task 88
+-> send TASK_RELEASE to task 89
+-> send TASK_RELEASE to task 90
+-> send TASK_RELEASE to task 91
+-> send TASK_RELEASE to task 92
+-> send TASK_RELEASE to task 93
+-> send TASK_RELEASE to task 94
+-> send TASK_RELEASE to task 95
+-> send TASK_RELEASE to task 96
+-> send TASK_RELEASE to task 97
+-> send TASK_RELEASE to task 98
+-> send TASK_RELEASE to task 99
+-> send TASK_RELEASE to task 100
+-> send TASK_RELEASE to task 101
+-> send TASK_RELEASE to task 102
+-> send TASK_RELEASE to task 103
+-> send TASK_RELEASE to task 104
+-> send TASK_RELEASE to task 105
+-> send TASK_RELEASE to task 106
+-> send TASK_RELEASE to task 107
+-> send TASK_RELEASE to task 108
+-> send TASK_RELEASE to task 109
+-> send TASK_RELEASE to task 110
+-> send TASK_RELEASE to task 111
+-> send TASK_RELEASE to task 112
+-> send TASK_RELEASE to task 113
+-> send TASK_RELEASE to task 114
+-> send TASK_RELEASE to task 115
+-> send TASK_RELEASE to task 116
+-> send TASK_RELEASE to task 117
+-> send TASK_RELEASE to task 118
+-> send TASK_RELEASE to task 119
+-> send TASK_RELEASE to task 120
+-> send TASK_RELEASE to task 121
+-> send TASK_RELEASE to task 122
+-> send TASK_RELEASE to task 123
+-> send TASK_RELEASE to task 124
+-> send TASK_RELEASE to task 125
+-> send TASK_RELEASE to task 126
+-> send TASK_RELEASE to task 127
+-> send TASK_RELEASE to task 128
+-> send TASK_RELEASE to task 129
+-> send TASK_RELEASE to task 130
+-> send TASK_RELEASE to task 131
+-> send TASK_RELEASE to task 132
+-> send TASK_RELEASE to task 133
+-> send TASK_RELEASE to task 134
+-> send TASK_RELEASE to task 135
+-> send TASK_RELEASE to task 136
+-> send TASK_RELEASE to task 137
+-> send TASK_RELEASE to task 138
+-> send TASK_RELEASE to task 139
+-> send TASK_RELEASE to task 140
+-> send TASK_RELEASE to task 141
+-> send TASK_RELEASE to task 142
+-> send TASK_RELEASE to task 143
+-> send TASK_RELEASE to task 144
+-> send TASK_RELEASE to task 145
+-> send TASK_RELEASE to task 146
+-> send TASK_RELEASE to task 147
+-> send TASK_RELEASE to task 148
+
+-----> NEW_APP_REQ from app injector. Task number is 149. App mapped at cluster 0
+
+Handled new app with cluster mapping static
+Application ID: 1
+Selected cluster: 0
+Descriptor size: 895
+App ID 1
+Creating task: 256
+	code_size: 3508
+	initial_address: 3580
+	allocated proc: : 4294967295
+Creating task: 257
+	code_size: 3508
+	initial_address: 17612
+	allocated proc: : 4294967295
+Creating task: 258
+	code_size: 3509
+	initial_address: 31644
+	allocated proc: : 4294967295
+Creating task: 259
+	code_size: 3509
+	initial_address: 45680
+	allocated proc: : 4294967295
+Creating task: 260
+	code_size: 3509
+	initial_address: 59716
+	allocated proc: : 4294967295
+Creating task: 261
+	code_size: 3509
+	initial_address: 73752
+	allocated proc: : 4294967295
+Creating task: 262
+	code_size: 1829
+	initial_address: 87788
+	allocated proc: : 4294967295
+Creating task: 263
+	code_size: 1829
+	initial_address: 95104
+	allocated proc: : 4294967295
+Creating task: 264
+	code_size: 1830
+	initial_address: 102420
+	allocated proc: : 4294967295
+Creating task: 265
+	code_size: 1830
+	initial_address: 109740
+	allocated proc: : 4294967295
+Creating task: 266
+	code_size: 1830
+	initial_address: 117060
+	allocated proc: : 4294967295
+Creating task: 267
+	code_size: 1830
+	initial_address: 124380
+	allocated proc: : 4294967295
+Creating task: 268
+	code_size: 2293
+	initial_address: 131700
+	allocated proc: : 4294967295
+Creating task: 269
+	code_size: 2293
+	initial_address: 140872
+	allocated proc: : 4294967295
+Creating task: 270
+	code_size: 2294
+	initial_address: 150044
+	allocated proc: : 4294967295
+Creating task: 271
+	code_size: 2294
+	initial_address: 159220
+	allocated proc: : 4294967295
+Creating task: 272
+	code_size: 2294
+	initial_address: 168396
+	allocated proc: : 4294967295
+Creating task: 273
+	code_size: 2294
+	initial_address: 177572
+	allocated proc: : 4294967295
+Creating task: 274
+	code_size: 2294
+	initial_address: 186748
+	allocated proc: : 4294967295
+Creating task: 275
+	code_size: 2294
+	initial_address: 195924
+	allocated proc: : 4294967295
+Creating task: 276
+	code_size: 2294
+	initial_address: 205100
+	allocated proc: : 4294967295
+Creating task: 277
+	code_size: 2294
+	initial_address: 214276
+	allocated proc: : 4294967295
+Creating task: 278
+	code_size: 2294
+	initial_address: 223452
+	allocated proc: : 4294967295
+Creating task: 279
+	code_size: 2294
+	initial_address: 232628
+	allocated proc: : 4294967295
+Creating task: 280
+	code_size: 2294
+	initial_address: 241804
+	allocated proc: : 4294967295
+Creating task: 281
+	code_size: 2294
+	initial_address: 250980
+	allocated proc: : 4294967295
+Creating task: 282
+	code_size: 2294
+	initial_address: 260156
+	allocated proc: : 4294967295
+Creating task: 283
+	code_size: 2294
+	initial_address: 269332
+	allocated proc: : 4294967295
+Creating task: 284
+	code_size: 1180
+	initial_address: 278508
+	allocated proc: : 4294967295
+Creating task: 285
+	code_size: 1180
+	initial_address: 283228
+	allocated proc: : 4294967295
+Creating task: 286
+	code_size: 1181
+	initial_address: 287948
+	allocated proc: : 4294967295
+Creating task: 287
+	code_size: 1181
+	initial_address: 292672
+	allocated proc: : 4294967295
+Creating task: 288
+	code_size: 1181
+	initial_address: 297396
+	allocated proc: : 4294967295
+Creating task: 289
+	code_size: 1181
+	initial_address: 302120
+	allocated proc: : 4294967295
+Creating task: 290
+	code_size: 1181
+	initial_address: 306844
+	allocated proc: : 4294967295
+Creating task: 291
+	code_size: 1181
+	initial_address: 311568
+	allocated proc: : 4294967295
+Creating task: 292
+	code_size: 1181
+	initial_address: 316292
+	allocated proc: : 4294967295
+Creating task: 293
+	code_size: 1181
+	initial_address: 321016
+	allocated proc: : 4294967295
+Creating task: 294
+	code_size: 1181
+	initial_address: 325740
+	allocated proc: : 4294967295
+Creating task: 295
+	code_size: 1181
+	initial_address: 330464
+	allocated proc: : 4294967295
+Creating task: 296
+	code_size: 1181
+	initial_address: 335188
+	allocated proc: : 4294967295
+Creating task: 297
+	code_size: 1181
+	initial_address: 339912
+	allocated proc: : 4294967295
+Creating task: 298
+	code_size: 1181
+	initial_address: 344636
+	allocated proc: : 4294967295
+Creating task: 299
+	code_size: 1181
+	initial_address: 349360
+	allocated proc: : 4294967295
+Creating task: 300
+	code_size: 1181
+	initial_address: 354084
+	allocated proc: : 4294967295
+Creating task: 301
+	code_size: 1181
+	initial_address: 358808
+	allocated proc: : 4294967295
+Creating task: 302
+	code_size: 1181
+	initial_address: 363532
+	allocated proc: : 4294967295
+Creating task: 303
+	code_size: 1181
+	initial_address: 368256
+	allocated proc: : 4294967295
+Creating task: 304
+	code_size: 1181
+	initial_address: 372980
+	allocated proc: : 4294967295
+Creating task: 305
+	code_size: 1181
+	initial_address: 377704
+	allocated proc: : 4294967295
+Creating task: 306
+	code_size: 1181
+	initial_address: 382428
+	allocated proc: : 4294967295
+Creating task: 307
+	code_size: 1181
+	initial_address: 387152
+	allocated proc: : 4294967295
+Creating task: 308
+	code_size: 1181
+	initial_address: 391876
+	allocated proc: : 4294967295
+Creating task: 309
+	code_size: 1181
+	initial_address: 396600
+	allocated proc: : 4294967295
+Creating task: 310
+	code_size: 1181
+	initial_address: 401324
+	allocated proc: : 4294967295
+Creating task: 311
+	code_size: 1181
+	initial_address: 406048
+	allocated proc: : 4294967295
+Creating task: 312
+	code_size: 1181
+	initial_address: 410772
+	allocated proc: : 4294967295
+Creating task: 313
+	code_size: 1181
+	initial_address: 415496
+	allocated proc: : 4294967295
+Creating task: 314
+	code_size: 1181
+	initial_address: 420220
+	allocated proc: : 4294967295
+Creating task: 315
+	code_size: 1181
+	initial_address: 424944
+	allocated proc: : 4294967295
+Creating task: 316
+	code_size: 1181
+	initial_address: 429668
+	allocated proc: : 4294967295
+Creating task: 317
+	code_size: 1181
+	initial_address: 434392
+	allocated proc: : 4294967295
+Creating task: 318
+	code_size: 1181
+	initial_address: 439116
+	allocated proc: : 4294967295
+Creating task: 319
+	code_size: 1181
+	initial_address: 443840
+	allocated proc: : 4294967295
+Creating task: 320
+	code_size: 1181
+	initial_address: 448564
+	allocated proc: : 4294967295
+Creating task: 321
+	code_size: 1181
+	initial_address: 453288
+	allocated proc: : 4294967295
+Creating task: 322
+	code_size: 1181
+	initial_address: 458012
+	allocated proc: : 4294967295
+Creating task: 323
+	code_size: 1181
+	initial_address: 462736
+	allocated proc: : 4294967295
+Creating task: 324
+	code_size: 1181
+	initial_address: 467460
+	allocated proc: : 4294967295
+Creating task: 325
+	code_size: 1181
+	initial_address: 472184
+	allocated proc: : 4294967295
+Creating task: 326
+	code_size: 1181
+	initial_address: 476908
+	allocated proc: : 4294967295
+Creating task: 327
+	code_size: 1181
+	initial_address: 481632
+	allocated proc: : 4294967295
+Creating task: 328
+	code_size: 1181
+	initial_address: 486356
+	allocated proc: : 4294967295
+Creating task: 329
+	code_size: 1181
+	initial_address: 491080
+	allocated proc: : 4294967295
+Creating task: 330
+	code_size: 1181
+	initial_address: 495804
+	allocated proc: : 4294967295
+Creating task: 331
+	code_size: 1181
+	initial_address: 500528
+	allocated proc: : 4294967295
+Creating task: 332
+	code_size: 1181
+	initial_address: 505252
+	allocated proc: : 4294967295
+Creating task: 333
+	code_size: 1181
+	initial_address: 509976
+	allocated proc: : 4294967295
+Creating task: 334
+	code_size: 1181
+	initial_address: 514700
+	allocated proc: : 4294967295
+Creating task: 335
+	code_size: 1181
+	initial_address: 519424
+	allocated proc: : 4294967295
+Creating task: 336
+	code_size: 1181
+	initial_address: 524148
+	allocated proc: : 4294967295
+Creating task: 337
+	code_size: 1181
+	initial_address: 528872
+	allocated proc: : 4294967295
+Creating task: 338
+	code_size: 1181
+	initial_address: 533596
+	allocated proc: : 4294967295
+Creating task: 339
+	code_size: 1181
+	initial_address: 538320
+	allocated proc: : 4294967295
+Creating task: 340
+	code_size: 1181
+	initial_address: 543044
+	allocated proc: : 4294967295
+Creating task: 341
+	code_size: 1181
+	initial_address: 547768
+	allocated proc: : 4294967295
+Creating task: 342
+	code_size: 1181
+	initial_address: 552492
+	allocated proc: : 4294967295
+Creating task: 343
+	code_size: 1181
+	initial_address: 557216
+	allocated proc: : 4294967295
+Creating task: 344
+	code_size: 1181
+	initial_address: 561940
+	allocated proc: : 4294967295
+Creating task: 345
+	code_size: 1181
+	initial_address: 566664
+	allocated proc: : 4294967295
+Creating task: 346
+	code_size: 1181
+	initial_address: 571388
+	allocated proc: : 4294967295
+Creating task: 347
+	code_size: 1181
+	initial_address: 576112
+	allocated proc: : 4294967295
+Creating task: 348
+	code_size: 1181
+	initial_address: 580836
+	allocated proc: : 4294967295
+Creating task: 349
+	code_size: 1181
+	initial_address: 585560
+	allocated proc: : 4294967295
+Creating task: 350
+	code_size: 1181
+	initial_address: 590284
+	allocated proc: : 4294967295
+Creating task: 351
+	code_size: 1181
+	initial_address: 595008
+	allocated proc: : 4294967295
+Creating task: 352
+	code_size: 1181
+	initial_address: 599732
+	allocated proc: : 4294967295
+Creating task: 353
+	code_size: 1181
+	initial_address: 604456
+	allocated proc: : 4294967295
+Creating task: 354
+	code_size: 1181
+	initial_address: 609180
+	allocated proc: : 4294967295
+Creating task: 355
+	code_size: 1181
+	initial_address: 613904
+	allocated proc: : 4294967295
+Creating task: 356
+	code_size: 1181
+	initial_address: 618628
+	allocated proc: : 4294967295
+Creating task: 357
+	code_size: 1181
+	initial_address: 623352
+	allocated proc: : 4294967295
+Creating task: 358
+	code_size: 1181
+	initial_address: 628076
+	allocated proc: : 4294967295
+Creating task: 359
+	code_size: 1181
+	initial_address: 632800
+	allocated proc: : 4294967295
+Creating task: 360
+	code_size: 1181
+	initial_address: 637524
+	allocated proc: : 4294967295
+Creating task: 361
+	code_size: 1181
+	initial_address: 642248
+	allocated proc: : 4294967295
+Creating task: 362
+	code_size: 1181
+	initial_address: 646972
+	allocated proc: : 4294967295
+Creating task: 363
+	code_size: 1181
+	initial_address: 651696
+	allocated proc: : 4294967295
+Creating task: 364
+	code_size: 1181
+	initial_address: 656420
+	allocated proc: : 4294967295
+Creating task: 365
+	code_size: 1181
+	initial_address: 661144
+	allocated proc: : 4294967295
+Creating task: 366
+	code_size: 1181
+	initial_address: 665868
+	allocated proc: : 4294967295
+Creating task: 367
+	code_size: 1181
+	initial_address: 670592
+	allocated proc: : 4294967295
+Creating task: 368
+	code_size: 1181
+	initial_address: 675316
+	allocated proc: : 4294967295
+Creating task: 369
+	code_size: 1181
+	initial_address: 680040
+	allocated proc: : 4294967295
+Creating task: 370
+	code_size: 1181
+	initial_address: 684764
+	allocated proc: : 4294967295
+Creating task: 371
+	code_size: 1181
+	initial_address: 689488
+	allocated proc: : 4294967295
+Creating task: 372
+	code_size: 1181
+	initial_address: 694212
+	allocated proc: : 4294967295
+Creating task: 373
+	code_size: 1181
+	initial_address: 698936
+	allocated proc: : 4294967295
+Creating task: 374
+	code_size: 1181
+	initial_address: 703660
+	allocated proc: : 4294967295
+Creating task: 375
+	code_size: 1181
+	initial_address: 708384
+	allocated proc: : 4294967295
+Creating task: 376
+	code_size: 1181
+	initial_address: 713108
+	allocated proc: : 4294967295
+Creating task: 377
+	code_size: 1181
+	initial_address: 717832
+	allocated proc: : 4294967295
+Creating task: 378
+	code_size: 1181
+	initial_address: 722556
+	allocated proc: : 4294967295
+Creating task: 379
+	code_size: 1181
+	initial_address: 727280
+	allocated proc: : 4294967295
+Creating task: 380
+	code_size: 1181
+	initial_address: 732004
+	allocated proc: : 4294967295
+Creating task: 381
+	code_size: 1181
+	initial_address: 736728
+	allocated proc: : 4294967295
+Creating task: 382
+	code_size: 1181
+	initial_address: 741452
+	allocated proc: : 4294967295
+Creating task: 383
+	code_size: 1181
+	initial_address: 746176
+	allocated proc: : 4294967295
+Creating task: 384
+	code_size: 1181
+	initial_address: 750900
+	allocated proc: : 4294967295
+Creating task: 385
+	code_size: 1181
+	initial_address: 755624
+	allocated proc: : 4294967295
+Creating task: 386
+	code_size: 1181
+	initial_address: 760348
+	allocated proc: : 4294967295
+Creating task: 387
+	code_size: 1181
+	initial_address: 765072
+	allocated proc: : 4294967295
+Creating task: 388
+	code_size: 1181
+	initial_address: 769796
+	allocated proc: : 4294967295
+Creating task: 389
+	code_size: 1181
+	initial_address: 774520
+	allocated proc: : 4294967295
+Creating task: 390
+	code_size: 1181
+	initial_address: 779244
+	allocated proc: : 4294967295
+Creating task: 391
+	code_size: 1181
+	initial_address: 783968
+	allocated proc: : 4294967295
+Creating task: 392
+	code_size: 1181
+	initial_address: 788692
+	allocated proc: : 4294967295
+Creating task: 393
+	code_size: 1181
+	initial_address: 793416
+	allocated proc: : 4294967295
+Creating task: 394
+	code_size: 1181
+	initial_address: 798140
+	allocated proc: : 4294967295
+Creating task: 395
+	code_size: 1181
+	initial_address: 802864
+	allocated proc: : 4294967295
+Creating task: 396
+	code_size: 1181
+	initial_address: 807588
+	allocated proc: : 4294967295
+Creating task: 397
+	code_size: 1181
+	initial_address: 812312
+	allocated proc: : 4294967295
+Creating task: 398
+	code_size: 1181
+	initial_address: 817036
+	allocated proc: : 4294967295
+Creating task: 399
+	code_size: 1181
+	initial_address: 821760
+	allocated proc: : 4294967295
+Creating task: 400
+	code_size: 1181
+	initial_address: 826484
+	allocated proc: : 4294967295
+Creating task: 401
+	code_size: 1181
+	initial_address: 831208
+	allocated proc: : 4294967295
+Creating task: 402
+	code_size: 1181
+	initial_address: 835932
+	allocated proc: : 4294967295
+Creating task: 403
+	code_size: 1181
+	initial_address: 840656
+	allocated proc: : 4294967295
+Creating task: 404
+	code_size: 1510
+	initial_address: 845380
+	allocated proc: : 4294967295
+Seleted initial PE at: 0x0000000c
+Task id 256 dynamically mapped at processor 0x0000000c
+Task id 257 dynamically mapped at processor 0x0000000b
+Task id 258 dynamically mapped at processor 0x0000010c
+Task id 259 dynamically mapped at processor 0x0000000a
+Task id 260 dynamically mapped at processor 0x0000010b
+Task id 261 dynamically mapped at processor 0x0000020c
+Task id 262 dynamically mapped at processor 0x00000009
+Task id 263 dynamically mapped at processor 0x0000010a
+Task id 264 dynamically mapped at processor 0x0000020b
+Task id 265 dynamically mapped at processor 0x0000030c
+Task id 266 dynamically mapped at processor 0x00000008
+Task id 267 dynamically mapped at processor 0x00000109
+Task id 268 dynamically mapped at processor 0x0000020a
+Task id 269 dynamically mapped at processor 0x0000030b
+Task id 270 dynamically mapped at processor 0x0000040c
+Task id 271 dynamically mapped at processor 0x00000007
+Task id 272 dynamically mapped at processor 0x00000108
+Task id 273 dynamically mapped at processor 0x00000209
+Task id 274 dynamically mapped at processor 0x0000030a
+Task id 275 dynamically mapped at processor 0x0000040b
+Task id 276 dynamically mapped at processor 0x0000050c
+Task id 277 dynamically mapped at processor 0x00000006
+Task id 278 dynamically mapped at processor 0x00000107
+Task id 279 dynamically mapped at processor 0x00000208
+Task id 280 dynamically mapped at processor 0x00000309
+Task id 281 dynamically mapped at processor 0x0000040a
+Task id 282 dynamically mapped at processor 0x0000050b
+Task id 283 dynamically mapped at processor 0x0000060c
+Task id 284 dynamically mapped at processor 0x00000005
+Task id 285 dynamically mapped at processor 0x00000106
+Task id 286 dynamically mapped at processor 0x00000207
+Task id 287 dynamically mapped at processor 0x00000308
+Task id 288 dynamically mapped at processor 0x00000409
+Task id 289 dynamically mapped at processor 0x0000050a
+Task id 290 dynamically mapped at processor 0x0000060b
+Task id 291 dynamically mapped at processor 0x0000070c
+Task id 292 dynamically mapped at processor 0x00000004
+Task id 293 dynamically mapped at processor 0x00000105
+Task id 294 dynamically mapped at processor 0x00000206
+Task id 295 dynamically mapped at processor 0x00000307
+Task id 296 dynamically mapped at processor 0x00000408
+Task id 297 dynamically mapped at processor 0x00000509
+Task id 298 dynamically mapped at processor 0x0000060a
+Task id 299 dynamically mapped at processor 0x0000070b
+Task id 300 dynamically mapped at processor 0x0000080c
+Task id 301 dynamically mapped at processor 0x00000003
+Task id 302 dynamically mapped at processor 0x00000104
+Task id 303 dynamically mapped at processor 0x00000205
+Task id 304 dynamically mapped at processor 0x00000306
+Task id 305 dynamically mapped at processor 0x00000407
+Task id 306 dynamically mapped at processor 0x00000508
+Task id 307 dynamically mapped at processor 0x00000609
+Task id 308 dynamically mapped at processor 0x0000070a
+Task id 309 dynamically mapped at processor 0x0000080b
+Task id 310 dynamically mapped at processor 0x0000090c
+Task id 311 dynamically mapped at processor 0x00000002
+Task id 312 dynamically mapped at processor 0x00000103
+Task id 313 dynamically mapped at processor 0x00000204
+Task id 314 dynamically mapped at processor 0x00000305
+Task id 315 dynamically mapped at processor 0x00000406
+Task id 316 dynamically mapped at processor 0x00000507
+Task id 317 dynamically mapped at processor 0x00000608
+Task id 318 dynamically mapped at processor 0x00000709
+Task id 319 dynamically mapped at processor 0x0000080a
+Task id 320 dynamically mapped at processor 0x0000090b
+Task id 321 dynamically mapped at processor 0x00000a0c
+Task id 322 dynamically mapped at processor 0x00000001
+Task id 323 dynamically mapped at processor 0x00000102
+Task id 324 dynamically mapped at processor 0x00000203
+Task id 325 dynamically mapped at processor 0x00000304
+Task id 326 dynamically mapped at processor 0x00000405
+Task id 327 dynamically mapped at processor 0x00000506
+Task id 328 dynamically mapped at processor 0x00000607
+Task id 329 dynamically mapped at processor 0x00000708
+Task id 330 dynamically mapped at processor 0x00000809
+Task id 331 dynamically mapped at processor 0x0000090a
+Task id 332 dynamically mapped at processor 0x00000a0b
+Task id 333 dynamically mapped at processor 0x00000b0c
+Task id 334 dynamically mapped at processor 0x00000101
+Task id 335 dynamically mapped at processor 0x00000202
+Task id 336 dynamically mapped at processor 0x00000303
+Task id 337 dynamically mapped at processor 0x00000404
+Task id 338 dynamically mapped at processor 0x00000505
+Task id 339 dynamically mapped at processor 0x00000606
+Task id 340 dynamically mapped at processor 0x00000707
+Task id 341 dynamically mapped at processor 0x00000808
+Task id 342 dynamically mapped at processor 0x00000909
+Task id 343 dynamically mapped at processor 0x00000a0a
+Task id 344 dynamically mapped at processor 0x00000b0b
+Task id 345 dynamically mapped at processor 0x00000c0c
+Task id 346 dynamically mapped at processor 0x00000100
+Task id 347 dynamically mapped at processor 0x00000201
+Task id 348 dynamically mapped at processor 0x00000302
+Task id 349 dynamically mapped at processor 0x00000403
+Task id 350 dynamically mapped at processor 0x00000504
+Task id 351 dynamically mapped at processor 0x00000605
+Task id 352 dynamically mapped at processor 0x00000706
+Task id 353 dynamically mapped at processor 0x00000807
+Task id 354 dynamically mapped at processor 0x00000908
+Task id 355 dynamically mapped at processor 0x00000a09
+Task id 356 dynamically mapped at processor 0x00000b0a
+Task id 357 dynamically mapped at processor 0x00000c0b
+Task id 358 dynamically mapped at processor 0x00000200
+Task id 359 dynamically mapped at processor 0x00000301
+Task id 360 dynamically mapped at processor 0x00000402
+Task id 361 dynamically mapped at processor 0x00000503
+Task id 362 dynamically mapped at processor 0x00000604
+Task id 363 dynamically mapped at processor 0x00000705
+Task id 364 dynamically mapped at processor 0x00000806
+Task id 365 dynamically mapped at processor 0x00000907
+Task id 366 dynamically mapped at processor 0x00000a08
+Task id 367 dynamically mapped at processor 0x00000b09
+Task id 368 dynamically mapped at processor 0x00000c0a
+Task id 369 dynamically mapped at processor 0x00000300
+Task id 370 dynamically mapped at processor 0x00000401
+Task id 371 dynamically mapped at processor 0x00000502
+Task id 372 dynamically mapped at processor 0x00000603
+Task id 373 dynamically mapped at processor 0x00000704
+Task id 374 dynamically mapped at processor 0x00000805
+Task id 375 dynamically mapped at processor 0x00000906
+Task id 376 dynamically mapped at processor 0x00000a07
+Task id 377 dynamically mapped at processor 0x00000b08
+Task id 378 dynamically mapped at processor 0x00000c09
+Task id 379 dynamically mapped at processor 0x00000400
+Task id 380 dynamically mapped at processor 0x00000501
+Task id 381 dynamically mapped at processor 0x00000602
+Task id 382 dynamically mapped at processor 0x00000703
+Task id 383 dynamically mapped at processor 0x00000804
+Task id 384 dynamically mapped at processor 0x00000905
+Task id 385 dynamically mapped at processor 0x00000a06
+Task id 386 dynamically mapped at processor 0x00000b07
+Task id 387 dynamically mapped at processor 0x00000c08
+Task id 388 dynamically mapped at processor 0x00000500
+Task id 389 dynamically mapped at processor 0x00000601
+Task id 390 dynamically mapped at processor 0x00000702
+Task id 391 dynamically mapped at processor 0x00000803
+Task id 392 dynamically mapped at processor 0x00000904
+Task id 393 dynamically mapped at processor 0x00000a05
+Task id 394 dynamically mapped at processor 0x00000b06
+Task id 395 dynamically mapped at processor 0x00000c07
+Task id 396 dynamically mapped at processor 0x00000600
+Task id 397 dynamically mapped at processor 0x00000701
+Task id 398 dynamically mapped at processor 0x00000802
+Task id 399 dynamically mapped at processor 0x00000903
+Task id 400 dynamically mapped at processor 0x00000a04
+Task id 401 dynamically mapped at processor 0x00000b05
+Task id 402 dynamically mapped at processor 0x00000c06
+Task id 403 dynamically mapped at processor 0x00000700
+Task id 404 dynamically mapped at processor 0x00000801
+App have all its task mapped
+Send new APP REQUEST to master - id: 148
+ app id: 1
+ manager ID: 0
+-> TASK ALLOCATED from task 256
+-> TASK ALLOCATED from task 257
+-> TASK ALLOCATED from task 258
+-> TASK ALLOCATED from task 259
+-> TASK ALLOCATED from task 260
+-> TASK ALLOCATED from task 261
+-> TASK ALLOCATED from task 262
+-> TASK ALLOCATED from task 263
+-> TASK ALLOCATED from task 264
+-> TASK ALLOCATED from task 265
+-> TASK ALLOCATED from task 266
+-> TASK ALLOCATED from task 267
+-> TASK ALLOCATED from task 268
+-> TASK ALLOCATED from task 269
+-> TASK ALLOCATED from task 270
+-> TASK ALLOCATED from task 271
+-> TASK ALLOCATED from task 272
+-> TASK ALLOCATED from task 273
+-> TASK ALLOCATED from task 274
+-> TASK ALLOCATED from task 275
+-> TASK ALLOCATED from task 276
+-> TASK ALLOCATED from task 277
+-> TASK ALLOCATED from task 278
+-> TASK ALLOCATED from task 279
+-> TASK ALLOCATED from task 280
+-> TASK ALLOCATED from task 281
+-> TASK ALLOCATED from task 282
+-> TASK ALLOCATED from task 283
+-> TASK ALLOCATED from task 284
+-> TASK ALLOCATED from task 285
+-> TASK ALLOCATED from task 286
+-> TASK ALLOCATED from task 287
+-> TASK ALLOCATED from task 288
+-> TASK ALLOCATED from task 289
+-> TASK ALLOCATED from task 290
+-> TASK ALLOCATED from task 291
+-> TASK ALLOCATED from task 292
+-> TASK ALLOCATED from task 293
+-> TASK ALLOCATED from task 294
+-> TASK ALLOCATED from task 295
+-> TASK ALLOCATED from task 296
+-> TASK ALLOCATED from task 297
+-> TASK ALLOCATED from task 301
+-> TASK ALLOCATED from task 298
+-> TASK ALLOCATED from task 302
+-> TASK ALLOCATED from task 299
+-> TASK ALLOCATED from task 303
+-> TASK ALLOCATED from task 304
+-> TASK ALLOCATED from task 300
+-> TASK ALLOCATED from task 311
+-> TASK ALLOCATED from task 305
+-> TASK ALLOCATED from task 312
+-> TASK ALLOCATED from task 313
+-> TASK ALLOCATED from task 306
+-> TASK ALLOCATED from task 314
+-> TASK ALLOCATED from task 315
+-> TASK ALLOCATED from task 322
+-> TASK ALLOCATED from task 307
+-> TASK ALLOCATED from task 323
+-> TASK ALLOCATED from task 324
+-> TASK ALLOCATED from task 316
+-> TASK ALLOCATED from task 325
+-> TASK ALLOCATED from task 326
+-> TASK ALLOCATED from task 317
+-> TASK ALLOCATED from task 334
+-> TASK ALLOCATED from task 327
+-> TASK ALLOCATED from task 335
+-> TASK ALLOCATED from task 336
+-> TASK ALLOCATED from task 328
+-> TASK ALLOCATED from task 337
+-> TASK ALLOCATED from task 338
+-> TASK ALLOCATED from task 308
+-> TASK ALLOCATED from task 346
+-> TASK ALLOCATED from task 339
+-> TASK ALLOCATED from task 347
+-> TASK ALLOCATED from task 348
+-> TASK ALLOCATED from task 340
+-> TASK ALLOCATED from task 349
+-> TASK ALLOCATED from task 350
+-> TASK ALLOCATED from task 329
+-> TASK ALLOCATED from task 358
+-> TASK ALLOCATED from task 351
+-> TASK ALLOCATED from task 359
+-> TASK ALLOCATED from task 352
+-> TASK ALLOCATED from task 360
+-> TASK ALLOCATED from task 361
+-> TASK ALLOCATED from task 318
+-> TASK ALLOCATED from task 369
+-> TASK ALLOCATED from task 362
+-> TASK ALLOCATED from task 370
+-> TASK ALLOCATED from task 371
+-> TASK ALLOCATED from task 363
+-> TASK ALLOCATED from task 372
+-> TASK ALLOCATED from task 373
+-> TASK ALLOCATED from task 379
+-> TASK ALLOCATED from task 353
+-> TASK ALLOCATED from task 380
+-> TASK ALLOCATED from task 381
+-> TASK ALLOCATED from task 374
+-> TASK ALLOCATED from task 382
+-> TASK ALLOCATED from task 388
+-> TASK ALLOCATED from task 383
+-> TASK ALLOCATED from task 389
+-> TASK ALLOCATED from task 390
+-> TASK ALLOCATED from task 364
+-> TASK ALLOCATED from task 396
+-> TASK ALLOCATED from task 391
+-> TASK ALLOCATED from task 397
+-> TASK ALLOCATED from task 398
+-> TASK ALLOCATED from task 392
+-> TASK ALLOCATED from task 403
+-> TASK ALLOCATED from task 399
+-> TASK ALLOCATED from task 404
+-> TASK ALLOCATED from task 384
+-> TASK ALLOCATED from task 400
+-> TASK ALLOCATED from task 341
+-> TASK ALLOCATED from task 393
+-> TASK ALLOCATED from task 375
+-> TASK ALLOCATED from task 401
+-> TASK ALLOCATED from task 365
+-> TASK ALLOCATED from task 385
+-> TASK ALLOCATED from task 309
+-> TASK ALLOCATED from task 394
+-> TASK ALLOCATED from task 376
+-> TASK ALLOCATED from task 402
+-> TASK ALLOCATED from task 354
+-> TASK ALLOCATED from task 386
+-> TASK ALLOCATED from task 330
+-> TASK ALLOCATED from task 395
+-> TASK ALLOCATED from task 366
+-> TASK ALLOCATED from task 319
+-> TASK ALLOCATED from task 377
+-> TASK ALLOCATED from task 342
+-> TASK ALLOCATED from task 387
+-> TASK ALLOCATED from task 310
+-> TASK ALLOCATED from task 355
+-> TASK ALLOCATED from task 331
+-> TASK ALLOCATED from task 367
+-> TASK ALLOCATED from task 320
+-> TASK ALLOCATED from task 378
+-> TASK ALLOCATED from task 343
+-> TASK ALLOCATED from task 321
+-> TASK ALLOCATED from task 356
+-> TASK ALLOCATED from task 332
+-> TASK ALLOCATED from task 368
+-> TASK ALLOCATED from task 333
+-> TASK ALLOCATED from task 344
+-> TASK ALLOCATED from task 345
+-> TASK ALLOCATED from task 357
+-> send TASK_RELEASE to task 256
+-> send TASK_RELEASE to task 257
+-> send TASK_RELEASE to task 258
+-> send TASK_RELEASE to task 259
+-> send TASK_RELEASE to task 260
+-> send TASK_RELEASE to task 261
+-> send TASK_RELEASE to task 262
+-> send TASK_RELEASE to task 263
+-> send TASK_RELEASE to task 264
+-> send TASK_RELEASE to task 265
+-> send TASK_RELEASE to task 266
+-> send TASK_RELEASE to task 267
+-> send TASK_RELEASE to task 268
+-> send TASK_RELEASE to task 269
+-> send TASK_RELEASE to task 270
+-> send TASK_RELEASE to task 271
+-> send TASK_RELEASE to task 272
+-> send TASK_RELEASE to task 273
+-> send TASK_RELEASE to task 274
+-> send TASK_RELEASE to task 275
+-> send TASK_RELEASE to task 276
+-> send TASK_RELEASE to task 277
+-> send TASK_RELEASE to task 278
+-> send TASK_RELEASE to task 279
+-> send TASK_RELEASE to task 280
+-> send TASK_RELEASE to task 281
+-> send TASK_RELEASE to task 282
+-> send TASK_RELEASE to task 283
+-> send TASK_RELEASE to task 284
+-> send TASK_RELEASE to task 285
+-> send TASK_RELEASE to task 286
+-> send TASK_RELEASE to task 287
+-> send TASK_RELEASE to task 288
+-> send TASK_RELEASE to task 289
+-> send TASK_RELEASE to task 290
+-> send TASK_RELEASE to task 291
+-> send TASK_RELEASE to task 292
+-> send TASK_RELEASE to task 293
+-> send TASK_RELEASE to task 294
+-> send TASK_RELEASE to task 295
+-> send TASK_RELEASE to task 296
+-> send TASK_RELEASE to task 297
+-> send TASK_RELEASE to task 298
+-> send TASK_RELEASE to task 299
+-> send TASK_RELEASE to task 300
+-> send TASK_RELEASE to task 301
+-> send TASK_RELEASE to task 302
+-> send TASK_RELEASE to task 303
+-> send TASK_RELEASE to task 304
+-> send TASK_RELEASE to task 305
+-> send TASK_RELEASE to task 306
+-> send TASK_RELEASE to task 307
+-> send TASK_RELEASE to task 308
+-> send TASK_RELEASE to task 309
+-> send TASK_RELEASE to task 310
+-> send TASK_RELEASE to task 311
+-> send TASK_RELEASE to task 312
+-> send TASK_RELEASE to task 313
+-> send TASK_RELEASE to task 314
+-> send TASK_RELEASE to task 315
+-> send TASK_RELEASE to task 316
+-> send TASK_RELEASE to task 317
+-> send TASK_RELEASE to task 318
+-> send TASK_RELEASE to task 319
+-> send TASK_RELEASE to task 320
+-> send TASK_RELEASE to task 321
+-> send TASK_RELEASE to task 322
+-> send TASK_RELEASE to task 323
+-> send TASK_RELEASE to task 324
+-> send TASK_RELEASE to task 325
+-> send TASK_RELEASE to task 326
+-> send TASK_RELEASE to task 327
+-> send TASK_RELEASE to task 328
+-> send TASK_RELEASE to task 329
+-> send TASK_RELEASE to task 330
+-> send TASK_RELEASE to task 331
+-> send TASK_RELEASE to task 332
+-> send TASK_RELEASE to task 333
+-> send TASK_RELEASE to task 334
+-> send TASK_RELEASE to task 335
+-> send TASK_RELEASE to task 336
+-> send TASK_RELEASE to task 337
+-> send TASK_RELEASE to task 338
+-> send TASK_RELEASE to task 339
+-> send TASK_RELEASE to task 340
+-> send TASK_RELEASE to task 341
+-> send TASK_RELEASE to task 342
+-> send TASK_RELEASE to task 343
+-> send TASK_RELEASE to task 344
+-> send TASK_RELEASE to task 345
+-> send TASK_RELEASE to task 346
+-> send TASK_RELEASE to task 347
+-> send TASK_RELEASE to task 348
+-> send TASK_RELEASE to task 349
+-> send TASK_RELEASE to task 350
+-> send TASK_RELEASE to task 351
+-> send TASK_RELEASE to task 352
+-> send TASK_RELEASE to task 353
+-> send TASK_RELEASE to task 354
+-> send TASK_RELEASE to task 355
+-> send TASK_RELEASE to task 356
+-> send TASK_RELEASE to task 357
+-> send TASK_RELEASE to task 358
+-> send TASK_RELEASE to task 359
+-> send TASK_RELEASE to task 360
+-> send TASK_RELEASE to task 361
+-> send TASK_RELEASE to task 362
+-> send TASK_RELEASE to task 363
+-> send TASK_RELEASE to task 364
+-> send TASK_RELEASE to task 365
+-> send TASK_RELEASE to task 366
+-> send TASK_RELEASE to task 367
+-> send TASK_RELEASE to task 368
+-> send TASK_RELEASE to task 369
+-> send TASK_RELEASE to task 370
+-> send TASK_RELEASE to task 371
+-> send TASK_RELEASE to task 372
+-> send TASK_RELEASE to task 373
+-> send TASK_RELEASE to task 374
+-> send TASK_RELEASE to task 375
+-> send TASK_RELEASE to task 376
+-> send TASK_RELEASE to task 377
+-> send TASK_RELEASE to task 378
+-> send TASK_RELEASE to task 379
+-> send TASK_RELEASE to task 380
+-> send TASK_RELEASE to task 381
+-> send TASK_RELEASE to task 382
+-> send TASK_RELEASE to task 383
+-> send TASK_RELEASE to task 384
+-> send TASK_RELEASE to task 385
+-> send TASK_RELEASE to task 386
+-> send TASK_RELEASE to task 387
+-> send TASK_RELEASE to task 388
+-> send TASK_RELEASE to task 389
+-> send TASK_RELEASE to task 390
+-> send TASK_RELEASE to task 391
+-> send TASK_RELEASE to task 392
+-> send TASK_RELEASE to task 393
+-> send TASK_RELEASE to task 394
+-> send TASK_RELEASE to task 395
+-> send TASK_RELEASE to task 396
+-> send TASK_RELEASE to task 397
+-> send TASK_RELEASE to task 398
+-> send TASK_RELEASE to task 399
+-> send TASK_RELEASE to task 400
+-> send TASK_RELEASE to task 401
+-> send TASK_RELEASE to task 402
+-> send TASK_RELEASE to task 403
+-> send TASK_RELEASE to task 404
