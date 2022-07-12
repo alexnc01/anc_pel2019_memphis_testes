@@ -16,10 +16,11 @@ printf ' \___/|_____|_| \_\___/      |_|   |_____|_____|\n'
 
 APP_NAME='teste04_redecompleta_lenet'
 
-INITIAL_INPUT_CLASS=9
-FINAL_INPUT_CLASS=9
-INITIAL_SAMPLE_NUMBER=4
+INITIAL_INPUT_CLASS=8
+FINAL_INPUT_CLASS=8
+INITIAL_SAMPLE_NUMBER=7
 FINAL_SAMPLE_NUMBER=9
+TIME_BETWEEN_EXPERIMENTS=9000  # time in seconds between testcases lauching. Helps to void having several MEMPHIS instances running at same time.
 DIM_SQUARE_PADDED_IMAGE=32
 DIM_SQUARE_PADDED_IMAGE_PADDING=2
 DIM_SQUARE_KERNEL=5
@@ -54,7 +55,7 @@ for j in $(seq $INITIAL_SAMPLE_NUMBER $FINAL_SAMPLE_NUMBER); do
     for i in $(seq $INITIAL_INPUT_CLASS $FINAL_INPUT_CLASS); do
         printf "  - name: %s\n" "$APP_NAME"_"$j"_"$i"                 >> $MEMPHIS_HOME/"$APP_NAME"_$j-scenario.yaml ;
         printf "    cluster: 0\n"                               >> $MEMPHIS_HOME/"$APP_NAME"_$j-scenario.yaml ;
-        printf "    start_time_ms: %s\n" $((i * TIME_PER_TEST))    >> $MEMPHIS_HOME/"$APP_NAME"_$j-scenario.yaml ;
+        printf "    start_time_ms: %s\n" $(((i - INITIAL_INPUT_CLASS) * TIME_PER_TEST))    >> $MEMPHIS_HOME/"$APP_NAME"_$j-scenario.yaml ;
     done
 done
 
@@ -210,7 +211,8 @@ sleep 2
 # finalmente, executa o cenário. 
 echo RUN  +++
 for j in $(seq $INITIAL_SAMPLE_NUMBER $FINAL_SAMPLE_NUMBER); do
-    memphis-run "$APP_NAME"_$j-testcase.yaml "$APP_NAME"_$j-scenario.yaml $((NUM_APPS * TIME_PER_TEST))
+    memphis-run "$APP_NAME"_$j-testcase.yaml "$APP_NAME"_$j-scenario.yaml $(((FINAL_INPUT_CLASS - INITIAL_INPUT_CLASS + 1) * TIME_PER_TEST))
+    sleep $TIME_BETWEEN_EXPERIMENTS
 done
 printf '\n\n** Experimento em curso. **\n\n'
 
