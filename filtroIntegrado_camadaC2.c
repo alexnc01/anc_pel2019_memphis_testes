@@ -1,7 +1,7 @@
 /*
     filtroIntegrado_camadaC2.c
     A serial version of the SECOND convolutional layer, with its filters, for running on a single PE.
-    Implements C%, as described in Lecun98.
+    Implements C5, as described in Lecun98.
 */
 
 #include <api.h>
