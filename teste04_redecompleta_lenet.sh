@@ -16,10 +16,10 @@ printf ' \___/|_____|_| \_\___/      |_|   |_____|_____|\n'
 
 APP_NAME='teste04_redecompleta_lenet'
 
-INITIAL_INPUT_CLASS=4
-FINAL_INPUT_CLASS=4
-INITIAL_SAMPLE_NUMBER=0
-FINAL_SAMPLE_NUMBER=6
+INITIAL_INPUT_CLASS=2
+FINAL_INPUT_CLASS=2
+INITIAL_SAMPLE_NUMBER=3
+FINAL_SAMPLE_NUMBER=9
 TIME_BETWEEN_EXPERIMENTS=12960  # time in seconds between testcases lauching. Helps to void having several MEMPHIS instances running at same time.
 DIM_SQUARE_PADDED_IMAGE=32
 DIM_SQUARE_PADDED_IMAGE_PADDING=2
