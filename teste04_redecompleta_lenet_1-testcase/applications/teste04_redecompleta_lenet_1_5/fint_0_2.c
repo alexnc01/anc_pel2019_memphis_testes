@@ -16,7 +16,7 @@
 #define DIM_SQUARE_KERNEL 5
 #define DIM_SQUARE_POOLING 2
 #define POOLING_STRIDE 2
-#define MUL_NUMERATOR 1000000
+#define MUL_NUMERATOR 100
 #define MUL_DENOMINATOR 1
 
 const int IDENTIFIER_APP = 0;
@@ -28,8 +28,8 @@ int j = 0, k = 0, index_image = 0, lin = 0, col = 0;  // TODO: melhorar, nao pre
 int numExpectedMessages = 0;
 unsigned int value_from_activation = 0;
 
-int kernels[DIM_SQUARE_KERNEL * DIM_SQUARE_KERNEL] = WEIGHTS;
-int bias = BIAS;
+int kernels[DIM_SQUARE_KERNEL * DIM_SQUARE_KERNEL][2] = WEIGHTS;
+int bias[2] = BIAS;
 int conv_result[DIM_SQUARE_PADDED_IMAGE][DIM_SQUARE_PADDED_IMAGE];
 int pooling_result[(DIM_SQUARE_PADDED_IMAGE - DIM_SQUARE_PADDED_IMAGE_PADDING * 2)/POOLING_STRIDE][(DIM_SQUARE_PADDED_IMAGE - DIM_SQUARE_PADDED_IMAGE_PADDING * 2)/POOLING_STRIDE];
 
@@ -44,12 +44,12 @@ int kernel() {
             for (j = 0; j < DIM_SQUARE_KERNEL; j++) {
                 for (k = 0; k < DIM_SQUARE_KERNEL; k++) {
                     index_image = (DIM_SQUARE_PADDED_IMAGE * (lin + j)) + (col + k);
-					result += aSimpleIntegerDivision(serialized_input_data[index_image], kernels[DIM_SQUARE_KERNEL * j + k], MUL_NUMERATOR, MUL_DENOMINATOR);
+					result += aSimpleIntegerDivision(serialized_input_data[index_image], 1, kernels[DIM_SQUARE_KERNEL * j + k][0] * MUL_NUMERATOR, kernels[DIM_SQUARE_KERNEL * j + k][1] * MUL_DENOMINATOR);
 					// conv_result[lin + j][col + k] = aSimpleReLu(aSimpleIntegerDivision(serialized_input_data[index_image], kernels[DIM_SQUARE_KERNEL * j + k], MUL_NUMERATOR, MUL_DENOMINATOR) - bias);
                 }
             }
-			conv_result[lin][col] = aSimpleReLu(result + aSimpleIntegerDivision(1, bias, MUL_NUMERATOR, MUL_DENOMINATOR));  // TODO: checar; neutraliza bias muito pequenos
-			Echo(itoa(conv_result[lin][col]));  // TODO: desenvolvimento apenas; remover depois
+			conv_result[lin][col] = aSimpleReLu(result + aSimpleIntegerDivision(1, 1, bias[0] * MUL_NUMERATOR, bias[1] * MUL_DENOMINATOR));  // TODO: checar; neutraliza bias muito pequenos
+			// Echo(itoa(conv_result[lin][col]));  // TODO: desenvolvimento apenas; remover depois
         }
 				// Echo(itoa(lin)); // TODO: desenvolvimento apenas; remover depois
     }

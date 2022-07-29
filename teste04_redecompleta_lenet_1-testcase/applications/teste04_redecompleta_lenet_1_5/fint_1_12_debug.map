@@ -11,7 +11,6 @@ conv_result         0x190             fint_1_12.o
 Seções de entrada descartadas
 
  .reginfo       0x0000000000000000        0x0 fint_1_12.o
- .got           0x0000000000000000        0x0 fint_1_12.o
 
 Configuração de memória
 
@@ -54,7 +53,7 @@ LOAD fint_1_12.o
 .gnu.version_r
  *(.gnu.version_r)
 
-.rel.dyn        0x0000000000400018        0x0
+.rel.dyn
  *(.rel.init)
  *(.rel.text .rel.text.* .rel.gnu.linkonce.t.*)
  *(.rel.fini)
@@ -71,7 +70,6 @@ LOAD fint_1_12.o
  *(.rel.sdata2 .rel.sdata2.* .rel.gnu.linkonce.s2.*)
  *(.rel.sbss2 .rel.sbss2.* .rel.gnu.linkonce.sb2.*)
  *(.rel.bss .rel.bss.* .rel.gnu.linkonce.b.*)
- .rel.dyn       0x0000000000000000        0x0 fint_1_12.o
 
 .rela.dyn
  *(.rela.init)
@@ -104,27 +102,27 @@ LOAD fint_1_12.o
 .plt
  *(.plt)
 
-.text           0x0000000000000024     0x1930
+.text           0x0000000000000024     0x16a4
                 0x0000000000000024                _ftext = .
  *(.text .stub .text.* .gnu.linkonce.t.*)
  .text          0x0000000000000024       0x10 boot_task.o
                 0x0000000000000024                SystemCall
- .text          0x0000000000000034     0x1920 fint_1_12.o
+ .text          0x0000000000000034     0x1694 fint_1_12.o
                 0x00000000000004d0                strcpy
                 0x0000000000000150                itoh
                 0x0000000000000034                itoa
                 0x0000000000000220                add
-                0x0000000000001368                doConvolutions
+                0x00000000000005c0                doConvolutions
                 0x000000000000025c                fixetoa
                 0x00000000000001f4                rand
-                0x0000000000001218                maxpooling
+                0x0000000000000774                maxpooling
                 0x0000000000000510                aSimpleReLu
                 0x0000000000000230                memset
-                0x00000000000017f4                main
-                0x00000000000016ac                acquireDataFromC0
-                0x0000000000000560                dispatchResultsToC2
+                0x0000000000001568                main
+                0x0000000000001438                acquireDataFromC0
+                0x0000000000000820                dispatchResultsToC2
                 0x00000000000004f0                strlen
-                0x00000000000015b0                insertLine
+                0x0000000000000560                insertLine
                 0x00000000000001dc                abs
                 0x0000000000000228                sub
                 0x0000000000000528                aSimpleIntegerDivision
@@ -135,20 +133,19 @@ LOAD fint_1_12.o
 
 .fini
  *(.fini)
-                0x0000000000001954                PROVIDE (__etext, .)
-                0x0000000000001954                PROVIDE (_etext, .)
-                0x0000000000001954                PROVIDE (etext, .)
+                0x00000000000016c8                PROVIDE (__etext, .)
+                0x00000000000016c8                PROVIDE (_etext, .)
+                0x00000000000016c8                PROVIDE (etext, .)
 
-.rodata         0x0000000000001954      0x120
+.rodata         0x00000000000016c8       0x60
  *(.rodata .rodata.* .gnu.linkonce.r.*)
  .rodata.str1.4
-                0x0000000000001954      0x10c fint_1_12.o
- .rodata.cst4   0x0000000000001a60        0x4 fint_1_12.o
- .rodata        0x0000000000001a64       0x10 fint_1_12.o
-                0x0000000000001a68                IDENTIFIER_CONVLAYER
-                0x0000000000001a70                MSGTYPE_ISDATA
-                0x0000000000001a64                IDENTIFIER_APP
-                0x0000000000001a6c                MSGTYPE_FINISHED
+                0x00000000000016c8       0x50 fint_1_12.o
+ .rodata        0x0000000000001718       0x10 fint_1_12.o
+                0x000000000000171c                IDENTIFIER_CONVLAYER
+                0x0000000000001724                MSGTYPE_ISDATA
+                0x0000000000001718                IDENTIFIER_APP
+                0x0000000000001720                MSGTYPE_FINISHED
 
 .rodata1
  *(.rodata1)
@@ -167,8 +164,8 @@ LOAD fint_1_12.o
 
 .gcc_except_table
  *(.gcc_except_table .gcc_except_table.*)
-                0x0000000000001a74                . = (ALIGN (0x40000) - ((0x40000 - .) & 0x3ffff))
-                0x0000000000041a74                . = (0x40000 DATA_SEGMENT_ALIGN 0x1000)
+                0x0000000000001728                . = (ALIGN (0x40000) - ((0x40000 - .) & 0x3ffff))
+                0x0000000000042000                . = (0x40000 DATA_SEGMENT_ALIGN 0x1000)
 
 .eh_frame
  *(.eh_frame)
@@ -183,22 +180,22 @@ LOAD fint_1_12.o
  *(.tbss .tbss.* .gnu.linkonce.tb.*)
  *(.tcommon)
 
-.preinit_array  0x0000000000041a74        0x0
-                0x0000000000041a74                PROVIDE (__preinit_array_start, .)
+.preinit_array  0x0000000000042000        0x0
+                0x0000000000042000                PROVIDE (__preinit_array_start, .)
  *(.preinit_array)
-                0x0000000000041a74                PROVIDE (__preinit_array_end, .)
+                0x0000000000042000                PROVIDE (__preinit_array_end, .)
 
-.init_array     0x0000000000041a74        0x0
-                0x0000000000041a74                PROVIDE (__init_array_start, .)
+.init_array     0x0000000000042000        0x0
+                0x0000000000042000                PROVIDE (__init_array_start, .)
  *(SORT(.init_array.*))
  *(.init_array)
-                0x0000000000041a74                PROVIDE (__init_array_end, .)
+                0x0000000000042000                PROVIDE (__init_array_end, .)
 
-.fini_array     0x0000000000041a74        0x0
-                0x0000000000041a74                PROVIDE (__fini_array_start, .)
+.fini_array     0x0000000000042000        0x0
+                0x0000000000042000                PROVIDE (__fini_array_start, .)
  *(.fini_array)
  *(SORT(.fini_array.*))
-                0x0000000000041a74                PROVIDE (__fini_array_end, .)
+                0x0000000000042000                PROVIDE (__fini_array_end, .)
 
 .ctors
  *crtbegin*.o(.ctors)
@@ -218,21 +215,21 @@ LOAD fint_1_12.o
 .data.rel.ro
  *(.data.rel.ro.local* .gnu.linkonce.d.rel.ro.local.*)
  *(.data.rel.ro* .gnu.linkonce.d.rel.ro.*)
-                0x0000000000041a74                . = (. DATA_SEGMENT_RELRO_END 0x0)
+                0x0000000000042000                . = (. DATA_SEGMENT_RELRO_END 0x0)
 
-.data           0x0000000000041a74      0x964
-                0x0000000000041a74                _fdata = .
+.data           0x0000000000042000     0x12c8
+                0x0000000000042000                _fdata = .
  *(.data .data.* .gnu.linkonce.d.*)
- .data          0x0000000000041a74        0x0 boot_task.o
- .data          0x0000000000041a74      0x964 fint_1_12.o
-                0x00000000000423d4                bias
-                0x0000000000041a74                kernel
+ .data          0x0000000000042000        0x0 boot_task.o
+ .data          0x0000000000042000     0x12c8 fint_1_12.o
+                0x00000000000432c0                bias
+                0x0000000000042000                kernel
  *(.gnu.linkonce.d.*personality*)
 
 .data1
  *(.data1)
-                0x00000000000423d8                . = .
-                0x000000000004a3d0                _gp = (ALIGN (0x10) + 0x7ff0)
+                0x00000000000432c8                . = .
+                0x000000000004b2c0                _gp = (ALIGN (0x10) + 0x7ff0)
 
 .got
  *(.got.plt)
@@ -246,34 +243,34 @@ LOAD fint_1_12.o
 
 .lit4
  *(.lit4)
-                0x00000000000423d8                _edata = .
-                0x00000000000423d8                PROVIDE (edata, .)
-                0x00000000000423d8                __bss_start = .
-                0x00000000000423d8                _fbss = .
+                0x00000000000432c8                _edata = .
+                0x00000000000432c8                PROVIDE (edata, .)
+                0x00000000000432c8                __bss_start = .
+                0x00000000000432c8                _fbss = .
 
 .sbss
  *(.dynsbss)
  *(.sbss .sbss.* .gnu.linkonce.sb.*)
  *(.scommon)
 
-.bss            0x00000000000423d8     0x18a0
+.bss            0x00000000000432c8     0x18a0
  *(.dynbss)
  *(.bss .bss.* .gnu.linkonce.b.*)
- .bss           0x00000000000423d8        0x0 boot_task.o
- .bss           0x00000000000423d8       0x44 fint_1_12.o
+ .bss           0x00000000000432c8        0x0 boot_task.o
+ .bss           0x00000000000432c8       0x44 fint_1_12.o
  *(COMMON)
- COMMON         0x000000000004241c     0x185c fint_1_12.o
-                0x000000000004241c                msgInConv0
-                0x0000000000042620                pooling_result
-                0x0000000000042684                msgOutConv1
-                0x0000000000042888                input_from_c0
-                0x0000000000043ae8                conv_result
-                0x0000000000043c78                . = ALIGN ((. != 0x0)?0x4:0x1)
-                0x0000000000043c78                . = ALIGN (0x4)
-                0x0000000000043c78                . = ALIGN (0x4)
-                0x0000000000043c78                _end = .
-                0x0000000000043c78                PROVIDE (end, .)
-                0x0000000000043c78                . = DATA_SEGMENT_END (.)
+ COMMON         0x000000000004330c     0x185c fint_1_12.o
+                0x000000000004330c                msgInConv0
+                0x0000000000043510                pooling_result
+                0x0000000000043574                msgOutConv1
+                0x0000000000043778                input_from_c0
+                0x00000000000449d8                conv_result
+                0x0000000000044b68                . = ALIGN ((. != 0x0)?0x4:0x1)
+                0x0000000000044b68                . = ALIGN (0x4)
+                0x0000000000044b68                . = ALIGN (0x4)
+                0x0000000000044b68                _end = .
+                0x0000000000044b68                PROVIDE (end, .)
+                0x0000000000044b68                . = DATA_SEGMENT_END (.)
 
 .stab
  *(.stab)

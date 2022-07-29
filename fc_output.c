@@ -13,14 +13,14 @@
 #define OUTPUT_NUMBER_OF_PERCEPTRONS_PER_TASK 10
 #define F6_OUTPUT_SIZE 84
 #define F6_NUMBER_OF_PERCEPTRONS_PER_TASK 14
-#define MUL_NUMERATOR 1000
+#define MUL_NUMERATOR 100
 #define MUL_DENOMINATOR 1
 
 
  int input_from_f6[F6_OUTPUT_SIZE];
  int output_from_OUTPUT[OUTPUT_NUMBER_OF_PERCEPTRONS_PER_TASK];
- int weights[OUTPUT_NUMBER_OF_PERCEPTRONS_PER_TASK][F6_OUTPUT_SIZE] = WEIGHTS;
- int bias[OUTPUT_NUMBER_OF_PERCEPTRONS_PER_TASK] = BIAS;
+ int weights[OUTPUT_NUMBER_OF_PERCEPTRONS_PER_TASK][F6_OUTPUT_SIZE][2] = WEIGHTS;
+ int bias[OUTPUT_NUMBER_OF_PERCEPTRONS_PER_TASK][2] = BIAS;
 
  // will receive the message from a filter on msgInConv1;
  Message msgInF6;
@@ -32,7 +32,7 @@
  int insertValue(int f6_channel, Message *content) {
    for (int i = 0; i < F6_NUMBER_OF_PERCEPTRONS_PER_TASK; i++) {
      input_from_f6[f6_channel * F6_NUMBER_OF_PERCEPTRONS_PER_TASK + i] = content -> msg[8 + i];
-     Echo(itoa(input_from_f6[f6_channel * F6_NUMBER_OF_PERCEPTRONS_PER_TASK + i]));  // TODO: remover; desenvolvimento apenas
+     // Echo(itoa(input_from_f6[f6_channel * F6_NUMBER_OF_PERCEPTRONS_PER_TASK + i]));  // TODO: remover; desenvolvimento apenas
    }
    return 0;
  }
@@ -41,11 +41,11 @@
  int aPerceptron(int perceptron_number) {
    int result = 0;
    for (int i=0; i < F6_OUTPUT_SIZE; i++) {
-     result += aSimpleIntegerDivision(input_from_f6[i], weights[perceptron_number][i], MUL_NUMERATOR, MUL_DENOMINATOR);
+     result += aSimpleIntegerDivision(input_from_f6[i], 1, weights[perceptron_number][i][0] * MUL_NUMERATOR, weights[perceptron_number][i][1] * MUL_DENOMINATOR);
    }
-   result = aSimpleReLu(result + aSimpleIntegerDivision(1, bias[perceptron_number], MUL_NUMERATOR, MUL_DENOMINATOR));  // TODO: checar; neutraliza bias muito pequenos
+   result = aSimpleReLu(result + aSimpleIntegerDivision(1, 1, bias[perceptron_number][0] * MUL_NUMERATOR, bias[perceptron_number][1] * MUL_DENOMINATOR));  // TODO: checar; neutraliza bias muito pequenos
    output_from_OUTPUT[perceptron_number] = result;
-   Echo(itoa(output_from_OUTPUT[perceptron_number]));  // TODO: remover; desenvolvimento apenas
+   // Echo(itoa(output_from_OUTPUT[perceptron_number]));  // TODO: remover; desenvolvimento apenas
    return result;
  }
 

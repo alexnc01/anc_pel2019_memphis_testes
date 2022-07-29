@@ -12,600 +12,600 @@ Selected cluster: 0
 Descriptor size: 895
 App ID 0
 Creating task: 0
-	code_size: 3508
+	code_size: 5180
 	initial_address: 3580
 	allocated proc: : 4294967295
 Creating task: 1
-	code_size: 3508
-	initial_address: 17612
+	code_size: 5180
+	initial_address: 24300
 	allocated proc: : 4294967295
 Creating task: 2
-	code_size: 3509
-	initial_address: 31644
+	code_size: 5181
+	initial_address: 45020
 	allocated proc: : 4294967295
 Creating task: 3
-	code_size: 3509
-	initial_address: 45680
+	code_size: 5181
+	initial_address: 65744
 	allocated proc: : 4294967295
 Creating task: 4
-	code_size: 3509
-	initial_address: 59716
+	code_size: 5181
+	initial_address: 86468
 	allocated proc: : 4294967295
 Creating task: 5
-	code_size: 3509
-	initial_address: 73752
+	code_size: 5181
+	initial_address: 107192
 	allocated proc: : 4294967295
 Creating task: 6
-	code_size: 1829
-	initial_address: 87788
+	code_size: 1855
+	initial_address: 127916
 	allocated proc: : 4294967295
 Creating task: 7
-	code_size: 1829
-	initial_address: 95104
+	code_size: 1855
+	initial_address: 135336
 	allocated proc: : 4294967295
 Creating task: 8
-	code_size: 1830
-	initial_address: 102420
+	code_size: 1856
+	initial_address: 142756
 	allocated proc: : 4294967295
 Creating task: 9
-	code_size: 1830
-	initial_address: 109740
+	code_size: 1856
+	initial_address: 150180
 	allocated proc: : 4294967295
 Creating task: 10
-	code_size: 1830
-	initial_address: 117060
+	code_size: 1856
+	initial_address: 157604
 	allocated proc: : 4294967295
 Creating task: 11
-	code_size: 1830
-	initial_address: 124380
+	code_size: 1856
+	initial_address: 165028
 	allocated proc: : 4294967295
 Creating task: 12
-	code_size: 2293
-	initial_address: 131700
+	code_size: 2683
+	initial_address: 172452
 	allocated proc: : 4294967295
 Creating task: 13
-	code_size: 2293
-	initial_address: 140872
+	code_size: 2683
+	initial_address: 183184
 	allocated proc: : 4294967295
 Creating task: 14
-	code_size: 2294
-	initial_address: 150044
+	code_size: 2684
+	initial_address: 193916
 	allocated proc: : 4294967295
 Creating task: 15
-	code_size: 2294
-	initial_address: 159220
+	code_size: 2684
+	initial_address: 204652
 	allocated proc: : 4294967295
 Creating task: 16
-	code_size: 2294
-	initial_address: 168396
+	code_size: 2684
+	initial_address: 215388
 	allocated proc: : 4294967295
 Creating task: 17
-	code_size: 2294
-	initial_address: 177572
+	code_size: 2684
+	initial_address: 226124
 	allocated proc: : 4294967295
 Creating task: 18
-	code_size: 2294
-	initial_address: 186748
+	code_size: 2684
+	initial_address: 236860
 	allocated proc: : 4294967295
 Creating task: 19
-	code_size: 2294
-	initial_address: 195924
+	code_size: 2684
+	initial_address: 247596
 	allocated proc: : 4294967295
 Creating task: 20
-	code_size: 2294
-	initial_address: 205100
+	code_size: 2684
+	initial_address: 258332
 	allocated proc: : 4294967295
 Creating task: 21
-	code_size: 2294
-	initial_address: 214276
+	code_size: 2684
+	initial_address: 269068
 	allocated proc: : 4294967295
 Creating task: 22
-	code_size: 2294
-	initial_address: 223452
+	code_size: 2684
+	initial_address: 279804
 	allocated proc: : 4294967295
 Creating task: 23
-	code_size: 2294
-	initial_address: 232628
+	code_size: 2684
+	initial_address: 290540
 	allocated proc: : 4294967295
 Creating task: 24
-	code_size: 2294
-	initial_address: 241804
+	code_size: 2684
+	initial_address: 301276
 	allocated proc: : 4294967295
 Creating task: 25
-	code_size: 2294
-	initial_address: 250980
+	code_size: 2684
+	initial_address: 312012
 	allocated proc: : 4294967295
 Creating task: 26
-	code_size: 2294
-	initial_address: 260156
+	code_size: 2684
+	initial_address: 322748
 	allocated proc: : 4294967295
 Creating task: 27
-	code_size: 2294
-	initial_address: 269332
+	code_size: 2684
+	initial_address: 333484
 	allocated proc: : 4294967295
 Creating task: 28
-	code_size: 1180
-	initial_address: 278508
+	code_size: 1585
+	initial_address: 344220
 	allocated proc: : 4294967295
 Creating task: 29
-	code_size: 1180
-	initial_address: 283228
+	code_size: 1585
+	initial_address: 350560
 	allocated proc: : 4294967295
 Creating task: 30
-	code_size: 1181
-	initial_address: 287948
+	code_size: 1586
+	initial_address: 356900
 	allocated proc: : 4294967295
 Creating task: 31
-	code_size: 1181
-	initial_address: 292672
+	code_size: 1586
+	initial_address: 363244
 	allocated proc: : 4294967295
 Creating task: 32
-	code_size: 1181
-	initial_address: 297396
+	code_size: 1586
+	initial_address: 369588
 	allocated proc: : 4294967295
 Creating task: 33
-	code_size: 1181
-	initial_address: 302120
+	code_size: 1586
+	initial_address: 375932
 	allocated proc: : 4294967295
 Creating task: 34
-	code_size: 1181
-	initial_address: 306844
+	code_size: 1586
+	initial_address: 382276
 	allocated proc: : 4294967295
 Creating task: 35
-	code_size: 1181
-	initial_address: 311568
+	code_size: 1586
+	initial_address: 388620
 	allocated proc: : 4294967295
 Creating task: 36
-	code_size: 1181
-	initial_address: 316292
+	code_size: 1586
+	initial_address: 394964
 	allocated proc: : 4294967295
 Creating task: 37
-	code_size: 1181
-	initial_address: 321016
+	code_size: 1586
+	initial_address: 401308
 	allocated proc: : 4294967295
 Creating task: 38
-	code_size: 1181
-	initial_address: 325740
+	code_size: 1586
+	initial_address: 407652
 	allocated proc: : 4294967295
 Creating task: 39
-	code_size: 1181
-	initial_address: 330464
+	code_size: 1586
+	initial_address: 413996
 	allocated proc: : 4294967295
 Creating task: 40
-	code_size: 1181
-	initial_address: 335188
+	code_size: 1586
+	initial_address: 420340
 	allocated proc: : 4294967295
 Creating task: 41
-	code_size: 1181
-	initial_address: 339912
+	code_size: 1586
+	initial_address: 426684
 	allocated proc: : 4294967295
 Creating task: 42
-	code_size: 1181
-	initial_address: 344636
+	code_size: 1586
+	initial_address: 433028
 	allocated proc: : 4294967295
 Creating task: 43
-	code_size: 1181
-	initial_address: 349360
+	code_size: 1586
+	initial_address: 439372
 	allocated proc: : 4294967295
 Creating task: 44
-	code_size: 1181
-	initial_address: 354084
+	code_size: 1586
+	initial_address: 445716
 	allocated proc: : 4294967295
 Creating task: 45
-	code_size: 1181
-	initial_address: 358808
+	code_size: 1586
+	initial_address: 452060
 	allocated proc: : 4294967295
 Creating task: 46
-	code_size: 1181
-	initial_address: 363532
+	code_size: 1586
+	initial_address: 458404
 	allocated proc: : 4294967295
 Creating task: 47
-	code_size: 1181
-	initial_address: 368256
+	code_size: 1586
+	initial_address: 464748
 	allocated proc: : 4294967295
 Creating task: 48
-	code_size: 1181
-	initial_address: 372980
+	code_size: 1586
+	initial_address: 471092
 	allocated proc: : 4294967295
 Creating task: 49
-	code_size: 1181
-	initial_address: 377704
+	code_size: 1586
+	initial_address: 477436
 	allocated proc: : 4294967295
 Creating task: 50
-	code_size: 1181
-	initial_address: 382428
+	code_size: 1586
+	initial_address: 483780
 	allocated proc: : 4294967295
 Creating task: 51
-	code_size: 1181
-	initial_address: 387152
+	code_size: 1586
+	initial_address: 490124
 	allocated proc: : 4294967295
 Creating task: 52
-	code_size: 1181
-	initial_address: 391876
+	code_size: 1586
+	initial_address: 496468
 	allocated proc: : 4294967295
 Creating task: 53
-	code_size: 1181
-	initial_address: 396600
+	code_size: 1586
+	initial_address: 502812
 	allocated proc: : 4294967295
 Creating task: 54
-	code_size: 1181
-	initial_address: 401324
+	code_size: 1586
+	initial_address: 509156
 	allocated proc: : 4294967295
 Creating task: 55
-	code_size: 1181
-	initial_address: 406048
+	code_size: 1586
+	initial_address: 515500
 	allocated proc: : 4294967295
 Creating task: 56
-	code_size: 1181
-	initial_address: 410772
+	code_size: 1586
+	initial_address: 521844
 	allocated proc: : 4294967295
 Creating task: 57
-	code_size: 1181
-	initial_address: 415496
+	code_size: 1586
+	initial_address: 528188
 	allocated proc: : 4294967295
 Creating task: 58
-	code_size: 1181
-	initial_address: 420220
+	code_size: 1586
+	initial_address: 534532
 	allocated proc: : 4294967295
 Creating task: 59
-	code_size: 1181
-	initial_address: 424944
+	code_size: 1586
+	initial_address: 540876
 	allocated proc: : 4294967295
 Creating task: 60
-	code_size: 1181
-	initial_address: 429668
+	code_size: 1586
+	initial_address: 547220
 	allocated proc: : 4294967295
 Creating task: 61
-	code_size: 1181
-	initial_address: 434392
+	code_size: 1586
+	initial_address: 553564
 	allocated proc: : 4294967295
 Creating task: 62
-	code_size: 1181
-	initial_address: 439116
+	code_size: 1586
+	initial_address: 559908
 	allocated proc: : 4294967295
 Creating task: 63
-	code_size: 1181
-	initial_address: 443840
+	code_size: 1586
+	initial_address: 566252
 	allocated proc: : 4294967295
 Creating task: 64
-	code_size: 1181
-	initial_address: 448564
+	code_size: 1586
+	initial_address: 572596
 	allocated proc: : 4294967295
 Creating task: 65
-	code_size: 1181
-	initial_address: 453288
+	code_size: 1586
+	initial_address: 578940
 	allocated proc: : 4294967295
 Creating task: 66
-	code_size: 1181
-	initial_address: 458012
+	code_size: 1586
+	initial_address: 585284
 	allocated proc: : 4294967295
 Creating task: 67
-	code_size: 1181
-	initial_address: 462736
+	code_size: 1586
+	initial_address: 591628
 	allocated proc: : 4294967295
 Creating task: 68
-	code_size: 1181
-	initial_address: 467460
+	code_size: 1586
+	initial_address: 597972
 	allocated proc: : 4294967295
 Creating task: 69
-	code_size: 1181
-	initial_address: 472184
+	code_size: 1586
+	initial_address: 604316
 	allocated proc: : 4294967295
 Creating task: 70
-	code_size: 1181
-	initial_address: 476908
+	code_size: 1586
+	initial_address: 610660
 	allocated proc: : 4294967295
 Creating task: 71
-	code_size: 1181
-	initial_address: 481632
+	code_size: 1586
+	initial_address: 617004
 	allocated proc: : 4294967295
 Creating task: 72
-	code_size: 1181
-	initial_address: 486356
+	code_size: 1586
+	initial_address: 623348
 	allocated proc: : 4294967295
 Creating task: 73
-	code_size: 1181
-	initial_address: 491080
+	code_size: 1586
+	initial_address: 629692
 	allocated proc: : 4294967295
 Creating task: 74
-	code_size: 1181
-	initial_address: 495804
+	code_size: 1586
+	initial_address: 636036
 	allocated proc: : 4294967295
 Creating task: 75
-	code_size: 1181
-	initial_address: 500528
+	code_size: 1586
+	initial_address: 642380
 	allocated proc: : 4294967295
 Creating task: 76
-	code_size: 1181
-	initial_address: 505252
+	code_size: 1586
+	initial_address: 648724
 	allocated proc: : 4294967295
 Creating task: 77
-	code_size: 1181
-	initial_address: 509976
+	code_size: 1586
+	initial_address: 655068
 	allocated proc: : 4294967295
 Creating task: 78
-	code_size: 1181
-	initial_address: 514700
+	code_size: 1586
+	initial_address: 661412
 	allocated proc: : 4294967295
 Creating task: 79
-	code_size: 1181
-	initial_address: 519424
+	code_size: 1586
+	initial_address: 667756
 	allocated proc: : 4294967295
 Creating task: 80
-	code_size: 1181
-	initial_address: 524148
+	code_size: 1586
+	initial_address: 674100
 	allocated proc: : 4294967295
 Creating task: 81
-	code_size: 1181
-	initial_address: 528872
+	code_size: 1586
+	initial_address: 680444
 	allocated proc: : 4294967295
 Creating task: 82
-	code_size: 1181
-	initial_address: 533596
+	code_size: 1586
+	initial_address: 686788
 	allocated proc: : 4294967295
 Creating task: 83
-	code_size: 1181
-	initial_address: 538320
+	code_size: 1586
+	initial_address: 693132
 	allocated proc: : 4294967295
 Creating task: 84
-	code_size: 1181
-	initial_address: 543044
+	code_size: 1586
+	initial_address: 699476
 	allocated proc: : 4294967295
 Creating task: 85
-	code_size: 1181
-	initial_address: 547768
+	code_size: 1586
+	initial_address: 705820
 	allocated proc: : 4294967295
 Creating task: 86
-	code_size: 1181
-	initial_address: 552492
+	code_size: 1586
+	initial_address: 712164
 	allocated proc: : 4294967295
 Creating task: 87
-	code_size: 1181
-	initial_address: 557216
+	code_size: 1586
+	initial_address: 718508
 	allocated proc: : 4294967295
 Creating task: 88
-	code_size: 1181
-	initial_address: 561940
+	code_size: 1586
+	initial_address: 724852
 	allocated proc: : 4294967295
 Creating task: 89
-	code_size: 1181
-	initial_address: 566664
+	code_size: 1586
+	initial_address: 731196
 	allocated proc: : 4294967295
 Creating task: 90
-	code_size: 1181
-	initial_address: 571388
+	code_size: 1586
+	initial_address: 737540
 	allocated proc: : 4294967295
 Creating task: 91
-	code_size: 1181
-	initial_address: 576112
+	code_size: 1586
+	initial_address: 743884
 	allocated proc: : 4294967295
 Creating task: 92
-	code_size: 1181
-	initial_address: 580836
+	code_size: 1586
+	initial_address: 750228
 	allocated proc: : 4294967295
 Creating task: 93
-	code_size: 1181
-	initial_address: 585560
+	code_size: 1586
+	initial_address: 756572
 	allocated proc: : 4294967295
 Creating task: 94
-	code_size: 1181
-	initial_address: 590284
+	code_size: 1586
+	initial_address: 762916
 	allocated proc: : 4294967295
 Creating task: 95
-	code_size: 1181
-	initial_address: 595008
+	code_size: 1586
+	initial_address: 769260
 	allocated proc: : 4294967295
 Creating task: 96
-	code_size: 1181
-	initial_address: 599732
+	code_size: 1586
+	initial_address: 775604
 	allocated proc: : 4294967295
 Creating task: 97
-	code_size: 1181
-	initial_address: 604456
+	code_size: 1586
+	initial_address: 781948
 	allocated proc: : 4294967295
 Creating task: 98
-	code_size: 1181
-	initial_address: 609180
+	code_size: 1586
+	initial_address: 788292
 	allocated proc: : 4294967295
 Creating task: 99
-	code_size: 1181
-	initial_address: 613904
+	code_size: 1586
+	initial_address: 794636
 	allocated proc: : 4294967295
 Creating task: 100
-	code_size: 1181
-	initial_address: 618628
+	code_size: 1586
+	initial_address: 800980
 	allocated proc: : 4294967295
 Creating task: 101
-	code_size: 1181
-	initial_address: 623352
+	code_size: 1586
+	initial_address: 807324
 	allocated proc: : 4294967295
 Creating task: 102
-	code_size: 1181
-	initial_address: 628076
+	code_size: 1586
+	initial_address: 813668
 	allocated proc: : 4294967295
 Creating task: 103
-	code_size: 1181
-	initial_address: 632800
+	code_size: 1586
+	initial_address: 820012
 	allocated proc: : 4294967295
 Creating task: 104
-	code_size: 1181
-	initial_address: 637524
+	code_size: 1586
+	initial_address: 826356
 	allocated proc: : 4294967295
 Creating task: 105
-	code_size: 1181
-	initial_address: 642248
+	code_size: 1586
+	initial_address: 832700
 	allocated proc: : 4294967295
 Creating task: 106
-	code_size: 1181
-	initial_address: 646972
+	code_size: 1586
+	initial_address: 839044
 	allocated proc: : 4294967295
 Creating task: 107
-	code_size: 1181
-	initial_address: 651696
+	code_size: 1586
+	initial_address: 845388
 	allocated proc: : 4294967295
 Creating task: 108
-	code_size: 1181
-	initial_address: 656420
+	code_size: 1586
+	initial_address: 851732
 	allocated proc: : 4294967295
 Creating task: 109
-	code_size: 1181
-	initial_address: 661144
+	code_size: 1586
+	initial_address: 858076
 	allocated proc: : 4294967295
 Creating task: 110
-	code_size: 1181
-	initial_address: 665868
+	code_size: 1586
+	initial_address: 864420
 	allocated proc: : 4294967295
 Creating task: 111
-	code_size: 1181
-	initial_address: 670592
+	code_size: 1586
+	initial_address: 870764
 	allocated proc: : 4294967295
 Creating task: 112
-	code_size: 1181
-	initial_address: 675316
+	code_size: 1586
+	initial_address: 877108
 	allocated proc: : 4294967295
 Creating task: 113
-	code_size: 1181
-	initial_address: 680040
+	code_size: 1586
+	initial_address: 883452
 	allocated proc: : 4294967295
 Creating task: 114
-	code_size: 1181
-	initial_address: 684764
+	code_size: 1586
+	initial_address: 889796
 	allocated proc: : 4294967295
 Creating task: 115
-	code_size: 1181
-	initial_address: 689488
+	code_size: 1586
+	initial_address: 896140
 	allocated proc: : 4294967295
 Creating task: 116
-	code_size: 1181
-	initial_address: 694212
+	code_size: 1586
+	initial_address: 902484
 	allocated proc: : 4294967295
 Creating task: 117
-	code_size: 1181
-	initial_address: 698936
+	code_size: 1586
+	initial_address: 908828
 	allocated proc: : 4294967295
 Creating task: 118
-	code_size: 1181
-	initial_address: 703660
+	code_size: 1586
+	initial_address: 915172
 	allocated proc: : 4294967295
 Creating task: 119
-	code_size: 1181
-	initial_address: 708384
+	code_size: 1586
+	initial_address: 921516
 	allocated proc: : 4294967295
 Creating task: 120
-	code_size: 1181
-	initial_address: 713108
+	code_size: 1586
+	initial_address: 927860
 	allocated proc: : 4294967295
 Creating task: 121
-	code_size: 1181
-	initial_address: 717832
+	code_size: 1586
+	initial_address: 934204
 	allocated proc: : 4294967295
 Creating task: 122
-	code_size: 1181
-	initial_address: 722556
+	code_size: 1586
+	initial_address: 940548
 	allocated proc: : 4294967295
 Creating task: 123
-	code_size: 1181
-	initial_address: 727280
+	code_size: 1586
+	initial_address: 946892
 	allocated proc: : 4294967295
 Creating task: 124
-	code_size: 1181
-	initial_address: 732004
+	code_size: 1586
+	initial_address: 953236
 	allocated proc: : 4294967295
 Creating task: 125
-	code_size: 1181
-	initial_address: 736728
+	code_size: 1586
+	initial_address: 959580
 	allocated proc: : 4294967295
 Creating task: 126
-	code_size: 1181
-	initial_address: 741452
+	code_size: 1586
+	initial_address: 965924
 	allocated proc: : 4294967295
 Creating task: 127
-	code_size: 1181
-	initial_address: 746176
+	code_size: 1586
+	initial_address: 972268
 	allocated proc: : 4294967295
 Creating task: 128
-	code_size: 1181
-	initial_address: 750900
+	code_size: 1586
+	initial_address: 978612
 	allocated proc: : 4294967295
 Creating task: 129
-	code_size: 1181
-	initial_address: 755624
+	code_size: 1586
+	initial_address: 984956
 	allocated proc: : 4294967295
 Creating task: 130
-	code_size: 1181
-	initial_address: 760348
+	code_size: 1586
+	initial_address: 991300
 	allocated proc: : 4294967295
 Creating task: 131
-	code_size: 1181
-	initial_address: 765072
+	code_size: 1586
+	initial_address: 997644
 	allocated proc: : 4294967295
 Creating task: 132
-	code_size: 1181
-	initial_address: 769796
+	code_size: 1586
+	initial_address: 1003988
 	allocated proc: : 4294967295
 Creating task: 133
-	code_size: 1181
-	initial_address: 774520
+	code_size: 1586
+	initial_address: 1010332
 	allocated proc: : 4294967295
 Creating task: 134
-	code_size: 1181
-	initial_address: 779244
+	code_size: 1586
+	initial_address: 1016676
 	allocated proc: : 4294967295
 Creating task: 135
-	code_size: 1181
-	initial_address: 783968
+	code_size: 1586
+	initial_address: 1023020
 	allocated proc: : 4294967295
 Creating task: 136
-	code_size: 1181
-	initial_address: 788692
+	code_size: 1586
+	initial_address: 1029364
 	allocated proc: : 4294967295
 Creating task: 137
-	code_size: 1181
-	initial_address: 793416
+	code_size: 1586
+	initial_address: 1035708
 	allocated proc: : 4294967295
 Creating task: 138
-	code_size: 1181
-	initial_address: 798140
+	code_size: 1586
+	initial_address: 1042052
 	allocated proc: : 4294967295
 Creating task: 139
-	code_size: 1181
-	initial_address: 802864
+	code_size: 1586
+	initial_address: 1048396
 	allocated proc: : 4294967295
 Creating task: 140
-	code_size: 1181
-	initial_address: 807588
+	code_size: 1586
+	initial_address: 1054740
 	allocated proc: : 4294967295
 Creating task: 141
-	code_size: 1181
-	initial_address: 812312
+	code_size: 1586
+	initial_address: 1061084
 	allocated proc: : 4294967295
 Creating task: 142
-	code_size: 1181
-	initial_address: 817036
+	code_size: 1586
+	initial_address: 1067428
 	allocated proc: : 4294967295
 Creating task: 143
-	code_size: 1181
-	initial_address: 821760
+	code_size: 1586
+	initial_address: 1073772
 	allocated proc: : 4294967295
 Creating task: 144
-	code_size: 1181
-	initial_address: 826484
+	code_size: 1586
+	initial_address: 1080116
 	allocated proc: : 4294967295
 Creating task: 145
-	code_size: 1181
-	initial_address: 831208
+	code_size: 1586
+	initial_address: 1086460
 	allocated proc: : 4294967295
 Creating task: 146
-	code_size: 1181
-	initial_address: 835932
+	code_size: 1586
+	initial_address: 1092804
 	allocated proc: : 4294967295
 Creating task: 147
-	code_size: 1181
-	initial_address: 840656
+	code_size: 1586
+	initial_address: 1099148
 	allocated proc: : 4294967295
 Creating task: 148
-	code_size: 1510
-	initial_address: 845380
+	code_size: 2342
+	initial_address: 1105492
 	allocated proc: : 4294967295
 Seleted initial PE at: 0x0000000c
 Task id 0 dynamically mapped at processor 0x0000000c
@@ -803,110 +803,110 @@ Send new APP REQUEST to master - id: 0
 -> TASK ALLOCATED from task 39
 -> TASK ALLOCATED from task 40
 -> TASK ALLOCATED from task 41
+-> TASK ALLOCATED from task 42
+-> TASK ALLOCATED from task 43
+-> TASK ALLOCATED from task 44
 -> TASK ALLOCATED from task 45
 -> TASK ALLOCATED from task 46
--> TASK ALLOCATED from task 42
 -> TASK ALLOCATED from task 47
 -> TASK ALLOCATED from task 48
--> TASK ALLOCATED from task 55
--> TASK ALLOCATED from task 43
--> TASK ALLOCATED from task 56
 -> TASK ALLOCATED from task 49
--> TASK ALLOCATED from task 57
--> TASK ALLOCATED from task 58
 -> TASK ALLOCATED from task 50
+-> TASK ALLOCATED from task 55
+-> TASK ALLOCATED from task 51
+-> TASK ALLOCATED from task 56
+-> TASK ALLOCATED from task 52
+-> TASK ALLOCATED from task 57
+-> TASK ALLOCATED from task 53
+-> TASK ALLOCATED from task 58
 -> TASK ALLOCATED from task 59
+-> TASK ALLOCATED from task 54
 -> TASK ALLOCATED from task 66
--> TASK ALLOCATED from task 67
 -> TASK ALLOCATED from task 60
+-> TASK ALLOCATED from task 67
+-> TASK ALLOCATED from task 61
 -> TASK ALLOCATED from task 68
 -> TASK ALLOCATED from task 69
--> TASK ALLOCATED from task 44
+-> TASK ALLOCATED from task 62
 -> TASK ALLOCATED from task 70
 -> TASK ALLOCATED from task 71
 -> TASK ALLOCATED from task 78
+-> TASK ALLOCATED from task 63
 -> TASK ALLOCATED from task 79
--> TASK ALLOCATED from task 61
+-> TASK ALLOCATED from task 72
 -> TASK ALLOCATED from task 80
 -> TASK ALLOCATED from task 81
--> TASK ALLOCATED from task 72
+-> TASK ALLOCATED from task 73
 -> TASK ALLOCATED from task 82
--> TASK ALLOCATED from task 90
 -> TASK ALLOCATED from task 83
+-> TASK ALLOCATED from task 64
+-> TASK ALLOCATED from task 90
+-> TASK ALLOCATED from task 84
 -> TASK ALLOCATED from task 91
 -> TASK ALLOCATED from task 92
--> TASK ALLOCATED from task 51
+-> TASK ALLOCATED from task 85
 -> TASK ALLOCATED from task 93
 -> TASK ALLOCATED from task 94
--> TASK ALLOCATED from task 84
--> TASK ALLOCATED from task 102
+-> TASK ALLOCATED from task 74
 -> TASK ALLOCATED from task 95
+-> TASK ALLOCATED from task 102
+-> TASK ALLOCATED from task 96
 -> TASK ALLOCATED from task 103
 -> TASK ALLOCATED from task 104
--> TASK ALLOCATED from task 96
+-> TASK ALLOCATED from task 75
 -> TASK ALLOCATED from task 105
 -> TASK ALLOCATED from task 106
--> TASK ALLOCATED from task 73
--> TASK ALLOCATED from task 113
--> TASK ALLOCATED from task 114
--> TASK ALLOCATED from task 107
--> TASK ALLOCATED from task 115
--> TASK ALLOCATED from task 116
--> TASK ALLOCATED from task 108
--> TASK ALLOCATED from task 123
--> TASK ALLOCATED from task 117
--> TASK ALLOCATED from task 124
--> TASK ALLOCATED from task 125
--> TASK ALLOCATED from task 118
--> TASK ALLOCATED from task 126
--> TASK ALLOCATED from task 132
--> TASK ALLOCATED from task 127
--> TASK ALLOCATED from task 133
--> TASK ALLOCATED from task 134
 -> TASK ALLOCATED from task 97
--> TASK ALLOCATED from task 140
--> TASK ALLOCATED from task 135
--> TASK ALLOCATED from task 141
--> TASK ALLOCATED from task 142
--> TASK ALLOCATED from task 136
--> TASK ALLOCATED from task 147
--> TASK ALLOCATED from task 143
--> TASK ALLOCATED from task 148
--> TASK ALLOCATED from task 128
--> TASK ALLOCATED from task 144
--> TASK ALLOCATED from task 119
--> TASK ALLOCATED from task 137
--> TASK ALLOCATED from task 52
--> TASK ALLOCATED from task 145
--> TASK ALLOCATED from task 129
--> TASK ALLOCATED from task 109
--> TASK ALLOCATED from task 138
--> TASK ALLOCATED from task 85
--> TASK ALLOCATED from task 146
--> TASK ALLOCATED from task 120
--> TASK ALLOCATED from task 62
--> TASK ALLOCATED from task 130
+-> TASK ALLOCATED from task 107
+-> TASK ALLOCATED from task 113
+-> TASK ALLOCATED from task 108
+-> TASK ALLOCATED from task 114
+-> TASK ALLOCATED from task 115
 -> TASK ALLOCATED from task 98
--> TASK ALLOCATED from task 139
--> TASK ALLOCATED from task 53
--> TASK ALLOCATED from task 110
--> TASK ALLOCATED from task 74
--> TASK ALLOCATED from task 121
--> TASK ALLOCATED from task 63
--> TASK ALLOCATED from task 131
+-> TASK ALLOCATED from task 116
+-> TASK ALLOCATED from task 117
+-> TASK ALLOCATED from task 109
+-> TASK ALLOCATED from task 123
+-> TASK ALLOCATED from task 124
+-> TASK ALLOCATED from task 118
+-> TASK ALLOCATED from task 125
+-> TASK ALLOCATED from task 126
+-> TASK ALLOCATED from task 119
+-> TASK ALLOCATED from task 127
+-> TASK ALLOCATED from task 132
+-> TASK ALLOCATED from task 133
+-> TASK ALLOCATED from task 128
+-> TASK ALLOCATED from task 134
 -> TASK ALLOCATED from task 86
--> TASK ALLOCATED from task 54
--> TASK ALLOCATED from task 99
--> TASK ALLOCATED from task 75
--> TASK ALLOCATED from task 111
--> TASK ALLOCATED from task 64
--> TASK ALLOCATED from task 122
--> TASK ALLOCATED from task 87
+-> TASK ALLOCATED from task 135
+-> TASK ALLOCATED from task 140
+-> TASK ALLOCATED from task 141
+-> TASK ALLOCATED from task 136
+-> TASK ALLOCATED from task 142
+-> TASK ALLOCATED from task 143
+-> TASK ALLOCATED from task 147
+-> TASK ALLOCATED from task 129
+-> TASK ALLOCATED from task 148
+-> TASK ALLOCATED from task 144
+-> TASK ALLOCATED from task 137
+-> TASK ALLOCATED from task 120
+-> TASK ALLOCATED from task 145
+-> TASK ALLOCATED from task 138
+-> TASK ALLOCATED from task 110
+-> TASK ALLOCATED from task 146
+-> TASK ALLOCATED from task 130
 -> TASK ALLOCATED from task 65
--> TASK ALLOCATED from task 100
+-> TASK ALLOCATED from task 139
+-> TASK ALLOCATED from task 121
+-> TASK ALLOCATED from task 99
+-> TASK ALLOCATED from task 131
+-> TASK ALLOCATED from task 87
+-> TASK ALLOCATED from task 111
 -> TASK ALLOCATED from task 76
--> TASK ALLOCATED from task 112
+-> TASK ALLOCATED from task 122
+-> TASK ALLOCATED from task 100
 -> TASK ALLOCATED from task 77
+-> TASK ALLOCATED from task 112
 -> TASK ALLOCATED from task 88
 -> TASK ALLOCATED from task 89
 -> TASK ALLOCATED from task 101

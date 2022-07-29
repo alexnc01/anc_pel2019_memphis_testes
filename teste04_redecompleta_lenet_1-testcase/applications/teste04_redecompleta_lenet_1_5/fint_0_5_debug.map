@@ -110,16 +110,16 @@ LOAD fint_0_5.o
  .text          0x0000000000000034      0xb9c fint_0_5.o
                 0x00000000000004d0                strcpy
                 0x0000000000000150                itoh
-                0x000000000000064c                dispatchResultsToC1
+                0x000000000000080c                dispatchResultsToC1
                 0x0000000000000034                itoa
                 0x0000000000000220                add
                 0x000000000000025c                fixetoa
                 0x00000000000001f4                rand
-                0x0000000000000560                maxpooling
+                0x0000000000000720                maxpooling
                 0x0000000000000510                aSimpleReLu
                 0x0000000000000230                memset
                 0x0000000000000a9c                main
-                0x00000000000008dc                kernel
+                0x0000000000000560                kernel
                 0x00000000000004f0                strlen
                 0x00000000000001dc                abs
                 0x0000000000000228                sub
@@ -216,21 +216,21 @@ LOAD fint_0_5.o
  *(.data.rel.ro* .gnu.linkonce.d.rel.ro.*)
                 0x0000000000041000                . = (. DATA_SEGMENT_RELRO_END 0x0)
 
-.data           0x0000000000041000     0x1070
+.data           0x0000000000041000     0x10d8
                 0x0000000000041000                _fdata = .
  *(.data .data.* .gnu.linkonce.d.*)
  .data          0x0000000000041000        0x0 boot_task.o
- .data          0x0000000000041000     0x1070 fint_0_5.o
+ .data          0x0000000000041000     0x10d8 fint_0_5.o
                 0x0000000000041000                serialized_input_data_dim
-                0x000000000004206c                bias
+                0x00000000000420d0                bias
                 0x0000000000042008                kernels
                 0x0000000000041008                serialized_input_data
  *(.gnu.linkonce.d.*personality*)
 
 .data1
  *(.data1)
-                0x0000000000042070                . = .
-                0x000000000004a060                _gp = (ALIGN (0x10) + 0x7ff0)
+                0x00000000000420d8                . = .
+                0x000000000004a0d0                _gp = (ALIGN (0x10) + 0x7ff0)
 
 .got
  *(.got.plt)
@@ -244,39 +244,39 @@ LOAD fint_0_5.o
 
 .lit4
  *(.lit4)
-                0x0000000000042070                _edata = .
-                0x0000000000042070                PROVIDE (edata, .)
-                0x0000000000042070                __bss_start = .
-                0x0000000000042070                _fbss = .
+                0x00000000000420d8                _edata = .
+                0x00000000000420d8                PROVIDE (edata, .)
+                0x00000000000420d8                __bss_start = .
+                0x00000000000420d8                _fbss = .
 
 .sbss
  *(.dynsbss)
  *(.sbss .sbss.* .gnu.linkonce.sb.*)
  *(.scommon)
 
-.bss            0x0000000000042070     0x1574
+.bss            0x00000000000420d8     0x1574
  *(.dynbss)
  *(.bss .bss.* .gnu.linkonce.b.*)
- .bss           0x0000000000042070        0x0 boot_task.o
- .bss           0x0000000000042070       0x60 fint_0_5.o
-                0x0000000000042088                value_from_activation
-                0x0000000000042070                j
-                0x0000000000042074                k
-                0x0000000000042080                col
-                0x000000000004207c                lin
-                0x0000000000042078                index_image
-                0x0000000000042084                numExpectedMessages
+ .bss           0x00000000000420d8        0x0 boot_task.o
+ .bss           0x00000000000420d8       0x60 fint_0_5.o
+                0x00000000000420f0                value_from_activation
+                0x00000000000420d8                j
+                0x00000000000420dc                k
+                0x00000000000420e8                col
+                0x00000000000420e4                lin
+                0x00000000000420e0                index_image
+                0x00000000000420ec                numExpectedMessages
  *(COMMON)
- COMMON         0x00000000000420d0     0x1514 fint_0_5.o
-                0x00000000000420d0                msgOutAtivPool
-                0x00000000000422d4                pooling_result
-                0x00000000000425e4                conv_result
-                0x00000000000435e4                . = ALIGN ((. != 0x0)?0x4:0x1)
-                0x00000000000435e4                . = ALIGN (0x4)
-                0x00000000000435e4                . = ALIGN (0x4)
-                0x00000000000435e4                _end = .
-                0x00000000000435e4                PROVIDE (end, .)
-                0x00000000000435e4                . = DATA_SEGMENT_END (.)
+ COMMON         0x0000000000042138     0x1514 fint_0_5.o
+                0x0000000000042138                msgOutAtivPool
+                0x000000000004233c                pooling_result
+                0x000000000004264c                conv_result
+                0x000000000004364c                . = ALIGN ((. != 0x0)?0x4:0x1)
+                0x000000000004364c                . = ALIGN (0x4)
+                0x000000000004364c                . = ALIGN (0x4)
+                0x000000000004364c                _end = .
+                0x000000000004364c                PROVIDE (end, .)
+                0x000000000004364c                . = DATA_SEGMENT_END (.)
 
 .stab
  *(.stab)

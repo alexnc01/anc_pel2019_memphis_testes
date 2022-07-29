@@ -18,19 +18,16 @@ APP_NAME='teste04_redecompleta_lenet'
 
 INITIAL_INPUT_CLASS=5  # TODO: algarismo desejado + 1; organizar melhor
 FINAL_INPUT_CLASS=5  # TODO: algarismo desejado + 1; organizar melhor
-INITIAL_SAMPLE_NUMBER=1  # 1 to 20
-FINAL_SAMPLE_NUMBER=3  # 1 to 20
-TIME_BETWEEN_EXPERIMENTS=12960  # time in seconds between testcases lauching. Helps to void having several MEMPHIS instances running at same time.
+INITIAL_SAMPLE_NUMBER=2  # 1 to 20
+FINAL_SAMPLE_NUMBER=10  # 1 to 20
+TIME_BETWEEN_EXPERIMENTS=7200  # time in seconds between testcases lauching. Helps to void having several MEMPHIS instances running at same time.
 DIM_SQUARE_PADDED_IMAGE=32
 DIM_SQUARE_PADDED_IMAGE_PADDING=2
 DIM_SQUARE_KERNEL=5
 DIM_SQUARE_POOLING=2
-TIME_PER_TEST=300
-#NUM_CHANNELS_PER_LAYER=(6 16 120)
+TIME_PER_TEST=125  # time limit for experiment execution, in milisseconds.
 NUM_CHANNELS_PER_LAYER=(6 16 120 84 1)  # TODO: teste de C2 apenas! Voltar ao valor original, depois
 POOLING_STRIDE=2
-# SERIALIZED_KERNEL="{-3, -2, -1, 0, 1, 2, 3, 2, 1, 0, -1, -2, -3, -2, -1, 0, 1, 2, 3, 2, 1, 0, -1, -2, -3}"  # TODO: checar a codificacao de negativos! (todos signed?)
-# SERIALIZED_KERNEL="{1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1}"  # TODO: checar a codificacao de negativos! (todos signed?)
 F6_NUMBER_OF_PERCEPTRONS_PER_TASK=14
 OUTPUT_NUMBER_OF_PERCEPTRONS_PER_TASK=10
 

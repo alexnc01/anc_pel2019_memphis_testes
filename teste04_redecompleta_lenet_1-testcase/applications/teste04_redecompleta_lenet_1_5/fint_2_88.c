@@ -23,7 +23,7 @@
 #define C1_NUMBER_OF_CHANNELS 16
 // #define C1_RESULT_SIDE_SIZE #dimensionOfConv0ResultSide#
 #define C1_RESULT_SIDE_SIZE 5
-#define MUL_NUMERATOR 1000
+#define MUL_NUMERATOR 100
 #define MUL_DENOMINATOR 1
 
 //TODO: desenvolvimento apenas! (1)
@@ -51,8 +51,8 @@ Message msgInConv1;
 Message msgOutConv2;
 
 // int kernel_temp[C1_NUMBER_OF_CHANNELS][DIM_SQUARE_PADDED_IMAGE * DIM_SQUARE_PADDED_IMAGE] = WEIGHTS;
-int kernel[C1_NUMBER_OF_CHANNELS][DIM_SQUARE_KERNEL * DIM_SQUARE_KERNEL] = WEIGHTS;
-int bias = BIAS;
+int kernel[C1_NUMBER_OF_CHANNELS][DIM_SQUARE_KERNEL * DIM_SQUARE_KERNEL][2] = WEIGHTS;
+int bias[2] = BIAS;
 
 
 int insertLine(int c1_channel, Message *content) {
@@ -125,14 +125,14 @@ int doConvolutions() {
       for (int j = 0; j < DIM_SQUARE_KERNEL; j++) {  // line, on kernel
         for (int k = 0; k < DIM_SQUARE_KERNEL; k++) {  // column, on kernel
           for (int c = 0; c < C1_NUMBER_OF_CHANNELS; c++) {  // number of channels on C0, which determines the depth of kernel and the convolution data
-            conv_result += aSimpleReLu(aSimpleIntegerDivision(input_from_c1[c].data[lin + j][col + k], kernel[c][DIM_SQUARE_KERNEL * j + k], MUL_NUMERATOR, MUL_DENOMINATOR));
+            conv_result += aSimpleReLu(aSimpleIntegerDivision(input_from_c1[c].data[lin + j][col + k], 1, kernel[c][DIM_SQUARE_KERNEL * j + k][0] * MUL_NUMERATOR, kernel[c][DIM_SQUARE_KERNEL * j + k][1] * MUL_DENOMINATOR));
           }
         }
       }
-      conv_result = aSimpleReLu(conv_result + aSimpleIntegerDivision(1, bias, MUL_NUMERATOR, MUL_DENOMINATOR));  // TODO: checar; neutraliza bias muito pequenos
+      conv_result = aSimpleReLu(conv_result + aSimpleIntegerDivision(1, 1, bias[0] * MUL_NUMERATOR, bias[1] * MUL_DENOMINATOR));  // TODO: checar; neutraliza bias muito pequenos
     }
   }
-  Echo(itoa(conv_result)); // TODO: desenvolvimento apenas; remover depois
+  // Echo(itoa(conv_result)); // TODO: desenvolvimento apenas; remover depois
   return 0;
 }
 

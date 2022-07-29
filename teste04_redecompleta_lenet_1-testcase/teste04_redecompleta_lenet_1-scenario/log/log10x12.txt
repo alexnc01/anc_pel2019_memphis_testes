@@ -1,14 +1,13 @@
 Initializing PE: 0x00000a0c
 Slave initialized by cluster address: 0
-Task id: 65 allocated at 8021103
-Code lenght: 1181
+Task id: 65 allocated at 8053172
+Code lenght: 1586
 Master ID: 0
 $$$_10x12_0_65_A C2 member.
 $$$_10x12_0_65_Running filter #
 $$$_10x12_0_65_24
 $$$_10x12_0_65_SETTING-SAIL
-$$$_10x12_0_65_8665286
-$$$_10x12_0_65_8507231
+$$$_10x12_0_65_8680929
 $$$_10x12_0_65_FINISHING-HERE
-$$$_10x12_0_65_27778840
-Task id: 65 terminated at 27780300
+$$$_10x12_0_65_11554874
+Task id: 65 terminated at 11556334

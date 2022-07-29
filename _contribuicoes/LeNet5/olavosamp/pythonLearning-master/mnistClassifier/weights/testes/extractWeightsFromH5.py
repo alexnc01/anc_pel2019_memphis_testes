@@ -3,6 +3,7 @@ import json
 from json import JSONEncoder
 import numpy as np
 from traceback import print_exc
+from fractions import Fraction
 
 from keras import utils
 from keras.models import Sequential, load_model
@@ -43,6 +44,13 @@ def roundList(l):
       return [roundList(i) for i in l]
     else:
       return round(l)
+
+def weightsAsRatios(weights):
+    if isinstance(weights, list) or isinstance(weights, np.ndarray):
+      return [weightsAsRatios(i) for i in weights]
+    else:
+      v = Fraction(str(weights)).limit_denominator(max_denominator=2147483647)
+      return (v.numerator, v.denominator)
 
 
 def create_model():
@@ -89,12 +97,14 @@ for f in files:
         print('carregado.')
         weights = model.get_weights()
         weights_InvertedAndMultiplied = (np.power(np.array(weights), -1) * multiplier).tolist()
+        weights_asRatios = weightsAsRatios(weights)
         weights_Structure = weights_structure(weights)
 
         jsonPesos = {'pesos': weights}
         jsonStructure = {'estrutura': weights_Structure}
         listPesos = list(valuesFromList(weights))
         jsonPesosInvertidosEMultiplicados = {'pesos': roundList(weights_InvertedAndMultiplied)}
+        jsonPesosComoFracoes = {'pesos': weights_asRatios}
 
         with open(f'{f}.json', "w") as write_file:
             write_file.truncate()
@@ -112,6 +122,10 @@ for f in files:
         with open(f'{f}_invertedAndMultiplied.json', "w") as write_file_invertedAndMultiplied:
             write_file_invertedAndMultiplied.truncate()
             json.dump(jsonPesosInvertidosEMultiplicados, write_file_invertedAndMultiplied, cls=NumpyArrayEncoder)
+
+        with open(f'{f}_ratios.json', "w") as write_file:
+            write_file.truncate()
+            json.dump(jsonPesosComoFracoes, write_file, cls=NumpyArrayEncoder)
 
     except:
         print_exc()

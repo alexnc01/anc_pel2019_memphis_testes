@@ -15,14 +15,14 @@
 #define IDENTIFIER_LAYER 6
 #define IDENTIFIER_LAYER_TASK 5
 #define MSGTYPE_ISDATA 1
-#define MUL_NUMERATOR 1000
+#define MUL_NUMERATOR 100
 #define MUL_DENOMINATOR 1
 
 
 int input_from_c5[C5_OUTPUT_SIZE];
 int output_from_f6[F6_NUMBER_OF_PERCEPTRONS_PER_TASK];
-int weights[F6_NUMBER_OF_PERCEPTRONS_PER_TASK][C5_OUTPUT_SIZE] = WEIGHTS;
-int bias[F6_NUMBER_OF_PERCEPTRONS_PER_TASK] = BIAS;
+int weights[F6_NUMBER_OF_PERCEPTRONS_PER_TASK][C5_OUTPUT_SIZE][2] = WEIGHTS;
+int bias[F6_NUMBER_OF_PERCEPTRONS_PER_TASK][2] = BIAS;
 
 // will receive the message from a filter on msgInConv2;
 Message msgInC5;
@@ -39,11 +39,11 @@ int insertValue(int c5_channel, Message *content) {
 int aPerceptron(int perceptron_number) {
   int result = 0;
   for (int i=0; i < C5_OUTPUT_SIZE; i++) {
-    result += aSimpleIntegerDivision(input_from_c5[i], weights[perceptron_number][i], MUL_NUMERATOR, MUL_DENOMINATOR);
+    result += aSimpleIntegerDivision(input_from_c5[i], 1, weights[perceptron_number][i][0] * MUL_NUMERATOR, weights[perceptron_number][i][1] * MUL_DENOMINATOR);
   }
-  result = aSimpleReLu(result + aSimpleIntegerDivision(1, bias[perceptron_number], MUL_NUMERATOR, MUL_DENOMINATOR));  // TODO: checar; neutraliza bias muito pequenos
+  result = aSimpleReLu(result + aSimpleIntegerDivision(1, 1, bias[perceptron_number][0] * MUL_NUMERATOR, bias[perceptron_number][1] * MUL_DENOMINATOR));  // TODO: checar; neutraliza bias muito pequenos
   output_from_f6[perceptron_number] = result;
-  Echo(itoa(output_from_f6[perceptron_number]));  // TODO: remover; desenvolvimento apenas
+  // Echo(itoa(output_from_f6[perceptron_number]));  // TODO: remover; desenvolvimento apenas
   return 0;
 }
 
@@ -419,7 +419,7 @@ int acquireDataFromC5() {
 
 
 
-    Echo("Dados adquiridos de C5.");  // TODO: remover; desenvolvimento apenas
+    // Echo("Dados adquiridos de C5.");  // TODO: remover; desenvolvimento apenas
     return 0;
 
 }
@@ -437,7 +437,7 @@ int dispatchResultsToOUTPUT() {
 
   Send(&msgOutOUTPUT, out_0);  // send a line to the next stage
 
-	Echo("Dados despachados para OUTPUT.");  // TODO: remover; desenvolvimento apenas
+	// Echo("Dados despachados para OUTPUT.");  // TODO: remover; desenvolvimento apenas
   return 0;
 
 }
