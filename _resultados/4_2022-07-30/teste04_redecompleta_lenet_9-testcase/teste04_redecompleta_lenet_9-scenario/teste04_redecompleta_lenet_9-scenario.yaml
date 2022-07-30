@@ -1,0 +1,4 @@
+apps:
+  - name: teste04_redecompleta_lenet_9_5
+    cluster: 0
+    start_time_ms: 0

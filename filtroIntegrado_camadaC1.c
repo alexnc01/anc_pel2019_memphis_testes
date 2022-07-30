@@ -18,7 +18,7 @@
 // #define POOLING_STRIDE #pooling_stride#
 // #define C0_NUMBER_OF_CHANNELS #numberOfFilters#
 // #define C0_RESULT_SIDE_SIZE #dimensionOfConv0ResultSide#
-#define MUL_NUMERATOR 100
+#define MUL_NUMERATOR 1000
 #define MUL_DENOMINATOR 1
 
 //TODO: desenvolvimento apenas! (1)
@@ -103,7 +103,7 @@ int doConvolutions() {
       for (int j = 0; j < DIM_SQUARE_KERNEL; j++) {  // line, on kernel
         for (int k = 0; k < DIM_SQUARE_KERNEL; k++) {  // column, on kernel
           for (int c = 0; c < C0_NUMBER_OF_CHANNELS; c++) {  // number of channels on C0, which determines the depth of kernel and the convolution data
-            result += aSimpleIntegerDivision(input_from_c0[c].data[lin + j][col + k], 1, kernel[c][DIM_SQUARE_KERNEL * j + k][0] * MUL_NUMERATOR, kernel[c][DIM_SQUARE_KERNEL * j + k][1] * MUL_DENOMINATOR);
+            result += aSimpleIntegerDivision(input_from_c0[c].data[lin + j][col + k] * MUL_NUMERATOR, 1 * MUL_DENOMINATOR, kernel[c][DIM_SQUARE_KERNEL * j + k][0], kernel[c][DIM_SQUARE_KERNEL * j + k][1]);
             // Echo("result:");  // TODO: remover; desenvolvimento apenas
             // Echo(itoa(result));  // TODO: remover; desenvolvimento apenas
             // Echo(itoa(input_from_c0[c].data[lin + j][col + k]));  // TODO: remover; desenvolvimento apenas
@@ -112,7 +112,7 @@ int doConvolutions() {
         }
       }
       // Echo("conv_result:");  // TODO: remover; desenvolvimento apenas
-      conv_result.data[DIM_SQUARE_PADDED_IMAGE * lin + col] = aSimpleReLu(result + aSimpleIntegerDivision(1, 1, bias[0] * MUL_NUMERATOR, bias[1] * MUL_DENOMINATOR));  // TODO: checar; neutraliza bias muito pequenos
+      conv_result.data[DIM_SQUARE_PADDED_IMAGE * lin + col] = aSimpleReLu(result + aSimpleIntegerDivision(1 * MUL_NUMERATOR, 1 * MUL_DENOMINATOR, bias[0], bias[1]));  // TODO: checar; neutraliza bias muito pequenos
       // Echo(itoa(conv_result.data[DIM_SQUARE_PADDED_IMAGE * lin + col]));  // TODO: desenvolvimento apenas; remover depois
     }
   }

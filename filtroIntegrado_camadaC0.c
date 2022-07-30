@@ -16,7 +16,7 @@
 #define DIM_SQUARE_KERNEL #dim_square_kernel#
 #define DIM_SQUARE_POOLING #dim_square_pooling#
 #define POOLING_STRIDE #pooling_stride#
-#define MUL_NUMERATOR 100
+#define MUL_NUMERATOR 1000
 #define MUL_DENOMINATOR 1
 
 const int IDENTIFIER_APP = 0;
@@ -44,11 +44,11 @@ int kernel() {
             for (j = 0; j < DIM_SQUARE_KERNEL; j++) {
                 for (k = 0; k < DIM_SQUARE_KERNEL; k++) {
                     index_image = (DIM_SQUARE_PADDED_IMAGE * (lin + j)) + (col + k);
-					result += aSimpleIntegerDivision(serialized_input_data[index_image], 1, kernels[DIM_SQUARE_KERNEL * j + k][0] * MUL_NUMERATOR, kernels[DIM_SQUARE_KERNEL * j + k][1] * MUL_DENOMINATOR);
+					result += aSimpleIntegerDivision(serialized_input_data[index_image] * MUL_NUMERATOR, 1 * MUL_DENOMINATOR, kernels[DIM_SQUARE_KERNEL * j + k][0], kernels[DIM_SQUARE_KERNEL * j + k][1]);
 					// conv_result[lin + j][col + k] = aSimpleReLu(aSimpleIntegerDivision(serialized_input_data[index_image], kernels[DIM_SQUARE_KERNEL * j + k], MUL_NUMERATOR, MUL_DENOMINATOR) - bias);
                 }
             }
-			conv_result[lin][col] = aSimpleReLu(result + aSimpleIntegerDivision(1, 1, bias[0] * MUL_NUMERATOR, bias[1] * MUL_DENOMINATOR));  // TODO: checar; neutraliza bias muito pequenos
+			conv_result[lin][col] = aSimpleReLu(result + aSimpleIntegerDivision(1 * MUL_NUMERATOR, 1 * MUL_DENOMINATOR, bias[0], bias[1]));  // TODO: checar; neutraliza bias muito pequenos
 			// Echo(itoa(conv_result[lin][col]));  // TODO: desenvolvimento apenas; remover depois
         }
 				// Echo(itoa(lin)); // TODO: desenvolvimento apenas; remover depois

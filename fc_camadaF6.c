@@ -15,7 +15,7 @@
 #define IDENTIFIER_LAYER 6
 #define IDENTIFIER_LAYER_TASK #identifier_layer_task#
 #define MSGTYPE_ISDATA 1
-#define MUL_NUMERATOR 100
+#define MUL_NUMERATOR 1000
 #define MUL_DENOMINATOR 1
 
 
@@ -39,9 +39,9 @@ int insertValue(int c5_channel, Message *content) {
 int aPerceptron(int perceptron_number) {
   int result = 0;
   for (int i=0; i < C5_OUTPUT_SIZE; i++) {
-    result += aSimpleIntegerDivision(input_from_c5[i], 1, weights[perceptron_number][i][0] * MUL_NUMERATOR, weights[perceptron_number][i][1] * MUL_DENOMINATOR);
+    result += aSimpleIntegerDivision(input_from_c5[i] * MUL_NUMERATOR, 1 * MUL_DENOMINATOR, weights[perceptron_number][i][0], weights[perceptron_number][i][1]);
   }
-  result = aSimpleReLu(result + aSimpleIntegerDivision(1, 1, bias[perceptron_number][0] * MUL_NUMERATOR, bias[perceptron_number][1] * MUL_DENOMINATOR));  // TODO: checar; neutraliza bias muito pequenos
+  result = aSimpleReLu(result + aSimpleIntegerDivision(1 * MUL_NUMERATOR, 1 * MUL_DENOMINATOR, bias[perceptron_number][0], bias[perceptron_number][1]));  // TODO: checar; neutraliza bias muito pequenos
   output_from_f6[perceptron_number] = result;
   // Echo(itoa(output_from_f6[perceptron_number]));  // TODO: remover; desenvolvimento apenas
   return 0;
