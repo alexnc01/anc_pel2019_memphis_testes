@@ -33,17 +33,17 @@ int aSimpleIntegerDivision(int numerator, int denominator, int numeratorMultipli
 	quocient = multipliedNumerator / multipliedDenominator;
 	finalQuocient = (int) quocient * multipliedNumeratorSignal;
     
-    if (finalQuocient == 0) { 
-        Echo("Warning: aSimpleIntegerDivision returned zero.");
-        Echo(itoa(numerator));
-        Echo(itoa(denominator));
-        Echo(itoa(numeratorMultiplier));
-        Echo(itoa(denominatorMultiplier));
-        Echo(itoa(quocient));
-        Echo(itoa(multipliedNumerator));
-        Echo(itoa(multipliedDenominator));
-        Echo(itoa(multipliedNumeratorSignal));
-    }
+    // if (finalQuocient == 0) { 
+    //     Echo("Warning: aSimpleIntegerDivision returned zero.");
+    //     Echo(itoa(numerator));
+    //     Echo(itoa(denominator));
+    //     Echo(itoa(numeratorMultiplier));
+    //     Echo(itoa(denominatorMultiplier));
+    //     Echo(itoa(quocient));
+    //     Echo(itoa(multipliedNumerator));
+    //     Echo(itoa(multipliedDenominator));
+    //     Echo(itoa(multipliedNumeratorSignal));
+    // }
 
     return finalQuocient;
 }

@@ -16,7 +16,7 @@
 #define DIM_SQUARE_KERNEL #dim_square_kernel#
 #define DIM_SQUARE_POOLING #dim_square_pooling#
 #define POOLING_STRIDE #pooling_stride#
-#define MUL_NUMERATOR 1000
+#define MUL_NUMERATOR 1000000
 #define MUL_DENOMINATOR 1
 
 const int IDENTIFIER_APP = 0;

@@ -23,7 +23,7 @@
 #define C1_NUMBER_OF_CHANNELS 16
 // #define C1_RESULT_SIDE_SIZE #dimensionOfConv0ResultSide#
 #define C1_RESULT_SIDE_SIZE 5
-#define MUL_NUMERATOR 1000
+#define MUL_NUMERATOR 10000
 #define MUL_DENOMINATOR 1
 
 //TODO: desenvolvimento apenas! (1)

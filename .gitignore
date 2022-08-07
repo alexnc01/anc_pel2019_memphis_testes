@@ -51,3 +51,9 @@ Thumbs.db
 # Tools folders
 .idea/
 .vscode/
+
+# Other
+*.o
+*.bin
+*.elf
+
