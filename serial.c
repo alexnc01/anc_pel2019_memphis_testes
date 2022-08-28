@@ -37,8 +37,8 @@ unsigned int c1_value_from_activation = 0;
 
 // Intermediary structures, to receive data
 int c1_msgOutAtivPool[C1_NUMBER_OF_FILTERS][SIZE_OF_RESULTS_VECTOR];
-int c1_conv_result[C1_DIM_SQUARE_PADDED_IMAGE][C1_DIM_SQUARE_PADDED_IMAGE];
-int c1_pooling_result[(C1_DIM_SQUARE_PADDED_IMAGE - C1_DIM_SQUARE_PADDED_IMAGE_PADDING * 2)/C1_POOLING_STRIDE][(C1_DIM_SQUARE_PADDED_IMAGE - C1_DIM_SQUARE_PADDED_IMAGE_PADDING * 2)/C1_POOLING_STRIDE];
+int c1_conv_result[C1_NUMBER_OF_FILTERS][C1_DIM_SQUARE_PADDED_IMAGE][C1_DIM_SQUARE_PADDED_IMAGE];
+int c1_pooling_result[C1_NUMBER_OF_FILTERS][(C1_DIM_SQUARE_PADDED_IMAGE - C1_DIM_SQUARE_PADDED_IMAGE_PADDING * 2)/C1_POOLING_STRIDE][(C1_DIM_SQUARE_PADDED_IMAGE - C1_DIM_SQUARE_PADDED_IMAGE_PADDING * 2)/C1_POOLING_STRIDE];
 
 
 
@@ -55,7 +55,7 @@ int c1_kernel(int identifier_convlayer_filter) {
 					result += aSimpleIntegerDivision(serialized_input_data[index_image] * C1_MUL_NUMERATOR, 1 * C1_MUL_DENOMINATOR, weights_C1[identifier_convlayer_filter][C1_DIM_SQUARE_KERNEL * j + k][0], weights_C1[identifier_convlayer_filter][C1_DIM_SQUARE_KERNEL * j + k][1]);
                 }
             }
-			c1_conv_result[lin][col] = aSimpleReLu(result + aSimpleIntegerDivision(1 * C1_MUL_NUMERATOR, 1 * C1_MUL_DENOMINATOR, bias_C1[identifier_convlayer_filter][0], bias_C1[identifier_convlayer_filter][1]));  // TODO: checar; neutraliza c1_bias muito pequenos
+			c1_conv_result[identifier_convlayer_filter][lin][col] = aSimpleReLu(result + aSimpleIntegerDivision(1 * C1_MUL_NUMERATOR, 1 * C1_MUL_DENOMINATOR, bias_C1[identifier_convlayer_filter][0], bias_C1[identifier_convlayer_filter][1]));  // TODO: checar; neutraliza c1_bias muito pequenos
         }
     }
     return 0;
@@ -74,7 +74,7 @@ int c1_maxpooling(int identifier_convlayer_filter) {
 					if (c1_conv_result[lin + j][col + k] > c1_value_from_activation) c1_value_from_activation = c1_conv_result[lin + j][col + k];  // TODO: REVISAR! valores negativos podem impactar aqui!
 				}
 			}
-			c1_pooling_result[poolingresult_lin][poolingresult_col] = c1_value_from_activation;  // TODO: checar
+			c1_pooling_result[identifier_convlayer_filter][poolingresult_lin][poolingresult_col] = c1_value_from_activation;  // TODO: checar
 			poolingresult_col++;
 		}
 		poolingresult_lin++;
@@ -92,56 +92,62 @@ int dispatchResultsToC1(int identifier_convlayer_filter) {
 		c1_msgOutAtivPool[identifier_convlayer_filter][4] = poolingresult_lin;  // the fifth byte will bring the result line number
 		poolingresult_col = 0;
 		for (col = 0; col < (C1_DIM_SQUARE_PADDED_IMAGE - C1_DIM_SQUARE_PADDED_IMAGE_PADDING * 2)/C1_POOLING_STRIDE; col++) {
-			c1_msgOutAtivPool[[identifier_convlayer_filter]][8 + poolingresult_col] = c1_pooling_result[poolingresult_lin][poolingresult_col];
+			c1_msgOutAtivPool[identifier_convlayer_filter][8 + poolingresult_col] = c1_pooling_result[identifier_convlayer_filter][poolingresult_lin][poolingresult_col];
 			poolingresult_col++;
 		}
-
-		// TODO: acertar depois de pronta a camada C1
-		Send(&msgOutAtivPool, fint_1_0);  // send a line to the next stage
-		Send(&msgOutAtivPool, fint_1_1);  // send a line to the next stage
-		Send(&msgOutAtivPool, fint_1_2);  // send a line to the next stage
-		Send(&msgOutAtivPool, fint_1_3);  // send a line to the next stage
-		Send(&msgOutAtivPool, fint_1_4);  // send a line to the next stage
-		Send(&msgOutAtivPool, fint_1_5);  // send a line to the next stage
-		Send(&msgOutAtivPool, fint_1_6);  // send a line to the next stage
-		Send(&msgOutAtivPool, fint_1_7);  // send a line to the next stage
-		Send(&msgOutAtivPool, fint_1_8);  // send a line to the next stage
-		Send(&msgOutAtivPool, fint_1_9);  // send a line to the next stage
-		Send(&msgOutAtivPool, fint_1_10);  // send a line to the next stage
-		Send(&msgOutAtivPool, fint_1_11);  // send a line to the next stage
-		Send(&msgOutAtivPool, fint_1_12);  // send a line to the next stage
-		Send(&msgOutAtivPool, fint_1_13);  // send a line to the next stage
-		Send(&msgOutAtivPool, fint_1_14);  // send a line to the next stage
-		Send(&msgOutAtivPool, fint_1_15);  // send a line to the next stage
-
 		poolingresult_lin++;
-
 	}
 	return 0;
 }
 
 
-int c1s2(int identifier_convlayer_filter) {
+int c1s2() {
 
-    // clues to the log parser.
-    Echo("A C0 member.");
-    Echo("Running filter #");
-    Echo(itoa(identifier_convlayer_filter));
-    Echo("SETTING-SAIL");
-    Echo(itoa(GetTick()));
+    for (int identifier_convlayer_filter = 0; identifier_convlayer_filter < C1_NUMBER_OF_FILTERS; identifier_convlayer_filter++) {
+        Echo("A C0 member.");
+        Echo("Running filter #");
+        Echo(itoa(identifier_convlayer_filter));
+        Echo("SETTING-SAIL");
+        Echo(itoa(GetTick()));
 
-    c1_kernel(identifier_convlayer_filter);
-	c1_maxpooling(identifier_convlayer_filter);
-	c1_dispatchResultsToC1(identifier_convlayer_filter);
+        c1_kernel(identifier_convlayer_filter);
+        c1_maxpooling(identifier_convlayer_filter);
+        c1_dispatchResultsToC1(identifier_convlayer_filter);
 
-    Echo("FINISHING-HERE");
-    Echo(itoa(GetTick()));
+        Echo("FINISHING-HERE");
+        Echo(itoa(GetTick()));
+    }
+    return 0;
+}
 
-    exit();
+int c3s4() {
 
+    return 0;
+}
+
+int c5() {
+
+    return 0;
+}
+
+int f6() {
+
+    return 0;
+}
+
+int output() {
+
+    return 0;
 }
 
 
 int main() {
+    
+    c1s2();
+    c3s4();
+    c5();
+    f6();
+    output();
+    
     exit();
 }

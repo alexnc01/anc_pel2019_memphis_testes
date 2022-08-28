@@ -167,10 +167,10 @@ sleep 2
 
 # finalmente, executa o cenário. 
 echo RUN  +++
-printf "\n\n==================================\n\n"
-printf "\n\nExperimento em curso. Amostra $INITIAL_INPUT_CLASS\n\n"
+printf "\n\n=====================================================================================\n\n"
+printf "\n\nExperimento em curso. Amostra $INITIAL_SAMPLE_NUMBER, classe $INITIAL_INPUT_CLASS\n\n"
 date
-printf "\n\n==================================\n\n"
+printf "\n\n=====================================================================================\n\n"
 memphis-run "$APP_NAME"-testcase.yaml "$APP_NAME"-scenario.yaml $TIME_PER_TEST
 
 
