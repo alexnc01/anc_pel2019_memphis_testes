@@ -2,7 +2,7 @@
 #define _KERNEL_PKG_
 
 #define MAX_LOCAL_TASKS             1  //max task allowed to execute into a single slave processor 
-#define PAGE_SIZE                   131072//bytes
+#define PAGE_SIZE                   2097152//bytes
 #define MAX_TASKS_APP               169 //max number of tasks for the APPs described into testcase file
 
 //Only used by kernel master
@@ -16,7 +16,7 @@
 #define CLUSTER_NUMBER              1     //total number of cluster
 //Peripherals
 #define PERIPHERALS_NUMBER          1      //max number of peripherals
-#define APP_INJECTOR            0xa0000001    //This number is hot encoded (1 k bit + 3 n bits + 12 zeros + 8 x bits + 8 y bits). k bit when on enable routing to external peripheral, n bits signals the port between peripheral and PE, x bits stores the X address of PE, y bits stores the Y address of PE
+#define APP_INJECTOR            0x80000100    //This number is hot encoded (1 k bit + 3 n bits + 12 zeros + 8 x bits + 8 y bits). k bit when on enable routing to external peripheral, n bits signals the port between peripheral and PE, x bits stores the X address of PE, y bits stores the Y address of PE
 
 
 //This struct stores the cluster information

@@ -4,7 +4,7 @@ kernel_slave_debug.elf: formato do arquivo elf32-bigmips
 Disassembly of section .init:
 
 00000000 <_start>:
-   0:	3c1d0001 	lui	sp,0x1
+   0:	3c1d001f 	lui	sp,0x1f
    4:	37bdffff 	ori	sp,sp,0xffff
    8:	0c0005aa 	jal	16a8 <main>
    c:	00000000 	nop
@@ -58,7 +58,7 @@ Disassembly of section .text:
       d0:	af7a0074 	sw	k0,116(k1)
       d4:	401a7000 	mfc0	k0,$14
       d8:	af7a0078 	sw	k0,120(k1)
-      dc:	3c1d0001 	lui	sp,0x1
+      dc:	3c1d001f 	lui	sp,0x1f
       e0:	37bdffff 	ori	sp,sp,0xffff
       e4:	3c052000 	lui	a1,0x2000
       e8:	8ca40020 	lw	a0,32(a1)
@@ -78,7 +78,7 @@ Disassembly of section .text:
      118:	af7f006c 	sw	ra,108(k1)
      11c:	401a7000 	mfc0	k0,$14
      120:	af7a0078 	sw	k0,120(k1)
-     124:	3c1d0001 	lui	sp,0x1
+     124:	3c1d001f 	lui	sp,0x1f
      128:	37bdffff 	ori	sp,sp,0xffff
      12c:	0c0003d5 	jal	f54 <Syscall>
      130:	00000000 	nop
@@ -313,7 +313,7 @@ Disassembly of section .text:
      464:	afb20018 	sw	s2,24(sp)
      468:	afb00010 	sw	s0,16(sp)
      46c:	8c830064 	lw	v1,100(a0)
-     470:	3c020002 	lui	v0,0x2
+     470:	3c020020 	lui	v0,0x20
      474:	00059e00 	sll	s3,a1,0x18
      478:	0006a600 	sll	s4,a2,0x18
      47c:	0007ae00 	sll	s5,a3,0x18
@@ -370,7 +370,7 @@ Disassembly of section .text:
      548:	0c0005e7 	jal	179c <puts>
      54c:	248437e8 	addiu	a0,a0,14312
      550:	0c000602 	jal	1808 <itoa>
-     554:	3c040002 	lui	a0,0x2
+     554:	3c040020 	lui	a0,0x20
      558:	0c0005e7 	jal	179c <puts>
      55c:	00402021 	move	a0,v0
      560:	3c040000 	lui	a0,0x0
@@ -2544,7 +2544,7 @@ Disassembly of section .text:
     25e0:	3c100004 	lui	s0,0x4
     25e4:	261055dc 	addiu	s0,s0,21980
     25e8:	2403ffff 	li	v1,-1
-    25ec:	3c020002 	lui	v0,0x2
+    25ec:	3c020020 	lui	v0,0x20
     25f0:	3c040004 	lui	a0,0x4
     25f4:	afbf0014 	sw	ra,20(sp)
     25f8:	24845674 	addiu	a0,a0,22132
@@ -2993,7 +2993,7 @@ Disassembly of section .text:
     2c74:	afb20b18 	sw	s2,2840(sp)
     2c78:	afb00b10 	sw	s0,2832(sp)
     2c7c:	8c9e0064 	lw	s8,100(a0)
-    2c80:	3c020002 	lui	v0,0x2
+    2c80:	3c020020 	lui	v0,0x20
     2c84:	005e3023 	subu	a2,v0,s8
     2c88:	2402ffff 	li	v0,-1
     2c8c:	8c950090 	lw	s5,144(a0)

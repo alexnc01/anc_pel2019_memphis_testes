@@ -1,0 +1,25 @@
+This kernel is global master
+Initializing cluster address 0x0
+Global manager initialized!
+
+Kernel Initialized
+
+-----> NEW_APP_REQ from app injector. Task number is 1. App mapped at cluster 0
+
+Handled new app with cluster mapping static
+Application ID: 0
+Selected cluster: 0
+Descriptor size: 7
+App ID 0
+Creating task: 0
+	code_size: 125843
+	initial_address: 28
+	allocated proc: : 4294967295
+Seleted initial PE at: 0x00000001
+Task id 0 dynamically mapped at processor 0x00000001
+App have all its task mapped
+Send new APP REQUEST to master - id: 0
+ app id: 0
+ manager ID: 0
+-> TASK ALLOCATED from task 0
+-> send TASK_RELEASE to task 0

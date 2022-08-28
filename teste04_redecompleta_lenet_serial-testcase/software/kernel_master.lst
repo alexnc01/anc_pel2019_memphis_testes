@@ -4,7 +4,7 @@ kernel_master_debug.elf: formato do arquivo elf32-bigmips
 Disassembly of section .init:
 
 00000000 <_start>:
-   0:	3c1d0003 	lui	sp,0x3
+   0:	3c1d003f 	lui	sp,0x3f
    4:	37bdffff 	ori	sp,sp,0xffff
    8:	0c000475 	jal	11d4 <main>
    c:	00000000 	nop
@@ -143,9 +143,9 @@ Disassembly of section .text:
      204:	26443acc 	addiu	a0,s2,15052
      208:	0c00063a 	jal	18e8 <get_service_header_slot>
      20c:	00000000 	nop
-     210:	3c03a000 	lui	v1,0xa000
+     210:	3c038000 	lui	v1,0x8000
      214:	8e244044 	lw	a0,16452(s1)
-     218:	34630001 	ori	v1,v1,0x1
+     218:	34630100 	ori	v1,v1,0x100
      21c:	ac430000 	sw	v1,0(v0)
      220:	24030300 	li	v1,768
      224:	ac44000c 	sw	a0,12(v0)
@@ -188,8 +188,8 @@ Disassembly of section .text:
      2b0:	00621823 	subu	v1,v1,v0
      2b4:	3c020004 	lui	v0,0x4
      2b8:	24534008 	addiu	s3,v0,16392
-     2bc:	3c02a000 	lui	v0,0xa000
-     2c0:	34420001 	ori	v0,v0,0x1
+     2bc:	3c028000 	lui	v0,0x8000
+     2c0:	34420100 	ori	v0,v0,0x100
      2c4:	ae020000 	sw	v0,0(s0)
      2c8:	24020240 	li	v0,576
      2cc:	ae020008 	sw	v0,8(s0)

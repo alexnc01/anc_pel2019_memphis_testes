@@ -113,7 +113,7 @@ def dumpToSerialFile_old(content=None, prefix='ANY', groupsOf=0, truncate=False,
             f.write(f"weights_{prefix}[{id}] = {formatWeights(content[id]['weights'], groupsOf=groupsOf)};\n")
         f.close
 
-def dumpToSerialFile(content=None, prefix='ANY', groupsOf=0, truncate=False, isC1=False, weightsDepth=6):
+def dumpToSerialFile(content=None, prefix='ANY', groupsOf=0, truncate=False, weightsDepth=6):
     if content is None:
         return False
     if truncate:
@@ -126,13 +126,16 @@ def dumpToSerialFile(content=None, prefix='ANY', groupsOf=0, truncate=False, isC
         biases = '{' + ', '.join([content[id]['bias'] for id in content.keys()]) + '}'
         weights = '{' + ', '.join([formatWeights(content[id]['weights'], groupsOf=groupsOf) for id in content.keys()]) + '}'
 
-        f.write(f"\n/* {prefix} */\n")
-        f.write(f"int bias_{prefix}[{len(content)}][2] = {biases};\n")
+        f.write(f"\n/* {prefix} */\n\n")
+        f.write(f"int bias_{prefix}[{len(content)}][2] = {biases};\n\n")
 
-        if isC1:
-            f.write(f"int weights_{prefix}[{len(content)}][25][2] = {weights};\n")
+        if prefix == 'C1':
+            f.write(f"int weights_{prefix}[{len(content)}][25][2] = {weights};\n\n")
+        elif prefix == 'F6' or prefix == 'OUTPUT':
+            # TODO: corrigir emissão dos pesos para F6 e OUTPUT; a arrumação da estrutura está errada, não está aninhada direito.
+            f.write(f"int weights_{prefix}[{len(content)}][{groupsOf}][2] = {weights};\n\n")
         else:
-            f.write(f"int weights_{prefix}[{len(content)}][{weightsDepth}][{groupsOf}][2] = {weights};\n")
+            f.write(f"int weights_{prefix}[{len(content)}][{weightsDepth}][{groupsOf}][2] = {weights};\n\n")
 
         f.close
 
@@ -173,7 +176,7 @@ if __name__ == "__main__":
     weights = parseFile()
     print("C1")
     dumpToFile(content=parseConv(weights=weights, group=0, lines=5, columns=5, depth=1, filters=6), prefix="C1", groupsOf=0)   #C1
-    dumpToSerialFile(content=parseConv(weights=weights, group=0, lines=5, columns=5, depth=1, filters=6), prefix="C1", groupsOf=0, truncate=True, isC1=True)   #C1, serial
+    dumpToSerialFile(content=parseConv(weights=weights, group=0, lines=5, columns=5, depth=1, filters=6), prefix="C1", groupsOf=0, truncate=True)   #C1, serial
 
     print("C3")
     dumpToFile(content=parseConv(weights=weights, group=2, lines=5, columns=5, depth=6, filters=16), prefix="C3", groupsOf=25)  #C3 

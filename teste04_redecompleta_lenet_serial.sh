@@ -16,10 +16,10 @@ printf ' \___/|_____|_| \_\___/      |_|   |_____|_____|\n'
 
 APP_NAME='teste04_redecompleta_lenet_serial'
 
-INITIAL_INPUT_CLASS=6  # TODO: algarismo desejado + 1; organizar melhor
-FINAL_INPUT_CLASS=6  # TODO: algarismo desejado + 1; organizar melhor
-INITIAL_SAMPLE_NUMBER=2  # 1 to 20
-FINAL_SAMPLE_NUMBER=2  # 1 to 20
+INITIAL_INPUT_CLASS=1  # TODO: algarismo desejado + 1; organizar melhor
+FINAL_INPUT_CLASS=1  # TODO: algarismo desejado + 1; organizar melhor
+INITIAL_SAMPLE_NUMBER=9  # 1 to 20
+FINAL_SAMPLE_NUMBER=9  # 1 to 20
 # TIME_BETWEEN_EXPERIMENTS=9300  # time in seconds between testcases lauching. Helps to void having several MEMPHIS instances running at same time.
 TIME_BETWEEN_EXPERIMENTS=3000000  # time in seconds between testcases lauching. Helps to void having several MEMPHIS instances running at same time.
 DIM_SQUARE_PADDED_IMAGE=32
@@ -52,108 +52,11 @@ sleep 2
 echo COPY +++
 mkdir "$MEMPHIS_HOME"/"$APP_NAME"-testcase/applications/"$APP_NAME"
 mkdir "$MEMPHIS_HOME"/"$APP_NAME"-testcase/applications/"$APP_NAME"/extra
-cp "$MEMPHIS_HOME"/_inputdata/inputdata-$INITIAL_SAMPLE_NUMBER-$INITIAL_INPUT_CLASS.h "$MEMPHIS_HOME"/"$APP_NAME"-testcase/applications/"$APP_NAME"/extra/inputdata.h;
+cp "$MEMPHIS_HOME"/_inputdata/inputdata-$INITIAL_INPUT_CLASS-$INITIAL_SAMPLE_NUMBER.h "$MEMPHIS_HOME"/"$APP_NAME"-testcase/applications/"$APP_NAME"/extra/inputdata.h;
 cp "$MEMPHIS_HOME"/extra/functions.c "$MEMPHIS_HOME"/"$APP_NAME"-testcase/applications/"$APP_NAME"/extra/.;
 cp "$MEMPHIS_HOME"/extra/serial_weights.h "$MEMPHIS_HOME"/"$APP_NAME"-testcase/applications/"$APP_NAME"/extra/.;
 cp "$MEMPHIS_HOME"/serial.c "$MEMPHIS_HOME"/"$APP_NAME"-testcase/applications/"$APP_NAME"/.;
 sleep 2
-
-
-
-
-
-# copia e configura arquivos extras atinentes às aplicações
-
-
-# # Código para os canais de C1
-# ncc=1
-# INSTRUCOES_SAIDA_C1=""  # constrói instruções de envio de mensagens para C2
-# for nfc in $(seq 0 $((${NUM_CHANNELS_PER_LAYER[2]}-1))); do
-#   INSTRUCOES_SAIDA_C1+="\ \ Send(\&msgOutConv1, fint_2_${nfc});\n";
-# done
-
-# for i in $(seq $INITIAL_INPUT_CLASS $FINAL_INPUT_CLASS); do
-#     for j in $(seq $INITIAL_SAMPLE_NUMBER $FINAL_SAMPLE_NUMBER); do
-#         for nfc in $(seq 0 $((${NUM_CHANNELS_PER_LAYER[$((ncc))]}-1))); do
-#             cp "$MEMPHIS_HOME"/filtroIntegrado_camadaC"$ncc".c "$MEMPHIS_HOME"/"$APP_NAME"_$j-testcase/applications/"$APP_NAME"_"$j"_"$i"/fint_"$ncc"_"$nfc".c;
-#             sed -i "s/#identifier_convlayer#/$ncc/g" "$MEMPHIS_HOME"/"$APP_NAME"_$j-testcase/applications/"$APP_NAME"_"$j"_"$i"/fint_"$ncc"_"$nfc".c;
-#             sed -i "s/#identifier_convlayer_filter#/$nfc/g" "$MEMPHIS_HOME"/"$APP_NAME"_$j-testcase/applications/"$APP_NAME"_"$j"_"$i"/fint_"$ncc"_"$nfc".c;
-#             sed -i "s/#dim_square_image#/$DIM_SQUARE_PADDED_IMAGE/g" "$MEMPHIS_HOME"/"$APP_NAME"_$j-testcase/applications/"$APP_NAME"_"$j"_"$i"/fint_"$ncc"_"$nfc".c;
-#             sed -i "s/#dim_square_image_padding#/$DIM_SQUARE_PADDED_IMAGE_PADDING/g" "$MEMPHIS_HOME"/"$APP_NAME"_$j-testcase/applications/"$APP_NAME"_"$j"_"$i"/fint_"$ncc"_"$nfc".c;
-#             sed -i "s/#dim_square_kernel#/$DIM_SQUARE_KERNEL/g" "$MEMPHIS_HOME"/"$APP_NAME"_$j-testcase/applications/"$APP_NAME"_"$j"_"$i"/fint_"$ncc"_"$nfc".c;
-#             # sed -i "s/#a_serialized_kernel#/$SERIALIZED_KERNEL/g" "$MEMPHIS_HOME"/"$APP_NAME"_$j-testcase/applications/"$APP_NAME"_"$j"_"$i"/fint_"$ncc"_"$nfc".c;
-#             sed -i "s/#pooling_stride#/$POOLING_STRIDE/g" "$MEMPHIS_HOME"/"$APP_NAME"_$j-testcase/applications/"$APP_NAME"_"$j"_"$i"/fint_"$ncc"_"$nfc".c;
-#             sed -i "s/#sending_messages_to_c2#/$INSTRUCOES_SAIDA_C1/g" "$MEMPHIS_HOME"/"$APP_NAME"_$j-testcase/applications/"$APP_NAME"_"$j"_"$i"/fint_"$ncc"_"$nfc".c;
-#             sed -i "s/#weights_file#/C3_$nfc.h/g" "$MEMPHIS_HOME"/"$APP_NAME"_$j-testcase/applications/"$APP_NAME"_"$j"_"$i"/fint_"$ncc"_"$nfc".c;
-#         done
-#     done
-# done
-
-
-# # Código para os canais de C2
-# ncc=2
-# INSTRUCOES_SAIDA_C2=""  # constrói instruções de recebimento de mensagens para C2
-# for nfc in $(seq 0 $((${NUM_CHANNELS_PER_LAYER[3]} / ${F6_NUMBER_OF_PERCEPTRONS_PER_TASK} - 1))); do
-#   INSTRUCOES_SAIDA_C2+="\ \ Send(\&msgOutConv2, f6_${nfc});\n";
-# done
-
-# for i in $(seq $INITIAL_INPUT_CLASS $FINAL_INPUT_CLASS); do
-#     for j in $(seq $INITIAL_SAMPLE_NUMBER $FINAL_SAMPLE_NUMBER); do
-#         for nfc in $(seq 0 $((${NUM_CHANNELS_PER_LAYER[$((ncc))]}-1))); do
-#             cp "$MEMPHIS_HOME"/filtroIntegrado_camadaC"$ncc".c "$MEMPHIS_HOME"/"$APP_NAME"_$j-testcase/applications/"$APP_NAME"_"$j"_"$i"/fint_"$ncc"_"$nfc".c;
-#             # sed -i "s/#identifier_convlayer#/$ncc/g" "$MEMPHIS_HOME"/"$APP_NAME"_$j-testcase/applications/"$APP_NAME"_"$j"_"$i"/fint_"$ncc"_"$nfc".c;
-#             sed -i "s/#identifier_convlayer_filter#/$nfc/g" "$MEMPHIS_HOME"/"$APP_NAME"_$j-testcase/applications/"$APP_NAME"_"$j"_"$i"/fint_"$ncc"_"$nfc".c;
-#             # sed -i "s/#dim_square_image#/$DIM_SQUARE_PADDED_IMAGE/g" "$MEMPHIS_HOME"/"$APP_NAME"_$j-testcase/applications/"$APP_NAME"_"$j"_"$i"/fint_"$ncc"_"$nfc".c;
-#             # sed -i "s/#dim_square_image_padding#/$DIM_SQUARE_PADDED_IMAGE_PADDING/g" "$MEMPHIS_HOME"/"$APP_NAME"_$j-testcase/applications/"$APP_NAME"_"$j"_"$i"/fint_"$ncc"_"$nfc".c;
-#             # sed -i "s/#dim_square_kernel#/$DIM_SQUARE_KERNEL/g" "$MEMPHIS_HOME"/"$APP_NAME"_$j-testcase/applications/"$APP_NAME"_"$j"_"$i"/fint_"$ncc"_"$nfc".c;
-#             # sed -i "s/#a_serialized_kernel#/$SERIALIZED_KERNEL/g" "$MEMPHIS_HOME"/"$APP_NAME"_$j-testcase/applications/"$APP_NAME"_"$j"_"$i"/fint_"$ncc"_"$nfc".c;
-#             sed -i "s/#sending_messages_to_f6#/$INSTRUCOES_SAIDA_C2/g" "$MEMPHIS_HOME"/"$APP_NAME"_$j-testcase/applications/"$APP_NAME"_"$j"_"$i"/fint_"$ncc"_"$nfc".c;
-#             sed -i "s/#weights_file#/C5_$nfc.h/g" "$MEMPHIS_HOME"/"$APP_NAME"_$j-testcase/applications/"$APP_NAME"_"$j"_"$i"/fint_"$ncc"_"$nfc".c;
-#         done
-#     done
-# done
-
-
-# # Código para os canais de F6
-# ncc=3
-
-# INSTRUCOES_ENTRADA_F6=""  # constrói instruções de envio de mensagens para C2
-# for nfc in $(seq 0 $((${NUM_CHANNELS_PER_LAYER[2]}-1))); do
-#   INSTRUCOES_ENTRADA_F6+="\ \ Receive(\&msgInC5, fint_2_${nfc});\n\ \ insertValue(${nfc}, \&msgInC5);\n\n";
-# done
-
-# for i in $(seq $INITIAL_INPUT_CLASS $FINAL_INPUT_CLASS); do
-#     for j in $(seq $INITIAL_SAMPLE_NUMBER $FINAL_SAMPLE_NUMBER); do
-#         for nfc in $(seq 0 $((${NUM_CHANNELS_PER_LAYER[$((ncc))]}/${F6_NUMBER_OF_PERCEPTRONS_PER_TASK}-1))); do
-#             cp "$MEMPHIS_HOME"/fc_camadaF6.c "$MEMPHIS_HOME"/"$APP_NAME"_$j-testcase/applications/"$APP_NAME"_"$j"_"$i"/f6_"$nfc".c;
-#             # sed -i "s/#identifier_convlayer#/$ncc/g" "$MEMPHIS_HOME"/"$APP_NAME"_$j-testcase/applications/"$APP_NAME"_"$j"_"$i"/f6_"$nfc".c;
-#             sed -i "s/#identifier_layer_task#/$nfc/g" "$MEMPHIS_HOME"/"$APP_NAME"_$j-testcase/applications/"$APP_NAME"_"$j"_"$i"/f6_"$nfc".c;
-#             # sed -i "s/#dim_square_image#/$DIM_SQUARE_PADDED_IMAGE/g" "$MEMPHIS_HOME"/"$APP_NAME"_$j-testcase/applications/"$APP_NAME"_"$j"_"$i"/f6_"$nfc".c;
-#             # sed -i "s/#dim_square_image_padding#/$DIM_SQUARE_PADDED_IMAGE_PADDING/g" "$MEMPHIS_HOME"/"$APP_NAME"_$j-testcase/applications/"$APP_NAME"_"$j"_"$i"/f6_"$nfc".c;
-#             # sed -i "s/#dim_square_kernel#/$DIM_SQUARE_KERNEL/g" "$MEMPHIS_HOME"/"$APP_NAME"_$j-testcase/applications/"$APP_NAME"_"$j"_"$i"/f6_"$nfc".c;
-#             # sed -i "s/#a_serialized_kernel#/$SERIALIZED_KERNEL/g" "$MEMPHIS_HOME"/"$APP_NAME"_$j-testcase/applications/"$APP_NAME"_"$j"_"$i"/f6_"$nfc".c;
-#             sed -i "s/#acquire_data_from_c5#/$INSTRUCOES_ENTRADA_F6/g" "$MEMPHIS_HOME"/"$APP_NAME"_$j-testcase/applications/"$APP_NAME"_"$j"_"$i"/f6_"$nfc".c;
-#             sed -i "s/#weights_file#/F6_$nfc.h/g" "$MEMPHIS_HOME"/"$APP_NAME"_$j-testcase/applications/"$APP_NAME"_"$j"_"$i"/f6_"$nfc".c;
-#         done
-#     done
-# done
-
-# # Código para os canais de OUTPUT
-# ncc=4
-# INSTRUCOES_ENTRADA_OUTPUT=""  # constrói instruções de envio de mensagens para C2
-# for nfc in $(seq 0 $((${NUM_CHANNELS_PER_LAYER[3]}/${F6_NUMBER_OF_PERCEPTRONS_PER_TASK}-1))); do
-#   INSTRUCOES_ENTRADA_OUTPUT+="\ \ Receive(\&msgInF6, f6_${nfc});\n\ \ insertValue(${nfc}, \&msgInF6);\n\n";
-# done
-
-# for i in $(seq $INITIAL_INPUT_CLASS $FINAL_INPUT_CLASS); do
-#     for j in $(seq $INITIAL_SAMPLE_NUMBER $FINAL_SAMPLE_NUMBER); do
-#         for nfc in $(seq 0 $((${NUM_CHANNELS_PER_LAYER[$((ncc))]}-1))); do
-#             cp "$MEMPHIS_HOME"/fc_output.c "$MEMPHIS_HOME"/"$APP_NAME"_$j-testcase/applications/"$APP_NAME"_"$j"_"$i"/out_"$nfc".c;
-#             sed -i "s/#acquire_data_from_f6#/$INSTRUCOES_ENTRADA_OUTPUT/g" "$MEMPHIS_HOME"/"$APP_NAME"_$j-testcase/applications/"$APP_NAME"_"$j"_"$i"/out_"$nfc".c;
-#             sed -i "s/#weights_file#/OUTPUT_$nfc.h/g" "$MEMPHIS_HOME"/"$APP_NAME"_$j-testcase/applications/"$APP_NAME"_"$j"_"$i"/out_"$nfc".c;
-#         done
-#     done
-# done
 
 ########################################################
 
