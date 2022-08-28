@@ -90,7 +90,7 @@ def dumpToFile(content=None, prefix='ANY', groupsOf=0):
         f.close
 
 
-def dumpToSerialFile(content=None, prefix='ANY', groupsOf=0, truncate=False, isC1=False, weightsDepth=6):
+def dumpToSerialFile_old(content=None, prefix='ANY', groupsOf=0, truncate=False, isC1=False, weightsDepth=6):
     if content is None:
         return False
     if truncate:
@@ -111,6 +111,29 @@ def dumpToSerialFile(content=None, prefix='ANY', groupsOf=0, truncate=False, isC
             f.write(f"\n\n/* {prefix}, {id} */\n")
             f.write(f"bias_{prefix}[{id}] = {content[id]['bias']};\n")
             f.write(f"weights_{prefix}[{id}] = {formatWeights(content[id]['weights'], groupsOf=groupsOf)};\n")
+        f.close
+
+def dumpToSerialFile(content=None, prefix='ANY', groupsOf=0, truncate=False, isC1=False, weightsDepth=6):
+    if content is None:
+        return False
+    if truncate:
+        with open(f'{outputFolder}/serial_weights.h', 'w') as f:
+            f.truncate
+            f.write(f"\n\n\n/* Weights extracted from {inputFile} */ \n\n")
+            f.close
+    with open(f'{outputFolder}/serial_weights.h', 'a') as f:
+
+        biases = '{' + ', '.join([content[id]['bias'] for id in content.keys()]) + '}'
+        weights = '{' + ', '.join([formatWeights(content[id]['weights'], groupsOf=groupsOf) for id in content.keys()]) + '}'
+
+        f.write(f"\n/* {prefix} */\n")
+        f.write(f"int bias_{prefix}[{len(content)}][2] = {biases};\n")
+
+        if isC1:
+            f.write(f"int weights_{prefix}[{len(content)}][25][2] = {weights};\n")
+        else:
+            f.write(f"int weights_{prefix}[{len(content)}][{weightsDepth}][{groupsOf}][2] = {weights};\n")
+
         f.close
 
 

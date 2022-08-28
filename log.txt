@@ -1,0 +1,92 @@
+ _   _ _____ ____     _       ____  _____ _
+| | | | ____|  _ \   | |     |  _ \| ____| |
+| | | |  _| | |_) |  | |_____| |_) |  _| | | 
+| |_| | |___|  _ < |_| |_____|  __/| |___| |___
+ \___/|_____|_| \_\___/      |_|   |_____|_____|
+launching teste04_redecompleta_lenet_serial...
+
+KILL +++
+GEN +++
+make: Entrando no diretório '/home/alexnc/Insync/AlexandreNCardoso_GmailCom/_estudos/UERJ/PEL/_PROJETO/_code/anc_pel2019_memphis_testes/teste04_redecompleta_lenet_serial-testcase'
+
+ 
+  __  __ _____ __  __ ____  _   _ ___ ____    _   ____  
+ |  \/  | ____|  \/  |  _ \| | | |_ _/ ___|  / | |___ \ 
+ | |\/| |  _| | |\/| | |_) | |_| || |\___ \  | |   __) |
+ | |  | | |___| |  | |  __/|  _  || | ___) | | |_ / __/ 
+ |_|  |_|_____|_|  |_|_|   |_| |_|___|____/  |_(_)_____|
+                                                        
+                                        
+
+This project was developed by GAPH Group - PUCRS, Porto Alegre, Brazil
+contact: fernando.moraes@pucrs.br                                                                             
+                            
+
+make[1]: Entrando no diretório '/home/alexnc/Insync/AlexandreNCardoso_GmailCom/_estudos/UERJ/PEL/_PROJETO/_code/anc_pel2019_memphis_testes/teste04_redecompleta_lenet_serial-testcase/software'
+[0;31mCompiling Kernel Package: ../include/kernel_pkg.c ...[0m 
+[0;31mCompiling Kernel modules/utils.c ...[0m 
+[0;31mCompiling Kernel modules/packet.c ...[0m 
+[0;31mCompiling Kernel modules/applications.c ...[0m 
+[0;31mCompiling Kernel modules/pending_service.c ...[0m 
+[0;31mCompiling Kernel modules/reclustering.c ...[0m 
+[0;31mCompiling Kernel modules/communication.c ...[0m 
+[0;31mCompiling Kernel modules/processors.c ...[0m 
+[0;31mCompiling Kernel modules/task_control.c ...[0m 
+[0;31mCompiling Kernel modules/task_location.c ...[0m 
+[0;31mCompiling Kernel modules/task_migration.c ...[0m 
+[0;31mCompiling Kernel modules/task_scheduler.c ...[0m 
+[0;31mCompiling Kernel modules/resource_manager.c ...[0m 
+[0;31mCompiling Kernel Master: kernel_master.c ...[0m 
+[0;31mCompiling Kernel Slave: kernel_slave.c ...[0m 
+make[1]: Saindo do diretório '/home/alexnc/Insync/AlexandreNCardoso_GmailCom/_estudos/UERJ/PEL/_PROJETO/_code/anc_pel2019_memphis_testes/teste04_redecompleta_lenet_serial-testcase/software'
+
+***************** kernel page size report ***********************
+Memory size (128KB) OK for file
+-software/kernel_slave.elf>	 with size (27.0KB)
+Memory size (256KB) OK for file
+-software/kernel_master.elf>	 with size (96.0KB)
+***************** end kernel page size report *********************
+
+make[1]: Entrando no diretório '/home/alexnc/Insync/AlexandreNCardoso_GmailCom/_estudos/UERJ/PEL/_PROJETO/_code/anc_pel2019_memphis_testes/teste04_redecompleta_lenet_serial-testcase/hardware'
+[0;32mCompiling SystemC source: sc/pe/router/queue.cpp ...[0m 
+[0;32mCompiling SystemC source: sc/pe/router/switchcontrol.cpp ...[0m 
+[0;32mCompiling SystemC source: sc/pe/router/router_cc.cpp ...[0m 
+[0;32mCompiling SystemC source: sc/pe/processor/plasma/mlite_cpu.cpp ...[0m 
+[0;32mCompiling SystemC source: sc/pe/dmni/dmni.cpp ...[0m 
+[0;32mCompiling SystemC source: sc/pe/memory/ram.cpp ...[0m 
+[0;32mCompiling SystemC source: sc/pe/pe.cpp ...[0m 
+[0;32mCompiling SystemC source: sc/peripherals/app_injector.cpp ...[0m 
+[0;32mCompiling SystemC source: sc/memphis.cpp ...[0m 
+[0;32mCompiling SystemC source: sc/test_bench.cpp ...[0m 
+[0;32mGenerating teste04_redecompleta_lenet_serial-testcase ...[0m 
+make[1]: Saindo do diretório '/home/alexnc/Insync/AlexandreNCardoso_GmailCom/_estudos/UERJ/PEL/_PROJETO/_code/anc_pel2019_memphis_testes/teste04_redecompleta_lenet_serial-testcase/hardware'
+make: Saindo do diretório '/home/alexnc/Insync/AlexandreNCardoso_GmailCom/_estudos/UERJ/PEL/_PROJETO/_code/anc_pel2019_memphis_testes/teste04_redecompleta_lenet_serial-testcase'
+
+
+
+
+Memphis platform generated and compiled successfully at:
+-/home/alexnc/Insync/AlexandreNCardoso_GmailCom/_estudos/UERJ/PEL/_PROJETO/_code/anc_pel2019_memphis_testes/teste04_redecompleta_lenet_serial-testcase
+
+COPY +++
+APP +++
+[0;32mCompiling boot task: boot_task.c ...[0m 
+[0;32mCompiling task: serial.c ...[0m 
+RUN +++
+
+
+=====================================================================================
+
+
+
+Experimento em curso. Amostra 2, classe 6
+
+dom 28 ago 2022 15:28:59 -03
+
+
+=====================================================================================
+
+
+
+ERROR: The following application(s) were not compiled yet (use memphis-app to compile):
+- teste04_redecompleta_lenet_serial
