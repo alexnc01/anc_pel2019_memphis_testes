@@ -143,6 +143,23 @@ int dispatchResultsToC2() {
   return 0;
 }
 
+// TODO: desnecessário
+int dispatchResultsToC3(int identifier_convlayer_filter) {
+
+	int poolingresult_lin = 0;
+	int poolingresult_col = 0;
+
+	for (lin = 0; lin < (C1_DIM_SQUARE_PADDED_IMAGE - C1_DIM_SQUARE_PADDED_IMAGE_PADDING * 2)/C1_POOLING_STRIDE; lin++) {
+		c1_msgOutAtivPool[identifier_convlayer_filter][4] = poolingresult_lin;  // the fifth byte will bring the result line number
+		poolingresult_col = 0;
+		for (col = 0; col < (C1_DIM_SQUARE_PADDED_IMAGE - C1_DIM_SQUARE_PADDED_IMAGE_PADDING * 2)/C1_POOLING_STRIDE; col++) {
+			c1_msgOutAtivPool[identifier_convlayer_filter][8 + poolingresult_col] = c1_pooling_result[identifier_convlayer_filter][poolingresult_lin][poolingresult_col];
+			poolingresult_col++;
+		}
+		poolingresult_lin++;
+	}
+	return 0;
+}
 
 int main(void) {
 

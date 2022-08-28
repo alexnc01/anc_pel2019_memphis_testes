@@ -18,22 +18,32 @@
 #define F6_NUMBER_OF_PERCEPTRONS 84
 #define OUTPUT_NUMBER_OF_PERCEPTRONS 1
 
+#define C1_DIM_SQUARE_KERNEL 5
 #define C1_DIM_SQUARE_PADDED_IMAGE 32
 #define C1_DIM_SQUARE_PADDED_IMAGE_PADDING 2
-#define C1_DIM_SQUARE_KERNEL 5
 #define C1_DIM_SQUARE_POOLING 2
-#define C1_POOLING_STRIDE 2
-#define C1_MUL_NUMERATOR 1000000
 #define C1_MUL_DENOMINATOR 1
+#define C1_MUL_NUMERATOR 1000000
+#define C1_POOLING_STRIDE 2
 #define C1_RESULT_SIDE_SIZE 14
 
-#define C3_DIM_SQUARE_PADDED_IMAGE 10
-#define C3_DIM_SQUARE_POOLING_RESULT 5
 #define C3_DIM_INPUT_IMAGE_PADDING 2
 #define C3_DIM_SQUARE_KERNEL 5
-#define C3_POOLING_STRIDE 2
-#define C3_MUL_NUMERATOR 100000
+#define C3_DIM_SQUARE_PADDED_IMAGE 10
+#define C3_DIM_SQUARE_POOLING_RESULT 5
 #define C3_MUL_DENOMINATOR 1
+#define C3_MUL_NUMERATOR 100000
+#define C3_POOLING_STRIDE 2
+
+#define C3_RESULT_SIDE_SIZE 5
+#define C3_RESULT_SIZE 1
+
+#define C5_NUMBER_OF_CHANNELS_PER_TASK 1
+#define C5_DIM_SQUARE_KERNEL 5
+#define C5_DIM_SQUARE_PADDED_IMAGE 5
+#define C5_DIM_SQUARE_PADDED_IMAGE_PADDING 0
+#define C5_MUL_DENOMINATOR 1
+#define C5_MUL_NUMERATOR 10000
 
 
 int j = 0, k = 0, index_image = 0, lin = 0, col = 0;  // TODO: melhorar, nao precisam ser globais
@@ -47,6 +57,9 @@ int c1_msgOutAtivPool[C1_NUMBER_OF_FILTERS][SIZE_OF_RESULTS_VECTOR];
 
 int c3_conv_result[C3_NUMBER_OF_FILTERS][C3_DIM_SQUARE_PADDED_IMAGE * C3_DIM_SQUARE_PADDED_IMAGE];
 int c3_pooling_result[C3_NUMBER_OF_FILTERS][C3_DIM_SQUARE_POOLING_RESULT][C3_DIM_SQUARE_POOLING_RESULT];
+
+int c5_conv_result[C5_NUMBER_OF_FILTERS];
+
 
 // Functions.
 
@@ -79,6 +92,23 @@ int c3_kernel(int identifier_convlayer_filter) {
         }
       }
       c3_conv_result[identifier_convlayer_filter][C3_DIM_SQUARE_PADDED_IMAGE * lin + col] = aSimpleReLu(result + aSimpleIntegerDivision(1 * C3_MUL_NUMERATOR, 1 * C3_MUL_DENOMINATOR, bias_C3[identifier_convlayer_filter][0], bias_C3[identifier_convlayer_filter][1]));  // TODO: checar; neutraliza bias muito pequenos
+    }
+  }
+  return 0;
+}
+
+int c5_kernel(int identifier_convlayer_filter) {
+  int result = 0;
+  for (int lin = 0; lin <= C5_DIM_SQUARE_PADDED_IMAGE - C5_DIM_SQUARE_KERNEL; lin++) {  // line, on input. In LeNet, the kernel will have the size of the input image.
+    for (int col = 0; col <= C5_DIM_SQUARE_PADDED_IMAGE - C5_DIM_SQUARE_KERNEL; col++) {  // column, on input. In LeNet, the kernel will have the size of the input image.
+      for (int j = 0; j < C5_DIM_SQUARE_KERNEL; j++) {  // line, on kernel
+        for (int k = 0; k < C5_DIM_SQUARE_KERNEL; k++) {  // column, on kernel
+          for (int c = 0; c < C3_NUMBER_OF_FILTERS; c++) {  // number of channels on C0, which determines the depth of kernel and the convolution data
+            result += aSimpleIntegerDivision(c3_pooling_result[c][lin + j][col + k] * C5_MUL_NUMERATOR, 1 * C5_MUL_DENOMINATOR, weights_C5[c][C5_DIM_SQUARE_KERNEL * j + k][0], weights_C5[c][C5_DIM_SQUARE_KERNEL * j + k][1]));
+          }
+        }
+      }
+      c5_conv_result[identifier_convlayer_filter] = aSimpleReLu(result + aSimpleIntegerDivision(1 * C5_MUL_NUMERATOR, 1 * C5_MUL_DENOMINATOR, bias_C5[identifier_convlayer_filter][0], bias_C5[identifier_convlayer_filter][1]));  // TODO: checar; neutraliza bias muito pequenos
     }
   }
   return 0;
@@ -126,29 +156,11 @@ int c3_maxpooling(int identifier_convlayer_filter) {  // TODO: checar
   return 0;
 }
 
-// TODO: desnecessário
-int dispatchResultsToC3(int identifier_convlayer_filter) {
-
-	int poolingresult_lin = 0;
-	int poolingresult_col = 0;
-
-	for (lin = 0; lin < (C1_DIM_SQUARE_PADDED_IMAGE - C1_DIM_SQUARE_PADDED_IMAGE_PADDING * 2)/C1_POOLING_STRIDE; lin++) {
-		c1_msgOutAtivPool[identifier_convlayer_filter][4] = poolingresult_lin;  // the fifth byte will bring the result line number
-		poolingresult_col = 0;
-		for (col = 0; col < (C1_DIM_SQUARE_PADDED_IMAGE - C1_DIM_SQUARE_PADDED_IMAGE_PADDING * 2)/C1_POOLING_STRIDE; col++) {
-			c1_msgOutAtivPool[identifier_convlayer_filter][8 + poolingresult_col] = c1_pooling_result[identifier_convlayer_filter][poolingresult_lin][poolingresult_col];
-			poolingresult_col++;
-		}
-		poolingresult_lin++;
-	}
-	return 0;
-}
-
 
 int c1s2() {
 
     for (int identifier_convlayer_filter = 0; identifier_convlayer_filter < C1_NUMBER_OF_FILTERS; identifier_convlayer_filter++) {
-        Echo("A C0 member.");
+        Echo("A C1S2 member.");
         Echo("Running filter #");
         Echo(itoa(identifier_convlayer_filter));
         Echo("SETTING-SAIL");
@@ -156,7 +168,6 @@ int c1s2() {
 
         c1_kernel(identifier_convlayer_filter);
         c1_maxpooling(identifier_convlayer_filter);
-        // c1_dispatchResultsToC3(identifier_convlayer_filter);
 
         Echo("FINISHING-HERE");
         Echo(itoa(GetTick()));
@@ -168,7 +179,7 @@ int c3s4() {
 
     for (int identifier_convlayer_filter = 0; identifier_convlayer_filter < C3_NUMBER_OF_FILTERS; identifier_convlayer_filter++) {
             // clues to the log parser.
-        Echo("A C1 member.");
+        Echo("A C3S4 member.");
         Echo("Running filter #");
         Echo(itoa(identifier_convlayer_filter));
         Echo("SETTING-SAIL");
@@ -184,7 +195,18 @@ int c3s4() {
 }
 
 int c5() {
+    for (int identifier_filter = 0; identifier_filter < C5_NUMBER_OF_FILTERS; identifier_filter++) {
+        Echo("A C5 member.");
+        Echo("Running filter #");
+        Echo(itoa(identifier_filter));
+        Echo("SETTING-SAIL");
+        Echo(itoa(GetTick()));
 
+        c5_kernel(identifier_filter);
+
+        Echo("FINISHING-HERE");
+        Echo(itoa(GetTick()));
+    }
     return 0;
 }
 

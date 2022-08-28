@@ -125,7 +125,7 @@ int doConvolutions() {
       for (int j = 0; j < DIM_SQUARE_KERNEL; j++) {  // line, on kernel
         for (int k = 0; k < DIM_SQUARE_KERNEL; k++) {  // column, on kernel
           for (int c = 0; c < C1_NUMBER_OF_CHANNELS; c++) {  // number of channels on C0, which determines the depth of kernel and the convolution data
-            conv_result += aSimpleReLu(aSimpleIntegerDivision(input_from_c1[c].data[lin + j][col + k] * MUL_NUMERATOR, 1 * MUL_DENOMINATOR, kernel[c][DIM_SQUARE_KERNEL * j + k][0], kernel[c][DIM_SQUARE_KERNEL * j + k][1]));
+            conv_result += aSimpleIntegerDivision(input_from_c1[c].data[lin + j][col + k] * MUL_NUMERATOR, 1 * MUL_DENOMINATOR, kernel[c][DIM_SQUARE_KERNEL * j + k][0], kernel[c][DIM_SQUARE_KERNEL * j + k][1]));
           }
         }
       }

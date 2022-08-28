@@ -11,30 +11,18 @@
 #include "./extra/weights/#weights_file#"
 
 // TODO: acertar o script de montagem !
-#define IDENTIFIER_CONVLAYER_FILTER #identifier_convlayer_filter#
-// #define DIM_SQUARE_PADDED_IMAGE #dim_square_image#
-#define DIM_SQUARE_PADDED_IMAGE 5
-// #define DIM_SQUARE_PADDED_IMAGE_PADDING #dim_square_image_padding#
-#define DIM_SQUARE_PADDED_IMAGE_PADDING 0
-// #define DIM_SQUARE_KERNEL #dim_square_kernel#
-#define DIM_SQUARE_KERNEL 5
-// #define WEIGHTS #a_serialized_kernel#   // TODO: desenvolvimento apenas! (1)
-// #define C1_NUMBER_OF_CHANNELS #numberOfFilters#
-#define C1_NUMBER_OF_CHANNELS 16
-// #define C1_RESULT_SIDE_SIZE #dimensionOfConv0ResultSide#
-#define C1_RESULT_SIDE_SIZE 5
-#define MUL_NUMERATOR 10000
-#define MUL_DENOMINATOR 1
+#define C3_NUMBER_OF_FILTERS 16
+#define C3_RESULT_SIDE_SIZE 5
+#define C5_DIM_SQUARE_KERNEL 5
+#define C5_DIM_SQUARE_PADDED_IMAGE 5
+#define C5_DIM_SQUARE_PADDED_IMAGE_PADDING 0
+#define C5_MUL_DENOMINATOR 1
+#define C5_MUL_NUMERATOR 10000
 
 //TODO: desenvolvimento apenas! (1)
 // #define IDENTIFIER_CONVLAYER_FILTER 1
-#define C2_RESULT_SIZE 1
+#define C3_RESULT_SIZE 1
 #define C5_NUMBER_OF_CHANNELS_PER_TASK 1
-
-const int IDENTIFIER_APP = 0;
-const int IDENTIFIER_CONVLAYER = 1;
-const int MSGTYPE_FINISHED = 0;
-const int MSGTYPE_ISDATA  = 1;
 
 // TODO: checar se necessário.
 typedef struct{
@@ -125,7 +113,7 @@ int doConvolutions() {
       for (int j = 0; j < DIM_SQUARE_KERNEL; j++) {  // line, on kernel
         for (int k = 0; k < DIM_SQUARE_KERNEL; k++) {  // column, on kernel
           for (int c = 0; c < C1_NUMBER_OF_CHANNELS; c++) {  // number of channels on C0, which determines the depth of kernel and the convolution data
-            conv_result += aSimpleReLu(aSimpleIntegerDivision(input_from_c1[c].data[lin + j][col + k] * MUL_NUMERATOR, 1 * MUL_DENOMINATOR, kernel[c][DIM_SQUARE_KERNEL * j + k][0], kernel[c][DIM_SQUARE_KERNEL * j + k][1]));
+            conv_result += (aSimpleIntegerDivision(input_from_c1[c].data[lin + j][col + k] * MUL_NUMERATOR, 1 * MUL_DENOMINATOR, kernel[c][DIM_SQUARE_KERNEL * j + k][0], kernel[c][DIM_SQUARE_KERNEL * j + k][1]));
           }
         }
       }
