@@ -3,45 +3,20 @@
     A serial version of the SECOND convolutional layer, with its filters, for running on a single PE.
 */
 
-#include <api.h>
-#include <stdlib.h>
-#include <stdbool.h>
-#include "./extra/functions.c"
-#include "./extra/weights/#weights_file#"
-
-// TODO: acertar o script de montagem !
-#define IDENTIFIER_CONVLAYER_FILTER #identifier_convlayer_filter#
-#define MUL_NUMERATOR 100000
-#define MUL_DENOMINATOR 1
-
-#define DIM_INPUT_IMAGE_PADDING 2
-#define DIM_SQUARE_KERNEL 5
-#define POOLING_STRIDE 2
-#define C0_NUMBER_OF_CHANNELS 6
-#define C0_RESULT_SIDE_SIZE 14
-
-const int IDENTIFIER_APP = 0;
-const int IDENTIFIER_CONVLAYER = 1;
-const int MSGTYPE_FINISHED = 0;
-const int MSGTYPE_ISDATA  = 1;
-
-#define DIM_SQUARE_PADDED_IMAGE 10
-#define DIM_SQUARE_POOLING_RESULT 5
 
 // TODO: checar se necessário.
 typedef struct{
-  int data[C0_RESULT_SIDE_SIZE][C0_RESULT_SIDE_SIZE];
+  int data[C1_RESULT_SIDE_SIZE][C1_RESULT_SIDE_SIZE];
 } C0ChannelData;
-C0ChannelData input_from_c0[C0_NUMBER_OF_CHANNELS];
+C0ChannelData input_from_c0[C1_NUMBER_OF_FILTERS];
 
 typedef struct{
-  int data[DIM_SQUARE_PADDED_IMAGE * DIM_SQUARE_PADDED_IMAGE];
+  int data[C3_DIM_SQUARE_PADDED_IMAGE * C3_DIM_SQUARE_PADDED_IMAGE];
 } ConvResult;
 ConvResult conv_result;
 
-int pooling_result[DIM_SQUARE_POOLING_RESULT][DIM_SQUARE_POOLING_RESULT];
-// int kernel_temp[C0_NUMBER_OF_CHANNELS][DIM_SQUARE_PADDED_IMAGE * DIM_SQUARE_PADDED_IMAGE] = WEIGHTS;
-int kernel[C0_NUMBER_OF_CHANNELS][DIM_SQUARE_PADDED_IMAGE * DIM_SQUARE_PADDED_IMAGE][2] = WEIGHTS;
+int pooling_result[C3_DIM_SQUARE_POOLING_RESULT][C3_DIM_SQUARE_POOLING_RESULT];
+int kernel[C1_NUMBER_OF_FILTERS][C3_DIM_SQUARE_PADDED_IMAGE * C3_DIM_SQUARE_PADDED_IMAGE][2] = WEIGHTS;
 int bias[2] = BIAS;
 
 // will receive the message from a filter on msgInConv0;
