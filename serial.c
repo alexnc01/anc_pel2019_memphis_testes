@@ -34,16 +34,17 @@
 #define C3_MUL_DENOMINATOR 1
 #define C3_MUL_NUMERATOR 100000
 #define C3_POOLING_STRIDE 2
-
 #define C3_RESULT_SIDE_SIZE 5
 #define C3_RESULT_SIZE 1
 
-#define C5_NUMBER_OF_CHANNELS_PER_TASK 1
 #define C5_DIM_SQUARE_KERNEL 5
 #define C5_DIM_SQUARE_PADDED_IMAGE 5
 #define C5_DIM_SQUARE_PADDED_IMAGE_PADDING 0
 #define C5_MUL_DENOMINATOR 1
 #define C5_MUL_NUMERATOR 10000
+
+#define F6_MUL_DENOMINATOR 1
+#define F6_MUL_NUMERATOR 1000
 
 
 int j = 0, k = 0, index_image = 0, lin = 0, col = 0;  // TODO: melhorar, nao precisam ser globais
@@ -59,6 +60,9 @@ int c3_conv_result[C3_NUMBER_OF_FILTERS][C3_DIM_SQUARE_PADDED_IMAGE * C3_DIM_SQU
 int c3_pooling_result[C3_NUMBER_OF_FILTERS][C3_DIM_SQUARE_POOLING_RESULT][C3_DIM_SQUARE_POOLING_RESULT];
 
 int c5_conv_result[C5_NUMBER_OF_FILTERS];
+
+int f6_output[F6_NUMBER_OF_PERCEPTRONS];
+
 
 
 // Functions.
@@ -114,6 +118,8 @@ int c5_kernel(int identifier_convlayer_filter) {
   return 0;
 }
 
+
+
 int c1_maxpooling(int identifier_convlayer_filter) {
 	int poolingresult_lin = 0;
 	int poolingresult_col = 0;
@@ -156,62 +162,71 @@ int c3_maxpooling(int identifier_convlayer_filter) {  // TODO: checar
   return 0;
 }
 
+int f6_perceptron(int perceptron_number) {
+  int result = 0;
+  for (int i=0; i < C5_NUMBER_OF_FILTERS; i++) {
+    result += aSimpleIntegerDivision(c5_conv_result[i] * F6_MUL_NUMERATOR, 1 * F6_MUL_DENOMINATOR, weights_F6[perceptron_number][i][0], weights_F6[perceptron_number][i][1]);
+  }
+  result = aSimpleReLu(result + aSimpleIntegerDivision(1 * F6_MUL_NUMERATOR, 1 * F6_MUL_DENOMINATOR, bias_F6[perceptron_number][0], bias_F6[perceptron_number][1]));  // TODO: checar; neutraliza bias muito pequenos
+  f6_output[perceptron_number] = result;
+  return 0;
+}
 
 int c1s2() {
+    Echo("C1S2.");
+    Echo("SETTING-SAIL");
+    Echo(itoa(GetTick()));
 
     for (int identifier_convlayer_filter = 0; identifier_convlayer_filter < C1_NUMBER_OF_FILTERS; identifier_convlayer_filter++) {
-        Echo("A C1S2 member.");
-        Echo("Running filter #");
-        Echo(itoa(identifier_convlayer_filter));
-        Echo("SETTING-SAIL");
-        Echo(itoa(GetTick()));
-
         c1_kernel(identifier_convlayer_filter);
         c1_maxpooling(identifier_convlayer_filter);
-
-        Echo("FINISHING-HERE");
-        Echo(itoa(GetTick()));
     }
+
+    Echo("FINISHING-HERE");
+    Echo(itoa(GetTick()));
     return 0;
 }
 
 int c3s4() {
+    Echo("C3S4.");
+    Echo("SETTING-SAIL");
+    Echo(itoa(GetTick()));
 
     for (int identifier_convlayer_filter = 0; identifier_convlayer_filter < C3_NUMBER_OF_FILTERS; identifier_convlayer_filter++) {
-            // clues to the log parser.
-        Echo("A C3S4 member.");
-        Echo("Running filter #");
-        Echo(itoa(identifier_convlayer_filter));
-        Echo("SETTING-SAIL");
-        Echo(itoa(GetTick()));
-
         c3_kernel(identifier_convlayer_filter);
         c3_maxpooling(identifier_convlayer_filter);
-
-        Echo("FINISHING-HERE");
-        Echo(itoa(GetTick()));
     }
+
+    Echo("FINISHING-HERE");
+    Echo(itoa(GetTick()));
     return 0;
 }
 
 int c5() {
+    Echo("C5.");
+    Echo("SETTING-SAIL");
+    Echo(itoa(GetTick()));
+
     for (int identifier_filter = 0; identifier_filter < C5_NUMBER_OF_FILTERS; identifier_filter++) {
-        Echo("A C5 member.");
-        Echo("Running filter #");
-        Echo(itoa(identifier_filter));
-        Echo("SETTING-SAIL");
-        Echo(itoa(GetTick()));
-
         c5_kernel(identifier_filter);
-
-        Echo("FINISHING-HERE");
-        Echo(itoa(GetTick()));
     }
+
+    Echo("FINISHING-HERE");
+    Echo(itoa(GetTick()));
     return 0;
 }
 
 int f6() {
+    Echo("F6.");
+    Echo("SETTING-SAIL");
+    Echo(itoa(GetTick()));
 
+    for (int identifier_perceptron = 0; identifier_perceptron < F6_NUMBER_OF_PERCEPTRONS; identifier_perceptron++) {
+        f6_perceptron(identifier_perceptron);
+    }
+
+    Echo("FINISHING-HERE");
+    Echo(itoa(GetTick()));
     return 0;
 }
 
@@ -222,12 +237,16 @@ int output() {
 
 
 int main() {
-    
+    Echo("STARTING-EVERYTHING");
+    Echo(itoa(GetTick()));
+
     c1s2();
     c3s4();
     c5();
     f6();
     output();
     
+    Echo("FINISHING-EVERYTHING");
+    Echo(itoa(GetTick()));
     exit();
 }

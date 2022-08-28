@@ -13,8 +13,6 @@
 #define C5_NUMBER_OF_CHANNELS_PER_TASK 1
 #define C5_OUTPUT_SIZE 120
 #define IDENTIFIER_LAYER 6
-#define IDENTIFIER_LAYER_TASK #identifier_layer_task#
-#define MSGTYPE_ISDATA 1
 #define MUL_NUMERATOR 1000
 #define MUL_DENOMINATOR 1
 
