@@ -55,7 +55,7 @@ for class in $(seq $INITIAL_INPUT_CLASS $FINAL_INPUT_CLASS); do
         echo COPY +++
         mkdir $MEMPHIS_HOME/"$APP_NAME"-$class-$sample-testcase/applications/"$APP_NAME"-$class-$sample
         mkdir $MEMPHIS_HOME/"$APP_NAME"-$class-$sample-testcase/applications/"$APP_NAME"-$class-$sample/extra
-        cp $MEMPHIS_HOME/_inputdata/inputdata-$INITIAL_INPUT_CLASS-$INITIAL_SAMPLE_NUMBER.h $MEMPHIS_HOME/"$APP_NAME"-$class-$sample-testcase/applications/"$APP_NAME"-$class-$sample/extra/inputdata.h;
+        cp $MEMPHIS_HOME/_inputdata/inputdata-$class-$sample.h $MEMPHIS_HOME/"$APP_NAME"-$class-$sample-testcase/applications/"$APP_NAME"-$class-$sample/extra/inputdata.h;
         cp $MEMPHIS_HOME/extra/functions.c $MEMPHIS_HOME/"$APP_NAME"-$class-$sample-testcase/applications/"$APP_NAME"-$class-$sample/extra/.;
         cp $MEMPHIS_HOME/extra/serial_weights.h $MEMPHIS_HOME/"$APP_NAME"-$class-$sample-testcase/applications/"$APP_NAME"-$class-$sample/extra/.;
         cp $MEMPHIS_HOME/serial.c $MEMPHIS_HOME/"$APP_NAME"-$class-$sample-testcase/applications/"$APP_NAME"-$class-$sample/.;
@@ -73,7 +73,7 @@ for class in $(seq $INITIAL_INPUT_CLASS $FINAL_INPUT_CLASS); do
         # finalmente, executa o cenário. 
         echo RUN  +++
         printf "\n\n=====================================================================================\n\n"
-        printf "\n\nExperimento em curso. Amostra $INITIAL_SAMPLE_NUMBER, classe $INITIAL_INPUT_CLASS\n\n"
+        printf "\n\nExperimento em curso. Amostra $sample da classe $class\n\n"
         date
         printf "\n\n=====================================================================================\n\n"
         memphis-run $MEMPHIS_HOME/"$APP_NAME"-$class-$sample-testcase.yaml $MEMPHIS_HOME/"$APP_NAME"-$class-$sample-scenario.yaml $TIME_PER_TEST
