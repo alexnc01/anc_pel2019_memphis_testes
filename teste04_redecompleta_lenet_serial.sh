@@ -16,7 +16,7 @@ printf ' \___/|_____|_| \_\___/      |_|   |_____|_____|\n'
 
 APP_NAME='teste04_redecompleta_lenet_serial'
 
-INITIAL_INPUT_CLASS=1  # TODO: algarismo desejado + 1; organizar melhor
+INITIAL_INPUT_CLASS=6  # TODO: algarismo desejado + 1; organizar melhor
 FINAL_INPUT_CLASS=10  # TODO: algarismo desejado + 1; organizar melhor
 INITIAL_SAMPLE_NUMBER=1  # 1 to 20
 FINAL_SAMPLE_NUMBER=20  # 1 to 20
@@ -87,7 +87,7 @@ for class in $(seq $INITIAL_INPUT_CLASS $FINAL_INPUT_CLASS); do
         echo KILL +++
         killall -9 $MEMPHIS_HOME/"$APP_NAME"-$class-$sample
         pkill -9 -f Memphis
-        zip -9r $MEMPHIS_HOME/_resultados/"$APP_NAME"-$class-$sample-testcase.zip $MEMPHIS_HOME/"$APP_NAME"-$class-$sample-testcase
+        zip -9r $MEMPHIS_HOME/_resultados/testcases/"$APP_NAME"-$class-$sample-testcase.zip $MEMPHIS_HOME/"$APP_NAME"-$class-$sample-testcase
         rm -rf $MEMPHIS_HOME/"$APP_NAME"-$class-$sample-testcase
         rm -rf $MEMPHIS_HOME/applications/$MEMPHIS_HOME/"$APP_NAME"-$class-$sample
         rm $MEMPHIS_HOME/"$APP_NAME"-$class-$sample-scenario.yaml # remove antigos arquivos de scenario
