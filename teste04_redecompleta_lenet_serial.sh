@@ -16,7 +16,7 @@ printf ' \___/|_____|_| \_\___/      |_|   |_____|_____|\n'
 
 APP_NAME='teste04_redecompleta_lenet_serial'
 
-INITIAL_INPUT_CLASS=6  # TODO: algarismo desejado + 1; organizar melhor
+INITIAL_INPUT_CLASS=1  # TODO: algarismo desejado + 1; organizar melhor
 FINAL_INPUT_CLASS=10  # TODO: algarismo desejado + 1; organizar melhor
 INITIAL_SAMPLE_NUMBER=1  # 1 to 20
 FINAL_SAMPLE_NUMBER=20  # 1 to 20
