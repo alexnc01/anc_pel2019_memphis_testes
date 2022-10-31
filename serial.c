@@ -287,11 +287,36 @@ int main() {
 
     invertInput();
 
+    Echo("C1S2-START");
+    Echo(itoa(GetTick()));
     c1s2();
+    Echo("C1S2-END");
+    Echo(itoa(GetTick()));
+    
+    
+    Echo("C3S4-START");
+    Echo(itoa(GetTick())); 
     c3s4();
+    Echo("C3S4-END");
+    Echo(itoa(GetTick())); 
+
+    Echo("C5-START");
+    Echo(itoa(GetTick())); 
     c5();
+    Echo("C5-END");
+    Echo(itoa(GetTick())); 
+
+    Echo("F6-START");
+    Echo(itoa(GetTick())); 
     f6();
+    Echo("F6-END");
+    Echo(itoa(GetTick()));     
+
+    Echo("OUTPUT-START");
+    Echo(itoa(GetTick())); 
     classe = output();
+    Echo("OUTPUT-END");
+    Echo(itoa(GetTick())); 
 
     Echo("Classe:");
     Echo(itoa(classe));

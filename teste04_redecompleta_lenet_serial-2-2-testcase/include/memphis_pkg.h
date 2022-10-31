@@ -1,0 +1,16 @@
+#ifndef _MEMPHIS_PKG_
+#define _MEMPHIS_PKG_
+
+#define PAGE_SIZE_BYTES           2097152
+#define MEMORY_SIZE_BYTES      4194304
+#define N_PE_X              2
+#define N_PE_Y              2
+#define N_PE                4
+
+//Peripheral Position
+#define APP_INJECTOR			1
+
+const int pe_type[N_PE] = {1, 0, 0, 0};
+const char io_port[N_PE]= {5, 0, 5, 5};
+
+#endif
