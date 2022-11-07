@@ -1,0 +1,25 @@
+Initializing PE: 0x00000607
+Slave initialized by cluster address: 0
+Task id: 72 allocated at 8086095
+Code lenght: 1782
+Master ID: 0
+$$$_6x7_0_72_A C2 member.
+$$$_6x7_0_72_Running filter #
+$$$_6x7_0_72_30
+$$$_6x7_0_72_SETTING-SAIL
+$$$_6x7_0_72_8690583
+$$$_6x7_0_72_C2-AKAC5-ACQUIRERESULTS-START
+$$$_6x7_0_72_8692366
+$$$_6x7_0_72_C2-AKAC5-ACQUIRERESULTS-END
+$$$_6x7_0_72_13481048
+$$$_6x7_0_72_C2-AKAC5-KERNEL-START
+$$$_6x7_0_72_13482821
+$$$_6x7_0_72_C2-AKAC5-KERNEL-END
+$$$_6x7_0_72_13536957
+$$$_6x7_0_72_C2-AKAC5-DISPATCHRESULTS-START
+$$$_6x7_0_72_13538785
+$$$_6x7_0_72_C2-AKAC5-DISPATCHRESULTS-END
+$$$_6x7_0_72_13559189
+$$$_6x7_0_72_FINISHING-HERE
+$$$_6x7_0_72_13560917
+Task id: 72 terminated at 13562301

@@ -202,11 +202,29 @@ int main(void) {
     Echo("SETTING-SAIL");
     Echo(itoa(GetTick()));
 
+    Echo("C1-ACQUIRERESULTS-AKAC3-START");
+    Echo(itoa(GetTick())); 
     acquireDataFromC0();
-    doConvolutions();
-    maxpooling();
-    dispatchResultsToC2();
+    Echo("C1-ACQUIRERESULTS-AKAC3-END");
+    Echo(itoa(GetTick())); 
 
+    Echo("C1-KERNEL-AKAC3-START");
+    Echo(itoa(GetTick())); 
+    doConvolutions();
+    Echo("C1-KERNEL-AKAC3-END");
+    Echo(itoa(GetTick())); 
+
+    Echo("C1-KERNEL-AKAF4-START");
+    Echo(itoa(GetTick())); 
+    maxpooling();
+    Echo("C1-KERNEL-AKAF4-END");
+    Echo(itoa(GetTick())); 
+    
+    Echo("C1-DISPATCHRESULTS-START");
+    Echo(itoa(GetTick())); 
+    dispatchResultsToC2();
+    Echo("C1-DISPATCHRESULTS-END");
+    Echo(itoa(GetTick())); 
 
     Echo("DATA-END");  // TODO: para uso com a testbench; remover depois.
     Echo("FINISHING-HERE");

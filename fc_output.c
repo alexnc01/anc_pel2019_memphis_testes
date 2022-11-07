@@ -40,12 +40,16 @@
 
  int aPerceptron(int perceptron_number) {
    int result = 0;
+   Echo("OUTPUT-ASINGLEPERCEPTRON-START");
+   Echo(itoa(GetTick())); 
    for (int i=0; i < F6_OUTPUT_SIZE; i++) {
      result += aSimpleIntegerDivision(input_from_f6[i] * MUL_NUMERATOR, 1 * MUL_DENOMINATOR, weights[perceptron_number][i][0], weights[perceptron_number][i][1]);
    }
    result = aSimpleReLu(result + aSimpleIntegerDivision(1 * MUL_NUMERATOR, 1 * MUL_DENOMINATOR, bias[perceptron_number][0], bias[perceptron_number][1]));  // TODO: checar; neutraliza bias muito pequenos
    output_from_OUTPUT[perceptron_number] = result;
    // Echo(itoa(output_from_OUTPUT[perceptron_number]));  // TODO: remover; desenvolvimento apenas
+   Echo("OUTPUT-ASINGLEPERCEPTRON-END");
+   Echo(itoa(GetTick())); 
    return result;
  }
 
@@ -95,13 +99,20 @@ int doComputations() {
      Echo("SETTING-SAIL");
      Echo(itoa(GetTick()));
 
-     Echo("Adquirindo dados de F6...");  // TODO: remover; desenvolvimento apenas
+     Echo("OUTPUT-ACQUIREDATA-START");
+     Echo(itoa(GetTick()));  
      acquireDataFromF6();
+     Echo("OUTPUT-ACQUIREDATA-END");
+     Echo(itoa(GetTick())); 
 
-     Echo("Computando...");  // TODO: remover; desenvolvimento apenas
+
+     Echo("OUTPUT-PERCEPTRONS-START");
+     Echo(itoa(GetTick())); 
      result = doComputations();
      Echo("Classe:");
      Echo(itoa(result));
+     Echo("OUTPUT-PERCEPTRONS-END");
+     Echo(itoa(GetTick())); 
 
      // Finishing...
      Echo("FINISHING-HERE");

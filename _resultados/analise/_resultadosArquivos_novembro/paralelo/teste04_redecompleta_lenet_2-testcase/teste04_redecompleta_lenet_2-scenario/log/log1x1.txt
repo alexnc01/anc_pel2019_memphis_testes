@@ -1,0 +1,25 @@
+Initializing PE: 0x00000101
+Slave initialized by cluster address: 0
+Task id: 78 allocated at 8102498
+Code lenght: 1782
+Master ID: 0
+$$$_1x1_0_78_A C2 member.
+$$$_1x1_0_78_Running filter #
+$$$_1x1_0_78_36
+$$$_1x1_0_78_SETTING-SAIL
+$$$_1x1_0_78_8693411
+$$$_1x1_0_78_C2-AKAC5-ACQUIRERESULTS-START
+$$$_1x1_0_78_8695194
+$$$_1x1_0_78_C2-AKAC5-ACQUIRERESULTS-END
+$$$_1x1_0_78_13493784
+$$$_1x1_0_78_C2-AKAC5-KERNEL-START
+$$$_1x1_0_78_13495557
+$$$_1x1_0_78_C2-AKAC5-KERNEL-END
+$$$_1x1_0_78_13549695
+$$$_1x1_0_78_C2-AKAC5-DISPATCHRESULTS-START
+$$$_1x1_0_78_13551523
+$$$_1x1_0_78_C2-AKAC5-DISPATCHRESULTS-END
+$$$_1x1_0_78_13577574
+$$$_1x1_0_78_FINISHING-HERE
+$$$_1x1_0_78_13579302
+Task id: 78 terminated at 13580686

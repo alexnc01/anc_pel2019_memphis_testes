@@ -38,6 +38,8 @@ int insertValue(int c5_channel, Message *content) {
 
 int aPerceptron(int perceptron_number) {
   int result = 0;
+  Echo("F6-ASINGLEPERCEPTRON-START");
+  Echo(itoa(GetTick()));  
   for (int i=0; i < C5_OUTPUT_SIZE; i++) {
     result += aSimpleIntegerDivision(input_from_c5[i] * MUL_NUMERATOR, 1 * MUL_DENOMINATOR, weights[perceptron_number][i][0], weights[perceptron_number][i][1]);
   }
@@ -51,6 +53,8 @@ int doComputations() {
   for (int perceptron_number = 0; perceptron_number < F6_NUMBER_OF_PERCEPTRONS_PER_TASK; perceptron_number++) {
     aPerceptron(perceptron_number);
   }
+  Echo("F6-ASINGLEPERCEPTRON-END");
+  Echo(itoa(GetTick()));  
   return 0;
 }
 
@@ -98,15 +102,24 @@ int main(void) {
   Echo("SETTING-SAIL");
   Echo(itoa(GetTick()));
 
-	Echo("Adquirindo dados de C5...");  // TODO: remover; desenvolvimento apenas
+  Echo("F6-ACQUIRERESULTS-START");
+  Echo(itoa(GetTick()));   
   acquireDataFromC5();
+  Echo("F6-ACQUIRERESULTS-END");
+  Echo(itoa(GetTick()));   
 
-	Echo("Computando...");  // TODO: remover; desenvolvimento apenas
+  Echo("F6-PERCEPTRONS-START");
+  Echo(itoa(GetTick()));   
   doComputations();
+  Echo("F6-PERCEPTRONS-END");
+  Echo(itoa(GetTick()));  
 	
-	Echo("Despachando dados para OUTPUT...");  // TODO: remover; desenvolvimento apenas
+  Echo("F6-DISPATCHRESULTS-START");
+  Echo(itoa(GetTick()));  
   dispatchResultsToOUTPUT();
-
+  Echo("F6-DISPATCHRESULTS-END");
+  Echo(itoa(GetTick()));  
+  
   // Finishing...
   Echo("FINISHING-HERE");
   Echo(itoa(GetTick()));

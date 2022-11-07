@@ -14,12 +14,14 @@ int aSimpleReLu(int value) {
 	}
 }
 
+/*
 int invertInput() {
 	// Substitute pixels values on serialized_input_data[] for its compliment to 255.
 	for (int i = 0; i < sizeof serialized_input_data; i++) {
 		serialized_input_data[i] = 255 - serialized_input_data[i];
 	}
 }
+*/
 
 int aSimpleIntegerDivision(int numerator, int denominator, int numeratorMultiplier, int denominatorMultiplier) {
     // A simple integer division

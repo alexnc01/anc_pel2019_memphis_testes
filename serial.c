@@ -196,11 +196,18 @@ int f6_perceptron(int perceptron_number) {
 int c1s2() {
     Echo("C1S2.");
     Echo("SETTING-SAIL");
-    Echo(itoa(GetTick()));
+    // Echo(itoa(GetTick()));
 
     for (int identifier_convlayer_filter = 0; identifier_convlayer_filter < C1_NUMBER_OF_FILTERS; identifier_convlayer_filter++) {
+        Echo("C1");
+        Echo(itoa(GetTick()));
         c1_kernel(identifier_convlayer_filter);
+        Echo(itoa(GetTick()));
+        
+        Echo("S2");
+        Echo(itoa(GetTick()));
         c1_maxpooling(identifier_convlayer_filter);
+        Echo(itoa(GetTick()));
     }
 
     Echo("FINISHING-HERE");
@@ -214,8 +221,15 @@ int c3s4() {
     Echo(itoa(GetTick()));
 
     for (int identifier_convlayer_filter = 0; identifier_convlayer_filter < C3_NUMBER_OF_FILTERS; identifier_convlayer_filter++) {
+        Echo("C3");
+        Echo(itoa(GetTick()));
         c3_kernel(identifier_convlayer_filter);
+        Echo(itoa(GetTick()));
+        
+        Echo("S4");
+        Echo(itoa(GetTick()));
         c3_maxpooling(identifier_convlayer_filter);
+        Echo(itoa(GetTick()));
     }
 
     Echo("FINISHING-HERE");
@@ -229,7 +243,10 @@ int c5() {
     Echo(itoa(GetTick()));
 
     for (int identifier_filter = 0; identifier_filter < C5_NUMBER_OF_FILTERS; identifier_filter++) {
+        Echo("C5");
+        Echo(itoa(GetTick()));
         c5_kernel(identifier_filter);
+        Echo(itoa(GetTick()));
     }
 
     Echo("FINISHING-HERE");
@@ -243,7 +260,10 @@ int f6() {
     Echo(itoa(GetTick()));
 
     for (int identifier_perceptron = 0; identifier_perceptron < F6_NUMBER_OF_PERCEPTRONS; identifier_perceptron++) {
+        Echo("F6");
+        Echo(itoa(GetTick()));
         f6_perceptron(identifier_perceptron);
+        Echo(itoa(GetTick()));
     }
     
     Echo("FINISHING-HERE");

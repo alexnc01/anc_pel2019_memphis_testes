@@ -37,7 +37,7 @@ Message msgOutAtivPool;	          // will contain the activation + pooling resul
 
 
 int kernel() {
-	int result = 0;
+	int result = 0; 
     for (lin = 0; lin < DIM_SQUARE_PADDED_IMAGE - DIM_SQUARE_KERNEL; lin++) {
         for (col = 0; col < DIM_SQUARE_PADDED_IMAGE - DIM_SQUARE_KERNEL; col++) {
 			result = 0;
@@ -84,7 +84,7 @@ int dispatchResultsToC1() {
 
 	int poolingresult_lin = 0;
 	int poolingresult_col = 0;
-
+    
 	msgOutAtivPool.msg[0] = IDENTIFIER_APP;  // App Identifier
 	msgOutAtivPool.msg[1] = IDENTIFIER_CONVLAYER;  // Convolutional Layer Identifier
 	msgOutAtivPool.msg[2] = IDENTIFIER_CONVLAYER_FILTER;  // Convolutional Layer Filter Identifier
@@ -141,10 +141,24 @@ int main(void) {
     Echo("SETTING-SAIL");
     Echo(itoa(GetTick()));
 
+    Echo("C0-KERNEL-AKAC1-START");
+    Echo(itoa(GetTick()));
     kernel();
-	maxpooling();
-	dispatchResultsToC1();
+    Echo("C0-KERNEL-AKAC1-END");
+    Echo(itoa(GetTick())); 
 
+    Echo("C0-POOLING-AKAF2-START");
+    Echo(itoa(GetTick())); 
+	maxpooling();
+    Echo("C0-POOLING-AKAF2-END");
+    Echo(itoa(GetTick())); 
+
+    Echo("C0-DISPATCHRESULTS-START");
+    Echo(itoa(GetTick())); 
+    dispatchResultsToC1();
+    Echo("C0-DISPATCHRESULTS-END");
+    Echo(itoa(GetTick())); 
+    
     // Say buffer this filter is done with data.
     //msgOutAtivPool.msg[3] = MSGTYPE_FINISHED;  // Will inform buffer that this filter is no longer transmiting data.
 
